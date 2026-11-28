@@ -2,6 +2,9 @@
 
 ## 3.17.x
 
+### 3.17.6 — 2026-11-28 · `v3.17.6`
+- **Juegos personalizados:** etiqueta de tipo también en quiz, encuesta, emparejar y nube de palabras
+
 ### 3.17.5 — 2026-11-28 · `v3.17.5`
 - **Presentador:** el logo del selector de juegos vuelve a la pantalla principal
 
