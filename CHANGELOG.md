@@ -2,6 +2,9 @@
 
 ## 3.17.x
 
+### 3.17.5 — 2026-11-28 · `v3.17.5`
+- **Presentador:** el logo del selector de juegos vuelve a la pantalla principal
+
 ### 3.17.4 — 2026-11-28 · `v3.17.4`
 - **Hojas de fondo:** SVG simplificado y versionado automático de SVG en JS y CSS
   - hojas3.svg: quitados los escalones de píxel y las muescas del trazado automático; curvas reajustadas (de 5990 a unos 2700 nodos, de 286 a 98 KB) con los mismos ids, matrices y transform-origin para la animación.
