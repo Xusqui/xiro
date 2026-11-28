@@ -203,7 +203,9 @@ function renderizarPINs() {
     mostrarLobbyMain(`
         <div data-presenter-view="pin-selector" class="h-full w-full flex flex-col items-center pt-10 px-10 pb-16 overflow-y-auto">
             <div class="flex items-center gap-6 mb-6">
-                <img src="/images/logo.svg" alt="XiRo!" style="width: clamp(180px, 35vw, 400px);" class="mb-6">
+                <a href="/index.html" class="block mb-6">
+                    <img src="/images/logo.svg" alt="XiRo!" style="width: clamp(180px, 35vw, 400px);">
+                </a>
             </div>
             <h1 class="text-5xl font-black italic text-white mb-3 uppercase">${t('presenter.selector.title', 'Selecciona un PIN')}</h1>
             <div class="w-full max-w-xl mb-6 relative">
