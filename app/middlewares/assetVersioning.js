@@ -5,7 +5,9 @@
  * solo cuando el fichero referenciado cambia (detectado por mtime).
  *
  * En los .js el hash cubre también todo lo que el módulo importa (directa o
- * indirectamente): ver getModuleVersion().
+ * indirectamente): ver getModuleVersion(). Los SVG que un .js nombra en un
+ * literal (fetch) o un .css en url() también se versionan y cuentan como
+ * dependencias de ese fichero: ver svgAssetRefs.js.
  *
  * IMPORTANTE: en los HTML solo se versionan referencias a assets EXTERNOS
  * (src="...js", href="...css"/"...svg"). El contenido de bloques <script
@@ -20,6 +22,7 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const { svgRefs, versionSvgRefs } = require('./svgAssetRefs');
 
 const PUBLIC_DIR = path.join(__dirname, '..', 'public');
 
@@ -67,13 +70,13 @@ function getI18nJsonHash() {
     return i18nJsonHash;
 }
 
-function parseImports(content, baseDir) {
-    const deps = [];
-    for (const match of content.matchAll(JS_IMPORT_REGEX)) {
-        const abs = resolveAssetAbsPath(baseDir, match[3]);
-        if (abs) deps.push(abs);
-    }
-    return deps;
+// Dependencias de un .js (imports y SVG en literales) o de un .css (SVG en url()).
+function parseDeps(content, absPath) {
+    const baseDir = path.dirname(absPath);
+    const imports = absPath.endsWith('.js') ? [...content.matchAll(JS_IMPORT_REGEX)].map(match => match[3]) : [];
+    return [...imports, ...svgRefs(content, absPath)]
+        .map(assetPath => resolveAssetAbsPath(baseDir, assetPath))
+        .filter(Boolean);
 }
 
 function getFileInfo(absPath) {
@@ -84,7 +87,7 @@ function getFileInfo(absPath) {
             return cached;
         }
         const buffer = fs.readFileSync(absPath);
-        const imports = absPath.endsWith('.js') ? parseImports(buffer.toString('utf8'), path.dirname(absPath)) : [];
+        const imports = /\.(js|css)$/.test(absPath) ? parseDeps(buffer.toString('utf8'), absPath) : [];
         const info = { mtimeMs: stat.mtimeMs, hash: sha1(buffer), imports };
         fileInfoCache.set(absPath, info);
         return info;
@@ -139,7 +142,7 @@ function resolveAssetAbsPath(baseDir, assetPath) {
 function hashFor(assetPath, baseDir) {
     const abs = resolveAssetAbsPath(baseDir, assetPath);
     if (!abs) return null;
-    if (!abs.endsWith('.js')) return getFileInfo(abs)?.hash ?? null;
+    if (!/\.(js|css)$/.test(abs)) return getFileInfo(abs)?.hash ?? null;
     const hash = getModuleVersion(abs);
     return hash && abs === I18N_CORE ? sha1(`${hash}:${getI18nJsonHash()}`) : hash;
 }
@@ -195,8 +198,31 @@ function versionJsImports(content, baseDir) {
     });
 }
 
+const CONTENT_TYPES = { html: 'html', js: 'application/javascript', css: 'css' };
+
+// Contenido versionado de un .html/.js/.css, o null si no hay nada que reescribir.
+function versionFile(kind, absFile, content) {
+    const baseDir = path.dirname(absFile);
+    const hashFromHere = assetPath => hashFor(assetPath, baseDir);
+    if (kind === 'html') return versionHtmlExternalRefs(content, baseDir);
+    if (kind === 'css') return svgRefs(content, absFile).length ? versionSvgRefs(content, absFile, hashFromHere) : null;
+
+    const isI18nCore = absFile === I18N_CORE;
+    if (!isI18nCore && !HAS_JS_IMPORT_REGEX.test(content) && !svgRefs(content, absFile).length) {
+        return null; // script sin imports locales ni SVG: static lo sirve tal cual
+    }
+    if (isI18nCore) {
+        const jsonHash = getI18nJsonHash();
+        if (jsonHash) content = content.replace(I18N_VERSION_REGEX, `$1$2${jsonHash}$2`);
+    }
+    // Solo los ficheros .js externos versionan sus "import ... from"; el
+    // contenido de scripts inline en HTML (fijados por hash CSP) no se toca.
+    const versioned = versionJsImports(versionExternalRefs(content, baseDir), baseDir);
+    return versionSvgRefs(versioned, absFile, hashFromHere);
+}
+
 /**
- * Sirve HTML y JS con las referencias a assets versionadas por contenido (ver @fileoverview). Solo actúa en GET y HEAD.
+ * Sirve HTML, JS y CSS con las referencias a assets versionadas por contenido (ver @fileoverview). Solo actúa en GET y HEAD.
  * @param {import("express").Request} req - Petición
  * @param {import("express").Response} res - Respuesta
  * @param {import("express").NextFunction} next - Siguiente middleware
@@ -208,9 +234,8 @@ function assetVersioningMiddleware(req, res, next) {
     }
 
     const reqPath = req.path === '/' ? '/index.html' : req.path;
-    const isHtml = reqPath.endsWith('.html');
-    const isJs = reqPath.endsWith('.js');
-    if (!isHtml && !isJs) {
+    const kind = path.extname(reqPath).slice(1);
+    if (!CONTENT_TYPES[kind]) {
         return next();
     }
 
@@ -220,33 +245,13 @@ function assetVersioningMiddleware(req, res, next) {
     }
 
     fs.readFile(absFile, 'utf8', (err, content) => {
-        if (err) {
-            return next(); // no existe / no legible: deja que static devuelva 404
+        // No existe / no legible, o nada que reescribir: static lo sirve (o devuelve 404)
+        const versioned = err ? null : versionFile(kind, absFile, content);
+        if (versioned === null) {
+            return next();
         }
-        const isI18nCore = absFile === I18N_CORE;
-        if (isJs && !isI18nCore && !HAS_JS_IMPORT_REGEX.test(content)) {
-            return next(); // script sin imports locales: static lo sirve tal cual
-        }
-        if (isI18nCore) {
-            const jsonHash = getI18nJsonHash();
-            if (jsonHash) content = content.replace(I18N_VERSION_REGEX, `$1$2${jsonHash}$2`);
-        }
-
-        const baseDir = path.dirname(absFile);
-        let versioned = isHtml ? versionHtmlExternalRefs(content, baseDir) : versionExternalRefs(content, baseDir);
-        if (isJs) {
-            // Solo los ficheros .js externos versionan sus "import ... from"; el
-            // contenido de scripts inline en HTML (fijados por hash CSP) no se toca.
-            versioned = versionJsImports(versioned, baseDir);
-        }
-
-        if (isHtml) {
-            res.type('html');
-            res.setHeader('Cache-Control', 'no-cache');
-        } else {
-            res.type('application/javascript');
-            res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
-        }
+        res.type(CONTENT_TYPES[kind]);
+        res.setHeader('Cache-Control', kind === 'html' ? 'no-cache' : 'public, max-age=31536000, immutable');
         res.send(versioned);
     });
 }
