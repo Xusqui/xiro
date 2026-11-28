@@ -2,6 +2,11 @@
 
 ## 3.17.x
 
+### 3.17.4 — 2026-11-28 · `v3.17.4`
+- **Hojas de fondo:** SVG simplificado y versionado automático de SVG en JS y CSS
+  - hojas3.svg: quitados los escalones de píxel y las muescas del trazado automático; curvas reajustadas (de 5990 a unos 2700 nodos, de 286 a 98 KB) con los mismos ids, matrices y transform-origin para la animación.
+  - assetVersioning: también versiona los SVG nombrados en literales de .js (fetch('/images/x.svg')) y en url() de .css, sustituyendo el ?v= escrito a mano; el hash del JS/CSS incluye el de esos SVG, así un SVG nuevo cambia la URL del fichero que lo usa (servido immutable). La lógica está en middlewares/svgAssetRefs.js.
+
 ### 3.17.3 — 2026-11-28 · `v3.17.3`
 - **Logo de personalización:** tamaño relativo a la pantalla
   - Los topes en píxeles fijos (140x60, 32 en jugador) hacían el logo
