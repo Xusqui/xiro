@@ -158,7 +158,12 @@ function _customTextImageBody(q) {
 
 // Etiquetas de tipo de pregunta: [tipo, clases, clave i18n, texto por defecto]. El color de
 // cada tipo es el de la paleta de tipos (DESIGN.md, css/admin-question-type-picker.css).
+// Quiz usa un tono más oscuro que la etiqueta del banco (plum-100) para no confundirse con ella.
 const _CUSTOM_TYPE_BADGES = [
+    ['quiz', 'bg-plum-200 text-plum-800', 'admin.custom.badge_quiz', 'QUIZ'],
+    ['survey', 'bg-blue-100 text-blue-700', 'admin.custom.badge_survey', 'ENCUESTA'],
+    ['word_cloud', 'bg-indigo-100 text-indigo-700', 'admin.custom.badge_word_cloud', 'NUBE DE PALABRAS'],
+    ['matching', 'bg-orange-100 text-orange-700', 'admin.custom.badge_matching', 'EMPAREJAR'],
     ['numeric_approximation', 'bg-teal-100 text-teal-700', 'admin.custom.badge_numeric', 'NUMÉRICA'],
     ['hotspot', 'bg-red-100 text-red-800', 'admin.custom.badge_hotspot', 'TOCA LA IMAGEN'],
     ['order', 'bg-green-100 text-green-700', 'admin.custom.badge_order', 'ORDENA'],
@@ -170,8 +175,10 @@ const _CUSTOM_TYPE_BADGES = [
 ];
 
 function _customQuestionBody(q) {
+    // Preguntas antiguas sin tipo se juegan como quiz (XiroQuestionTypes.solutionOf).
+    const questionType = q.question_type || 'quiz';
     const badges = _CUSTOM_TYPE_BADGES
-        .filter(([type]) => q.question_type === type)
+        .filter(([type]) => questionType === type)
         .map(
             ([, cls, key, fallback]) =>
                 `<span class="${cls} px-2 py-1 rounded text-xs font-bold">${_t(key, null, fallback)}</span>`
