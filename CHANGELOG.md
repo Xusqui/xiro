@@ -2,6 +2,9 @@
 
 ## 3.17.x
 
+### 3.17.8 — 2026-11-29 · `v3.17.8`
+- **Intro:** la «o» del logo aparece hueca hasta que entra el borde blanco
+
 ### 3.17.7 — 2026-11-29 · `v3.17.7`
 - Mascota 3D animada en contacto, créditos y about
 - Fuegos artificiales más ligeros: límite de frames, resolución adaptativa y fundido en un relleno
