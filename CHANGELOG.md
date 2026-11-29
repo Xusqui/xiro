@@ -2,6 +2,17 @@
 
 ## 3.17.x
 
+### 3.17.7 — 2026-11-29 · `v3.17.7`
+- Mascota 3D animada en contacto, créditos y about
+- Fuegos artificiales más ligeros: límite de frames, resolución adaptativa y fundido en un relleno
+  - Ritmo compartido (core/frame-pacer.js): ~60 fps en pantallas de 120/144 Hz saltando refrescos enteros; el podio 3D lo usa también (60 fps en movimiento, 30 quieto).
+  - Resolución interna adaptativa (fireworks/quality.js): solo baja si se pierden frames, nunca por debajo del equivalente a 1080p, y vuelve a subir tras 5 s sin tirones.
+  - Lienzo principal: borra solo la zona dibujada en el frame anterior.
+  - Estelas opacas (podio clásico): un solo relleno negro por frame en vez de dos. Raster medido: 4K 12,8 a 0,75 ms; 1440p dpr2 22,8 a 1,6 ms.
+  - fireworks.js partido en sound, simulation y render; la simulación no cambia (mismo orden de partículas y operaciones).
+  - Corregido: el listener de resize se registraba sin enlazar (TypeError en cada resize) y destroy() no lo quitaba. Ahora con debounce de 150 ms.
+  - README: tirones en Safari a pantalla completa con monitor de refresco variable (fijar 60 Hz).
+
 ### 3.17.6 — 2026-11-28 · `v3.17.6`
 - **Juegos personalizados:** etiqueta de tipo también en quiz, encuesta, emparejar y nube de palabras
 
