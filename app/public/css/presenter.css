@@ -701,8 +701,19 @@ body.stage-split #matching-reveal-card > div:last-child > div {
     margin-bottom: 5rem;
 }
 
+/* El hueco entre chips encoge con su letra (1rem mientras no se ajusta) y el cuadro
+   no reserva abajo más que un margen: si no, el ajuste nunca ve que caben */
+#p-list:has(> [data-nickname]) {
+    gap: min(1rem, calc(var(--lobby-chip-size, 2rem) * 0.5));
+}
+
+#players-zone:has(#p-list > [data-nickname]) {
+    padding-bottom: 1.5rem;
+}
+
+/* --lobby-chip-size: letra ajustada para que quepan todos (presenter-lobby-chips.js) */
 #p-list > [data-nickname] {
-    font-size: clamp(1.1rem, 1.6vw, 2rem) !important;
+    font-size: var(--lobby-chip-size, clamp(1.1rem, 1.6vw, 2rem)) !important;
     padding: 0.55em 1.1em !important;
     border-radius: 1rem;
 }

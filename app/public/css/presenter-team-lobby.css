@@ -1,0 +1,175 @@
+/*
+ * Sala de espera del presentador en modo equipos (presenter-team-lobby.js).
+ * Solo cuando #p-list es la rejilla de equipos: el QR, el ID de sesión y el logo pasan a
+ * una columna a la izquierda y los equipos llenan el resto a toda altura, en las columnas
+ * y filas que calcula el JS (--team-cols, --team-rows). La letra de los chips
+ * (--team-chip-size) baja hasta que caben todos los jugadores de cada equipo.
+ * La misma columna del QR sirve al lobby individual abarrotado (#p-list.lobby-dense,
+ * presenter-lobby-chips.js): los jugadores ganan toda la altura antes de encoger la letra.
+ * En móvil (hasta 768 px) manda presenter-lobby-mobile.css.
+ */
+
+#p-list.team-grid {
+    display: grid;
+    gap: 0.6rem;
+}
+
+/* Tarjeta del equipo: bloque de su color con canto inferior más oscuro (Tactile Tile) */
+.team-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    padding: 0.6rem 0.75rem 0.7rem;
+    border-radius: 1rem;
+    border-bottom: 4px solid rgb(0 0 0 / 0.2);
+    color: #fff;
+    /* El nombre se mide contra el ancho de su tarjeta (cqi), no de la pantalla */
+    container-type: inline-size;
+}
+
+/* El nombre identifica al equipo: nunca se corta; si no cabe junto al número, se parte el nombre */
+.team-card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.team-card-name {
+    flex: 1 1 0;
+    min-width: 0;
+    font-size: clamp(0.8rem, 8.5cqi, 1.6rem);
+    font-weight: 900;
+    font-style: italic;
+    line-height: 1.1;
+    overflow-wrap: break-word;
+    hyphens: auto;
+}
+
+.team-card-count {
+    flex: none;
+    min-width: 1.8em;
+    padding: 0.15em 0.55em;
+    border-radius: 9999px;
+    background: rgb(0 0 0 / 0.22);
+    text-align: center;
+    font-size: clamp(0.75rem, 7cqi, 1.3rem);
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.team-card-players {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 0.3em;
+    /* Último recurso si ni a la letra mínima caben: desplazamiento con barra visible */
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgb(255 255 255 / 0.6) transparent;
+    font-size: var(--team-chip-size, 1.25rem);
+}
+
+.team-chip {
+    padding: 0.2em 0.5em;
+    border-radius: 0.5em;
+    background: #fff;
+    color: #0f172a;
+    font-size: inherit;
+    font-weight: 900;
+    font-style: italic;
+    text-transform: uppercase;
+    line-height: 1.15;
+    white-space: nowrap;
+}
+
+.team-card-empty {
+    margin: auto;
+    font-size: clamp(0.85rem, 1vw, 1.2rem);
+    font-weight: 700;
+    font-style: italic;
+    color: rgb(255 255 255 / 0.8);
+}
+
+@media (min-width: 769px) {
+    /* Columna del QR a la izquierda y equipos a la derecha (#lobby-main lleva display:flex en línea) */
+    #lobby-main:has(#p-list.team-grid, #p-list.lobby-dense) {
+        --team-side: clamp(15rem, 21vw, 24rem);
+        flex-direction: row;
+        gap: 1.25rem;
+    }
+
+    /* Deja libre abajo la fila de controles (menú ⋯ a la izquierda, ¡Empezar! a la derecha) */
+    #lobby-main:has(#p-list.team-grid, #p-list.lobby-dense) #header-lobby {
+        display: flex !important;
+        flex-direction: column;
+        flex: 0 0 var(--team-side);
+        justify-content: center;
+        align-items: stretch !important;
+        gap: 1.25rem;
+        width: var(--team-side);
+        height: auto !important;
+        min-height: 0;
+        margin-bottom: 5rem;
+    }
+
+    #lobby-main:has(#p-list.team-grid, #p-list.lobby-dense) #header-lobby > img {
+        width: 72% !important;
+        max-width: 72% !important;
+        align-self: center;
+    }
+
+    #lobby-main:has(#p-list.team-grid, #p-list.lobby-dense) #header-lobby > div:has(#qr-card) {
+        height: auto !important;
+    }
+
+    #lobby-main:has(#p-list.team-grid, #p-list.lobby-dense) #qr-card {
+        width: min(100%, calc(100vh - 27rem)) !important;
+    }
+
+    #lobby-main:has(#p-list.team-grid, #p-list.lobby-dense) .join-hint {
+        padding: 0;
+    }
+
+    #lobby-main:has(#p-list.team-grid, #p-list.lobby-dense) .join-hint-label {
+        font-size: clamp(0.85rem, 1vw, 1.2rem);
+    }
+
+    #lobby-main:has(#p-list.team-grid, #p-list.lobby-dense) .join-hint-host {
+        font-size: clamp(1.3rem, 2vw, 2.4rem);
+    }
+
+    #lobby-main:has(#p-list.team-grid, #p-list.lobby-dense) #join-host {
+        font-size: clamp(0.95rem, 1.2vw, 1.5rem);
+    }
+
+    #lobby-main:has(#p-list.team-grid, #p-list.lobby-dense) #players-zone {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+        padding: 1.25rem !important;
+    }
+
+    #lobby-main:has(#p-list.team-grid, #p-list.lobby-dense) #players-zone > h2 {
+        margin-bottom: 0.6rem;
+    }
+
+    /* Lobby individual abarrotado: chips más ceñidos para que quepan más filas */
+    #lobby-main #p-list.lobby-dense > [data-nickname] {
+        padding: 0.35em 0.75em !important;
+    }
+
+    #p-list.team-grid {
+        flex: 1;
+        min-height: 0;
+        grid-template-columns: repeat(var(--team-cols, 2), minmax(0, 1fr));
+        grid-template-rows: repeat(var(--team-rows, 1), minmax(0, 1fr));
+    }
+}

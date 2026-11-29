@@ -12,6 +12,8 @@ import {
 import { getTeamColorStyle } from './presenter-team-config.js?v=20260922172926';
 import { escapeHtml } from '../core/sanitize.js?v=20260922172926';
 import { schedulePlayersPanelFit } from './presenter-players-fit.js?v=20261101120000';
+import { applyTeamGrid, teamCardHtml, scheduleTeamChipsFit } from './presenter-team-lobby.js?v=20261129120000';
+import { scheduleLobbyChipsFit } from './presenter-lobby-chips.js?v=20261129130000';
 
 /** nick → <div> element kept across renders */
 const playerCards = new Map();
@@ -208,10 +210,12 @@ export function updatePlayersPanel() {
     }
     // Filas mientras caben; si no, fichas con la letra ajustada (presenter-players-fit.js)
     schedulePlayersPanelFit();
+    // Chips del lobby individual con la letra que cabe en su cuadro (presenter-lobby-chips.js)
+    scheduleLobbyChipsFit();
 }
 
 /**
- * Renderizar equipos en el lobby
+ * Renderizar equipos en el lobby: rejilla de equipos (presenter-team-lobby.js)
  */
 export function renderTeamLobby() {
     const teamConfig = getTeamConfig();
@@ -222,95 +226,12 @@ export function renderTeamLobby() {
     const pList = document.getElementById('p-list');
     if (!pList) return;
 
-    // Cambiar grid a 2 columnas para equipos
-    pList.className = 'grid gap-4';
-    pList.style.display = 'grid';
-    pList.style.gridTemplateColumns = 'repeat(2, minmax(0, 1fr))';
-    pList.style.columnGap = '1rem';
-    pList.style.rowGap = '0.25rem';
-    pList.style.gridAutoRows = 'min-content';
-    pList.style.alignItems = 'start';
-    pList.style.alignContent = 'start';
-
-    const teamColors = {
-        red: 'bg-red-600',
-        blue: 'bg-blue-600',
-        green: 'bg-green-600',
-        yellow: 'bg-yellow-500',
-        purple: 'bg-purple-600',
-        pink: 'bg-pink-600',
-        orange: 'bg-orange-600',
-        cyan: 'bg-cyan-600',
-        lime: 'bg-lime-500',
-        brown: 'bg-brown-600'
-    };
-
-    // Optimización: Usar renderList si está disponible
+    applyTeamGrid(pList, teamConfig.teams.length);
+    // renderList (dom-utils.js) pinta con un solo reflow; si no está, innerHTML
     if (typeof window.renderList === 'function') {
-        window.renderList(
-            pList,
-            teamConfig.teams,
-            team => `
-            <div style="align-self: stretch;">
-                <div class="${teamColors[team.color] || 'bg-plum-600'} rounded-2xl p-6 border-b-4 border-black/20" style="height: 100%; display: flex; flex-direction: column;">
-                    <div class="flex items-center justify-between mb-4">
-                        <h3 class="text-2xl font-black italic text-white">
-                            <i class="fas fa-users mr-2"></i>${escapeHtml(team.name.toUpperCase())}
-                        </h3>
-                        <span class="bg-white/30 px-4 py-2 rounded-full text-white font-black">
-                            ${team.players.length} ${team.players.length === 1 ? _t('presenter.players_panel.player_word_single', null, 'jugador') : _t('presenter.players_panel.player_word_plural', null, 'jugadores')}
-                        </span>
-                    </div>
-                    <div class="flex flex-wrap gap-3">
-                        ${
-                            team.players
-                                .map(player => {
-                                    return `
-                                <div class="avatar-card bg-white text-slate-900 px-3 py-2 rounded-lg font-black text-center uppercase italic text-xs inline-flex whitespace-nowrap" data-nickname="${escapeHtml(player)}">
-                                    <div data-avatar-of="${escapeHtml(player)}">${escapeHtml(player)}</div>
-                                </div>
-                            `;
-                                })
-                                .join('') ||
-                            `<p class="text-white/70 italic w-full text-center py-4">${_t('presenter.lobby.waiting', null, 'Esperando jugadores...')}</p>`
-                        }
-                    </div>
-                </div>
-            </div>
-        `
-        );
+        window.renderList(pList, teamConfig.teams, team => teamCardHtml(team));
     } else {
-        pList.innerHTML = teamConfig.teams
-            .map(
-                team => `
-            <div style="align-self: stretch;">
-                <div class="${teamColors[team.color] || 'bg-plum-600'} rounded-2xl p-6 border-b-4 border-black/20" style="height: 100%; display: flex; flex-direction: column;">
-                    <div class="flex items-center justify-between mb-4">
-                        <h3 class="text-2xl font-black italic text-white">
-                            <i class="fas fa-users mr-2"></i>${escapeHtml(team.name.toUpperCase())}
-                        </h3>
-                        <span class="bg-white/30 px-4 py-2 rounded-full text-white font-black">
-                            ${team.players.length} ${team.players.length === 1 ? _t('presenter.players_panel.player_word_single', null, 'jugador') : _t('presenter.players_panel.player_word_plural', null, 'jugadores')}
-                        </span>
-                    </div>
-                    <div class="flex flex-wrap gap-3">
-                        ${
-                            team.players
-                                .map(player => {
-                                    return `
-                                <div class="avatar-card bg-white text-slate-900 px-3 py-2 rounded-lg font-black text-center uppercase italic text-xs inline-flex whitespace-nowrap" data-nickname="${escapeHtml(player)}">
-                                    <div data-avatar-of="${escapeHtml(player)}">${escapeHtml(player)}</div>
-                                </div>
-                            `;
-                                })
-                                .join('') ||
-                            `<p class="text-white/70 italic w-full text-center py-4">${_t('presenter.lobby.waiting', null, 'Esperando jugadores...')}</p>`
-                        }
-                    </div>
-                </div>
-            </div>
-        `
-            )
-            .join('');
+        pList.innerHTML = teamConfig.teams.map(team => teamCardHtml(team)).join('');
     }
+    scheduleTeamChipsFit();
 }
