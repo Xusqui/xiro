@@ -114,19 +114,6 @@
 }
 
 /* ===== PARTICLES ===== */
-.particle {
-    position: fixed;
-    pointer-events: none;
-    animation: floatUp 1s ease-out both;
-    opacity: 0.15;
-    user-select: none;
-}
-
-.particle img {
-    width: 6rem;
-    height: 6rem;
-}
-
 /* Velo oscuro: el texto claro pasa AA sobre cualquier punto de las hojas */
 .about-veil {
     background: rgb(15 23 42 / 0.6);

@@ -20,3 +20,14 @@
 .text-yellow-200{color:#fef08a}
 .text-sky-600{color:#0284c7}
 .w-fit{width:fit-content}
+/* Mascota 3D (contacto, créditos y about): el dibujo se ve hasta que la escena está lista */
+.mascot3d{position:relative;aspect-ratio:1/1}
+.mascot3d>img{display:block;width:100%;height:100%;object-fit:contain}
+.mascot3d>.mascot3d-canvas{position:absolute;inset:0;width:100%;height:100%}
+.mascot3d-ready>img{visibility:hidden}
+.mascot3d--hero{width:min(14rem,60vw);margin:0 auto 1rem}
+.mascot3d--card{width:12rem;margin:0 auto 1rem}
+/* En la esquina de contacto va opaca y por encima del selector de idioma */
+.mascot3d.player-chameleon{animation:none;opacity:1 !important;right:0;bottom:3.25rem}
+/* En pantallas estrechas quedaría tapada por el formulario: pasa debajo, en el flujo */
+@media (max-width:640px){.mascot3d.player-chameleon{position:static;margin:.5rem auto 4rem}}

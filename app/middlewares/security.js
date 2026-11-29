@@ -77,7 +77,6 @@ const BASE_SCRIPT_SRC = [
     "'sha256-GN5mcXaPICRaVYTyha8rvCUnuZOH8P7yITutSD0PRK4='", // ppt-redirect.html
     "'sha256-ul/v0CisU7Zqw8SY+9SvXyoYEdITat4Z8gaRKnu25ak='", // fireworks-preview.html
     "'sha256-aXcS6WIjdwywP5uYrwIHJNxGGOUFzo5jwZjSu44AsB0='", // xiro-results-viewer.html
-    "'sha256-Sp6H3NflEMG13noI9ThzPzfS0KqnK2elUR9SvDWFDJU='" // about.html: mascota decorativa aleatoria
 ];
 
 // Orígenes WS permitidos a partir de CORS
