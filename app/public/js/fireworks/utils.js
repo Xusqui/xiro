@@ -138,3 +138,56 @@ function createBurst(count, particleFactory, startAngle = 0, arcLength = PI_2) {
         }
     }
 }
+
+/**
+ * Zona del lienzo principal dibujada en un frame (en píxeles CSS). El frame siguiente borra solo
+ * ese rectángulo en vez del lienzo entero: en 4K el borrado completo es una de las operaciones
+ * de relleno más caras de cada frame.
+ */
+class DirtyBounds {
+    constructor() {
+        this.reset();
+    }
+
+    reset() {
+        this.minX = Infinity;
+        this.minY = Infinity;
+        this.maxX = -Infinity;
+        this.maxY = -Infinity;
+    }
+
+    /** Añade un punto; las coordenadas no numéricas no cuentan (el lienzo tampoco las dibuja). */
+    addPoint(x, y) {
+        if (!Number.isFinite(x) || !Number.isFinite(y)) return;
+        if (x < this.minX) this.minX = x;
+        if (x > this.maxX) this.maxX = x;
+        if (y < this.minY) this.minY = y;
+        if (y > this.maxY) this.maxY = y;
+    }
+
+    addRect(x, y, width, height) {
+        this.addPoint(x, y);
+        this.addPoint(x + width, y + height);
+    }
+
+    isEmpty() {
+        return this.minX > this.maxX;
+    }
+
+    /**
+     * Rectángulo en píxeles del lienzo, con margen y recortado a su tamaño.
+     * @param {number} pad - Margen en píxeles CSS (grosor de línea y antialias).
+     * @param {number} ratio - Píxeles del lienzo por píxel CSS.
+     * @param {number} maxW - Ancho del lienzo.
+     * @param {number} maxH - Alto del lienzo.
+     * @returns {{x: number, y: number, w: number, h: number}|null} null si no queda nada que borrar.
+     */
+    toRect(pad, ratio, maxW, maxH) {
+        if (this.isEmpty()) return null;
+        const x = Math.max(0, Math.floor((this.minX - pad) * ratio));
+        const y = Math.max(0, Math.floor((this.minY - pad) * ratio));
+        const w = Math.min(maxW, Math.ceil((this.maxX + pad) * ratio)) - x;
+        const h = Math.min(maxH, Math.ceil((this.maxY + pad) * ratio)) - y;
+        return w > 0 && h > 0 ? { x, y, w, h } : null;
+    }
+}

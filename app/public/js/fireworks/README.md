@@ -1,166 +1,65 @@
-# Sistema de Fuegos Artificiales para Podio Final
+# Fuegos artificiales del podio final
 
-## Descripción
-Sistema modular de fuegos artificiales de fondo para la pantalla del podio final del juego.
+Fuegos de fondo del podio final en el presentador, con la configuración de admin «Fuegos». La vista
+previa de admin (`fireworks-preview.html`) usa el mismo código. Basado en el CodePen de Caleb Miller
+(https://codepen.io/MillerTime/pen/XgpNwb, licencia MIT en `LICENSE.txt`).
 
-## Estructura de Archivos
+## Ficheros
 
 ```
-app/public/
-├── css/
-│   └── fireworks.css                 # Estilos para canvas de fuegos
-└── js/
-    ├── fireworks/
-    │   ├── utils.js                  # Utilidades matemáticas y helpers
-    │   ├── stage.js                  # Gestión de canvas (Stage class)
-    │   ├── particles.js              # Partículas (Star, Spark, BurstFlash)
-    │   ├── shells.js                 # Tipos de fuegos artificiales (Shell class)
-    │   └── fireworks.js              # Controlador principal (FireworksController)
-    └── presenter/
-        └── presenter-podio.js         # Renderizado del podio (integrado)
+public/js/fireworks/
+├── utils.js        # MyMath, colores, createBurst, DirtyBounds (zona sucia del lienzo principal)
+├── stage.js        # Stage: un lienzo con dpr y escala de calidad
+├── particles.js    # Star, Spark, BurstFlash (con pool de objetos)
+├── shells.js       # Tipos de fuego (Shell) y efectos
+├── sound.js        # soundManager
+├── simulation.js   # stepParticles: un paso de simulación
+├── render.js       # renderFrame: dibujo de un frame en los dos lienzos
+├── quality.js      # FireworksQuality: regulador de resolución interna
+└── fireworks.js    # FireworksController: lienzos, bucle, lanzamientos
+public/js/core/frame-pacer.js   # XiroFramePacer, compartido con el podio 3D
 ```
 
-## Integración en HTML
-
-Los scripts deben cargarse en el siguiente orden en tu archivo HTML principal:
-
-### Opción 1: Scripts tradicionales (sin módulos ES6)
-
-```html
-<!-- CSS de Fuegos Artificiales -->
-<link rel="stylesheet" href="/css/fireworks.css">
-
-<!-- Scripts de Fuegos Artificiales (en orden de dependencias) -->
-<script src="/js/fireworks/utils.js"></script>
-<script src="/js/fireworks/stage.js"></script>
-<script src="/js/fireworks/particles.js"></script>
-<script src="/js/fireworks/shells.js"></script>
-<script src="/js/fireworks/fireworks.js"></script>
-
-<!-- Luego tus otros scripts -->
-<script type="module" src="/js/presenter/presenter-main.js"></script>
-```
-
-### Opción 2: Módulos ES6 (Recomendado)
-
-Si deseas usar módulos ES6, primero debes convertir los archivos de fireworks:
-
-1. Añadir `export` a las clases y funciones principales en cada archivo
-2. Usar `import` en fireworks.js para importar dependencias
-3. Cargar como módulo:
-
-```html
-<link rel="stylesheet" href="/css/fireworks.css">
-<script type="module" src="/js/fireworks/fireworks.js"></script>
-<script type="module" src="/js/presenter/presenter-main.js"></script>
-```
+Son scripts clásicos (sin módulos) y se cargan en este orden en `presentador.html` y en
+`fireworks-preview.html`: utils, stage, particles, shells, sound, simulation, render, quality,
+`core/frame-pacer.js` y fireworks. `__tests__/fireworks-controller.test.js` falla si las dos páginas
+no cargan la misma lista o si el pacer o el regulador van después del controlador.
 
 ## Uso
 
-### Inicialización Automática
-
-El sistema se inicia automáticamente cuando se renderiza el podio:
-
-```javascript
-import { renderPodio } from './presenter-podio.js';
-
-// Los fuegos se inician automáticamente al renderizar
-renderPodio(rankingData);
-```
-
-### Limpieza
-
-Cuando cambies de pantalla, asegúrate de limpiar los recursos:
-
-```javascript
-import { cleanupPodio } from './presenter-podio.js';
-
-// Llamar antes de cambiar de pantalla
-cleanupPodio();
-```
-
-### Ejemplo de integración en presenter-utils.js
-
-```javascript
-import { cleanupPodio } from './presenter-podio.js';
-
-export function changeScreen(newScreen) {
-    // Limpiar podio si estamos saliendo de él
-    if (currentScreen === 'podio') {
-        cleanupPodio();
-    }
-    
-    // Continuar con el cambio de pantalla...
-}
-```
-
-## Configuración
-
-Puedes personalizar los fuegos artificiales modificando los parámetros en `presenter-podio.js`:
-
-```javascript
-fireworksController.setShellSize(2);      // Tamaño (0-4): 0=pequeño, 4=enorme
-fireworksController.setAutoLaunch(true);  // Lanzamiento automático
-fireworksController.setFinaleMode(false); // Modo finale (muchos fuegos)
-```
-
-## Características
-
-- **Modular**: Cada componente está en su propio archivo
-- **Rendimiento optimizado**: Sistema de pooling de objetos
-- **Múltiples tipos de fuegos**:
-  - Crysanthemum
-  - Ring
-  - Palm
-  - Crossette
-  - Crackle
-  - Floral
-  - Willow
-- **Efectos visuales**:
-  - Glitter (light, medium, heavy, thick)
-  - Pistil (núcleo interno)
-  - Streamers (estelas)
-  - Burst flash (destellos)
-- **Canvas dual**:
-  - trails-canvas: Rastros de partículas con fade
-  - main-canvas: Puntos brillantes de estrellas
+`presenter/presenter-podio-fireworks.js` crea el controlador al renderizar el podio
+(`startFireworks({ behindPodium })`) y lo destruye al salir (`stopFireworks()`). Con el podio 3D,
+`behindPodium` pone los fuegos detrás de los bloques y activa `transparentTrails`. Con «reducir
+movimiento» no se lanzan.
 
 ## Rendimiento
 
-- Usa `requestAnimationFrame` para animación fluida
-- Sistema de pooling evita creación/destrucción constante de objetos
-- Canvas con `mix-blend-mode: lighten` para efectos de luz
-- Canvas escalado para alto DPI
-- Límite de timeStep para evitar saltos en caso de lag
+Lo caro es el relleno de píxeles, no la CPU: el hilo principal gasta unos 0,2 ms por frame, pero
+fundir las estelas y borrar el lienzo principal recorre la pantalla entera en cada frame, y en 4K o
+con dpr 2 eso pasa del presupuesto de 16,7 ms. Reglas:
 
-## Dependencias
+- **Ritmo**: `XiroFramePacer` limita a ~60 fps saltando un número entero de refrescos (120 Hz → 60,
+  144 Hz → 72, 240 Hz → 60). La física va por tiempo real, así que el movimiento no cambia.
+- **Resolución adaptativa**: `FireworksQuality` solo baja la resolución interna si se pierden frames
+  de forma sostenida, por escalones de ×0,8, nunca por debajo del equivalente a 1080p (2 MP), y vuelve
+  a subir tras 5 s limpios (el doble de espera si una subida sale mal, hasta 1 min). Al cambiar de
+  escala se conservan las estelas. Con 1080p o menos nunca actúa. El tamaño en pantalla no cambia.
+- **Borrado parcial**: el lienzo principal borra solo la zona dibujada en el frame anterior
+  (`DirtyBounds`). Todo lo que se dibuje en él debe entrar en `fw.mainBounds`.
+- **Fundido de estelas**: con estelas opacas (podio clásico) es un solo relleno negro
+  semitransparente source-over por frame. El lienzo tiene que seguir opaco: tras cada cambio de
+  tamaño se rellena de negro por debajo una vez (`trailsNeedBlack`). Con `transparentTrails`
+  (podio 3D) se reduce la alpha con destination-in.
+- **Simulación intocable**: el orden de las operaciones y de las partículas fija el reparto de los
+  números aleatorios. `fireworks-controller.test.js` compara el estado con una referencia fija
+  (semilla 12345, 1280×720, 60 Hz); si cambia, el dibujo cambia.
+- El redimensionado de la ventana se aplica 150 ms después del último evento.
 
-- Ninguna dependencia externa
-- JavaScript vanilla
-- Canvas API nativa
-- Solo requiere un navegador moderno con soporte para Canvas2D y requestAnimationFrame
+## Problemas frecuentes
 
-## Troubleshooting
-
-### Los fuegos no se muestran
-
-1. Verifica que el CSS esté cargado
-2. Verifica que los scripts se carguen en el orden correcto
-3. Verifica la consola para errores
-4. Asegúrate de que `FireworksController` esté definido globalmente
-
-### Los fuegos se quedan en pantalla al cambiar
-
-1. Asegúrate de llamar `cleanupPodio()` antes de cambiar de pantalla
-2. Verifica que el contenedor se elimine correctamente
-
-### Rendimiento bajo
-
-1. Reduce el tamaño de los fuegos: `setShellSize(1)` o `setShellSize(0)`
-2. Desactiva el modo finale si está activo
-3. Verifica que no haya múltiples instancias ejecutándose
-
-## Licencia
-
-Sistema basado en el proyecto de fuegos artificiales de Caleb Miller (https://codepen.io/MillerTime/pen/XgpNwb)
-Adaptado y modularizado para Xiro!
+- No se ven: comprobar que `fireworks.css` está cargado, el orden de los scripts y la consola.
+- Se quedan en pantalla al cambiar de pantalla: `stopFireworks()` debe llamarse al salir del podio.
+- Tirones en Safari de Mac solo a pantalla completa y solo en un monitor, aunque se baje la
+  resolución: suele ser el refresco variable del monitor (Adaptive-Sync, p. ej. 40-60 Hz). Con el
+  monitor a 60 Hz fijos (Ajustes del Sistema → Pantallas → Frecuencia de actualización) va fluido.
+  No es del código: pasa igual con los fuegos y el podio 3D apagados, y Chrome no lo sufre.

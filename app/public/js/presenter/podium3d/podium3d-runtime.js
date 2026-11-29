@@ -22,6 +22,8 @@ const CONFETTI_AT = 0.3;
 const RING_AT = 0.12;
 const SETTLE_SECONDS = 1.7;
 const LABEL_LIFT = 0.16; // separación entre el techo del bloque y la base de la etiqueta
+const MOVING_FPS = 60;
+const SETTLED_FPS = 30;
 
 /** Techos de los bloques ya montados, para que el confeti se pose encima. */
 function obstaclesOf(blocks, revealAt) {
@@ -49,6 +51,10 @@ export function startPodiumRuntime({ stage, entries, avatarImages = [], onLost }
     let burstDone = false;
     let dirty = true;
     let frame = 0;
+    let settled = false;
+    // Ritmo compartido con los fuegos (core/frame-pacer.js): ~60 fps en movimiento, ~30 quieto,
+    // por refrescos enteros en pantallas rápidas. Sin él, el recorte de siempre a uno de cada dos.
+    const pacer = window.XiroFramePacer ? window.XiroFramePacer.createFramePacer() : null;
 
     function resize() {
         const rect = stage.getBoundingClientRect();
@@ -97,6 +103,8 @@ export function startPodiumRuntime({ stage, entries, avatarImages = [], onLost }
     }
 
     function step(now) {
+        const due = !pacer || pacer.shouldRender(now, settled ? SETTLED_FPS : MOVING_FPS);
+        if (!due && !dirty) return;
         const dt = Math.min(0.05, (now - last) / 1000);
         last = now;
         const t = (now - start) / 1000;
@@ -105,9 +113,9 @@ export function startPodiumRuntime({ stage, entries, avatarImages = [], onLost }
 
         if (reduced && !dirty) return;
         // Quieto del todo (solo queda el vaivén lento): basta con 30 fps
-        const settled = !moving && !confettiFlying && t > CAMERA.approachSeconds;
+        settled = !moving && !confettiFlying && t > CAMERA.approachSeconds;
         frame++;
-        if (settled && !dirty && frame % 2) return;
+        if (!pacer && settled && !dirty && frame % 2) return;
 
         const punch = punchAt === null ? 1 : punchScale(t - punchAt);
         view.placeCamera(cameraAzimuth(t, reduced), distance * punch);
