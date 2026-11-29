@@ -18,7 +18,8 @@ const TEAM_COLORS = {
     pink: 'team-pink',
     orange: 'team-orange',
     cyan: 'team-cyan',
-    lime: 'team-lime'
+    lime: 'team-lime',
+    brown: 'team-brown'
 };
 
 // ===== FUNCIONES DE EQUIPOS =====

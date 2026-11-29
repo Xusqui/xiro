@@ -40,7 +40,8 @@ window.TrivialShared = window.TrivialShared || {};
             pink: '#ec4899',
             orange: '#f97316',
             cyan: '#06b6d4',
-            lime: '#84cc16'
+            lime: '#84cc16',
+            brown: '#a0703f'
         };
         let hex = colorMap[colorStr.toLowerCase()] || colorStr;
         hex = hex.replace('#', '');

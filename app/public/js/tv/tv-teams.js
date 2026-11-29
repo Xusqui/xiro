@@ -6,6 +6,7 @@ window.TVApp.Teams = (function () {
     const clearCache = window.TVApp.Utils.clearCache;
     const escapeHtml = window.TVApp.Utils.escapeHtml;
     const showTvModal = window.TVApp.Utils.showTvModal;
+    const xhr = window.TVApp.Utils.xhr;
 
     const TEAM_COLORS = [
         { name: 'Rojo', value: 'red', bg: '#dc2626', border: '#b91c1c' },
@@ -16,20 +17,51 @@ window.TVApp.Teams = (function () {
         { name: 'Rosa', value: 'pink', bg: '#ec4899', border: '#db2777' },
         { name: 'Naranja', value: 'orange', bg: '#ea580c', border: '#c2410c' },
         { name: 'Cian', value: 'cyan', bg: '#0891b2', border: '#0e7490' },
-        { name: 'Lima', value: 'lime', bg: '#65a30d', border: '#4d7c0f' }
+        { name: 'Lima', value: 'lime', bg: '#65a30d', border: '#4d7c0f' },
+        { name: 'Marrón', value: 'brown', bg: '#8b5e34', border: '#74491f' }
     ];
 
+    // Mismos nombres por defecto que el presentador y el admin (claves presenter.team.default.*)
     const DEFAULT_TEAM_NAMES = [
-        'Águilas',
-        'Tigres',
-        'Leones',
-        'Delfines',
-        'Halcones',
-        'Panteras',
-        'Lobos',
-        'Osos',
-        'Zorros'
+        _t('presenter.team.default.8', null, 'Relámpagos'),
+        _t('presenter.team.default.1', null, 'Campeones'),
+        _t('presenter.team.default.5', null, 'Halcones'),
+        _t('presenter.team.default.9', null, 'Titanes'),
+        _t('presenter.team.default.6', null, 'Invencibles'),
+        _t('presenter.team.default.4', null, 'Guerreros'),
+        _t('presenter.team.default.3', null, 'Fénix'),
+        _t('presenter.team.default.2', null, 'Dragones'),
+        _t('presenter.team.default.7', null, 'Leones'),
+        _t('presenter.team.default.10', null, 'Lobos')
     ];
+
+    // Nombres guardados en el admin (GET /api/ui-settings → teamNames); se piden al abrir la configuración
+    let adminTeamNames = [];
+
+    /**
+     * Pide al servidor los nombres de equipo del admin. Si falla, se usan los nombres por defecto.
+     */
+    function loadAdminTeamNames() {
+        xhr('GET', '/api/ui-settings?ts=' + Date.now(), function (err, settings) {
+            if (err) {
+                console.warn('TV: no se pudieron leer los nombres de equipo del admin:', err.message);
+                adminTeamNames = [];
+                return;
+            }
+            adminTeamNames = settings && Array.isArray(settings.teamNames) ? settings.teamNames : [];
+        });
+    }
+
+    /**
+     * Nombre sugerido para un equipo: el del admin si lo hay; si no, el de la lista por defecto.
+     * @param {number} i - Índice del equipo (0-9)
+     * @returns {string} Nombre sugerido
+     */
+    function suggestedTeamName(i) {
+        const adminName = adminTeamNames[i];
+        if (typeof adminName === 'string' && adminName.trim()) return adminName.trim();
+        return DEFAULT_TEAM_NAMES[i] || 'Equipo ' + (i + 1);
+    }
 
     function mostrarSeleccionModo(selectedPin) {
         getEl('main-container').innerHTML = _tHtml(
@@ -52,13 +84,14 @@ window.TVApp.Teams = (function () {
     }
 
     function mostrarConfiguracionEquipos(selectedPin) {
+        loadAdminTeamNames();
         let html =
             '<div class="pin-selector"><h1 class="pin-selector-title">Configurar Equipos</h1><p class="pin-selector-subtitle">PIN: <strong>' +
             selectedPin +
             '</strong></p>';
         html += '<p style="font-size:18px;margin:20px 0;color:#ccc">¿Cuántos equipos?</p>';
         html += '<div class="teams-number-grid">';
-        for (let i = 2; i <= 9; i++) {
+        for (let i = 2; i <= 10; i++) {
             html +=
                 '<button class="team-number-btn" data-tv-action="teams-select-num" data-num-teams="' +
                 i +
@@ -90,7 +123,7 @@ window.TVApp.Teams = (function () {
                 '" class="team-name-input" placeholder="Nombre equipo ' +
                 (i + 1) +
                 '" value="' +
-                (DEFAULT_TEAM_NAMES[i] || 'Equipo ' + (i + 1)) +
+                escapeHtml(suggestedTeamName(i)) +
                 '">';
             html += '<select id="team-color-' + i + '" class="team-color-select">';
             for (let j = 0; j < TEAM_COLORS.length; j++) {
@@ -128,7 +161,7 @@ window.TVApp.Teams = (function () {
             const nameInput = getEl('team-name-' + i);
             const colorSelect = getEl('team-color-' + i);
             const name = nameInput
-                ? nameInput.value.trim() || DEFAULT_TEAM_NAMES[i] || 'Equipo ' + (i + 1)
+                ? nameInput.value.trim() || suggestedTeamName(i)
                 : 'Equipo ' + (i + 1);
             if (!isValidTeamName(name, teamNamePattern, 2, 30)) {
                 showTvModal(

@@ -13,6 +13,7 @@
     "presenter.team.color.pink": "粉色",
     "presenter.team.color.red": "红色",
     "presenter.team.color.green": "绿色",
+    "presenter.team.color.brown": "棕色",
     "presenter.team.default.1": "冠军队",
     "presenter.team.default.2": "龙队",
     "presenter.team.default.3": "凤凰队",
@@ -21,6 +22,7 @@
     "presenter.team.default.6": "无敌队",
     "presenter.team.default.7": "狮子队",
     "presenter.team.default.8": "闪电队",
-    "presenter.team.default.9": "泰坦队"
+    "presenter.team.default.9": "泰坦队",
+    "presenter.team.default.10": "狼队"
   }
 }

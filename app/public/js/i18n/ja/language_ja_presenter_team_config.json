@@ -13,6 +13,7 @@
     "presenter.team.color.pink": "ピンク",
     "presenter.team.color.red": "赤",
     "presenter.team.color.green": "緑",
+    "presenter.team.color.brown": "ブラウン",
     "presenter.team.default.1": "チャンピオンズ",
     "presenter.team.default.2": "ドラゴンズ",
     "presenter.team.default.3": "フェニックス",
@@ -21,6 +22,7 @@
     "presenter.team.default.6": "インビンシブルズ",
     "presenter.team.default.7": "ライオンズ",
     "presenter.team.default.8": "ライトニングス",
-    "presenter.team.default.9": "タイタンズ"
+    "presenter.team.default.9": "タイタンズ",
+    "presenter.team.default.10": "ウルブズ"
   }
 }

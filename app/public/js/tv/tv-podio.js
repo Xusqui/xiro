@@ -78,7 +78,8 @@ window.TVApp.Podio = (function () {
             pink: '#db2777',
             orange: '#ea580c',
             cyan: '#0891b2',
-            lime: '#84cc16'
+            lime: '#84cc16',
+            brown: '#8b5e34'
         };
 
         let rowsHtml = '';

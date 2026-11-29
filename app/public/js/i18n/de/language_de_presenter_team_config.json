@@ -13,6 +13,7 @@
     "presenter.team.color.pink": "Rosa",
     "presenter.team.color.red": "Rot",
     "presenter.team.color.green": "Grün",
+    "presenter.team.color.brown": "Braun",
     "presenter.team.default.1": "Die Champions",
     "presenter.team.default.2": "Die Drachen",
     "presenter.team.default.3": "Die Phönixe",
@@ -21,6 +22,7 @@
     "presenter.team.default.6": "Die Unbesiegbaren",
     "presenter.team.default.7": "Die Löwen",
     "presenter.team.default.8": "Die Blitze",
-    "presenter.team.default.9": "Die Titanen"
+    "presenter.team.default.9": "Die Titanen",
+    "presenter.team.default.10": "Die Wölfe"
   }
 }

@@ -55,7 +55,8 @@ export function renderCommentSlide(slide) {
             pink: 'bg-pink-600',
             orange: 'bg-orange-600',
             cyan: 'bg-cyan-600',
-            lime: 'bg-lime-500'
+            lime: 'bg-lime-500',
+            brown: 'bg-brown-600'
         };
 
         pointsGrid = teamConfig.teams

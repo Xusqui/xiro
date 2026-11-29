@@ -28,7 +28,8 @@ const DEFAULT_TEAM_NAMES = [
     'Guerreros',
     'Fénix',
     'Dragones',
-    'Leones'
+    'Leones',
+    'Lobos'
 ];
 
 const TV_CARD_MODES = new Set(['never', 'always', 'old_devices_only']);
@@ -40,7 +41,7 @@ const DEFAULTS = {
     animacionInicio: true, // Intro con el logo y cuenta atrás 3-2-1-0 antes de cada partida
     musicaPartida: true, // Música generativa en el presentador (el presentador puede pausarla)
     musicSettings: musicSettings.defaults(), // Sonidos, tempo, semilla, volumen, tic-tac y mezcla (pestaña Música)
-    teamNames: [...DEFAULT_TEAM_NAMES], // Nombres personalizados de equipos (1-9)
+    teamNames: [...DEFAULT_TEAM_NAMES], // Nombres personalizados de equipos (1-10)
 
     podio3d: true, // Podio final con los tres primeros en 3D (WebGL2) en el presentador; si no, filas
 
@@ -237,8 +238,8 @@ function getAll() {
 }
 
 function _validateTeamNames(names) {
-    if (!Array.isArray(names) || names.length < 1 || names.length > 9) {
-        throw new Error('teamNames debe ser un array de 1 a 9 nombres');
+    if (!Array.isArray(names) || names.length < 1 || names.length > 10) {
+        throw new Error('teamNames debe ser un array de 1 a 10 nombres');
     }
     const validated = [];
     for (let i = 0; i < names.length; i++) {

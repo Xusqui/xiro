@@ -12,7 +12,8 @@ const TEAM_COLORS = {
     pink: '#db2777',
     orange: '#ea580c',
     cyan: '#0891b2',
-    lime: '#65a30d'
+    lime: '#65a30d',
+    brown: '#8b5e34'
 };
 
 function esc(str) {

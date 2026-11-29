@@ -2,16 +2,16 @@
  * @fileoverview Editor de nombres de equipos predeterminados en el panel de admin
  * Renderiza la sección de nombres de equipos dentro del tab lambda/config-equipos.
  * Se guarda con la barra común de Configuración (config-panel.js → _saveLambdaTab), vía
- * POST /api/admin/ui-settings (key: teamNames, value: array[9]).
+ * POST /api/admin/ui-settings (key: teamNames, value: array[10]).
  */
 
 // Número máximo de equipos configurables
-const TEAM_NAMES_COUNT = 9;
+const TEAM_NAMES_COUNT = 10;
 
 /**
  * Obtiene los nombres actuales desde el store de configData.__ui o valores por defecto i18n
  * @param {object} uiSettings - Datos de /api/ui-settings
- * @returns {string[]} Array de 9 nombres
+ * @returns {string[]} Array de 10 nombres
  */
 function getTeamNamesFromSettings(uiSettings) {
     const saved = uiSettings && Array.isArray(uiSettings.teamNames) ? uiSettings.teamNames : [];
@@ -80,7 +80,7 @@ function renderTeamNamesSection(uiSettings) {
 
 /**
  * Nombres escritos ahora en los inputs (sin guardar)
- * @returns {string[]} Array de 9 nombres
+ * @returns {string[]} Array de 10 nombres
  */
 function teamNamesSnapshot() {
     const names = [];
@@ -104,7 +104,8 @@ function resetTeamNames() {
         _t('presenter.team.default.4', 'Guerreros'),
         _t('presenter.team.default.3', 'Fénix'),
         _t('presenter.team.default.2', 'Dragones'),
-        _t('presenter.team.default.7', 'Leones')
+        _t('presenter.team.default.7', 'Leones'),
+        _t('presenter.team.default.10', 'Lobos')
     ];
     for (let i = 0; i < TEAM_NAMES_COUNT; i++) {
         const input = document.getElementById(`team-name-admin-${i}`);

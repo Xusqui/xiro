@@ -42,7 +42,7 @@ function refreshUiSettingsFromServer() {
 
 // ===== CONSTANTES =====
 
-// Nombres por defecto para equipos (i18n keys: presenter.team.default.1 - .9)
+// Nombres por defecto para equipos (i18n keys: presenter.team.default.1 - .10)
 // Si el admin ha personalizado nombres, éstos se usan como sugerencias adicionales.
 function getDefaultTeamNames() {
     const i18nDefaults = [
@@ -54,7 +54,8 @@ function getDefaultTeamNames() {
         _t('presenter.team.default.4', 'Guerreros'),
         _t('presenter.team.default.3', 'Fénix'),
         _t('presenter.team.default.2', 'Dragones'),
-        _t('presenter.team.default.7', 'Leones')
+        _t('presenter.team.default.7', 'Leones'),
+        _t('presenter.team.default.10', 'Lobos')
     ];
     // Opción 3: nombres del admin como sugerencias adicionales que el presentador puede editar
     const adminNames =
@@ -95,7 +96,8 @@ function getTeamColors() {
             hover: 'hover:bg-orange-700'
         },
         { name: _t('presenter.team.color.cyan', 'Cyan'), value: 'cyan', bg: 'bg-cyan-600', hover: 'hover:bg-cyan-700' },
-        { name: _t('presenter.team.color.lime', 'Lima'), value: 'lime', bg: 'bg-lime-500', hover: 'hover:bg-lime-600' }
+        { name: _t('presenter.team.color.lime', 'Lima'), value: 'lime', bg: 'bg-lime-500', hover: 'hover:bg-lime-600' },
+        { name: _t('presenter.team.color.brown', 'Marrón'), value: 'brown', bg: 'bg-brown-600', hover: 'hover:bg-brown-700' }
     ];
 }
 
@@ -110,6 +112,7 @@ const TEAM_COLOR_STYLES = {
     orange: { solid: '#f97316', tint: 'rgba(249, 115, 22, 0.18)', text: '#ffedd5' },
     cyan: { solid: '#06b6d4', tint: 'rgba(6, 182, 212, 0.18)', text: '#cffafe' },
     lime: { solid: '#84cc16', tint: 'rgba(132, 204, 22, 0.18)', text: '#ecfccb' },
+    brown: { solid: '#a0703f', tint: 'rgba(160, 112, 63, 0.18)', text: '#f3e5d4' },
     fallback: { solid: '#94438e', tint: 'rgba(148, 67, 142, 0.18)', text: '#f9e6f7' }
 };
 
@@ -149,11 +152,12 @@ export function mostrarConfiguracionEquipos(selectedPin) {
                     <button data-presenter-action="team-count" data-num-teams="4" data-pin="${selectedPin}" class="bg-plum-600 hover:bg-plum-700 text-white font-black text-2xl py-6 rounded-xl transition">4</button>
                     <button data-presenter-action="team-count" data-num-teams="5" data-pin="${selectedPin}" class="bg-plum-600 hover:bg-plum-700 text-white font-black text-2xl py-6 rounded-xl transition">5</button>
                 </div>
-                <div class="grid grid-cols-4 gap-4">
+                <div class="grid grid-cols-5 gap-4">
                     <button data-presenter-action="team-count" data-num-teams="6" data-pin="${selectedPin}" class="bg-plum-600 hover:bg-plum-700 text-white font-black text-2xl py-6 rounded-xl transition">6</button>
                     <button data-presenter-action="team-count" data-num-teams="7" data-pin="${selectedPin}" class="bg-plum-600 hover:bg-plum-700 text-white font-black text-2xl py-6 rounded-xl transition">7</button>
                     <button data-presenter-action="team-count" data-num-teams="8" data-pin="${selectedPin}" class="bg-plum-600 hover:bg-plum-700 text-white font-black text-2xl py-6 rounded-xl transition">8</button>
                     <button data-presenter-action="team-count" data-num-teams="9" data-pin="${selectedPin}" class="bg-plum-600 hover:bg-plum-700 text-white font-black text-2xl py-6 rounded-xl transition">9</button>
+                    <button data-presenter-action="team-count" data-num-teams="10" data-pin="${selectedPin}" class="bg-plum-600 hover:bg-plum-700 text-white font-black text-2xl py-6 rounded-xl transition">10</button>
                 </div>
             </div>
             

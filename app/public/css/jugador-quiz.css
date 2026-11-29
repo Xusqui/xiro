@@ -1,15 +1,39 @@
 /* ===== TEAM COMPONENTS ===== */
+/* El body del jugador es h-dvh + overflow-hidden y centra en vertical: con muchos
+   equipos la lista se cortaba arriba y abajo. El contenedor se ajusta al alto libre
+   (ya descuenta la bandeja de reacciones y el selector de idioma) y hace scroll. */
+#main-container:has(> .team-selection-container) {
+    min-height: 0;
+    max-height: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-top: 0.25rem;
+}
+
+/* minmax(0, 1fr): con 1fr la columna crece hasta el ancho del nombre más largo
+   y la rejilla se salía por la derecha. */
 .team-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
     width: 100%;
     max-width: 48rem;
     margin: 0 auto;
 }
 
+.team-button .team-name {
+    display: block;
+    margin-bottom: 0;
+    font-size: clamp(0.875rem, 4.2vw, 1.125rem);
+    line-height: 1.2;
+    color: inherit;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+}
+
 .team-button {
-    padding: 1rem 1.5rem;
+    min-width: 0;
+    padding: 0.875rem 0.5rem;
     border-radius: 1rem;
     font-weight: 800;
     font-size: 1.125rem;
@@ -20,9 +44,77 @@
     box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
 }
 
-.team-button:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+/* Solo con ratón: en móvil iOS deja el :hover pegado tras un toque y el botón
+   se quedaba 4 px más arriba y más oscuro que sus vecinos. */
+@media (hover: hover) {
+    .team-button:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+    }
+
+    .team-red:hover {
+        background-color: #b91c1c;
+    }
+
+    .team-blue:hover {
+        background-color: #1d4ed8;
+    }
+
+    .team-green:hover {
+        background-color: #15803d;
+    }
+
+    .team-yellow:hover {
+        background-color: #ca8a04;
+    }
+
+    .team-purple:hover {
+        background-color: #7e22ce;
+    }
+
+    .team-pink:hover {
+        background-color: #db2777;
+    }
+
+    .team-orange:hover {
+        background-color: #c2410c;
+    }
+
+    .team-cyan:hover {
+        background-color: #0e7490;
+    }
+
+    .team-lime:hover {
+        background-color: #65a30d;
+    }
+
+    .team-brown:hover {
+        background-color: #74491f;
+    }
+}
+
+/* 7 a 9 equipos: en el móvil, entre la barra de estado, la bandeja de reacciones y el
+   selector de idioma, cinco filas de botones normales no caben. Botones más bajos. */
+.team-selection-container:has(.team-button:nth-child(7)) .subtitle {
+    margin-bottom: 0.75rem;
+}
+
+.team-grid:has(> .team-button:nth-child(7)) {
+    gap: 0.5rem;
+}
+
+.team-grid:has(> .team-button:nth-child(7)) .team-button {
+    padding: 0.5rem;
+    border-radius: 0.75rem;
+}
+
+.team-grid:has(> .team-button:nth-child(7)) .team-name {
+    font-size: clamp(0.8125rem, 3.8vw, 1rem);
+}
+
+.team-grid:has(> .team-button:nth-child(7)) .team-players-count {
+    margin-top: 0.125rem;
+    font-size: 0.8125rem;
 }
 
 /* Team Colors */
@@ -31,17 +123,9 @@
     border-bottom: 4px solid #991b1b;
 }
 
-.team-red:hover {
-    background-color: #b91c1c;
-}
-
 .team-blue {
     background-color: #2563eb;
     border-bottom: 4px solid #1e3a8a;
-}
-
-.team-blue:hover {
-    background-color: #1d4ed8;
 }
 
 .team-green {
@@ -49,17 +133,9 @@
     border-bottom: 4px solid #14532d;
 }
 
-.team-green:hover {
-    background-color: #15803d;
-}
-
 .team-yellow {
     background-color: #eab308;
     border-bottom: 4px solid #a16207;
-}
-
-.team-yellow:hover {
-    background-color: #ca8a04;
 }
 
 .team-purple {
@@ -67,17 +143,9 @@
     border-bottom: 4px solid #6b21a8;
 }
 
-.team-purple:hover {
-    background-color: #7e22ce;
-}
-
 .team-pink {
     background-color: #ec4899;
     border-bottom: 4px solid #9f1239;
-}
-
-.team-pink:hover {
-    background-color: #db2777;
 }
 
 .team-orange {
@@ -85,17 +153,9 @@
     border-bottom: 4px solid #9a3412;
 }
 
-.team-orange:hover {
-    background-color: #c2410c;
-}
-
 .team-cyan {
     background-color: #0891b2;
     border-bottom: 4px solid #164e63;
-}
-
-.team-cyan:hover {
-    background-color: #0e7490;
 }
 
 .team-lime {
@@ -103,8 +163,9 @@
     border-bottom: 4px solid #3f6212;
 }
 
-.team-lime:hover {
-    background-color: #65a30d;
+.team-brown {
+    background-color: #8b5e34;
+    border-bottom: 4px solid #5c3d1e;
 }
 
 .team-players-count {

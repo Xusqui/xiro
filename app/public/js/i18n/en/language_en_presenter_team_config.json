@@ -13,6 +13,7 @@
     "presenter.team.color.pink": "Pink",
     "presenter.team.color.red": "Red",
     "presenter.team.color.green": "Green",
+    "presenter.team.color.brown": "Brown",
     "presenter.team.default.1": "The Champions",
     "presenter.team.default.2": "The Dragons",
     "presenter.team.default.3": "The Phoenixes",
@@ -21,6 +22,7 @@
     "presenter.team.default.6": "The Invincibles",
     "presenter.team.default.7": "The Lions",
     "presenter.team.default.8": "The Lightnings",
-    "presenter.team.default.9": "The Titans"
+    "presenter.team.default.9": "The Titans",
+    "presenter.team.default.10": "The Wolves"
   }
 }

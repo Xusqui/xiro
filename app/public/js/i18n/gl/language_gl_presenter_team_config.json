@@ -13,6 +13,7 @@
     "presenter.team.color.pink": "Rosa",
     "presenter.team.color.red": "Vermello",
     "presenter.team.color.green": "Verde",
+    "presenter.team.color.brown": "Marrón",
     "presenter.team.default.1": "Os Campións",
     "presenter.team.default.2": "Os Dragóns",
     "presenter.team.default.3": "Os Fénix",
@@ -21,6 +22,7 @@
     "presenter.team.default.6": "Os Invencibles",
     "presenter.team.default.7": "Os Leóns",
     "presenter.team.default.8": "Os Raios",
-    "presenter.team.default.9": "Os Titáns"
+    "presenter.team.default.9": "Os Titáns",
+    "presenter.team.default.10": "Os Lobos"
   }
 }

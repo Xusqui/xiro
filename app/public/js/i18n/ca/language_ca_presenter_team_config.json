@@ -8,6 +8,7 @@
     "presenter.team.color.blue": "Blau",
     "presenter.team.color.cyan": "Cian",
     "presenter.team.color.lime": "Llima",
+    "presenter.team.color.brown": "Marró",
     "presenter.team.color.purple": "Morat",
     "presenter.team.color.orange": "Taronja",
     "presenter.team.color.pink": "Rosa",
@@ -21,6 +22,7 @@
     "presenter.team.default.6": "Els Invencibles",
     "presenter.team.default.7": "Els Lleons",
     "presenter.team.default.8": "Els Llamps",
-    "presenter.team.default.9": "Els Titans"
+    "presenter.team.default.9": "Els Titans",
+    "presenter.team.default.10": "Els Llops"
   }
 }

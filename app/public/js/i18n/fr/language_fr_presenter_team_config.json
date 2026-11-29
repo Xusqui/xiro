@@ -13,6 +13,7 @@
     "presenter.team.color.pink": "Rose",
     "presenter.team.color.red": "Rouge",
     "presenter.team.color.green": "Vert",
+    "presenter.team.color.brown": "Marron",
     "presenter.team.default.1": "Les Champions",
     "presenter.team.default.2": "Les Dragons",
     "presenter.team.default.3": "Les Phénix",
@@ -21,6 +22,7 @@
     "presenter.team.default.6": "Les Invincibles",
     "presenter.team.default.7": "Les Lions",
     "presenter.team.default.8": "Les Éclairs",
-    "presenter.team.default.9": "Les Titans"
+    "presenter.team.default.9": "Les Titans",
+    "presenter.team.default.10": "Les Loups"
   }
 }

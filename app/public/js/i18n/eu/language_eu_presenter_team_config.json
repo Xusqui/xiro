@@ -13,6 +13,7 @@
     "presenter.team.color.pink": "Arrosa",
     "presenter.team.color.red": "Gorria",
     "presenter.team.color.green": "Berdea",
+    "presenter.team.color.brown": "Marroia",
     "presenter.team.default.1": "Txapeldunak",
     "presenter.team.default.2": "Dragoiak",
     "presenter.team.default.3": "Feniksa",
@@ -21,6 +22,7 @@
     "presenter.team.default.6": "Garaiezinak",
     "presenter.team.default.7": "Lehoiak",
     "presenter.team.default.8": "Tximistak",
-    "presenter.team.default.9": "Titanoak"
+    "presenter.team.default.9": "Titanoak",
+    "presenter.team.default.10": "Otsoak"
   }
 }
