@@ -2,6 +2,16 @@
 
 ## 3.17.x
 
+### 3.17.9 — 2026-11-29 · `v3.17.9`
+- **Equipos:** hasta 10 y elección de equipo legible en el móvil
+  - 10º equipo en color marrón, «Lobos» por defecto, traducido a los 10 idiomas.
+  - Presentador: selector de número de equipos en dos filas, 2-5 y 6-10.
+  - La TV sugiere los nombres de equipo del admin, con los 10 por defecto del presentador como respaldo.
+  - Jugador: la elección de equipo ya no se sale por la derecha; con 7 o más equipos los botones se compactan y la lista hace scroll si no cabe.
+  - Sin hover pegado en móvil.
+- **Presentador:** lobby que se adapta a salas llenas
+  - Modo equipos: columna de QR y rejilla de equipos a toda altura, con los chips ajustados para que quepan todos. Modo individual: con muchos jugadores pasa a la misma columna de QR y, si hace falta, baja la letra de los chips (mínimo 12 px).
+
 ### 3.17.8 — 2026-11-29 · `v3.17.8`
 - **Intro:** la «o» del logo aparece hueca hasta que entra el borde blanco
 
