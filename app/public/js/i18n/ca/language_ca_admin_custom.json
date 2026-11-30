@@ -80,6 +80,14 @@
     "admin.custom.btn_canvas_slide": "AFEGIR DIAPOSITIVA LLIURE",
     "admin.custom.btn_short_canvas": "Diapositiva lliure",
     "admin.custom.badge_hotspot": "TOCA LA IMATGE",
-    "admin.custom.hotspot_answer": "Zona marcada a la imatge"
+    "admin.custom.hotspot_answer": "Zona marcada a la imatge",
+    "admin.custom.insert_menu_label": "On afegir",
+    "admin.custom.insert_start": "Al principi",
+    "admin.custom.insert_end": "Al final",
+    "admin.custom.insert_at": "A la posició",
+    "admin.custom.insert_position_label": "Número de posició",
+    "admin.custom.times_in_game": "Al joc {n} vegades",
+    "admin.custom.insert_range_hint": "de {min} a {max}",
+    "admin.custom.insert_go_title": "Inserir a la posició {n}"
   }
 }

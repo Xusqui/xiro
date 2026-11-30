@@ -80,6 +80,14 @@
     "admin.custom.btn_canvas_slide": "自由スライドを追加",
     "admin.custom.btn_short_canvas": "自由スライド",
     "admin.custom.badge_hotspot": "画像をタップ",
-    "admin.custom.hotspot_answer": "画像上に指定されたエリア"
+    "admin.custom.hotspot_answer": "画像上に指定されたエリア",
+    "admin.custom.insert_menu_label": "追加する位置",
+    "admin.custom.insert_start": "最初に",
+    "admin.custom.insert_end": "最後に",
+    "admin.custom.insert_at": "指定位置に",
+    "admin.custom.insert_position_label": "位置番号",
+    "admin.custom.times_in_game": "ゲーム内に{n}回",
+    "admin.custom.insert_range_hint": "{min}から{max}まで",
+    "admin.custom.insert_go_title": "{n}番目に挿入"
   }
 }

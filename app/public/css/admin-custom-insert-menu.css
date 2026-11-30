@@ -1,0 +1,250 @@
+/*
+ * Menú «+» del juego personalizado (js/admin/modules/custom-insert-menu.js y -menu-field.js) y marca
+ * «×N» de las preguntas que ya están en el juego (custom-question-rows.js). Voz de consola: DM Sans,
+ * blanco y pizarra; ciruela solo en hover y foco; el botón de insertar va en contorno verde y se
+ * rellena cuando el número es válido.
+ * z-index 45: sobre las barras del editor (25-40), bajo el editor de diapositivas (50) y el menú móvil (59-60).
+ */
+
+.xiro-insert-menu {
+    --xiro-insert-hairline: #e2e8f0;
+    --xiro-insert-radius: 10px;
+    position: fixed;
+    z-index: 45;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 264px;
+    padding: 6px;
+    background: #fff;
+    border: 1px solid var(--xiro-insert-hairline);
+    border-radius: 12px;
+    box-shadow: 0 18px 40px -12px rgba(15, 23, 42, 0.35);
+    color: var(--console-slate, #1e293b);
+    font-family: 'DM Sans', system-ui, sans-serif;
+    animation: xiro-insert-menu-in 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Flechita hacia el «+» que abrió el menú */
+.xiro-insert-menu::before {
+    content: '';
+    position: absolute;
+    left: calc(var(--xiro-insert-caret-x, 20px) - 6px);
+    width: 10px;
+    height: 10px;
+    background: #fff;
+    border: 1px solid var(--xiro-insert-hairline);
+    transform: rotate(45deg);
+}
+
+.xiro-insert-menu[data-placement='below']::before {
+    top: -6px;
+    border-right: 0;
+    border-bottom: 0;
+}
+
+.xiro-insert-menu[data-placement='above']::before {
+    bottom: -6px;
+    border-top: 0;
+    border-left: 0;
+}
+
+@keyframes xiro-insert-menu-in {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+}
+
+/* «Al principio» y «Al final»: dos botones iguales en la misma línea, icono a la izquierda */
+.xiro-insert-menu__ends {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+}
+
+.xiro-insert-menu__item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 12px;
+    border: 1px solid var(--xiro-insert-hairline);
+    border-radius: var(--xiro-insert-radius);
+    background: #f8fafc;
+    color: inherit;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.xiro-insert-menu__item i {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.xiro-insert-menu__item:hover {
+    border-color: var(--plum-200, #f2ceed);
+    background: var(--plum-50, #fdf4fb);
+    color: var(--plum-700, #793475);
+}
+
+.xiro-insert-menu__item:hover i {
+    color: var(--plum-600, #94438e);
+}
+
+.xiro-insert-menu__item:focus-visible,
+.xiro-insert-menu__input:focus-visible,
+.xiro-insert-menu__go:focus-visible {
+    outline: 2px solid var(--plum-500, #b05baa);
+    outline-offset: 2px;
+}
+
+/* «En la posición [n][→]» con «de 1 a N» debajo de la etiqueta */
+.xiro-insert-menu__at {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    column-gap: 12px;
+    margin-top: 4px;
+    padding: 8px 6px 4px 12px;
+    border-top: 1px solid var(--xiro-insert-hairline);
+}
+
+.xiro-insert-menu__label {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.xiro-insert-menu__hint {
+    grid-column: 1;
+    grid-row: 2;
+    color: #64748b;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+.xiro-insert-menu__field {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    display: flex;
+    align-items: stretch;
+    height: 38px;
+    border: 2px solid var(--xiro-insert-hairline);
+    border-radius: var(--xiro-insert-radius);
+    background: #f8fafc;
+    overflow: hidden;
+}
+
+.xiro-insert-menu__field:focus-within {
+    border-color: var(--plum-500, #b05baa);
+}
+
+.xiro-insert-menu__field:has([aria-invalid='true']) {
+    border-color: #dc2626;
+    background: #fef2f2;
+}
+
+.xiro-insert-menu__input {
+    width: 52px;
+    padding: 0 6px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+.xiro-insert-menu__input::-webkit-inner-spin-button,
+.xiro-insert-menu__input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.xiro-insert-menu__input:focus-visible {
+    outline-offset: -2px;
+}
+
+.xiro-insert-menu__input[aria-invalid='true']:focus-visible {
+    outline-color: #dc2626;
+}
+
+/* Botón de insertar: contorno verde; relleno cuando el número es válido */
+.xiro-insert-menu__go {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    padding: 0;
+    border: 0;
+    border-left: 2px solid var(--xiro-insert-hairline);
+    background: #fff;
+    color: var(--camaleon-700, #445e02);
+    cursor: pointer;
+}
+
+.xiro-insert-menu__go[data-ready='true'] {
+    border-left-color: var(--camaleon-600, #557400);
+    background: var(--camaleon-600, #557400);
+    color: #fff;
+}
+
+.xiro-insert-menu__go[data-ready='true']:hover {
+    background: var(--camaleon-700, #445e02);
+}
+
+.xiro-insert-menu__go[data-ready='false'] {
+    color: #94a3b8;
+    cursor: default;
+}
+
+.xiro-insert-menu__go:focus-visible {
+    outline-offset: -2px;
+}
+
+.xiro-times-in-game {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 0 6px;
+    border-radius: 6px;
+    background: #dcfce7;
+    color: #166534;
+    font-size: 12px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.5;
+    vertical-align: 1px;
+}
+
+@media (max-width: 1023px) {
+    .xiro-insert-menu__item {
+        min-height: 44px;
+    }
+
+    .xiro-insert-menu__field {
+        height: 44px;
+    }
+
+    .xiro-insert-menu__go {
+        width: 44px;
+    }
+
+    .xiro-insert-menu__input {
+        font-size: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .xiro-insert-menu {
+        animation: none;
+    }
+}

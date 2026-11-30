@@ -80,6 +80,14 @@
     "admin.custom.btn_canvas_slide": "ENGADIR DIAPOSITIVA LIBRE",
     "admin.custom.btn_short_canvas": "Diapositiva libre",
     "admin.custom.badge_hotspot": "TOCA A IMAXE",
-    "admin.custom.hotspot_answer": "Zona marcada na imaxe"
+    "admin.custom.hotspot_answer": "Zona marcada na imaxe",
+    "admin.custom.insert_menu_label": "Onde engadir",
+    "admin.custom.insert_start": "No inicio",
+    "admin.custom.insert_end": "No final",
+    "admin.custom.insert_at": "Na posición",
+    "admin.custom.insert_position_label": "Número de posición",
+    "admin.custom.times_in_game": "No xogo {n} veces",
+    "admin.custom.insert_range_hint": "de {min} a {max}",
+    "admin.custom.insert_go_title": "Inserir na posición {n}"
   }
 }

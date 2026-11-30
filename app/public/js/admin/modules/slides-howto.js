@@ -71,7 +71,10 @@ function cerrarModalPickHowTo() {
 function elegirSlideHowTo(key) {
     const topic = _howToTopic(key);
     if (!topic || !topic.ready) return;
-    currentCustomGameQuestions.push({ slide_type: 'howto', slide_howto: key, slide_footer: null });
+    // Entra en la posición elegida en el menú «+» de la barra
+    XiroCustomInsert.state.insert(currentCustomGameQuestions, [
+        { slide_type: 'howto', slide_howto: key, slide_footer: null, question_id: null }
+    ]);
     cerrarModalPickHowTo();
     dibujarPreguntasPersonalizadas();
 }

@@ -162,7 +162,8 @@ function _lienzoApply() {
             position: currentCustomGameQuestions[index].position
         });
     } else {
-        currentCustomGameQuestions.push(Object.assign(item, { position: currentCustomGameQuestions.length }));
+        // Diapositiva nueva: entra en la posición elegida en el menú «+» de la barra
+        XiroCustomInsert.state.insert(currentCustomGameQuestions, [item]);
     }
     _lienzoClose();
     dibujarPreguntasPersonalizadas();

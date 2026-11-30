@@ -80,6 +80,14 @@
     "admin.custom.btn_canvas_slide": "AJOUTER UNE DIAPOSITIVE LIBRE",
     "admin.custom.btn_short_canvas": "Diapositive libre",
     "admin.custom.badge_hotspot": "TOUCHE L'IMAGE",
-    "admin.custom.hotspot_answer": "Zone marquée sur l'image"
+    "admin.custom.hotspot_answer": "Zone marquée sur l'image",
+    "admin.custom.insert_menu_label": "Où insérer",
+    "admin.custom.insert_start": "Au début",
+    "admin.custom.insert_end": "À la fin",
+    "admin.custom.insert_at": "À la position",
+    "admin.custom.insert_position_label": "Numéro de position",
+    "admin.custom.times_in_game": "Dans le jeu {n} fois",
+    "admin.custom.insert_range_hint": "de {min} à {max}",
+    "admin.custom.insert_go_title": "Insérer à la position {n}"
   }
 }

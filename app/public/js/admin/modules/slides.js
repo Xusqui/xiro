@@ -49,13 +49,15 @@ function agregarSlideComentario() {
         return;
     }
 
-    currentCustomGameQuestions.push({
-        slide_type: 'comment',
-        slide_footer: readSlideFooterField(),
-        comment_text: texto,
-        question_id: null,
-        position: currentCustomGameQuestions.length
-    });
+    // Entra en la posición elegida en el menú «+» de la barra
+    XiroCustomInsert.state.insert(currentCustomGameQuestions, [
+        {
+            slide_type: 'comment',
+            slide_footer: readSlideFooterField(),
+            comment_text: texto,
+            question_id: null
+        }
+    ]);
 
     dibujarPreguntasPersonalizadas();
     cerrarModalComentario();

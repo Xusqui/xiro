@@ -80,6 +80,14 @@
     "admin.custom.btn_canvas_slide": "FREIE FOLIE HINZUFÜGEN",
     "admin.custom.btn_short_canvas": "Freie Folie",
     "admin.custom.badge_hotspot": "TIPPE AUFS BILD",
-    "admin.custom.hotspot_answer": "Im Bild markierter Bereich"
+    "admin.custom.hotspot_answer": "Im Bild markierter Bereich",
+    "admin.custom.insert_menu_label": "Wo einfügen",
+    "admin.custom.insert_start": "Am Anfang",
+    "admin.custom.insert_end": "Am Ende",
+    "admin.custom.insert_at": "An Position",
+    "admin.custom.insert_position_label": "Positionsnummer",
+    "admin.custom.times_in_game": "{n}-mal im Spiel",
+    "admin.custom.insert_range_hint": "von {min} bis {max}",
+    "admin.custom.insert_go_title": "An Position {n} einfügen"
   }
 }

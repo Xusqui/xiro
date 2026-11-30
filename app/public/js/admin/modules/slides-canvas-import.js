@@ -71,18 +71,19 @@ async function _lienzoReadPaste(onText) {
     });
 }
 
-/** Añade al final del juego las diapositivas importadas (quedan sin guardar hasta pulsar Guardar). */
+/**
+ * Añade las diapositivas importadas, juntas y en su orden, en la posición elegida en el menú «+»
+ * (quedan sin guardar hasta pulsar Guardar).
+ */
 function _lienzoAppendSlides(canvases) {
-    canvases.forEach(canvas => {
-        currentCustomGameQuestions.push(
-            Object.assign({}, _LIENZO_LEGACY_FIELDS, {
-                slide_type: 'canvas',
-                slide_canvas: canvas,
-                question_id: null,
-                position: currentCustomGameQuestions.length
-            })
-        );
-    });
+    const items = canvases.map(canvas =>
+        Object.assign({}, _LIENZO_LEGACY_FIELDS, {
+            slide_type: 'canvas',
+            slide_canvas: canvas,
+            question_id: null
+        })
+    );
+    XiroCustomInsert.state.insert(currentCustomGameQuestions, items);
     dibujarPreguntasPersonalizadas();
 }
 

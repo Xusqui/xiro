@@ -240,6 +240,8 @@ function _customGameHeaderConfig(game) {
 // ===== RENDERIZAR EDITOR PERSONALIZADO =====
 
 async function renderEditorJuegoPersonalizado(game) {
+    // Otro juego: la posición pendiente y la propuesta del menú «+» no se arrastran
+    XiroCustomInsert.state.reset();
     const resBanks = await fetchWithAuth('/api/banks');
     const allBanks = await resBanks.json();
 
@@ -320,17 +322,17 @@ async function renderEditorJuegoPersonalizado(game) {
 function _customToolbarHtml() {
     return `
             <div class="xiro-toolbar-bar xiro-toolbar-bar--below-header bg-white/90 backdrop-blur-sm border border-slate-200 rounded-2xl shadow-sm px-4 py-2 mb-6 flex flex-wrap items-center justify-center gap-2" role="toolbar" aria-label="${_t('admin.custom.toolbar_label', null, 'Añadir contenido')}">
-                <button type="button" data-admin-click="mostrarModalComentario()"
+                <button type="button" data-admin-click="abrirMenuInsercion(this, 'comentario')"
                     class="bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white px-4 py-2 rounded-xl font-bold text-sm transition flex items-center gap-2 shadow-lg"
                     aria-label="${_t('admin.custom.btn_activity', null, 'AÑADIR ACTIVIDAD LIBRE (PUNTOS MANUALES)')}">
                     <i class="fas fa-comment-dots" aria-hidden="true"></i> ${_t('admin.custom.btn_short_activity', null, 'Actividad')}
                 </button>
-                <button type="button" data-admin-click="mostrarSelectorLienzo()"
+                <button type="button" data-admin-click="abrirMenuInsercion(this, 'lienzo')"
                     class="bg-gradient-to-r from-aubergine-600 to-plum-600 hover:from-aubergine-700 hover:to-plum-700 text-white px-4 py-2 rounded-xl font-bold text-sm transition flex items-center gap-2 shadow-lg"
                     aria-label="${_t('admin.custom.btn_canvas_slide', null, 'AÑADIR DIAPOSITIVA LIBRE')}">
                     <i class="fas fa-object-group" aria-hidden="true"></i> ${_t('admin.custom.btn_short_canvas', null, 'Diapositiva libre')}
                 </button>
-                <button type="button" data-admin-click="anadirSlideHowTo()"
+                <button type="button" data-admin-click="abrirMenuInsercion(this, 'howto')"
                     class="bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white px-4 py-2 rounded-xl font-bold text-sm transition flex items-center gap-2 shadow-lg"
                     aria-label="${_t('admin.custom.btn_howto', null, 'AÑADIR DIAPOSITIVA DE INSTRUCCIONES')}">
                     <i class="fas fa-circle-question" aria-hidden="true"></i> ${_t('admin.custom.btn_short_howto', null, 'Instrucciones')}
@@ -407,33 +409,7 @@ async function cargarPreguntasBanco(selectorId = 'selectorBanco', contenedorId =
     currentBankData = data; // Guardar para uso posterior
 
     const contenedor = document.getElementById(contenedorId);
-    contenedor.innerHTML = data.questions
-        .map(q => {
-            const correctAnswer = extractCorrectAnswerFrontend(q);
-            const correctDisplay = formatCorrectAnswerDisplayFrontend(correctAnswer);
-            const alreadyAdded = currentCustomGameQuestions.some(
-                cq => cq.question_id != null && Number(cq.question_id) === Number(q.id)
-            );
-
-            return `
-                <div class="bg-slate-50 p-4 rounded-xl border-2 ${alreadyAdded ? 'border-green-300 bg-green-50' : 'border-slate-200'}">
-                    <div class="flex items-start gap-4">
-                        <button 
-                            data-admin-click="agregarPreguntaPersonalizada(${q.id})" 
-                            class="mt-1 ${alreadyAdded ? 'bg-green-500' : 'bg-blue-600'} hover:bg-blue-700 text-white w-8 h-8 rounded-full flex items-center justify-center transition text-sm flex-shrink-0"
-                            ${alreadyAdded ? 'disabled' : ''}
-                        >
-                            <i class="fas ${alreadyAdded ? 'fa-check' : 'fa-plus'}"></i>
-                        </button>
-                        <div class="flex-1">
-                            <p class="font-medium text-sm text-slate-800">${escapeHtml(displayQuestionTextFrontend(q))}</p>
-            <p class="text-xs text-green-600 mt-1"><i class="fas fa-check-circle mr-1"></i>${surveyAnswerLabel(q.question_type) || escapeHtml(correctDisplay)}</p>
-                        </div>
-                    </div>
-                </div>
-            `;
-        })
-        .join('');
+    contenedor.innerHTML = data.questions.map(q => customBankQuestionRowHtml(q)).join('');
 }
 
 // ===== REFRESCAR TODOS LOS SELECTORES DE BANCO =====
@@ -512,11 +488,6 @@ function _customQuestionFromBank(question, questionId, bankName) {
 }
 
 function agregarPreguntaPersonalizada(questionId) {
-    // Verificar si ya está añadida
-    if (currentCustomGameQuestions.some(q => q.question_id != null && Number(q.question_id) === Number(questionId))) {
-        return;
-    }
-
     // Usar los datos del banco actual
     if (!currentBankData) {
         mostrarModalError(
@@ -533,10 +504,13 @@ function agregarPreguntaPersonalizada(questionId) {
         return;
     }
 
-    currentCustomGameQuestions.push(_customQuestionFromBank(question, questionId, currentBankData.bank.name));
+    // Entra en la posición elegida en el menú «+»; la misma pregunta puede estar varias veces
+    XiroCustomInsert.state.insert(currentCustomGameQuestions, [
+        _customQuestionFromBank(question, questionId, currentBankData.bank.name)
+    ]);
 
     dibujarPreguntasPersonalizadas();
-    refreshAllBancosSelectors(); // Refrescar todos los selectores para marcar como añadida
+    refreshAllBancosSelectors(); // Refrescar los selectores para actualizar la marca «×N»
     if (typeof refrescarResultadosBusqueda === 'function') refrescarResultadosBusqueda();
 }
 
