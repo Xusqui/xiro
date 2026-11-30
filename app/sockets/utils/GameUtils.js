@@ -49,6 +49,10 @@ async function terminateExpiredPresenterSession(roomId, io) {
     await SessionSaveDebouncer.flush(roomId);
     SessionSaveDebouncer.markClosed(roomId);
 
+    // Lo jugado hasta ahora; sin esto solo quedaba el último autoguardado (o nada si no se reveló ninguna pregunta)
+    const { saveAbortedSession } = require('./AbortedSessionSave');
+    await saveAbortedSession({ roomId, game: activeGames.get(roomId), teamConfig: teamConfigs.get(roomId) });
+
     // Notificar y desconectar todos los sockets de la sala
     if (io) {
         const roomSockets = await io.in(roomId).fetchSockets();

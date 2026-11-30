@@ -1,0 +1,72 @@
+/**
+ * @fileoverview Piezas comunes para guardar una partida en game_sessions: el resumen de preguntas, las respuestas
+ * que cada worker dejó en Redis y las puntuaciones canónicas. Las usan el autoguardado al revelar, el fin de
+ * partida y el guardado de una partida cortada (abandono o presentador que no vuelve).
+ */
+
+const FB = require('../../public/js/core/fill-blanks-text.js');
+const { roundScore } = require('../../services/game.logic');
+const logger = require('../../config/logger');
+
+/**
+ * Resumen de preguntas para el informe. En Completa la frase, la frase con las palabras entre corchetes.
+ * @param {Object} game - Partida activa
+ * @returns {{question_text: string, correct_answer: string, question_type: string}[]}
+ */
+function buildQuestionsSnapshot(game) {
+    return (game.questions || []).map(q => ({
+        question_text:
+            q.question_type === 'fill_blanks'
+                ? FB.toEditorText(q.question_text || '', q.fb_words || FB.wordsFromOptions(q.options))
+                : q.question_text || q.text || '',
+        correct_answer: q.correct_answer || q.correct_word || (q.ws_words || q.fb_words || []).join(', '),
+        question_type: q.question_type || q.type || 'quiz'
+    }));
+}
+
+/**
+ * Añade a `mergedAnswers` las respuestas del hash `game:playeranswers:<sala>` (campo `<índice>:<nick>`).
+ * Lo que ya hay en memoria tiene prioridad; las entradas malformadas se descartan.
+ * @param {Object} mergedAnswers - { [índice]: { [nick]: respuesta } }, se modifica
+ * @param {Object<string, string>} entries - Resultado de HGETALL
+ * @param {string} roomId - Sala, para el log
+ * @returns {void}
+ */
+function mergeRedisPlayerAnswers(mergedAnswers, entries, roomId) {
+    for (const [field, value] of Object.entries(entries || {})) {
+        const colonIdx = field.indexOf(':');
+        const qIdx = Number(field.substring(0, colonIdx));
+        const nick = field.substring(colonIdx + 1);
+
+        if (!mergedAnswers[qIdx]) mergedAnswers[qIdx] = {};
+        if (mergedAnswers[qIdx][nick]) continue;
+
+        try {
+            mergedAnswers[qIdx][nick] = JSON.parse(value);
+        } catch (err) {
+            logger.debug('SessionSnapshot: respuesta malformada en Redis, se descarta', {
+                roomId,
+                field,
+                error: err.message
+            });
+        }
+    }
+}
+
+/**
+ * Puntuaciones de la partida con las de Redis (`game:scores:<sala>`) por encima: cada worker solo ve en memoria
+ * las respuestas de sus propios sockets.
+ * @param {Object<string, number>} scores - Puntuaciones en memoria
+ * @param {Object<string, string>} redisScores - Resultado de HGETALL
+ * @returns {Object<string, number>} Copia fusionada
+ */
+function mergeCanonicalScores(scores, redisScores) {
+    const merged = { ...(scores || {}) };
+    for (const [nick, value] of Object.entries(redisScores || {})) {
+        const num = Number(value);
+        if (!Number.isNaN(num)) merged[nick] = roundScore(num);
+    }
+    return merged;
+}
+
+module.exports = { buildQuestionsSnapshot, mergeRedisPlayerAnswers, mergeCanonicalScores };

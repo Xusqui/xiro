@@ -293,4 +293,4 @@ async function endTrivialGame({ roomId, io }) {
     logger.info('TrivialEndGameService: cleanup done', { roomId });
 }
 
-module.exports = { buildTrivialRanking, endTrivialGame };
+module.exports = { buildTrivialRanking, buildTrivialQuestionsSnapshot, endTrivialGame };

@@ -16,6 +16,11 @@
 const EventBus = require('../../domain/events/EventBus');
 const { GameEndedEvent } = require('../../domain/events/GameEvents');
 const { calculateFinalRanking } = require('../../sockets/utils/RankingCalculator');
+const {
+    buildQuestionsSnapshot,
+    mergeRedisPlayerAnswers,
+    mergeCanonicalScores
+} = require('../../sockets/utils/SessionSnapshot');
 const { calculateMaxPossibleScore } = require('../../domain/services/MaxScoreCalculator');
 const { sendFinalPositions, cleanupGame } = require('../../sockets/utils/GameCleanupManager');
 const { clearGameTimer } = require('../../state/globalState');
@@ -43,55 +48,17 @@ class EndGameUseCase {
 
     async _refreshCanonicalScores(roomId, game) {
         try {
-            const { roundScore } = require('../../services/game.logic');
             const rcScores = await getRedisClient();
             const rawScores = await rcScores.hGetAll(`game:scores:${roomId}`);
             if (!rawScores || Object.keys(rawScores).length === 0) {
                 return;
             }
-
-            const merged = { ...(game.scores || {}) };
-            for (const [nick, val] of Object.entries(rawScores)) {
-                const num = Number(val);
-                if (!Number.isNaN(num)) {
-                    merged[nick] = roundScore(num);
-                }
-            }
-            game.scores = merged;
+            game.scores = mergeCanonicalScores(game.scores, rawScores);
         } catch (scoreErr) {
             logger.warn('EndGameUseCase: no se pudo refrescar scores canónicos', {
                 roomId,
                 error: scoreErr.message
             });
-        }
-    }
-
-    _buildQuestionsSnapshot(game) {
-        return (game.questions || []).map(q => ({
-            question_text: q.question_text || q.text || '',
-            correct_answer: q.correct_answer || q.correct_word || '',
-            question_type: q.question_type || q.type || 'quiz'
-        }));
-    }
-
-    _mergePlayerAnswersFromRedisEntries(mergedPlayerAnswers, allEntries) {
-        for (const [field, val] of Object.entries(allEntries)) {
-            const colonIdx = field.indexOf(':');
-            const qIdx = Number(field.substring(0, colonIdx));
-            const nick = field.substring(colonIdx + 1);
-            if (!mergedPlayerAnswers[qIdx]) {
-                mergedPlayerAnswers[qIdx] = {};
-            }
-            if (!mergedPlayerAnswers[qIdx][nick]) {
-                try {
-                    mergedPlayerAnswers[qIdx][nick] = JSON.parse(val);
-                } catch (parseError) {
-                    logger.debug('EndGameUseCase: respuesta malformada en Redis, se descarta', {
-                        field,
-                        error: parseError.message
-                    });
-                }
-            }
         }
     }
 
@@ -105,7 +72,7 @@ class EndGameUseCase {
             const allEntries = await rc.hGetAll(`game:playeranswers:${roomId}`);
 
             if (allEntries && Object.keys(allEntries).length > 0) {
-                this._mergePlayerAnswersFromRedisEntries(mergedPlayerAnswers, allEntries);
+                mergeRedisPlayerAnswers(mergedPlayerAnswers, allEntries, roomId);
                 bestEffort('borrado de respuestas en Redis', { roomId }, () => rc.del(`game:playeranswers:${roomId}`));
             }
 
@@ -307,7 +274,7 @@ class EndGameUseCase {
     }
 
     async _persistEndedSession({ roomId, game, ranking, reason, io }) {
-        const questionsSnapshot = this._buildQuestionsSnapshot(game);
+        const questionsSnapshot = buildQuestionsSnapshot(game);
         const { mergedPlayerAnswers, redisStartTime, redisDbSessionId } = await this._loadRedisEndGameSnapshot(
             roomId,
             game

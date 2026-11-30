@@ -4,34 +4,10 @@
  */
 
 const { getRedisClient } = require('../../config/redis');
-const FB = require('../../public/js/core/fill-blanks-text.js');
 const { saveGameSession } = require('../../services/db/game-session.service');
 const { persistRevealedWordCloud } = require('./WordCloudPersistence');
+const { buildQuestionsSnapshot, mergeRedisPlayerAnswers } = require('./SessionSnapshot');
 const logger = require('../../config/logger');
-
-function mergeRedisPlayerAnswers(mergedAnswers, allEntries, roomId) {
-    for (const [field, val] of Object.entries(allEntries)) {
-        const colonIdx = field.indexOf(':');
-        const qIdx = Number(field.substring(0, colonIdx));
-        const nick = field.substring(colonIdx + 1);
-
-        if (!mergedAnswers[qIdx]) {
-            mergedAnswers[qIdx] = {};
-        }
-
-        if (!mergedAnswers[qIdx][nick]) {
-            try {
-                mergedAnswers[qIdx][nick] = JSON.parse(val);
-            } catch (err) {
-                logger.debug('RevealAutoSave: respuesta malformada en Redis, se descarta', {
-                    roomId,
-                    field,
-                    error: err.message
-                });
-            }
-        }
-    }
-}
 
 async function loadRedisAutoSaveData(roomId, mergedAnswers) {
     let redisStartTime = null;
@@ -100,15 +76,7 @@ function buildAutoSaveParams({
  */
 async function triggerAutoSaveSession(roomId, game, ranking) {
     try {
-        const questionsSnapshot = (game.questions || []).map(q => ({
-            // Completa la frase: el informe muestra la frase con las palabras entre corchetes, no los marcadores
-            question_text:
-                q.question_type === 'fill_blanks'
-                    ? FB.toEditorText(q.question_text || '', q.fb_words || FB.wordsFromOptions(q.options))
-                    : q.question_text || q.text || '',
-            correct_answer: q.correct_answer || q.correct_word || (q.ws_words || q.fb_words || []).join(', '),
-            question_type: q.question_type || q.type || 'quiz'
-        }));
+        const questionsSnapshot = buildQuestionsSnapshot(game);
 
         // Construir snapshot ligero de las respuestas
         const mergedPlayerAnswers = { ...(game.playerAnswers || {}) };

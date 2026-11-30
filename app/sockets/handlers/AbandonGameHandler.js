@@ -4,9 +4,8 @@
  */
 
 const { validateSocket, schemas } = require('../../validation');
-const { saveGameSession } = require('../../services/db/game-session.service');
+const { saveAbortedSession } = require('../utils/AbortedSessionSave');
 const { pushSessionLog } = require('../../services/game-logs.service');
-const { getRedisClient } = require('../../config/redis');
 const SessionStore = require('../../services/SessionStore');
 const { bestEffort } = require('../../services/best-effort');
 const logger = require('../../config/logger');
@@ -110,69 +109,12 @@ function buildAbandonPayload(roomId, reason) {
     };
 }
 
-async function resolveAbandonStartTime(roomId, game) {
-    const fallbackStart = game.gameStartTime || null;
-
-    const lookup = await bestEffort('lectura del inicio de partida en Redis', { roomId }, async () => {
-        const redisClient = await getRedisClient();
-        const redisStart = await redisClient.get(`game:started:${roomId}`);
-        if (redisStart) {
-            bestEffort('borrado del inicio de partida en Redis', { roomId }, () =>
-                redisClient.del(`game:started:${roomId}`)
-            );
-        }
-        return redisStart;
-    });
-
-    return lookup.ok && lookup.value ? Number(lookup.value) : fallbackStart;
-}
-
-async function resolveDbSessionId(roomId, game) {
-    if (game.dbSessionId) {
-        return game.dbSessionId;
-    }
-    try {
-        const SessionStore = require('../../services/SessionStore');
-        const redisSession = await SessionStore.load(roomId);
-        if (redisSession && redisSession.dbSessionId) {
-            return redisSession.dbSessionId;
-        }
-    } catch (err) {
-        logger.debug('Failed to resolve dbSessionId from Redis in abandon handler', { roomId, error: err.message });
-    }
-    return null;
-}
-
-async function saveAbortedSession(roomId, reason, activeGames) {
+/** Guarda lo jugado si la partida se corta a mitad; 'concluded' llega cuando ya se guardó al terminar. */
+async function saveIfAborted(roomId, reason, { activeGames, teamConfigs }) {
     if (reason === 'concluded') {
         return;
     }
-
-    const game = activeGames.get(roomId);
-    if (!game) {
-        return;
-    }
-
-    const pin = game.roomId || game.pin || roomId;
-    const gamePlayers = game.players || [];
-    const playerCount = Array.isArray(gamePlayers) ? gamePlayers.length : Object.keys(gamePlayers).length;
-    const abandonStart = await resolveAbandonStartTime(roomId, game);
-    const dbSessionId = await resolveDbSessionId(roomId, game);
-
-    saveGameSession({
-        pin,
-        sessionId: roomId,
-        dbId: dbSessionId,
-        gameType: game.isTrivial ? 'trivial' : game.gameType || null,
-        startedAt: abandonStart,
-        durationMs: abandonStart ? Date.now() - abandonStart : null,
-        playerCount,
-        questionCount: game.currentIndex || 0,
-        reason: 'aborted',
-        finalRanking: [],
-        questionsSnapshot: [],
-        playerAnswers: game.playerAnswers || {}
-    }).catch(err => logger.error('AbandonGameHandler: failed to save session', { roomId, error: err.message }));
+    await saveAbortedSession({ roomId, game: activeGames.get(roomId), teamConfig: teamConfigs?.get(roomId) });
 }
 
 async function markSessionEnded(roomId) {
@@ -235,10 +177,7 @@ function createAbandonGameHandler(dependencies) {
 
         const sockets = await disconnectRoomSockets(io, roomId, payload);
 
-        // Only save session for true mid-game aborts.
-        // When reason='concluded' the game already ended cleanly and was saved
-        // by EndGameUseCase / TrivialEndGameService / TrivialFinalize.
-        await saveAbortedSession(roomId, reason, activeGames);
+        await saveIfAborted(roomId, reason, dependencies);
 
         // Tombstone + invalidate: same pattern as EndGameUseCase so that
         // GetActiveSessionsQuery filters the key out even if invalidate() fails.
