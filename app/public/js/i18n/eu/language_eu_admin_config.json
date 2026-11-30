@@ -492,6 +492,10 @@
     "admin.updates.changelog.confirm": "Eguneratu {version} bertsiora",
     "admin.updates.changelog.later": "Orain ez",
     "admin.updates.changelog.close": "Itxi",
+    "admin.updates.history.button": "Bertsioen historia",
+    "admin.updates.history.title": "Bertsioen historia",
+    "admin.updates.history.installed": "Instalatutako bertsioa: {version}",
+    "admin.updates.history.unavailable_body": "Zuzenean kontsulta dezakezu GitHub-en.",
     "admin.updates.reason.source_install": "Instalazio hau iturburuko kodeatik egin da: eguneratu zerbitzarian, biltegiaren karpetan, honekin:"
   }
 }

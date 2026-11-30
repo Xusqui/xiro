@@ -187,6 +187,7 @@ async function _updCheckVersion(version) {
 const _UPD_ACTIONS = {
     check: () => renderUpdatesTab(true),
     start: btn => _uclOpen(btn),
+    history: btn => _uhOpen(btn),
     'start-force': btn => _updStart(true, btn),
     'changelog-close': () => _uclClose(),
     'changelog-confirm': () => _uclConfirm(),

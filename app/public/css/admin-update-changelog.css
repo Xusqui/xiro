@@ -1,3 +1,28 @@
+/* Cabecera de la tarjeta de versión: el historial es una acción de toda la tarjeta, no de la comprobación. */
+.xup-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+.xup-head-text { flex: 1 1 12rem; min-width: 0; }
+
+.xup-history-btn {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 16px;
+    border: 1px solid #bfdbfe;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #1e40af;
+    font-family: var(--font-body, 'DM Sans', sans-serif);
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 1px 2px rgba(30, 64, 175, 0.08);
+    transition: background-color 0.15s ease-out, border-color 0.15s ease-out;
+}
+.xup-history-btn i { font-size: 13px; color: #2563eb; }
+.xup-history-btn:hover { background: #eff6ff; border-color: #93c5fd; }
+.xup-history-btn:focus-visible { outline: 2px solid var(--admin-coral-ink, #b42d2c); outline-offset: 2px; }
+
 /* Modal de novedades antes de actualizar (Configuración → Actualizaciones).
    Voz de consola: Syne en el título, DM Sans en el texto, JetBrains Mono en versiones y fechas. */
 
@@ -203,6 +228,7 @@
 .xuc-foot-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 .xuc-foot-note { max-width: 42ch; margin: 0; font-size: 13px; line-height: 1.4; color: var(--xuc-muted); }
 .xuc-actions { display: flex; flex: none; gap: 10px; }
+.xuc-actions--end { align-self: flex-end; }
 
 .xuc-btn { min-height: 44px; padding: 0 18px; border: 2px solid var(--xuc-line); border-radius: var(--radius-xl, 12px); font-size: 15px; font-weight: 700; color: var(--xuc-ink); transition: background-color 0.15s ease, border-color 0.15s ease; }
 .xuc-btn:hover { background: #f8fafc; border-color: #cbd5e1; }
@@ -222,10 +248,12 @@
     .xuc-body { padding: 18px 16px; }
     .xuc-foot { padding: 12px 16px 16px; }
     .xuc-foot-row { flex-direction: column; align-items: stretch; gap: 12px; }
+    .xuc-actions--end { align-self: stretch; }
+    .xup-history-btn { flex: 1 1 100%; justify-content: center; min-height: 44px; }
     .xuc-actions .xuc-btn { flex: 1; padding: 0 10px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
     .xuc-overlay.xiro-admin-overlay, .xuc-dialog, .xuc-rail::before, .xuc-entry--skeleton span { animation: none; }
-    .xuc-older-chevron, .xuc-close, .xuc-btn { transition: none; }
+    .xuc-older-chevron, .xuc-close, .xuc-btn, .xup-history-btn { transition: none; }
 }

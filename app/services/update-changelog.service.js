@@ -3,7 +3,7 @@
 'use strict';
 const logger = require('../config/logger');
 const { getRedisClient } = require('../config/redis');
-const { isValidVersion, sameVersion } = require('../updater/version');
+const { compareVersions, isValidVersion, sameVersion } = require('../updater/version');
 const { readCache, writeCache } = require('./update-check.service');
 const { parseChangelog, selectChangelog } = require('./update-changelog-parser');
 
@@ -75,4 +75,18 @@ async function getChangelog({ current, latest, fetchImpl = globalThis.fetch, red
     }
 }
 
-module.exports = { getChangelog };
+/**
+ * Devuelve el historial completo hasta la versión más reciente conocida, para consultarlo sin actualizar.
+ * Si Docker Hub no respondió o no hay versión nueva, el tope es la versión instalada. Nunca lanza.
+ * @param {Object} options - Mismas opciones que getChangelog
+ * @param {string} options.current - Versión instalada
+ * @param {string|null} options.latest - Última versión publicada, o null si no se conoce
+ * @returns {Promise<{available: boolean, targetDocumented: boolean, newer: Array, older: Array}>} Historial
+ */
+function getHistory(options) {
+    const { current, latest } = options;
+    const newerKnown = isValidVersion(latest) && isValidVersion(current) && compareVersions(latest, current) > 0;
+    return getChangelog({ ...options, latest: newerKnown ? latest : current });
+}
+
+module.exports = { getChangelog, getHistory };

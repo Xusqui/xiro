@@ -492,6 +492,10 @@
     "admin.updates.changelog.confirm": "Mettre à jour vers {version}",
     "admin.updates.changelog.later": "Pas maintenant",
     "admin.updates.changelog.close": "Fermer",
+    "admin.updates.history.button": "Historique des versions",
+    "admin.updates.history.title": "Historique des versions",
+    "admin.updates.history.installed": "Version installée : {version}",
+    "admin.updates.history.unavailable_body": "Vous pouvez le consulter directement sur GitHub.",
     "admin.updates.reason.source_install": "Cette installation a été effectuée à partir du code source : mettez-le à jour sur le serveur, dans le dossier du dépôt, avec :"
   }
 }

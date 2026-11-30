@@ -492,6 +492,10 @@
     "admin.updates.changelog.confirm": "Auf {version} aktualisieren",
     "admin.updates.changelog.later": "Nicht jetzt",
     "admin.updates.changelog.close": "Schließen",
+    "admin.updates.history.button": "Versionsverlauf",
+    "admin.updates.history.title": "Versionsverlauf",
+    "admin.updates.history.installed": "Installierte Version: {version}",
+    "admin.updates.history.unavailable_body": "Du kannst ihn direkt auf GitHub lesen.",
     "admin.updates.reason.source_install": "Diese Installation wurde aus dem Quellcode durchgeführt: Aktualisieren Sie sie auf dem Server in dem Repository-Ordner mit:"
   }
 }

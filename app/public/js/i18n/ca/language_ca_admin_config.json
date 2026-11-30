@@ -492,6 +492,10 @@
     "admin.updates.changelog.confirm": "Actualitza a {version}",
     "admin.updates.changelog.later": "Ara no",
     "admin.updates.changelog.close": "Tanca",
+    "admin.updates.history.button": "Historial de versions",
+    "admin.updates.history.title": "Historial de versions",
+    "admin.updates.history.installed": "Tens instal·lada la {version}",
+    "admin.updates.history.unavailable_body": "Pots consultar-lo directament a GitHub.",
     "admin.updates.reason.source_install": "Aquesta instal·lació es va fer des del codi font: actualitza-la al servidor, a la carpeta del repositori, amb:"
   }
 }

@@ -6,7 +6,7 @@ const { authenticateAdmin, authorizeAdmin } = require('../middlewares/auth');
 const { activeGames, lobbyPlayers } = require('../state/globalState');
 const GetActiveSessionsQuery = require('../application/queries/GetActiveSessionsQuery');
 const { getUpdateInfo } = require('../services/update-check.service');
-const { getChangelog } = require('../services/update-changelog.service');
+const { getChangelog, getHistory } = require('../services/update-changelog.service');
 const { getUpdaterHealth, getUpdaterStatus, startUpdate } = require('../services/updater-client.service');
 const logger = require('../config/logger');
 
@@ -137,6 +137,27 @@ router.get('/api/admin/update/changelog', authenticateAdmin, authorizeAdmin, asy
             success: false,
             code: 'UPDATE_CHANGELOG_FAILED',
             error: 'No se pudieron obtener las novedades'
+        });
+    }
+});
+
+/**
+ * GET /api/admin/update/history
+ * Devuelve el historial completo de versiones con la instalada marcada, sin relación con actualizar
+ */
+router.get('/api/admin/update/history', authenticateAdmin, authorizeAdmin, async (req, res) => {
+    try {
+        const { current, latest } = await getUpdateInfo();
+        const history = await getHistory({ current, latest });
+
+        res.set('Cache-Control', 'no-store');
+        res.json({ success: true, current, latest, ...history });
+    } catch (err) {
+        logger.error('Error en GET /api/admin/update/history', { error: err.message });
+        res.status(500).json({
+            success: false,
+            code: 'UPDATE_HISTORY_FAILED',
+            error: 'No se pudo obtener el historial de versiones'
         });
     }
 });

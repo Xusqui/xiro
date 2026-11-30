@@ -492,6 +492,10 @@
     "admin.updates.changelog.confirm": "{version} に更新",
     "admin.updates.changelog.later": "後で",
     "admin.updates.changelog.close": "閉じる",
+    "admin.updates.history.button": "バージョン履歴",
+    "admin.updates.history.title": "バージョン履歴",
+    "admin.updates.history.installed": "インストール済みのバージョン：{version}",
+    "admin.updates.history.unavailable_body": "GitHub で直接確認できます。",
     "admin.updates.reason.source_install": "このインストールはソースコードから実行されました。サーバー上でリポジトリフォルダを更新してください。コマンド："
   }
 }

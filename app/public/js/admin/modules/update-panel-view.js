@@ -17,14 +17,17 @@ function _updVersionCard(data) {
 
     return `
         <div class="bg-gradient-to-br from-blue-50 to-cyan-50 border-2 border-blue-200 rounded-2xl p-6 shadow-sm">
-            <div class="flex items-center gap-3 mb-4">
-                <div class="w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center text-white">
+            <div class="xup-head mb-4">
+                <div class="w-12 h-12 shrink-0 bg-blue-600 rounded-xl flex items-center justify-center text-white">
                     <i class="fas fa-cloud-download-alt text-lg"></i>
                 </div>
-                <div>
+                <div class="xup-head-text">
                     <h3 class="font-black text-blue-900">${_t('admin.updates.title')}</h3>
                     <p class="text-sm text-blue-700">${_t('admin.updates.subtitle')}</p>
                 </div>
+                <button type="button" class="xup-history-btn" data-update-action="history" data-current="${current}">
+                    <i class="fas fa-history" aria-hidden="true"></i>${_t('admin.updates.history.button')}
+                </button>
             </div>
 
             <div class="bg-white rounded-xl border border-slate-200 p-4 mb-4">

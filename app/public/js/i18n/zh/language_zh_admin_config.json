@@ -492,6 +492,10 @@
     "admin.updates.changelog.confirm": "更新到 {version}",
     "admin.updates.changelog.later": "暂不更新",
     "admin.updates.changelog.close": "关闭",
+    "admin.updates.history.button": "版本历史",
+    "admin.updates.history.title": "版本历史",
+    "admin.updates.history.installed": "当前安装的版本：{version}",
+    "admin.updates.history.unavailable_body": "你可以直接在 GitHub 上查看。",
     "admin.updates.reason.source_install": "此安装是从源代码完成的：在服务器上更新它，进入存储库文件夹，使用："
   }
 }

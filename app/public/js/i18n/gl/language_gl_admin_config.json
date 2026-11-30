@@ -492,6 +492,10 @@
     "admin.updates.changelog.confirm": "Actualizar a {version}",
     "admin.updates.changelog.later": "Agora non",
     "admin.updates.changelog.close": "Pechar",
+    "admin.updates.history.button": "Historial de versións",
+    "admin.updates.history.title": "Historial de versións",
+    "admin.updates.history.installed": "Tes instalada a {version}",
+    "admin.updates.history.unavailable_body": "Podes consultalo directamente en GitHub.",
     "admin.updates.reason.source_install": "Esta instalación fixo desde o código fonte: actualízao no servidor, na carpeta do repositorio, con:"
   }
 }

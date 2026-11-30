@@ -492,6 +492,10 @@
     "admin.updates.changelog.confirm": "Update to {version}",
     "admin.updates.changelog.later": "Not now",
     "admin.updates.changelog.close": "Close",
+    "admin.updates.history.button": "Version history",
+    "admin.updates.history.title": "Version history",
+    "admin.updates.history.installed": "You have {version} installed",
+    "admin.updates.history.unavailable_body": "You can read it directly on GitHub.",
     "admin.updates.reason.source_install": "This installation was done from the source code: update it on the server, in the repository folder, with:"
   }
 }

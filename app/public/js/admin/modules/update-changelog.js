@@ -10,12 +10,13 @@ const _UCL_FOCUSABLE = 'a[href], button:not([disabled]), [tabindex="0"]';
 let _uclState = null;
 
 /**
- * Pide las novedades al backend.
- * @returns {Promise<Object>} Respuesta de GET /api/admin/update/changelog
+ * Pide las novedades (o el historial completo) al backend.
+ * @param {string} [url] - Endpoint que devuelve el historial
+ * @returns {Promise<Object>} Respuesta del endpoint
  * @throws {Error} Si la petición falla o el servidor la rechaza
  */
-async function _uclFetch() {
-    const response = await fetch('/api/admin/update/changelog', {
+async function _uclFetch(url = '/api/admin/update/changelog') {
+    const response = await fetch(url, {
         headers: _updHeaders(),
         signal: AbortSignal.timeout(_UCL_FETCH_TIMEOUT_MS)
     });
@@ -136,6 +137,23 @@ function _uclConfirm() {
 }
 
 /**
+ * Añade un modal al documento con el teclado y el clic fuera ya atendidos.
+ * @param {string} html - HTML del overlay completo
+ * @returns {HTMLElement} Overlay montado
+ */
+function _uclMountOverlay(html) {
+    const template = document.createElement('template');
+    template.innerHTML = html.trim();
+    const overlay = template.content.firstElementChild;
+    overlay.addEventListener('keydown', _uclHandleKeydown);
+    overlay.addEventListener('click', event => {
+        if (event.target === overlay) _uclClose();
+    });
+    document.body.appendChild(overlay);
+    return overlay;
+}
+
+/**
  * Abre el modal de novedades desde el botón «Actualizar ahora».
  * @param {HTMLButtonElement} opener - Botón con data-current y data-latest
  * @returns {void}
@@ -144,15 +162,7 @@ function _uclOpen(opener) {
     if (_uclState) return;
     const versions = { current: opener.dataset.current, latest: opener.dataset.latest };
 
-    const template = document.createElement('template');
-    template.innerHTML = _uclDialogHtml(versions).trim();
-    const overlay = template.content.firstElementChild;
-    overlay.addEventListener('keydown', _uclHandleKeydown);
-    overlay.addEventListener('click', event => {
-        if (event.target === overlay) _uclClose();
-    });
-    document.body.appendChild(overlay);
-
+    const overlay = _uclMountOverlay(_uclDialogHtml(versions));
     const state = { overlay, opener, force: false, older: [], olderRendered: false };
     _uclState = state;
     document.getElementById('xuc-confirm').textContent = _t('admin.updates.changelog.confirm', { version: versions.latest });

@@ -87,13 +87,16 @@ function _uclLoadingHtml() {
         <ol class="xuc-rail" aria-hidden="true">${rows}</ol>`;
 }
 
-/** @returns {string} HTML del estado sin historial disponible */
-function _uclUnavailableHtml() {
+/**
+ * @param {string} [bodyKey] - Clave i18n del texto que explica qué hacer sin historial
+ * @returns {string} HTML del estado sin historial disponible
+ */
+function _uclUnavailableHtml(bodyKey = 'admin.updates.changelog.unavailable_body') {
     return `
         <div class="xuc-unavailable">
             <img src="/images/chamaleon/dizzy.svg" alt="" width="112" height="112">
             <h3>${_t('admin.updates.changelog.unavailable_title')}</h3>
-            <p>${_t('admin.updates.changelog.unavailable_body')}</p>
+            <p>${_t(bodyKey)}</p>
             <a href="${_UCL_GITHUB_URL}" target="_blank" rel="noopener noreferrer">
                 ${_t('admin.updates.changelog.view_on_github')}<i class="fas fa-external-link-alt" aria-hidden="true"></i>
             </a>
