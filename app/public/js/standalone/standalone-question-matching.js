@@ -10,7 +10,7 @@
 'use strict';
 
 globalThis.StandaloneQuestionMatching = (() => {
-    const { escapeHtml, submitAnswer } = StandaloneQuestionCommon;
+    const { escapeHtml, optionText, submitAnswer } = StandaloneQuestionCommon;
 
     const OPTION_GRADIENTS = [
         'pl-gradient-red',
@@ -48,7 +48,7 @@ globalThis.StandaloneQuestionMatching = (() => {
         .map(
             (opt, idx) => `
                             <div class="pl-glass-item ${OPTION_GRADIENTS[idx % OPTION_GRADIENTS.length]}">
-                                <span class="pl-item-text">${escapeHtml(opt.optionText || opt.text || '')}</span>
+                                <span class="pl-item-text">${escapeHtml(optionText(opt))}</span>
                             </div>
                         `
         )
