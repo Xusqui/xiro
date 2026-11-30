@@ -9,13 +9,13 @@
 const ScoringService = require('../../../domain/services/ScoringService');
 
 /**
- * ¿Se admite el envío con la pregunta ya cerrada? En la última pregunta siempre; en los
- * tipos con lateAnswer, mientras dure el plazo extra (flags.allowLateAnswer).
- * @param {{lastQuestion: boolean, allowLateAnswer?: boolean}} flags
+ * ¿Se admite el envío con la pregunta ya cerrada? Solo en los tipos con lateAnswer, mientras
+ * dure el plazo extra (flags.allowLateAnswer).
+ * @param {{allowLateAnswer?: boolean}} flags
  * @returns {boolean}
  */
 function allowWhenClosed(flags) {
-    return Boolean(flags.lastQuestion || flags.allowLateAnswer);
+    return Boolean(flags.allowLateAnswer);
 }
 
 /**

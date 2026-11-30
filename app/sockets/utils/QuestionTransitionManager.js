@@ -11,6 +11,7 @@ const { usesRandomPoints } = require('../../domain/services/QuestionScoringPolic
 const { generateForGame } = require('../../domain/services/RandomPointsGenerator');
 const { persistRandomPoints } = require('../../application/commands/submit-answer/randomPointsResolution');
 const { markShown } = require('./SlideReviewState');
+const { questionSlot } = require('./QuestionSlot');
 
 /**
  * Sortea los puntos base de la pregunta que se va a mostrar, si procede.
@@ -175,7 +176,7 @@ async function prepareNextQuestion({ game, players, syncBus, clearGameTimer, io 
     // de fallback en initializeExpectedPlayers, que bajo carga alta (200+ bots) agota
     // el Redis adapter y provoca timeouts en cascada en submit-answer.
     try {
-        await initializeExpectedPlayers({ roomId, io, nicknames: game.players });
+        await initializeExpectedPlayers({ roomId, io, nicknames: game.players, slot: questionSlot(game) });
     } catch (err) {
         // Fallback defensivo: al menos limpiar respondidos para no contaminar la ronda.
         logger.warn('Failed to initialize expected players set', {

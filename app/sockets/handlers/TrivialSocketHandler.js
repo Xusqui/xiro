@@ -26,6 +26,7 @@ const { getRedisClient } = require('../../config/redis');
 const createMoveHandler = require('./trivial/TrivialMoveHandler');
 const createRevealHandlers = require('./trivial/TrivialRevealHandler');
 const createCenterHandler = require('./trivial/TrivialCenterHandler');
+const { withTurnMutex } = require('./trivial/TrivialTurnMutex');
 
 function getRoomIdFromPayload(data) {
     return String(data?.roomId || '').trim();
@@ -511,6 +512,10 @@ module.exports = function createTrivialHandler({ io, lobbyPlayers }) {
     const handleMoveBound = createMoveBoundHandler({ handleMove });
     const handleCategoryChosenBound = createCategoryChosenBoundHandler({ handleCategoryChosen });
 
+    // Tirada, movimiento y categoría central: uno a la vez por sala
+    const oneAtATime = handler => (socket, data) =>
+        withTurnMutex(getRoomIdFromPayload(data), () => handler(socket, data));
+
     async function handleEndGame(socket, { roomId }) {
         const { endTrivialGame } = require('../services/TrivialEndGameService');
         await endTrivialGame({ roomId, io });
@@ -518,11 +523,11 @@ module.exports = function createTrivialHandler({ io, lobbyPlayers }) {
 
     return {
         handleStart,
-        handleRollDice,
-        handleMove: handleMoveBound,
+        handleRollDice: oneAtATime(handleRollDice),
+        handleMove: oneAtATime(handleMoveBound),
         handleNextTurn,
         handlePostReveal,
         handleEndGame,
-        handleCategoryChosen: handleCategoryChosenBound
+        handleCategoryChosen: oneAtATime(handleCategoryChosenBound)
     };
 };

@@ -22,12 +22,29 @@ const { hasTimer } = require('../../domain/services/QuestionScoringPolicy');
 const { runRandomPointsReveal } = require('../../sockets/utils/RandomPointsRevealManager');
 const { forwardMode } = require('../../domain/services/SlideNavigationPolicy');
 const NavigateSlideUseCase = require('./NavigateSlideUseCase');
+const { claimAdvance } = require('../../sockets/utils/QuestionClosure');
 const logger = require('../../config/logger');
 
 /**
  * Caso de uso: pasa a la siguiente pregunta (o cierra la partida si era la última) y arranca su temporizador.
  */
 class AdvanceQuestionUseCase {
+    /**
+     * Reserva el avance desde la pregunta actual. Falla si quien lo pide veía otra pregunta
+     * o si otro avance (de cualquier worker) ya partió de ella.
+     * @param {Object} game - Partida activa
+     * @param {string} roomId - ID de la sala
+     * @param {number} [fromIndex] - Pregunta que veía quien pide avanzar
+     * @returns {Promise<boolean>} true si este avance puede continuar
+     */
+    async _reserveAdvance(game, roomId, fromIndex) {
+        const startIndex = game.currentIndex;
+        if (Number.isInteger(fromIndex) && fromIndex !== startIndex) return false;
+
+        const claimed = await claimAdvance(roomId, startIndex);
+        return claimed && game.currentIndex === startIndex;
+    }
+
     /**
      * Resuelve un fallo de prepareNextQuestion: si es fin de partida la cierra; si no, devuelve el motivo.
      * @param {Object} result - Resultado de prepareNextQuestion
@@ -96,14 +113,14 @@ class AdvanceQuestionUseCase {
      * Ejecutar: avanzar a la siguiente pregunta
      * @param {Object} context
      * @param {Object} context.socket - Socket del presentador
-     * @param {Object} context.data - { roomIdOrPin }
+     * @param {Object} context.data - { roomIdOrPin, fromIndex }
      * @param {Object} context.dependencies - { activeGames, io, ... }
      * @returns {Promise<Object>} { success, reason?, message? }
      */
     async execute(context) {
         try {
             const { data, dependencies } = context;
-            const { roomIdOrPin } = data;
+            const { roomIdOrPin, fromIndex } = data;
             const { activeGames, io } = dependencies;
 
             const validation = validateSocket(schemas.nextQuestion, { roomIdOrPin });
@@ -120,6 +137,10 @@ class AdvanceQuestionUseCase {
             // Juegos personalizados en revisión: lo ya mostrado no se vuelve a jugar
             if (forwardMode(game) === 'review') {
                 return new NavigateSlideUseCase().execute({ ...context, data: { roomIdOrPin, direction: 'forward' } });
+            }
+
+            if (!(await this._reserveAdvance(game, roomId, fromIndex))) {
+                return { success: false, reason: 'stale-question', currentIndex: game.currentIndex };
             }
 
             const result = await this._prepareNext(game, dependencies);

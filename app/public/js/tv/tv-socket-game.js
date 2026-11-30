@@ -32,6 +32,11 @@ window.TVApp.SocketGame = (function () {
             showTvModal('Error', msg, 'error');
         });
 
+        // Avance rechazado (otro mando o un doble clic ya avanzó): seguir con la pregunta del servidor
+        socket.on('next-question-error', function (data) {
+            if (data && typeof data.currentIndex === 'number') state.currentQuestionIndex = data.currentIndex;
+        });
+
         socket.on('game-started', function (data, ack) {
             if (window.XiroGameIntro) window.XiroGameIntro.release(); // abrir el iris de la intro
             const ctrlPartida = document.getElementById('ctrl-partida');

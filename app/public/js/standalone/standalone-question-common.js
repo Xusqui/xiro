@@ -185,6 +185,8 @@ globalThis.StandaloneQuestionCommon = (() => {
             sessionId: state.sessionId,
             nickname: state.nickname,
             requestId: generateRequestId(),
+            // Pregunta a la que responde: si la partida ya pasó a otra, el servidor la rechaza
+            ...(Number.isInteger(state.currentIndex) ? { questionIndex: state.currentIndex } : {}),
             ...(answerType ? { answerType } : {}),
             ...typeFields
         };

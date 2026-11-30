@@ -40,8 +40,24 @@ const {
     buildJustificationData,
     buildPresenterPayload
 } = require('./RevealPresenterPayload');
+const { markQuestionClosed, claimReveal } = require('./QuestionClosure');
+const { questionSlot } = require('./QuestionSlot');
 
 const syncBus = RedisSyncBus.getInstance();
+
+/**
+ * Reclama el revelado en Redis y marca la pregunta como revelada y cerrada.
+ * @returns {Promise<boolean>} false si otro worker u otro camino ya la reveló
+ */
+async function claimAndMarkRevealed(game, roomId, revealIndex, revealTrigger) {
+    const slot = questionSlot({ ...game, currentIndex: revealIndex });
+    if (!(await claimReveal(roomId, slot))) {
+        return false;
+    }
+    markQuestionAsRevealed(game, revealIndex, revealTrigger);
+    await markQuestionClosed(roomId, slot, revealTrigger);
+    return true;
+}
 
 /**
  * Carga lo necesario para revelar y marca la pregunta como revelada.
@@ -68,13 +84,15 @@ async function prepareReveal(game, roomId, timeExpired) {
         return null;
     }
 
-    markQuestionAsRevealed(game, revealIndex, revealTrigger);
+    if (!(await claimAndMarkRevealed(game, roomId, revealIndex, revealTrigger))) {
+        return null;
+    }
     return { revealIndex, revealTrigger, question, statsResult };
 }
 
 /**
  * Cierra las respuestas de la pregunta y avisa a los clientes.
- * @returns {{stats: Object, allowLateAnswers: boolean}}
+ * @returns {{stats: Object}}
  */
 function closeAnswers({ io, roomId, game, revealIndex, timeExpired, statsResult }) {
     const stats = resolveStatsForReveal(game, revealIndex, statsResult);
@@ -83,14 +101,10 @@ function closeAnswers({ io, roomId, game, revealIndex, timeExpired, statsResult 
 
     emitTimerExpiredIfNeeded(timeExpired, roomId, revealIndex, answeredCount, totalPlayers);
 
-    // Si es la última pregunta, NO bloquear respuestas aún (dar tiempo extra)
-    // EXCEPCIÓN: en trivial cada movimiento tiene sólo 1 pregunta (siempre "última"),
-    // pero queremos cerrar respuestas inmediatamente tras el reveal para evitar que
-    // jugadores que se reconecten puedan responder y puntuar tras la revelación.
-    const allowLateAnswers = setAnswerBlockingState(game, revealIndex, timeExpired);
+    setAnswerBlockingState(game);
 
     emitBlockedAnswer(io, roomId, revealIndex, timeExpired);
-    return { stats, allowLateAnswers };
+    return { stats };
 }
 
 /**
@@ -145,7 +159,7 @@ async function buildRevealPayload({ io, roomId, game, revealIndex, question, sta
 /**
  * Emite el reveal a todos, sincroniza con los demás workers y lanza el autoguardado.
  */
-async function broadcastReveal({ io, roomId, game, revealIndex, revealTrigger, allowLateAnswers, timeExpired, built }) {
+async function broadcastReveal({ io, roomId, game, revealIndex, revealTrigger, timeExpired, built }) {
     const { presenterPayload, rankingFormatted, correctIndex } = built;
     logger.debug('Emitiendo reveal-answer a presentador:', {
         presenterRoom: roomId + ':presenter',
@@ -161,7 +175,6 @@ async function broadcastReveal({ io, roomId, game, revealIndex, revealTrigger, a
     // Sincronizar con otros workers (incluir payload para presentadores que reconecten en otro worker)
     await syncBus.publishQuestionRevealed(roomId, revealIndex, {
         trigger: revealTrigger,
-        allowLateAnswers,
         presenterPayload
     });
 
@@ -195,9 +208,9 @@ async function revealAnswer({ roomId, game, io, timeExpired = false }) {
         `Revelando respuesta para pregunta ${revealIndex + 1} en partida ${roomId}${timeExpired ? ' (tiempo agotado)' : ' (todos respondieron)'}`
     );
 
-    const { stats, allowLateAnswers } = closeAnswers({ io, roomId, game, revealIndex, timeExpired, statsResult });
+    const { stats } = closeAnswers({ io, roomId, game, revealIndex, timeExpired, statsResult });
     const built = await buildRevealPayload({ io, roomId, game, revealIndex, question, stats, timeExpired });
-    await broadcastReveal({ io, roomId, game, revealIndex, revealTrigger, allowLateAnswers, timeExpired, built });
+    await broadcastReveal({ io, roomId, game, revealIndex, revealTrigger, timeExpired, built });
     return true;
 }
 

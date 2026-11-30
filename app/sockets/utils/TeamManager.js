@@ -231,37 +231,59 @@ function buildRanking(scores) {
 }
 
 /**
+ * Miembro del equipo que debe responder: conectado según la copia local o, si este worker no lo conoce (por ejemplo
+ * tras reiniciarse), esperado según Redis.
+ * @param {Object} options
+ * @param {string} options.nickname - Apodo
+ * @param {string} options.sPin - ID de sesión
+ * @param {Map} options.players - Jugadores de este worker
+ * @param {Set<string>} options.expectedSet - Esperados en Redis para la pregunta
+ * @returns {boolean}
+ */
+function mustAnswerForTeam({ nickname, sPin, players, expectedSet }) {
+    for (const player of players.values()) {
+        if (player.nickname === nickname && player.roomId === sPin) {
+            return player.status !== 'disconnected' && player.status !== 'presenter_disconnected';
+        }
+    }
+    return expectedSet.has(nickname);
+}
+
+/**
  * Verificar si todos los equipos han completado sus respuestas
  */
 async function checkAllTeamsCompleted(teamConfig, game, io, sPin, players = null) {
     if (players && typeof players.values === 'function') {
         let answeredNicknames = [];
+        let expectedNicknames = [];
         try {
             const redis = await getRedisClient();
             const answeredKey =
                 game?.isTrivial && game.trivialQuestionEpoch !== undefined
                     ? `game:answered:${sPin}:${game.trivialQuestionEpoch}`
                     : `game:answered:${sPin}`;
-            answeredNicknames = (await redis.sMembers(answeredKey)) || [];
+            const [answered, expected] = await Promise.all([
+                redis.sMembers(answeredKey),
+                redis.sMembers(`game:expected:${sPin}`)
+            ]);
+            answeredNicknames = answered || [];
+            expectedNicknames = expected || [];
         } catch (err) {
             logger.warn('checkAllTeamsCompleted: failed to fetch from Redis, using game.answeredCurrent', {
                 roomId: sPin,
                 error: err.message
             });
             answeredNicknames = game.answeredCurrent ? Array.from(game.answeredCurrent) : [];
+            expectedNicknames = [];
         }
 
         const answeredSet = new Set(answeredNicknames);
+        const expectedSet = new Set(expectedNicknames);
 
         return teamConfig.teams.every(team => {
-            const connectedTeamPlayers = team.players.filter(nickname => {
-                for (const player of players.values()) {
-                    if (player.nickname === nickname && player.roomId === sPin) {
-                        return player.status !== 'disconnected' && player.status !== 'presenter_disconnected';
-                    }
-                }
-                return false;
-            });
+            const connectedTeamPlayers = team.players.filter(nickname =>
+                mustAnswerForTeam({ nickname, sPin, players, expectedSet })
+            );
 
             const teamAnswersCount = connectedTeamPlayers.filter(nickname => answeredSet.has(nickname)).length;
             return connectedTeamPlayers.length > 0 ? teamAnswersCount >= connectedTeamPlayers.length : true;

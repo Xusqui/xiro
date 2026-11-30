@@ -144,7 +144,8 @@ async function evaluateAnswerAndStreak(ctx) {
         roomId,
         nickname,
         io,
-        enrichedStreakInfo: scoreContext.enrichedStreakInfo
+        enrichedStreakInfo: scoreContext.enrichedStreakInfo,
+        isStale: ctx.isStale
     });
 
     return {
@@ -268,7 +269,8 @@ async function persistAndResolveMode(ctx) {
     await updateScoreFromContext(ctx);
     persistSnapshotFromContext(ctx);
     const { modeResult, isTeamMode } = await processGameModeFromContext(ctx);
-    await syncPostAnswerState({ sPin, nickname, game, syncBus, logger });
+    // A los demás workers va la partida real: la vista conserva el índice antiguo y la haría retroceder
+    await syncPostAnswerState({ sPin, nickname, game: ctx.liveGame || game, syncBus, logger });
 
     return { modeResult, isTeamMode };
 }

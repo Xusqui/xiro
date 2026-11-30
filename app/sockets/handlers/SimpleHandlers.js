@@ -7,6 +7,8 @@ const timerManager = require('../../services/timer.manager');
 const logger = require('../../config/logger');
 const { applyTeamMembership, emitLocalTeamUpdate } = require('../utils/TeamMembershipSync');
 const { loadTimerState, saveTimerState, publishTimerChange } = require('../utils/TimerStateStore');
+const { activeGames } = require('../../state/globalState');
+const { questionSlot } = require('../utils/QuestionSlot');
 
 /**
  * Validación común para handlers de timer
@@ -89,6 +91,31 @@ function createPauseTimerHandler(dependencies) {
 }
 
 /**
+ * Arma el temporizador reanudado. Cancela el anterior: dos reanudaciones seguidas no dejan dos.
+ * @param {Object} options
+ * @param {string} options.sPin - ID de sesión
+ * @param {number} options.remainingTime - Segundos restantes
+ * @param {Object} options.io - Socket.IO
+ * @param {Map} options.gameTimers - Temporizadores por sala
+ * @returns {void}
+ */
+function armResumeTimer({ sPin, remainingTime, io, gameTimers }) {
+    const { revelarResultadosAutomatico } = require('../utils/TimerManager');
+    if (gameTimers.has(sPin)) {
+        timerManager.clear(gameTimers.get(sPin));
+    }
+    const game = activeGames.get(sPin);
+    const slot = game ? questionSlot(game) : undefined;
+    const timerId = timerManager.setTimeout(
+        () => revelarResultadosAutomatico(sPin, io, slot),
+        remainingTime * 1000,
+        'game-countdown',
+        sPin
+    );
+    gameTimers.set(sPin, timerId);
+}
+
+/**
  * Resume Timer Handler
  */
 function createResumeTimerHandler(dependencies) {
@@ -122,14 +149,7 @@ function createResumeTimerHandler(dependencies) {
         await saveTimerState(sPin, timerState, 'resume');
 
         // Reiniciar timer con el tiempo restante
-        const { revelarResultadosAutomatico } = require('../utils/TimerManager');
-        const resumeTimerId = timerManager.setTimeout(
-            () => revelarResultadosAutomatico(sPin, io),
-            timerState.remainingTime * 1000,
-            'game-countdown',
-            sPin
-        );
-        gameTimers.set(sPin, resumeTimerId);
+        armResumeTimer({ sPin, remainingTime: timerState.remainingTime, io, gameTimers });
 
         // Notificar a todos los workers que el timer se reanudó
         await publishTimerChange(sPin, 'resume');

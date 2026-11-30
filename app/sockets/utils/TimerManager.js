@@ -4,7 +4,8 @@
  */
 
 const { activeGames, gameTimers, timerPausedState } = require('../../state/globalState');
-const { isLastQuestion, revealAnswer } = require('./GameEndManager');
+const { revealAnswer } = require('./GameEndManager');
+const { questionSlot } = require('./QuestionSlot');
 const timerManager = require('../../services/timer.manager');
 const EventBus = require('../../domain/events/EventBus');
 const { TimerStartedEvent } = require('../../domain/events/GameEvents');
@@ -97,9 +98,10 @@ async function startTimer(roomId, timeLimit, io) {
         })
     );
 
-    // USAR timerManager para tracking correcto
+    // La pregunta queda fijada: si otro worker avanza sin cancelar este temporizador, no cierra la nueva
+    const slot = game ? questionSlot(game) : undefined;
     const timerId = timerManager.setTimeout(
-        () => revelarResultadosAutomatico(roomId, io),
+        () => revelarResultadosAutomatico(roomId, io, slot),
         timeLimit * 1000,
         'game-countdown',
         roomId
@@ -252,33 +254,32 @@ async function resetStreaksOfNonAnswering(roomId, game) {
 }
 
 /**
- * Revelar resultados automáticamente al acabar el tiempo
+ * Revela la pregunta al agotarse su tiempo.
+ * @param {string} roomId - ID de sesión
+ * @param {Object} io - Socket.IO
+ * @param {string|number} [slot] - Pregunta para la que se armó el temporizador (ver QuestionSlot)
+ * @returns {Promise<void>}
  */
-async function revelarResultadosAutomatico(roomId, io) {
+async function revelarResultadosAutomatico(roomId, io, slot) {
     const game = activeGames.get(roomId);
     if (!game) return;
+
+    if (slot !== undefined && String(questionSlot(game)) !== String(slot)) {
+        logger.debug('Temporizador de una pregunta ya pasada: se ignora', { roomId, slot });
+        return;
+    }
 
     if (!(await claimRevealLock(roomId))) {
         return;
     }
 
-    // Llamar a la función centralizada de revelación con timeExpired=true
-    await revealAnswer({
-        roomId,
-        game,
-        io,
-        timeExpired: true
-    });
+    const revealed = await revealAnswer({ roomId, game, io, timeExpired: true });
+    // Solo quien reveló reinicia las rachas: lee y vacía el conjunto de respuestas
+    if (!revealed) {
+        return;
+    }
 
     await resetStreaksOfNonAnswering(roomId, game);
-
-    // Si es la última pregunta, NO terminar automáticamente aquí
-    // El juego terminará cuando todos respondan (via checkAllPlayersAnswered)
-    // o cuando se llame manualmente desde el presentador
-    if (isLastQuestion(game)) {
-        logger.debug(`Última pregunta - esperando a que todos respondan para finalizar`);
-        // No llamar endGameAutomatically aquí
-    }
 }
 
 module.exports = {

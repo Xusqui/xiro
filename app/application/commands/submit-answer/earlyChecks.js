@@ -46,7 +46,7 @@ async function isBlockedByAnswerLock({ game, playerId, currentQuestion, nickname
     const lock = await tryAcquireAnswerLock({
         roomId: sPin,
         game,
-        playerId,
+        nickname,
         questionIndex: game.currentIndex,
         questionTimeLimit: currentQuestion?.time_limit
     });

@@ -9,7 +9,6 @@
  *   (application/question-types/AnswerHandlerRegistry).
  */
 
-const { isLastQuestion } = require('../../../sockets/utils/GameEndManager');
 const { getRedisClient } = require('../../../config/redis');
 const { getAnswerHandler } = require('../../question-types/AnswerHandlerRegistry');
 
@@ -69,17 +68,15 @@ function resolveGameContext(payload, activeGames) {
 function buildQuestionContext(game) {
     const currentQuestion = game.questions?.[game.currentIndex];
     const questionType = currentQuestion?.question_type;
-    const lastQuestion = !!(game && isLastQuestion(game));
     const questionTimeLimit = currentQuestion?.time_limit || 30;
     const elapsedMs = Date.now() - (game.questionStartTime || Date.now());
 
     return {
         currentQuestion,
-        lastQuestion,
         // Cada paso del flujo pregunta al manejador del tipo (AnswerHandlerRegistry)
         questionType,
         questionTimeLimit,
-        canAnswerOrEnded: game?.canAnswer || game?.ended || lastQuestion,
+        canAnswerOrEnded: game?.canAnswer || game?.ended,
         // Envío automático al agotarse el tiempo: llega justo después del cierre
         allowLateAnswer:
             getAnswerHandler(questionType).lateAnswer && elapsedMs <= questionTimeLimit * 1000 + LATE_ANSWER_GRACE_MS
@@ -88,11 +85,11 @@ function buildQuestionContext(game) {
 
 /**
  * Valida la respuesta con el manejador de su tipo de pregunta, teniendo en cuenta si se
- * admiten respuestas con la pregunta cerrada (última pregunta o plazo extra).
+ * admiten respuestas con la pregunta cerrada (plazo extra).
  * @param {Object} input
  * @param {Object} input.payload - Payload de la respuesta
  * @param {Object} input.question - Pregunta actual
- * @param {Object} input.flags - Estado de la partida (canAnswerOrEnded, lastQuestion, allowLateAnswer)
+ * @param {Object} input.flags - Estado de la partida (canAnswerOrEnded, allowLateAnswer)
  * @returns {Object} Resultado del validador: { valid, reason? } y datos normalizados de la respuesta
  */
 function validateAnswerByType({ payload, question, flags }) {

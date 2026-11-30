@@ -5,6 +5,7 @@
  */
 
 import { socket } from './player-socket-config.js?v=20260922172926';
+import { questionIndexField } from './player-question-index.js?v=20261129120000';
 import {
     setBodyHTML,
     applyStreakToResult,
@@ -437,7 +438,17 @@ function showRetryScreen(err, resp) {
 }
 
 /** Resultado del ack de submit-answer. */
-function handleSubmitAck(err, resp) {
+function handleSubmitAck(err, resp, sentAnswer) {
+    // Respuesta a una pregunta que ya pasó: la pantalla ya muestra la nueva, no hay nada que enseñar.
+    // Solo se descarta si sigue siendo la pendiente (puede haber otra en curso de la pregunta nueva).
+    if (resp && resp.reason === 'stale-question') {
+        if (getPendingAnswer() === sentAnswer) {
+            setPendingAnswer(null);
+            setSendingAnswer(false);
+        }
+        return;
+    }
+
     setSendingAnswer(false);
     const pendingAnswer = getPendingAnswer();
 
@@ -489,7 +500,11 @@ export function enviarPendiente() {
 
     console.log('📤 Enviando respuesta al servidor...');
 
-    socket.timeout(20000).emit('submit-answer', pendingAnswer.payload, handleSubmitAck);
+    // La pregunta se fija en el primer envío: los reintentos siguen siendo de la misma
+    if (!('questionIndex' in pendingAnswer.payload)) Object.assign(pendingAnswer.payload, questionIndexField());
+    socket
+        .timeout(20000)
+        .emit('submit-answer', pendingAnswer.payload, (err, resp) => handleSubmitAck(err, resp, pendingAnswer));
 }
 
 // ===== EVENTOS DE RESPUESTAS =====

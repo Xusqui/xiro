@@ -282,7 +282,7 @@ function registerPresenterTimerEvents(socket, handlers) {
 }
 
 function registerPresenterQuestionFlowEvents(socket, handlers) {
-    socket.on('next-question', async roomIdOrPin => {
+    socket.on('next-question', async (roomIdOrPin, fromIndex) => {
         if (!assertIsPresenter(socket, roomIdOrPin, 'next-question-error')) {
             return;
         }
@@ -294,7 +294,7 @@ function registerPresenterQuestionFlowEvents(socket, handlers) {
             return;
         }
 
-        handlers.handleNextQuestion(socket, roomIdOrPin);
+        handlers.handleNextQuestion(socket, roomIdOrPin, fromIndex);
     });
 
     socket.on('reveal-answer', async roomIdOrPin => {

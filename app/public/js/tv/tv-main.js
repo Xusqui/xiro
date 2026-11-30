@@ -100,7 +100,7 @@ window.TVApp.Main = (function () {
 
     function nextQuestion() {
         if (!state.sessionId || !window.TVApp.socket) return;
-        window.TVApp.socket.emit('next-question', state.sessionId);
+        window.TVApp.socket.emit('next-question', state.sessionId, state.currentQuestionIndex);
     }
 
     // Juegos personalizados: «Anterior» (el servidor decide si se puede)

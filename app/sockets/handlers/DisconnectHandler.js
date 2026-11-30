@@ -29,7 +29,23 @@ function markPlayerAsDisconnected(player, isPresenter) {
     player.expiresAt = Date.now() + getReconnectionWindow(isPresenter);
 }
 
-async function publishPlayerDisconnected(playerId, player) {
+/**
+ * Si una reconexión ya asignó otro socket al jugador, la desconexión del antiguo se ignora.
+ * @param {Object} context - { socket, player, playerId, socketToPlayer, metrics, logger }
+ * @returns {boolean} true si el socket estaba sustituido y ya se ha liberado
+ */
+function releaseReplacedSocket(context) {
+    const { socket, player, playerId, socketToPlayer, metrics, logger } = context;
+    if (!player.socketId || player.socketId === socket.id) {
+        return false;
+    }
+    socketToPlayer.delete(socket.id);
+    logger.debug('Desconexión de un socket sustituido por una reconexión', { socketId: socket.id, playerId });
+    metrics.decrementPlayers();
+    return true;
+}
+
+async function publishPlayerDisconnected(playerId, player, disconnectedSocketId) {
     const { RedisSyncBus } = require('../sync/RedisSyncBus');
     const syncBus = RedisSyncBus.getInstance();
 
@@ -42,6 +58,7 @@ async function publishPlayerDisconnected(playerId, player) {
         lastSeen: player.lastSeen,
         expiresAt: player.expiresAt,
         socketId: null,
+        disconnectedSocketId: disconnectedSocketId || null,
         score: player.score,
         answeredQuestions: serializeAnsweredQuestions(player.answeredQuestions),
         teamIndex: player.teamIndex,
@@ -131,7 +148,7 @@ async function handleFallbackPresenterDisconnect(context) {
 
     markPlayerAsDisconnected(presenterPlayer, true);
     emitPresenterDisconnected(io, fallbackRoomId);
-    await publishPlayerDisconnected(presenterPlayerId, presenterPlayer);
+    await publishPlayerDisconnected(presenterPlayerId, presenterPlayer, socket.id);
 
     logger.warn('[DIAG] Presenter disconnect via fallback path — state fixed', {
         socketId: socket.id,
@@ -262,6 +279,11 @@ async function handleKnownPlayerDisconnect(context) {
         });
     }
 
+    // La reconexión pudo completarse mientras se avisaba a la sala
+    if (releaseReplacedSocket(context)) {
+        return;
+    }
+
     markPlayerAsDisconnected(player, isPresenter);
 
     logger.debug('Jugador marcado como desconectado:', {
@@ -274,7 +296,7 @@ async function handleKnownPlayerDisconnect(context) {
         reconnectionWindowMinutes: getReconnectionWindow(isPresenter) / 60000
     });
 
-    await publishPlayerDisconnected(playerId, player);
+    await publishPlayerDisconnected(playerId, player, socket.id);
 
     EventBus.emit(
         'player.disconnected',
@@ -349,7 +371,7 @@ module.exports = function createDisconnectHandler(dependencies) {
             return;
         }
 
-        await handleKnownPlayerDisconnect({
+        const context = {
             socket,
             reason,
             playerId,
@@ -361,6 +383,10 @@ module.exports = function createDisconnectHandler(dependencies) {
             metrics,
             io,
             logger
-        });
+        };
+        if (releaseReplacedSocket(context)) {
+            return;
+        }
+        await handleKnownPlayerDisconnect(context);
     };
 };

@@ -158,6 +158,8 @@ function mapSubmitAnswerCommandContext(context) {
         found: context.validatedData.found,
         words: context.validatedData.words,
         tap: context.validatedData.tap,
+        questionIndex: context.validatedData.questionIndex,
+        questionEpoch: context.validatedData.questionEpoch,
         playerId: context.playerId,
         socket: context.socket,
         requestId: context.data.requestId

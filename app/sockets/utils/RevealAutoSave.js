@@ -99,9 +99,10 @@ async function triggerAutoSaveSession(roomId, game, ranking) {
 
         if (id && !game.dbSessionId) {
             game.dbSessionId = id;
-            // Forzar un guardado en Redis para no perder el dbSessionId si el servidor reinicia
+            // Guardar ya en Redis: el siguiente revelado puede hacerlo otro worker, que lee de ahí el dbSessionId
             const SessionSaveDebouncer = require('../../services/SessionSaveDebouncer');
             SessionSaveDebouncer.save(roomId, game);
+            await SessionSaveDebouncer.flush(roomId);
             logger.info('Partida auto-guardada por primera vez', { roomId, dbId: id });
         } else if (id) {
             game.dbSessionId = id;

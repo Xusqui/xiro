@@ -3,6 +3,7 @@
  */
 
 const { getRedisClient } = require('../../config/redis');
+const { revealClaimKey } = require('./QuestionClosure');
 
 const DEFAULT_TTL_SECONDS = 2 * 60 * 60; // 2h
 
@@ -25,6 +26,15 @@ function buildKeys(roomId, questionIndex = null) {
     };
 }
 
+const slotKeyOf = roomId => `game:slot:${roomId}`;
+
+/** Al empezar una pregunta guarda su identificador y borra el cierre de la anterior. */
+function openQuestionSlot(tx, { roomId, slot, ttlSeconds }) {
+    tx.set(slotKeyOf(roomId), String(slot), { EX: ttlSeconds });
+    tx.del(`game:closed:${roomId}`);
+    tx.del(revealClaimKey(roomId, slot));
+}
+
 /**
  * Reinicia los contadores de la pregunta: guarda quién debe responder y vacía quién respondió. Usa la lista de apodos
  * si se pasa; si no, los sockets de la sala (sin HOST).
@@ -33,6 +43,7 @@ function buildKeys(roomId, questionIndex = null) {
  * @param {Object} [options.io] - Socket.IO, para leer los sockets si no hay lista
  * @param {number} [options.ttlSeconds=7200] - Caducidad de las claves
  * @param {string[]|null} [options.nicknames=null] - Jugadores esperados (fuente preferida)
+ * @param {string|number} [options.slot] - Pregunta que empieza (ver QuestionSlot); sin él no se toca
  * @returns {Promise<{expectedCount: number, answeredCount: 0, allAnswered: false, nicknames: string[]}>}
  * @throws {Error} Si falla Redis
  */
@@ -40,7 +51,8 @@ async function initializeExpectedPlayers({
     roomId,
     io,
     ttlSeconds = DEFAULT_TTL_SECONDS,
-    nicknames: nicknamesOverride = null
+    nicknames: nicknamesOverride = null,
+    slot
 }) {
     const redis = await getRedisClient();
     const { expectedKey, answeredKey } = buildKeys(roomId);
@@ -77,6 +89,8 @@ async function initializeExpectedPlayers({
     tx.del(answeredKey);
     tx.expire(answeredKey, ttlSeconds);
 
+    if (slot !== undefined) openQuestionSlot(tx, { roomId, slot, ttlSeconds });
+
     await tx.exec();
 
     return {
@@ -109,21 +123,23 @@ const { executeAnswerCounterScript } = require('./answerCounterScript');
  * @param {string} options.roomId - ID de sesión
  * @param {string} options.nickname - Apodo
  * @param {Object} [options.io] - Socket.IO
+ * @param {string|number} [options.slot] - Pregunta respondida; si ya no es la actual no se cuenta
  * @param {number} [options.ttlSeconds=7200] - Caducidad de las claves
  * @returns {Promise<{expectedCount: number, answeredCount: number, allAnswered: boolean}>}
  * @throws {Error} Si falla Redis
  */
-async function registerAnswerAndGetProgress({ roomId, nickname, io, ttlSeconds = DEFAULT_TTL_SECONDS }) {
+async function registerAnswerAndGetProgress({ roomId, nickname, io, slot = '', ttlSeconds = DEFAULT_TTL_SECONDS }) {
     const redis = await getRedisClient();
     const { expectedKey, answeredKey } = buildKeys(roomId);
 
-    let [expectedCount, answeredCount] = await executeAnswerCounterScript(
-        redis,
-        expectedKey,
-        answeredKey,
-        nickname,
-        ttlSeconds
-    );
+    let [expectedCount, answeredCount] = await executeAnswerCounterScript(redis, {
+        keys: [expectedKey, answeredKey, slotKeyOf(roomId)],
+        arguments: [nickname, String(ttlSeconds), String(slot)]
+    });
+
+    if (expectedCount === -2) {
+        return { expectedCount: 0, answeredCount: 0, allAnswered: false };
+    }
 
     if (expectedCount === -1) {
         const initializedCount = await ensureExpectedPlayers({ roomId, io, ttlSeconds, redisClient: redis });

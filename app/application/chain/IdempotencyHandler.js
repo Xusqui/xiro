@@ -69,6 +69,12 @@ class IdempotencyHandler extends Handler {
             context.fromCache = true;
             context.cachedAt = cached._cachedAt;
 
+            // El reenvío también espera su confirmación: sin ella el cliente agota el tiempo y reintenta
+            const { _cachedAt, ...response } = cached;
+            if (typeof context.callback === 'function') {
+                context.callback(response);
+            }
+
             return cached;
         }
 

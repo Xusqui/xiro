@@ -17,10 +17,11 @@ const { pushSessionLog } = require('../../services/game-logs.service');
  * Delega toda la lógica de negocio a AdvanceQuestionUseCase
  */
 function createNextQuestionHandler(dependencies) {
-    return async function handleNextQuestion(socket, roomIdOrPin) {
+    return async function handleNextQuestion(socket, roomIdOrPin, fromIndex) {
         logger.info('📥 next-question event received', {
             roomIdOrPin,
-            socketId: socket.id
+            socketId: socket.id,
+            fromIndex
         });
 
         // Crear instancia del Use Case
@@ -29,7 +30,7 @@ function createNextQuestionHandler(dependencies) {
         // Ejecutar con contexto completo
         const result = await useCase.execute({
             socket,
-            data: { roomIdOrPin },
+            data: { roomIdOrPin, fromIndex },
             dependencies
         });
 
@@ -58,7 +59,9 @@ function createNextQuestionHandler(dependencies) {
         if (!result.success) {
             socket.emit('next-question-error', {
                 message: result.reason || 'Error al avanzar pregunta',
-                ...(result.code && { code: result.code })
+                ...(result.code && { code: result.code }),
+                // Avance rechazado: el presentador vuelve a la pregunta del servidor
+                ...(Number.isInteger(result.currentIndex) && { currentIndex: result.currentIndex })
             });
         }
     };

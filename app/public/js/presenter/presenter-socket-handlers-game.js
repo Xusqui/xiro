@@ -14,7 +14,8 @@ import {
     getSessionId,
     getTeamConfig,
     setConnectedPlayers,
-    setTotalPlayers
+    setTotalPlayers,
+    getCurrentQuestionIndex
 } from './presenter-state.js?v=20260922172926';
 import {
     renderPregunta,
@@ -97,11 +98,22 @@ function applyAnswerResult(playersData, answer) {
 }
 
 /**
+ * Avance rechazado (otro mando o un doble clic ya avanzó): seguir con la pregunta del servidor.
+ * @param {Object} socket - Socket del presentador
+ * @returns {void}
+ */
+function registerNextQuestionError(socket) {
+    socket.on('next-question-error', data => {
+        if (Number.isInteger(data?.currentIndex)) setCurrentQuestionIndex(data.currentIndex);
+    });
+}
+
+/**
  * Registrar manejadores de socket para el juego
  */
 export function registerGameSocketHandlers() {
     const socket = getSocket();
-    registerWordCloudSocket(socket);
+    [registerWordCloudSocket, registerNextQuestionError].forEach(register => register(socket));
 
     // Error al iniciar juego
     socket.on('game-start-error', data => {
@@ -336,7 +348,7 @@ export function nextQuestionClick() {
     console.log('📤 Emitiendo next-question:', sessionId);
     hideWaitingPanelNow();
     removeFloatingCards();
-    socket.emit('next-question', sessionId);
+    socket.emit('next-question', sessionId, getCurrentQuestionIndex());
 }
 
 /**

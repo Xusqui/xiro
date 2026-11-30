@@ -256,24 +256,13 @@ function countActivePlayers(game) {
 }
 
 /**
- * Cierra las respuestas, salvo en la última pregunta revelada por tiempo (fuera de Trivial), que admite respuestas
- * tardías.
+ * Cierra las respuestas de la pregunta revelada. El envío automático de ordenar y emparejar
+ * se decide en questionGate.
  * @param {Object} game - Partida activa
- * @param {number} revealIndex - Pregunta que se revela
- * @param {boolean} timeExpired - true si se revela por tiempo, false si respondieron todos
- * @returns {boolean} true si se admiten respuestas tardías
+ * @returns {void}
  */
-function setAnswerBlockingState(game, revealIndex, timeExpired) {
-    const isLast = revealIndex >= game.questions.length - 1;
-    const allowLateAnswers = isLast && timeExpired && !game.isTrivial;
-
-    if (!isLast || game.isTrivial) {
-        game.canAnswer = false;
-    } else if (timeExpired) {
-        logger.debug('Última pregunta - manteniendo canAnswer=true para respuestas tardías');
-    }
-
-    return allowLateAnswers;
+function setAnswerBlockingState(game) {
+    game.canAnswer = false;
 }
 
 module.exports = {

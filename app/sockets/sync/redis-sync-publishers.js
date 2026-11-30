@@ -154,8 +154,7 @@ module.exports = {
     },
 
     /**
-     * Publica que una pregunta quedó revelada (`question-revealed`), con datos extra como `trigger`, `allowLateAnswers`
-     * o `presenterPayload`.
+     * Publica que una pregunta quedó revelada (`question-revealed`), con datos extra como `trigger` o `presenterPayload`.
      * @param {string} roomId - ID de sesión
      * @param {number} questionIndex - Pregunta revelada
      * @param {Object} [metadata={}] - Campos que se añaden al mensaje

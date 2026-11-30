@@ -9,6 +9,17 @@ const { applyTeamMembership, emitLocalTeamUpdate } = require('../utils/TeamMembe
 const { clearGameTimer, timerPausedState, roomPresenterMap } = require('../../state/globalState');
 const { parseRedisMessage, toSetOrEmpty } = require('./redis-sync-payloads');
 
+/**
+ * La desconexión llega de un socket que una reconexión ya sustituyó en este worker.
+ * @param {Object|undefined} existingPlayer - Copia local del jugador
+ * @param {Object} playerData - Datos publicados con la desconexión
+ * @returns {boolean} true si el mensaje debe ignorarse
+ */
+function isReplacedSocketDisconnect(existingPlayer, playerData) {
+    const disconnectedSocketId = playerData?.disconnectedSocketId;
+    return Boolean(existingPlayer?.socketId && disconnectedSocketId && existingPlayer.socketId !== disconnectedSocketId);
+}
+
 module.exports = {
     /**
      * `team-membership-sync`: aplica el cambio de equipo de un jugador a la copia local y avisa a los clientes de este
@@ -154,7 +165,7 @@ module.exports = {
             !existingPlayer ||
             (existingPlayer.status !== 'disconnected' && existingPlayer.status !== 'presenter_disconnected');
 
-        if (!canOverwrite) {
+        if (!canOverwrite || isReplacedSocketDisconnect(existingPlayer, playerData)) {
             return;
         }
 

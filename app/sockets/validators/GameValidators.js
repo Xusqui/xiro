@@ -8,6 +8,7 @@ const { players, lobbyPlayers, pinValidationCache, socketRateLimits } = require(
 const { MAX_TOTAL_PLAYERS, MAX_JOIN_ATTEMPTS, RATE_LIMIT_WINDOW_MS } = require('../../config/constants');
 const runtimeConfig = require('../../config/runtime-config');
 const { findPlayerByNickname } = require('../utils/PlayerLookupHelper');
+const { claimNickname } = require('../utils/NicknameClaim');
 const logger = require('../../config/logger');
 
 const DISCONNECTED_STATUSES = new Set(['disconnected', 'presenter_disconnected']);
@@ -157,6 +158,11 @@ async function validatePlayerJoin(playerId, nickname, roomId, socket, isReconnec
     const nicknameInLobby = hasNicknameInLobby(lobby, nickname);
 
     if ((existingPlayerWithNick || nicknameInLobby) && !isReconnect) {
+        return invalidJoin('nickname-taken', 'Nombre ya en uso en esta sala', 'NAME_TAKEN');
+    }
+
+    // Otra alta con el mismo apodo puede estar en curso (aún no figura en el lobby)
+    if (!isReconnect && !(await claimNickname(sRoomId, nickname, socket?.id))) {
         return invalidJoin('nickname-taken', 'Nombre ya en uso en esta sala', 'NAME_TAKEN');
     }
 

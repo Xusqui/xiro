@@ -45,6 +45,8 @@ const state = {
     isReveal: false,
     isFinal: false,
     isCommentSlide: false,
+    // Pregunta en curso según el servidor: «Continuar» avanza desde ella
+    currentIndex: null,
     // Juegos personalizados: el servidor dice si hay diapositiva anterior a la que volver
     canGoBack: false,
     // Arranque pedido y aún sin confirmar: si el servidor lo rechaza se vuelve al lobby
@@ -109,6 +111,11 @@ export function initRemoteControlMode({ sessionId, pin }) {
     socket.connected ? joinRemote(token) : socket.once('connect', () => joinRemote(token));
 }
 
+/** Guarda la pregunta en curso si el evento la trae. */
+function rememberQuestionIndex(data) {
+    if (Number.isInteger(data?.currentIndex)) state.currentIndex = data.currentIndex;
+}
+
 /** Binds all socket listeners used by remote mode. */
 function bindSocketEvents() {
     socket.off('remote-join-success', handleJoinSuccess);
@@ -125,6 +132,7 @@ function bindSocketEvents() {
     socket.off('game-start-error', handleRemoteStartError);
     socket.off('trivial-error', handleRemoteStartError);
     socket.off('trivial-game-started', handleRemoteTrivialStarted);
+    socket.off('next-question-error', rememberQuestionIndex);
 
     socket.on('remote-join-success', handleJoinSuccess);
     socket.on('remote-join-failed', d =>
@@ -147,6 +155,7 @@ function bindSocketEvents() {
     socket.on('game-start-error', handleRemoteStartError);
     socket.on('trivial-error', handleRemoteStartError);
     socket.on('trivial-game-started', handleRemoteTrivialStarted);
+    socket.on('next-question-error', rememberQuestionIndex);
     socket.on('disconnect', () => setStatusBadge(false));
     socket.on('connect', () => {
         setStatusBadge(true);
@@ -178,6 +187,7 @@ function handleJoinSuccess(data) {
     state.scores = data.scores || {};
     state.teamConfig = data.teamConfig || null;
     state.canGoBack = Boolean(data.canGoBack);
+    rememberQuestionIndex(data);
     setLobbyPlayers(data.players);
 
     sessionStorage.setItem('xiro_remote_sessionId', data.sessionId);
@@ -228,7 +238,7 @@ function remotePrimaryAction() {
     }
 
     if (!state.isReveal) return;
-    socket.emit('next-question', state.sessionId);
+    socket.emit('next-question', state.sessionId, state.currentIndex);
     state.isReveal = false;
     syncUI();
 }
@@ -332,6 +342,7 @@ function updateRemoteRandomPoints(points) {
 function handleRemoteNewQuestion(data) {
     if (state.isFinal) return;
     const question = data.question || data;
+    rememberQuestionIndex(data);
 
     updateRemoteRandomPoints(data.randomPoints);
 
@@ -457,6 +468,7 @@ function handleRemoteGameStarted(data) {
     state.isLobby = false;
     state.isReveal = false;
     state.isFinal = false;
+    rememberQuestionIndex(data);
     setStateLabel(_t('presenter.remote.game_started', null, 'Partida iniciada'));
     syncUI();
 

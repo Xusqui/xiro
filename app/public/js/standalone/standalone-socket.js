@@ -179,9 +179,9 @@ const StandaloneSocket = (() => {
     }
 
     function nextQuestion() {
-        const sessionId = StandaloneState.get().sessionId;
+        const { sessionId, currentIndex } = StandaloneState.get();
         if (presenterSocket && sessionId) {
-            presenterSocket.emit('next-question', sessionId);
+            presenterSocket.emit('next-question', sessionId, currentIndex);
         }
     }
 

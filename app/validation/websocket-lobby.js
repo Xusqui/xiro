@@ -98,6 +98,10 @@ const submitAnswerSchema = Joi.object({
     sessionId: sessionIdSchema.optional(),
     nickname: nicknameSchema.required(),
     answerType: Joi.string().valid('order', 'multiple_choice', 'survey_multiple').optional(),
+    // Pregunta a la que responde el cliente; si ya no es la actual, la respuesta se rechaza
+    questionIndex: Joi.number().integer().min(0).max(10000).optional(),
+    // Ronda de Trivial a la que responde (allí el índice es siempre 0)
+    questionEpoch: Joi.number().integer().min(0).max(1000000000).optional(),
     index: Joi.number()
         .integer()
         .min(0)

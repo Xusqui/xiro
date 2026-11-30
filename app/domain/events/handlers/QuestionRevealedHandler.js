@@ -109,11 +109,14 @@ class QuestionRevealedHandler extends EventHandler {
         const { sanitizeQuestionForPlayers } = require('../../../services/payload.sanitizer');
         const sanitizedQuestion = sanitizeQuestionForPlayers(question);
 
+        const game = this.dependencies.activeGames?.get(roomId);
         const payload = {
             question: sanitizedQuestion,
             currentIndex: questionIndex,
             totalQuestions,
-            ...(typeof randomPoints === 'number' && { randomPoints })
+            ...(typeof randomPoints === 'number' && { randomPoints }),
+            // En Trivial el índice es siempre 0: el móvil devuelve la ronda al responder
+            ...(game?.isTrivial && Number.isInteger(game.trivialQuestionEpoch) && { questionEpoch: game.trivialQuestionEpoch })
         };
 
         // Broadcast via Redis Adapter (multi-worker compatible)

@@ -7,6 +7,7 @@
  */
 
 import { socket } from './player-socket-config.js?v=20260922172926';
+import { questionIndexField } from './player-question-index.js?v=20261129120000';
 import { getPin, getSessionId, getNickname, getCanAnswer } from './player-state.js?v=20260922172926';
 import { sendWordCloudBatch, wordCloudNotice } from './player-wordcloud-state.js?v=20261128000000';
 import { showWordCloudAfterSending, showWordCloudNotice } from './player-wordcloud-ui.js?v=20261128000000';
@@ -40,7 +41,7 @@ function showResult(result) {
  */
 export async function enviarPalabrasNube(rawValues) {
     if (!getCanAnswer() || _sending || !getNickname()) return;
-    const room = getSessionId() ? { sessionId: getSessionId() } : { pin: getPin() };
+    const room = { ...(getSessionId() ? { sessionId: getSessionId() } : { pin: getPin() }), ...questionIndexField() };
     _sending = true;
     try {
         const result = await sendWordCloudBatch({

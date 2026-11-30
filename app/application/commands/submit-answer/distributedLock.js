@@ -8,10 +8,11 @@ const { getRedisClient } = require('../../../config/redis');
 const { recordAnswerLockMetric } = require('./lockMetrics');
 
 const LOCK_PREFIX = 'submit-answer-lock';
-const DEFAULT_LOCK_SECONDS = 120;
+// La clave ya identifica sala, pregunta y apodo: puede durar más que cualquier pausa de la pregunta
+const LOCK_SECONDS = 2 * 60 * 60;
 
-function buildAnswerLockKey({ roomId, playerId, questionIndex, questionEpoch }) {
-    return `${LOCK_PREFIX}:${roomId}:${questionIndex}:${questionEpoch}:${playerId}`;
+function buildAnswerLockKey({ roomId, nickname, questionIndex, questionEpoch }) {
+    return `${LOCK_PREFIX}:${roomId}:${questionIndex}:${questionEpoch}:${nickname}`;
 }
 
 function resolveQuestionEpoch(game) {
@@ -24,28 +25,22 @@ function resolveQuestionEpoch(game) {
     return 0;
 }
 
-function resolveLockTtlSeconds(questionTimeLimit) {
-    const parsed = Number(questionTimeLimit);
-    if (!Number.isFinite(parsed) || parsed <= 0) return DEFAULT_LOCK_SECONDS;
-    return Math.max(30, Math.min(300, Math.ceil(parsed + 20)));
-}
-
 /**
  * Toma el cerrojo de Redis que impide procesar dos veces la respuesta de un jugador a la misma pregunta (de cualquier
  * worker). Si Redis falla deja pasar (modo degradado) y lo registra.
  * @param {Object} input
  * @param {string} input.roomId - ID de sesión
  * @param {Object} input.game - Partida (para la época de la pregunta)
- * @param {string} input.playerId - ID del jugador
+ * @param {string} input.nickname - Apodo: no cambia al salir y volver a entrar
  * @param {number} input.questionIndex - Pregunta
- * @param {number} [input.questionTimeLimit] - Segundos de la pregunta (fijan la caducidad)
+ * @param {number} [input.questionTimeLimit] - Sin uso: la caducidad es fija (LOCK_SECONDS)
  * @returns {Promise<{acquired: boolean, lockKey: string, questionEpoch: number, ttlSeconds: number, degraded:
  *   boolean}>}
  */
-async function tryAcquireAnswerLock({ roomId, game, playerId, questionIndex, questionTimeLimit }) {
+async function tryAcquireAnswerLock({ roomId, game, nickname, questionIndex }) {
     const questionEpoch = resolveQuestionEpoch(game);
-    const lockKey = buildAnswerLockKey({ roomId, playerId, questionIndex, questionEpoch });
-    const ttlSeconds = resolveLockTtlSeconds(questionTimeLimit);
+    const lockKey = buildAnswerLockKey({ roomId, nickname, questionIndex, questionEpoch });
+    const ttlSeconds = LOCK_SECONDS;
 
     try {
         const redis = await getRedisClient();
@@ -69,7 +64,7 @@ async function tryAcquireAnswerLock({ roomId, game, playerId, questionIndex, que
     } catch (error) {
         logger.warn('Submit-answer distributed lock unavailable, falling back to local checks', {
             roomId,
-            playerId,
+            nickname,
             questionIndex,
             error: error.message
         });

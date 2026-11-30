@@ -16,6 +16,7 @@ const StreakTrackingService = require('../../../domain/services/StreakTrackingSe
 const GameStreakApplicator = require('../../../domain/services/GameStreakApplicator');
 const { registerAnswerAndGetProgress } = require('../../../sockets/utils/AtomicAnswerCounter');
 const { getAnswerHandler } = require('../../question-types/AnswerHandlerRegistry');
+const { questionSlot } = require('../../../sockets/utils/QuestionSlot');
 
 function runWithRedisClient(action, onError = () => {}) {
     Promise.resolve()
@@ -92,10 +93,10 @@ function computeStreakAndPoints(ctx) {
  * @returns {Promise<Object|null>} Atomic progress result or null.
  */
 async function registerProgressAndPersistStreak(ctx) {
-    const { game, sPin, roomId, nickname, io, enrichedStreakInfo } = ctx;
+    const { game, sPin, roomId, nickname, io, enrichedStreakInfo, isStale } = ctx;
 
     if (!game.answeredCurrent) game.answeredCurrent = new Set();
-    game.answeredCurrent.add(nickname);
+    if (!isStale?.()) game.answeredCurrent.add(nickname);
 
     let atomicProgress = null;
 
@@ -107,7 +108,8 @@ async function registerProgressAndPersistStreak(ctx) {
             atomicProgress = await registerAnswerAndGetProgress({
                 roomId: sPin,
                 nickname,
-                io
+                io,
+                slot: questionSlot(game)
             });
         } catch (error) {
             logger.warn('Atomic answer progress failed, using legacy fallback', {

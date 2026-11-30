@@ -19,6 +19,7 @@ const { assignRandomPointsForCurrentQuestion } = require('../../sockets/utils/Qu
 const { prepareQuestions } = require('../../sockets/utils/QuestionPreparation');
 const { getPlayersInRoom, transitionPlayersToConnected } = require('../../sockets/utils/GameUtils');
 const { initializeExpectedPlayers } = require('../../sockets/utils/AtomicAnswerCounter');
+const { claimGameStart, releaseGameStart } = require('../../sockets/utils/GameStartClaim');
 const { getOrCreateAdapter } = require('../../domain/state/GameStateAdapter');
 const sessionStore = require('../../services/SessionStore');
 const { getRedisClient } = require('../../config/redis');
@@ -125,7 +126,7 @@ class ImprovedStartGameCommand extends Command {
 
     async _initializeExpectedCounters(roomId, io, playersInLobby) {
         try {
-            await initializeExpectedPlayers({ roomId, io, nicknames: playersInLobby });
+            await initializeExpectedPlayers({ roomId, io, nicknames: playersInLobby, slot: 0 });
         } catch (counterErr) {
             logger.warn('Failed to initialize expected answer counters', {
                 roomId,
@@ -217,16 +218,16 @@ class ImprovedStartGameCommand extends Command {
         }
     }
 
-    async execute({ activeGames, lobbyPlayers, teamConfigs, metrics, syncBus }) {
+    async execute(deps) {
         const validation = this.validate();
         if (!validation.valid) {
             return { success: false, error: validation.errors.join(', ') };
         }
 
-        const { roomId, io } = this.payload;
-
+        const { roomId } = this.payload;
         // Extraer PIN del roomId (formato: "PIN-XXXX")
         const pin = roomId.split('-')[0];
+        let claimed = false;
 
         try {
             const customGame = await dbService.validatePinInDatabase(pin);
@@ -234,40 +235,57 @@ class ImprovedStartGameCommand extends Command {
                 return { success: false, error: 'PIN no válido', code: 'PIN_INVALID' };
             }
 
-            if (activeGames.has(roomId)) {
+            // Dos «empezar» casi a la vez (doble clic, o presentador y mando): solo arranca uno
+            if (deps.activeGames.has(roomId) || !(claimed = await claimGameStart(roomId))) {
                 return { success: false, error: 'El juego ya está activo', code: 'GAME_ALREADY_ACTIVE' };
             }
 
-            const playersInLobby = await this._resolvePlayersInLobby(roomId, io, lobbyPlayers);
-
-            if (playersInLobby.length === 0) {
-                return { success: false, error: 'No hay jugadores en el lobby', code: 'NO_PLAYERS_IN_LOBBY' };
-            }
-
-            const emptyTeam = this._findEmptyTeam(roomId, teamConfigs);
-            if (emptyTeam) return this._emptyTeamFailure(emptyTeam);
-
-            const questions = await this._loadQuestions(customGame);
-            if (!questions || questions.length === 0) {
-                return { success: false, error: 'No hay preguntas disponibles', code: 'NO_QUESTIONS_AVAILABLE' };
-            }
-
-            const { preparedQuestions, gameState } = await this._prepareGameState({
-                pin,
-                roomId,
-                customGame,
-                questions,
-                playersInLobby
-            });
-
-            const runtime = { activeGames, lobbyPlayers, metrics, syncBus };
-            await this._activateGame({ pin, roomId, io, gameState, preparedQuestions, playersInLobby }, runtime);
-
-            return { success: true, gameState, preparedQuestions, playersInLobby };
+            const result = await this._startClaimed(pin, customGame, deps);
+            if (!result.success) await releaseGameStart(roomId);
+            return result;
         } catch (error) {
             logger.error('Error en ImprovedStartGameCommand', { error: error.message, stack: error.stack });
+            if (claimed) await releaseGameStart(roomId);
             return { success: false, error: error.message || 'Error al iniciar el juego' };
         }
+    }
+
+    /**
+     * Arranca la partida una vez reservado el arranque.
+     * @private
+     * @param {string} pin - PIN del juego
+     * @param {Object} customGame - Resultado de validatePinInDatabase
+     * @param {Object} deps - { activeGames, lobbyPlayers, teamConfigs, metrics, syncBus }
+     * @returns {Promise<Object>} { success, ... } o el motivo del fallo
+     */
+    async _startClaimed(pin, customGame, { activeGames, lobbyPlayers, teamConfigs, metrics, syncBus }) {
+        const { roomId, io } = this.payload;
+        const playersInLobby = await this._resolvePlayersInLobby(roomId, io, lobbyPlayers);
+
+        if (playersInLobby.length === 0) {
+            return { success: false, error: 'No hay jugadores en el lobby', code: 'NO_PLAYERS_IN_LOBBY' };
+        }
+
+        const emptyTeam = this._findEmptyTeam(roomId, teamConfigs);
+        if (emptyTeam) return this._emptyTeamFailure(emptyTeam);
+
+        const questions = await this._loadQuestions(customGame);
+        if (!questions || questions.length === 0) {
+            return { success: false, error: 'No hay preguntas disponibles', code: 'NO_QUESTIONS_AVAILABLE' };
+        }
+
+        const { preparedQuestions, gameState } = await this._prepareGameState({
+            pin,
+            roomId,
+            customGame,
+            questions,
+            playersInLobby
+        });
+
+        const runtime = { activeGames, lobbyPlayers, metrics, syncBus };
+        await this._activateGame({ pin, roomId, io, gameState, preparedQuestions, playersInLobby }, runtime);
+
+        return { success: true, gameState, preparedQuestions, playersInLobby };
     }
 
     /**

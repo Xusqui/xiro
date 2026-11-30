@@ -5,6 +5,7 @@
  */
 
 import { socket } from './player-socket-config.js?v=20260922172926';
+import { trackQuestionIndex } from './player-question-index.js?v=20261129120000';
 import {
     applyStreakToResult,
     replacePendingStreakResult,
@@ -219,6 +220,7 @@ function onAnswerResult(data, ack) {
  * Registrar eventos relacionados con respuestas
  */
 export function registerAnswerEvents() {
+    trackQuestionIndex(socket);
     socket.on('timer-paused', onTimerPaused);
     socket.on('timer-resumed', onTimerResumed);
     socket.on('blocked-answer', onBlockedAnswer);

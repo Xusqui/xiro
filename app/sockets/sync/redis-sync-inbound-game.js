@@ -72,8 +72,9 @@ module.exports = {
             game.scores[nickname] = score;
         }
         // En revisión manda la diapositiva revisada: una puntuación tardía de la
-        // pregunta más avanzada no debe devolver este worker a ella
-        if (!game.reviewMode) {
+        // pregunta más avanzada no debe devolver este worker a ella. Sin época no se
+        // sabe de qué pregunta es: solo se aplica la puntuación
+        if (!game.reviewMode && incomingEpoch !== undefined) {
             game.currentIndex = currentIndex;
         }
 
@@ -150,7 +151,7 @@ module.exports = {
             return;
         }
 
-        const { roomId, questionIndex, trigger, allowLateAnswers = false } = data;
+        const { roomId, questionIndex, trigger } = data;
         const game = this.state.activeGames.get(roomId);
 
         if (game) {
@@ -162,7 +163,7 @@ module.exports = {
                 trigger: trigger || 'sync',
                 revealedAt: Date.now()
             };
-            game.canAnswer = Boolean(allowLateAnswers);
+            game.canAnswer = false;
 
             if (data.presenterPayload) {
                 game.revealPayloads = game.revealPayloads || {};

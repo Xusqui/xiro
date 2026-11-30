@@ -22,8 +22,9 @@ const {
     runAnswerPipeline,
     buildSuccessResponse
 } = require('./submitAnswerFlow');
+const { createQuestionView, checkQuestionGate } = require('./questionGate');
 
-async function respondAndAutoReveal({ flowResult, game, nickname, sPin, io, players, clearGameTimer }) {
+async function respondAndAutoReveal({ flowResult, game, isStale, nickname, sPin, io, players, clearGameTimer }) {
     const successResponse = buildSuccessResponse({
         answerResult: flowResult.answerResult,
         scoreContext: flowResult.scoreContext,
@@ -31,6 +32,8 @@ async function respondAndAutoReveal({ flowResult, game, nickname, sPin, io, play
         nickname,
         modeResult: flowResult.modeResult
     });
+    // La partida ya cambió de pregunta: no hay nada que revelar con esta respuesta
+    if (isStale()) return successResponse;
 
     const revealResult = await handleAutoRevealAfterAnswer({
         sPin,
@@ -45,6 +48,60 @@ async function respondAndAutoReveal({ flowResult, game, nickname, sPin, io, play
     });
 
     return revealResult.shouldReturn ? revealResult.result : successResponse;
+}
+
+/** true si el cliente indica una pregunta (o, en Trivial, una ronda) distinta de la que está en curso. */
+function targetsOtherQuestion(payload, game) {
+    const otherRound =
+        Boolean(game.isTrivial) &&
+        payload.questionEpoch !== undefined &&
+        payload.questionEpoch !== game.trivialQuestionEpoch;
+    return otherRound || (payload.questionIndex !== undefined && payload.questionIndex !== game.currentIndex);
+}
+
+/**
+ * Respuesta que puntúa: comprobaciones previas, puerta de la pregunta, puntuación y auto-reveal.
+ * @param {Object} ctx - Contexto de la respuesta ya validada (game es la vista de la pregunta)
+ * @returns {Promise<Object>} Resultado del comando
+ */
+async function submitScoredAnswer(ctx) {
+    const { game, flags, sPin, isStale, nickname, io, players, clearGameTimer } = ctx;
+
+    const earlyResult = await runEarlyChecks({ ...ctx, currentQuestion: flags.currentQuestion });
+    if (earlyResult.shouldStop) {
+        return earlyResult.result;
+    }
+
+    const rejection = await checkQuestionGate({ game, isStale, sPin, flags });
+    if (rejection) return rejection;
+
+    const flowResult = await runAnswerPipeline(ctx);
+
+    return respondAndAutoReveal({
+        flowResult,
+        game: ctx.liveGame,
+        isStale,
+        nickname,
+        sPin,
+        io,
+        players,
+        clearGameTimer
+    });
+}
+
+/**
+ * Nube de palabras: varias palabras por jugador, así que no pasa por "ya respondió", cerrojo
+ * ni puntuación. El resto de tipos puntúa.
+ * @param {Object} ctx - Contexto de la respuesta ya validada
+ * @returns {Promise<Object>} Resultado del comando
+ */
+async function submitByType(ctx) {
+    const { payload, game, isStale, socket, nickname, sPin, flags, io, clearGameTimer } = ctx;
+    if (flags.questionType !== 'word_cloud') return submitScoredAnswer(ctx);
+
+    const closed = await checkQuestionGate({ game, isStale, sPin, flags });
+    if (closed) return closed;
+    return submitWordCloudAnswer({ payload, game, socket, nickname, sPin, flags, io, clearGameTimer });
 }
 
 /**
@@ -64,8 +121,8 @@ async function executeSubmitAnswer(payload, dependencies) {
         dependencies;
     const { playerId, socket } = payload;
     const claimedNickname = payload.nickname;
-    const { roomId, sPin, game } = resolveGameContext(payload, activeGames);
-    if (!game) {
+    const { roomId, sPin, game: liveGame } = resolveGameContext(payload, activeGames);
+    if (!liveGame) {
         return { success: false, reason: 'game-not-found' };
     }
 
@@ -78,26 +135,22 @@ async function executeSubmitAnswer(payload, dependencies) {
 
     const { player, nickname } = identity;
 
+    if (targetsOtherQuestion(payload, liveGame)) {
+        return { success: false, reason: 'stale-question' };
+    }
+    const { view: game, isStale } = createQuestionView(liveGame);
+
     const flags = await applyTimerStateToLateWindow(buildQuestionContext(game), sPin);
     const answerValidation = validateAnswerByType({ payload, question: flags.currentQuestion, flags });
     if (!answerValidation.valid) {
         return buildAnswerValidationFailure(answerValidation, sPin, game);
     }
 
-    // Nube de palabras: varias palabras por jugador, así que no pasa por "ya respondió", cerrojo ni puntuación
-    if (flags.questionType === 'word_cloud') {
-        return submitWordCloudAnswer({ payload, game, socket, nickname, sPin, flags, io, clearGameTimer });
-    }
-
-    const currentQuestion = flags.currentQuestion;
-    const earlyResult = await runEarlyChecks({ game, player, playerId, socket, currentQuestion, nickname, sPin });
-    if (earlyResult.shouldStop) {
-        return earlyResult.result;
-    }
-
-    const flowResult = await runAnswerPipeline({
+    return submitByType({
         payload,
         game,
+        liveGame,
+        isStale,
         teamConfigs,
         io,
         ackManager,
@@ -110,10 +163,9 @@ async function executeSubmitAnswer(payload, dependencies) {
         socket,
         nickname,
         flags,
-        players
+        players,
+        clearGameTimer
     });
-
-    return respondAndAutoReveal({ flowResult, game, nickname, sPin, io, players, clearGameTimer });
 }
 
 module.exports = {
