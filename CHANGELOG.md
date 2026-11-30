@@ -2,6 +2,17 @@
 
 ## 3.17.x
 
+### 3.17.11 — 2026-11-30 · `v3.17.11`
+- **Actualizaciones:** historial completo de versiones
+  - Botón «Historial de versiones» en la cabecera de la tarjeta de versión, visible haya o no actualización pendiente.
+  - Abre el modal de novedades en modo lectura: todas las versiones hasta la última de Docker Hub, la instalada marcada con «Estás aquí» y sin botón de actualizar. Si GitHub no responde, enlaza a CHANGELOG.md.
+  - GET /api/admin/update/history (solo admin): getHistory reutiliza la descarga y la caché en Redis del historial; sin versión nueva conocida, llega hasta la instalada.
+  - _uclMountOverlay: montaje del modal compartido por novedades e historial.
+  - Textos en los 10 idiomas.
+- **Juegos personalizados:** insertar en una posición y repetir preguntas
+- **Resultados:** el resumen de preguntas guarda el question_id
+- **Visor de resultados:** evolución de las preguntas repetidas
+
 ### 3.17.10 — 2026-11-30 · `v3.17.10`
 - **Resultados:** las partidas abandonadas guardan lo jugado
   - Al abandonar, la fila del autoguardado se sobrescribía sin preguntas ni
