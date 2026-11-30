@@ -9,9 +9,20 @@ const { roundScore } = require('../../services/game.logic');
 const logger = require('../../config/logger');
 
 /**
+ * Id de la pregunta del banco, o null en diapositivas y preguntas sin id válido. El visor de resultados
+ * agrupa por él las apariciones de una pregunta repetida en un juego personalizado.
+ * @param {*} id - `id` de la pregunta cargada para jugar
+ * @returns {number|null}
+ */
+function snapshotQuestionId(id) {
+    const numericId = Number(id);
+    return Number.isInteger(numericId) && numericId > 0 ? numericId : null;
+}
+
+/**
  * Resumen de preguntas para el informe. En Completa la frase, la frase con las palabras entre corchetes.
  * @param {Object} game - Partida activa
- * @returns {{question_text: string, correct_answer: string, question_type: string}[]}
+ * @returns {{question_text: string, correct_answer: string, question_type: string, question_id: number|null}[]}
  */
 function buildQuestionsSnapshot(game) {
     return (game.questions || []).map(q => ({
@@ -20,7 +31,8 @@ function buildQuestionsSnapshot(game) {
                 ? FB.toEditorText(q.question_text || '', q.fb_words || FB.wordsFromOptions(q.options))
                 : q.question_text || q.text || '',
         correct_answer: q.correct_answer || q.correct_word || (q.ws_words || q.fb_words || []).join(', '),
-        question_type: q.question_type || q.type || 'quiz'
+        question_type: q.question_type || q.type || 'quiz',
+        question_id: snapshotQuestionId(q.id)
     }));
 }
 
