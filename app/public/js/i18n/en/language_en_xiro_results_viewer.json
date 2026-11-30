@@ -62,6 +62,23 @@
     "xiro_results_viewer.vote.hotspot_out": "Outside",
     "xiro_results_viewer.wordcloud.title": "Words in the cloud",
     "xiro_results_viewer.wordcloud.times": "times",
-    "xiro_results_viewer.wordcloud.empty": "Nobody wrote any words"
+    "xiro_results_viewer.wordcloud.empty": "Nobody wrote any words",
+    "xiro_results_viewer.evolution.title": "Question evolution",
+    "xiro_results_viewer.evolution.asked_times": "Asked {count} times: questions {rounds}",
+    "xiro_results_viewer.evolution.times_badge": "{count} times",
+    "xiro_results_viewer.evolution.round": "Q{n}",
+    "xiro_results_viewer.evolution.see": "See evolution",
+    "xiro_results_viewer.evolution.correct_pct": "Correct",
+    "xiro_results_viewer.evolution.avg_pts": "Average points",
+    "xiro_results_viewer.evolution.avg_time": "Average time",
+    "xiro_results_viewer.evolution.trend_column": "Evolution",
+    "xiro_results_viewer.evolution.trend.improved": "Improved",
+    "xiro_results_viewer.evolution.trend.worsened": "Worsened",
+    "xiro_results_viewer.evolution.trend.same": "Same",
+    "xiro_results_viewer.evolution.trend.changed": "Changed mind",
+    "xiro_results_viewer.evolution.trend.kept": "Same answer",
+    "xiro_results_viewer.evolution.mark.correct": "Correct",
+    "xiro_results_viewer.evolution.mark.wrong": "Wrong",
+    "xiro_results_viewer.evolution.mark.none": "No response"
   }
 }

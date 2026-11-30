@@ -62,6 +62,23 @@
     "xiro_results_viewer.vote.hotspot_out": "Fóra",
     "xiro_results_viewer.wordcloud.title": "Palabras da nube",
     "xiro_results_viewer.wordcloud.times": "veces",
-    "xiro_results_viewer.wordcloud.empty": "Ninguén escribiu palabras"
+    "xiro_results_viewer.wordcloud.empty": "Ninguén escribiu palabras",
+    "xiro_results_viewer.evolution.title": "Evolución das preguntas",
+    "xiro_results_viewer.evolution.asked_times": "Fíxose {count} veces: n.º {rounds}",
+    "xiro_results_viewer.evolution.times_badge": "{count} veces",
+    "xiro_results_viewer.evolution.round": "N.º {n}",
+    "xiro_results_viewer.evolution.see": "Ver evolución",
+    "xiro_results_viewer.evolution.correct_pct": "Acertos",
+    "xiro_results_viewer.evolution.avg_pts": "Puntos medios",
+    "xiro_results_viewer.evolution.avg_time": "Tempo medio",
+    "xiro_results_viewer.evolution.trend_column": "Evolución",
+    "xiro_results_viewer.evolution.trend.improved": "Mellorou",
+    "xiro_results_viewer.evolution.trend.worsened": "Peorou",
+    "xiro_results_viewer.evolution.trend.same": "Igual",
+    "xiro_results_viewer.evolution.trend.changed": "Cambiou de opinión",
+    "xiro_results_viewer.evolution.trend.kept": "Manteveu",
+    "xiro_results_viewer.evolution.mark.correct": "Acertou",
+    "xiro_results_viewer.evolution.mark.wrong": "Fallou",
+    "xiro_results_viewer.evolution.mark.none": "Non respondeu"
   }
 }

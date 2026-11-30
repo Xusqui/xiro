@@ -62,6 +62,23 @@
     "xiro_results_viewer.vote.hotspot_out": "Dehors",
     "xiro_results_viewer.wordcloud.title": "Mots du nuage",
     "xiro_results_viewer.wordcloud.times": "fois",
-    "xiro_results_viewer.wordcloud.empty": "Personne n’a écrit de mots"
+    "xiro_results_viewer.wordcloud.empty": "Personne n’a écrit de mots",
+    "xiro_results_viewer.evolution.title": "Évolution des questions",
+    "xiro_results_viewer.evolution.asked_times": "Posée {count} fois : n° {rounds}",
+    "xiro_results_viewer.evolution.times_badge": "{count} fois",
+    "xiro_results_viewer.evolution.round": "N° {n}",
+    "xiro_results_viewer.evolution.see": "Voir l'évolution",
+    "xiro_results_viewer.evolution.correct_pct": "Bonnes réponses",
+    "xiro_results_viewer.evolution.avg_pts": "Points moyens",
+    "xiro_results_viewer.evolution.avg_time": "Temps moyen",
+    "xiro_results_viewer.evolution.trend_column": "Évolution",
+    "xiro_results_viewer.evolution.trend.improved": "En progrès",
+    "xiro_results_viewer.evolution.trend.worsened": "En recul",
+    "xiro_results_viewer.evolution.trend.same": "Identique",
+    "xiro_results_viewer.evolution.trend.changed": "A changé d'avis",
+    "xiro_results_viewer.evolution.trend.kept": "Inchangé",
+    "xiro_results_viewer.evolution.mark.correct": "Bonne réponse",
+    "xiro_results_viewer.evolution.mark.wrong": "Mauvaise réponse",
+    "xiro_results_viewer.evolution.mark.none": "Pas de réponse"
   }
 }

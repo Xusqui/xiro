@@ -1,0 +1,186 @@
+/* ─── Evolución de preguntas: preguntas que se hicieron varias veces ─────────
+   Visor de resultados (xiro-results-viewer.html). Se carga después de
+   xiro-result-viewer.css y usa sus variables (--surface, --border, --radius…). */
+
+.evo-icon {
+    background: rgba(124, 58, 237, 0.2);
+}
+
+.evo-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.evo-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    /* La cabecera de resultados es fija: el enlace «Ver evolución» no debe quedar debajo */
+    scroll-margin-top: 140px;
+}
+
+.evo-question {
+    font-size: 1rem;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.evo-asked {
+    margin-top: 4px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.evo-occs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.evo-occ {
+    min-width: 0;
+    padding: 14px;
+    border-radius: 12px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+}
+
+.evo-occ-title {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--xiro-yellow);
+}
+
+.evo-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.evo-stats dd,
+.evo-stats dt {
+    margin: 0;
+}
+
+.evo-stats dt {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+}
+
+.evo-stats dd {
+    font-size: 1.05rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.evo-occ .vote-distribution {
+    max-width: none;
+}
+
+.evo-players-wrap {
+    margin-top: 16px;
+    overflow-x: auto;
+}
+
+.evo-players th:not(:first-child),
+.evo-players td:not(:first-child) {
+    text-align: center;
+}
+
+.evo-mark {
+    font-weight: 800;
+}
+
+.evo-mark--yes {
+    color: #6ee7b7;
+}
+
+.evo-mark--no {
+    color: #fca5a5;
+}
+
+.evo-mark--none {
+    color: var(--text-muted);
+}
+
+/* Sin partir palabras cortas («Mucho»): si no caben, la tabla se desplaza */
+.evo-answer {
+    overflow-wrap: break-word;
+}
+
+.evo-trend {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.06);
+    font-size: 0.8rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.evo-trend--improved {
+    color: #6ee7b7;
+}
+
+.evo-trend--worsened {
+    color: #fca5a5;
+}
+
+.evo-trend--changed {
+    color: #fcd34d;
+}
+
+.evo-trend--same,
+.evo-trend--kept,
+.evo-trend--none {
+    color: var(--text-muted);
+}
+
+.evo-badge {
+    background: rgba(124, 58, 237, 0.2);
+    color: #c4b5fd;
+    border: 1px solid rgba(124, 58, 237, 0.4);
+    white-space: nowrap;
+}
+
+.evo-notice {
+    margin-top: 4px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.evo-link {
+    color: #c4b5fd;
+    font-weight: 700;
+}
+
+.evo-link:focus-visible {
+    outline: 2px solid var(--xiro-yellow);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+@media (max-width: 600px) {
+    .evo-item {
+        padding: 14px;
+    }
+
+    .evo-players thead th,
+    .evo-players tbody td {
+        padding: 10px 8px;
+    }
+
+    .evo-players thead th {
+        letter-spacing: 0.03em;
+    }
+}
+
+@media print {
+    .evo-item {
+        page-break-inside: avoid;
+    }
+}

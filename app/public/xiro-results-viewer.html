@@ -7,12 +7,15 @@
     <title data-i18n="xiro_results_viewer.page.title">...</title>
     <link rel="stylesheet" href="./css/tokens.css?v=20260922172926">
     <link rel="stylesheet" href="./css/xiro-result-viewer.css?v=20260922172926">
+    <link rel="stylesheet" href="./css/xiro-result-evolution.css">
     <link rel="stylesheet" href="/css/fonts.css">
     <link rel="stylesheet" href="/css/word-cloud.css">
     <script src="/js/i18n/i18n-core.js?v=20260922172926"></script>
     <script src="/js/i18n/i18n-dom.js?v=20260922172926"></script>
     <script src="/js/i18n/i18n-ui.js?v=20260922172926"></script>
     <script src="/js/results-viewer/vote-distribution.js"></script>
+    <script src="/js/results-viewer/question-evolution.js"></script>
+    <script src="/js/results-viewer/question-evolution-section.js"></script>
     <script src="/js/core/word-cloud-layout.js"></script>
     <script src="/js/core/word-cloud-render.js"></script>
     <script src="/js/results-viewer/word-cloud-section.js"></script>
@@ -120,7 +123,9 @@
                     n: String(i + 1),
                     type: q.question_type || '',
                     text: q.question_text || '',
-                    correct: q.correct_answer || ''
+                    correct: q.correct_answer || '',
+                    // Partidas guardadas antes de question_id: sin id, sin evolución
+                    id: q.question_id || null
                 };
             });
 
@@ -350,8 +355,17 @@
             }
 
             // 4) Detalle por pregunta
+            const evolution = XiroQuestionEvolution.buildEvolution(data);
             if (data.playerAnswers.length || (data.wordClouds && data.wordClouds.length)) {
-                sections.push(renderDetail(data));
+                sections.push(renderDetail(data, evolution));
+            }
+
+            // 5) Evolución de las preguntas que se hicieron varias veces
+            const evolutionHtml = XiroQuestionEvolutionSection.renderEvolutionSection(evolution);
+            if (evolutionHtml) {
+                const evolutionSection = document.createElement('section');
+                evolutionSection.innerHTML = evolutionHtml;
+                sections.push(evolutionSection);
             }
 
             sections.forEach((s, i) => {
@@ -677,7 +691,7 @@
     </div>`;
         }
 
-        function renderDetail(data) {
+        function renderDetail(data, evolution) {
             const wrap = document.createElement('section');
 
             // Group by round
@@ -765,11 +779,13 @@
           <div class="q-text">${esc(qText)}</div>
           ${cat ? `<span class="q-cat">${esc(cat)}</span>` : ''}
           <div class="q-stats">
+            ${XiroQuestionEvolutionSection.renderRepeatBadge(evolution, round)}
             ${rateHtml}
           </div>
           <span class="q-chevron">▼</span>
         </div>
         <div class="q-body">
+          ${XiroQuestionEvolutionSection.renderRepeatNotice(evolution, round)}
           ${barHtml}
           ${votesHtml}
           <div style="margin-top:14px">

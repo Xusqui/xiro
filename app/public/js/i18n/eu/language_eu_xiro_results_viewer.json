@@ -62,6 +62,23 @@
     "xiro_results_viewer.vote.hotspot_out": "Kanpoan",
     "xiro_results_viewer.wordcloud.title": "Hodeiko hitzak",
     "xiro_results_viewer.wordcloud.times": "aldiz",
-    "xiro_results_viewer.wordcloud.empty": "Inork ez zuen hitzik idatzi"
+    "xiro_results_viewer.wordcloud.empty": "Inork ez zuen hitzik idatzi",
+    "xiro_results_viewer.evolution.title": "Galderen bilakaera",
+    "xiro_results_viewer.evolution.asked_times": "{count} aldiz egina: {rounds}",
+    "xiro_results_viewer.evolution.times_badge": "{count} aldiz",
+    "xiro_results_viewer.evolution.round": "{n}. zk.",
+    "xiro_results_viewer.evolution.see": "Bilakaera ikusi",
+    "xiro_results_viewer.evolution.correct_pct": "Zuzenak",
+    "xiro_results_viewer.evolution.avg_pts": "Batez besteko puntuak",
+    "xiro_results_viewer.evolution.avg_time": "Batez besteko denbora",
+    "xiro_results_viewer.evolution.trend_column": "Bilakaera",
+    "xiro_results_viewer.evolution.trend.improved": "Hobetu du",
+    "xiro_results_viewer.evolution.trend.worsened": "Okertu du",
+    "xiro_results_viewer.evolution.trend.same": "Berdin",
+    "xiro_results_viewer.evolution.trend.changed": "Iritziz aldatu du",
+    "xiro_results_viewer.evolution.trend.kept": "Mantendu du",
+    "xiro_results_viewer.evolution.mark.correct": "Asmatu du",
+    "xiro_results_viewer.evolution.mark.wrong": "Huts egin du",
+    "xiro_results_viewer.evolution.mark.none": "Ez du erantzun"
   }
 }

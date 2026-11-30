@@ -62,6 +62,23 @@
     "xiro_results_viewer.vote.hotspot_out": "エリア外",
     "xiro_results_viewer.wordcloud.title": "クラウドの単語",
     "xiro_results_viewer.wordcloud.times": "回",
-    "xiro_results_viewer.wordcloud.empty": "誰も単語を書きませんでした"
+    "xiro_results_viewer.wordcloud.empty": "誰も単語を書きませんでした",
+    "xiro_results_viewer.evolution.title": "質問の変化",
+    "xiro_results_viewer.evolution.asked_times": "{count}回出題: 第{rounds}問",
+    "xiro_results_viewer.evolution.times_badge": "{count}回",
+    "xiro_results_viewer.evolution.round": "第{n}問",
+    "xiro_results_viewer.evolution.see": "変化を表示",
+    "xiro_results_viewer.evolution.correct_pct": "正解率",
+    "xiro_results_viewer.evolution.avg_pts": "平均得点",
+    "xiro_results_viewer.evolution.avg_time": "平均回答時間",
+    "xiro_results_viewer.evolution.trend_column": "変化",
+    "xiro_results_viewer.evolution.trend.improved": "改善",
+    "xiro_results_viewer.evolution.trend.worsened": "悪化",
+    "xiro_results_viewer.evolution.trend.same": "同じ",
+    "xiro_results_viewer.evolution.trend.changed": "意見変更",
+    "xiro_results_viewer.evolution.trend.kept": "維持",
+    "xiro_results_viewer.evolution.mark.correct": "正解",
+    "xiro_results_viewer.evolution.mark.wrong": "不正解",
+    "xiro_results_viewer.evolution.mark.none": "未回答"
   }
 }

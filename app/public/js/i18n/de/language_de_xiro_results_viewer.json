@@ -62,6 +62,23 @@
     "xiro_results_viewer.vote.hotspot_out": "Daneben",
     "xiro_results_viewer.wordcloud.title": "Wörter der Wolke",
     "xiro_results_viewer.wordcloud.times": "Mal",
-    "xiro_results_viewer.wordcloud.empty": "Niemand hat Wörter geschrieben"
+    "xiro_results_viewer.wordcloud.empty": "Niemand hat Wörter geschrieben",
+    "xiro_results_viewer.evolution.title": "Entwicklung der Fragen",
+    "xiro_results_viewer.evolution.asked_times": "{count}-mal gestellt: Nr. {rounds}",
+    "xiro_results_viewer.evolution.times_badge": "{count}-mal",
+    "xiro_results_viewer.evolution.round": "Nr. {n}",
+    "xiro_results_viewer.evolution.see": "Entwicklung ansehen",
+    "xiro_results_viewer.evolution.correct_pct": "Richtig",
+    "xiro_results_viewer.evolution.avg_pts": "Durchschnittspunkte",
+    "xiro_results_viewer.evolution.avg_time": "Durchschn. Zeit",
+    "xiro_results_viewer.evolution.trend_column": "Entwicklung",
+    "xiro_results_viewer.evolution.trend.improved": "Verbessert",
+    "xiro_results_viewer.evolution.trend.worsened": "Verschlechtert",
+    "xiro_results_viewer.evolution.trend.same": "Gleich",
+    "xiro_results_viewer.evolution.trend.changed": "Meinung gewechselt",
+    "xiro_results_viewer.evolution.trend.kept": "Beibehalten",
+    "xiro_results_viewer.evolution.mark.correct": "Richtig",
+    "xiro_results_viewer.evolution.mark.wrong": "Falsch",
+    "xiro_results_viewer.evolution.mark.none": "Nicht beantwortet"
   }
 }

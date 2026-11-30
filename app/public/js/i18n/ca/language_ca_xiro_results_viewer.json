@@ -62,6 +62,23 @@
     "xiro_results_viewer.vote.hotspot_out": "Fora",
     "xiro_results_viewer.wordcloud.title": "Paraules del núvol",
     "xiro_results_viewer.wordcloud.times": "vegades",
-    "xiro_results_viewer.wordcloud.empty": "Ningú va escriure paraules"
+    "xiro_results_viewer.wordcloud.empty": "Ningú va escriure paraules",
+    "xiro_results_viewer.evolution.title": "Evolució de les preguntes",
+    "xiro_results_viewer.evolution.asked_times": "S'ha fet {count} vegades: n.º {rounds}",
+    "xiro_results_viewer.evolution.times_badge": "{count} vegades",
+    "xiro_results_viewer.evolution.round": "N.º {n}",
+    "xiro_results_viewer.evolution.see": "Veure evolució",
+    "xiro_results_viewer.evolution.correct_pct": "Encerts",
+    "xiro_results_viewer.evolution.avg_pts": "Punts mitjans",
+    "xiro_results_viewer.evolution.avg_time": "Temps mitjà",
+    "xiro_results_viewer.evolution.trend_column": "Evolució",
+    "xiro_results_viewer.evolution.trend.improved": "Millora",
+    "xiro_results_viewer.evolution.trend.worsened": "Empitjora",
+    "xiro_results_viewer.evolution.trend.same": "Igual",
+    "xiro_results_viewer.evolution.trend.changed": "Ha canviat d'opinió",
+    "xiro_results_viewer.evolution.trend.kept": "Ha mantingut",
+    "xiro_results_viewer.evolution.mark.correct": "Ha encertat",
+    "xiro_results_viewer.evolution.mark.wrong": "Ha fallat",
+    "xiro_results_viewer.evolution.mark.none": "No ha respost"
   }
 }
