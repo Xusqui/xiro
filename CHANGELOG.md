@@ -2,6 +2,36 @@
 
 ## 3.17.x
 
+### 3.17.10 — 2026-11-30 · `v3.17.10`
+- **Resultados:** las partidas abandonadas guardan lo jugado
+  - Al abandonar, la fila del autoguardado se sobrescribía sin preguntas ni
+  - ranking, y con las respuestas en memoria del worker del presentador. En
+  - Standalone el jugador va por otro socket (a menudo otro worker), así que
+  - el visor de resultados no mostraba ninguna respuesta.
+  - AbortedSessionSave: guardado 'aborted' con respuestas y puntuaciones de Redis, preguntas y ranking (también equipos y Trivial); actualiza la fila del autoguardado.
+  - Lo usan el abandono y la expiración del presentador, que antes no guardaba nada.
+  - SessionSnapshot: resumen de preguntas y fusión de respuestas y puntuaciones compartidos por autoguardado, fin de partida y abandono. Las partidas completadas recuperan la frase de «Completa la frase» y las palabras de la sopa de letras.
+- **Standalone:** emparejar muestra la columna izquierda en bancos mezclados
+  - En los juegos de mezcla de bancos el texto de las opciones llega como
+  - option_text. El renderer de emparejar solo leía optionText o text, así
+  - que la columna izquierda salía con las etiquetas en blanco. Ahora usa
+  - el helper común optionText(), como los demás tipos del standalone.
+- **Partidas:** carreras entre dispositivos y workers corregidas
+  - Cada respuesta indica a qué pregunta responde (questionIndex y, en Trivial, questionEpoch); el servidor rechaza las que llegan con la pregunta ya cambiada.
+  - Salir y volver con el mismo apodo ya no suma puntos otra vez en la misma pregunta.
+  - Quien entra a mitad de partida puntúa, pero la pregunta no le espera.
+  - Dos altas a la vez con el mismo apodo: solo entra una (reserva en Redis).
+  - Una sola solución por pregunta aunque coincidan el temporizador, el botón Revelar y la última respuesta, también entre workers.
+  - Los temporizadores de una pregunta ya pasada no revelan la actual; reanudar dos veces no deja dos temporizadores.
+  - Doble «¡EMPEZAR!» desde dos dispositivos: una sola partida.
+  - Una sola fila de game_sessions por partida aunque revelen workers distintos.
+  - Equipos: un worker reiniciado no da por respondida la pregunta.
+  - Trivial: tirada, movimiento y categoría de uno en uno por sala.
+  - La sincronización sin época ya no mueve la pregunta en curso.
+  - Una petición repetida (idempotencia) recibe su respuesta.
+  - El bloqueo de respuesta dura 2 h y aguanta pausas largas.
+  - Una desconexión de un socket ya sustituido no desconecta al jugador.
+
 ### 3.17.9 — 2026-11-29 · `v3.17.9`
 - **Equipos:** hasta 10 y elección de equipo legible en el móvil
   - 10º equipo en color marrón, «Lobos» por defecto, traducido a los 10 idiomas.
