@@ -17,6 +17,6 @@ document.addEventListener('DOMContentLoaded', function () {
 window.addEventListener('beforeunload', function () {
     const state = typeof StandaloneState !== 'undefined' ? StandaloneState.get() : null;
     if (state && state.sessionId && !state.ended) {
-        StandaloneSocket.abandonAndDisconnect();
+        StandaloneSocket.abandonOnUnload();
     }
 });

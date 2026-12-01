@@ -213,7 +213,17 @@ const StandaloneSocket = (() => {
         return Boolean(presenterSocket && state.sessionId && !state.ended);
     }
 
-    /** Best-effort y síncrono: para beforeunload y «Jugar de nuevo». */
+    /**
+     * Al cerrar la página: pide el abandono y deja las conexiones abiertas. Socket.IO
+     * despacha cada evento en process.nextTick y lo descarta si el DISCONNECT llegó en
+     * la misma lectura, así que no se desconecta a mano: el navegador cierra el
+     * transporte después de enviar.
+     */
+    function abandonOnUnload() {
+        if (_canAbandon()) _emitAbandon(StandaloneState.get().sessionId);
+    }
+
+    /** Best-effort y síncrono: para «Jugar de nuevo» y los fallos al arrancar. */
     function abandonAndDisconnect() {
         try {
             if (_canAbandon()) _emitAbandon(StandaloneState.get().sessionId);
@@ -255,6 +265,7 @@ const StandaloneSocket = (() => {
         requestWordSearchHint,
         requestFillBlanksHint,
         nextQuestion,
+        abandonOnUnload,
         abandonAndDisconnect,
         closeSession
     };
