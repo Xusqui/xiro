@@ -2,6 +2,9 @@
 
 ## 3.18.x
 
+### 3.18.2 — 2026-12-01 · `v3.18.2`
+- **docs(legal):** menciona el registro del código de XiRo! en España
+
 ### 3.18.1 — 2026-12-01 · `v3.18.1`
 - **fix:** libera el estado de las partidas cerradas
 - **fix:** avisa por uso sostenido de memoria del contenedor
