@@ -87,7 +87,8 @@ services:
   chrome:
     image: browserless/chrome:latest
     container_name: xiro_chrome
-    restart: unless-stopped
+    profiles: [pdf]
+    restart: "no"
     mem_limit: 512m
     networks:
       - xiro_internal
@@ -120,10 +121,12 @@ services:
     environment:
       MACHINE_ID_PATH: /host/machine-id
       CHROME_WS_ENDPOINT: ws://chrome:3000
+      CHROME_CONTROL_URL: http://updater:8080
       UPDATER_URL: http://updater:8080
       JWT_SECRET_FILE: /secrets/jwt_secret
       DB_PASSWORD_FILE: /secrets/db_password
       REDIS_PASSWORD_FILE: /secrets/redis_password
+      UPDATER_TOKEN: ${UPDATER_TOKEN:-}
       UPDATER_TOKEN_FILE: /secrets/updater_token
     env_file: .env
     depends_on:
@@ -133,8 +136,6 @@ services:
         condition: service_healthy
       redis:
         condition: service_healthy
-      chrome:
-        condition: service_started
 
   backup:
     image: xusqui/xiro-backup:latest
@@ -158,17 +159,20 @@ services:
 
   # Actualizador: descarga e instala versiones nuevas desde el panel (Configuración → Actualizaciones).
   # Tiene el socket de Docker, así que no publica puertos: solo lo alcanza el backend por la red interna,
-  # autenticado con el token del volumen xiro_secrets. Solo actualiza backend y backup.
+  # autenticado con UPDATER_TOKEN. Gestiona las actualizaciones y Chrome bajo demanda.
   updater:
     image: xusqui/xiro-updater:latest
     container_name: xiro_updater
     restart: unless-stopped
     networks:
       - xiro_internal
+    environment:
+      CHROME_ON_DEMAND: "true"
+      UPDATER_TOKEN: ${UPDATER_TOKEN:-}
     command:
       - sh
       - -c
-      - export UPDATER_TOKEN="$$(cat /secrets/updater_token)"; exec node server.js
+      - export UPDATER_TOKEN="$${UPDATER_TOKEN:-$$(cat /secrets/updater_token)}"; exec node server.js
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - ./:/deploy:ro

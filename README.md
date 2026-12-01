@@ -248,11 +248,11 @@ Data lives in the folder's subdirectories (`postgres_data/`, `redis_data/`, `pub
 
 `docker compose pull` updates the images, not `docker-compose.yml`. When a release changes your template (`docker-compose.deploy.yml` or `docker-compose.deploy.nas.yml`), copy it again over your `docker-compose.yml` (with A, set your domain in the `caddy` service again, step 2A) before `docker compose up -d`.
 
-**Switching from A to B** (e.g. you put the server behind your own proxy): run `docker compose down`, copy `docker-compose.deploy.nas.yml` over `docker-compose.yml`, set up the proxy (step 2B) and run `docker compose up -d`. The data stays in the subdirectories.
+**Switching from A to B** (e.g. you put the server behind your own proxy): run `docker compose --profile pdf down`, copy `docker-compose.deploy.nas.yml` over `docker-compose.yml`, set up the proxy (step 2B) and run `docker compose up -d`. The data stays in the subdirectories.
 
 **Installed before the update button existed?** Copy your current template over your `docker-compose.yml` (with A, set your domain again, step 2A), and run `docker compose pull && docker compose up -d`. The updater key is generated for you (and your current passwords and keys are kept). From then on, updates can be installed from the panel.
 
-> **PDF export fails with "Error al generar el PDF":** the backend can't reach the `chrome` container. Check that `docker compose exec backend printenv CHROME_WS_ENDPOINT` prints `ws://chrome:3000` and that the `xiro_chrome` container is running. If it is empty, copy your current template again (it sets this variable) or add `CHROME_WS_ENDPOINT=ws://chrome:3000` to `.env`, then run `docker compose up -d`.
+> **PDF export fails with “Error al generar el PDF”:** check `docker compose logs backend updater`. Chrome starts during the export and stops when it finishes. If you deploy from prebuilt images, apply the current Compose template and update the `backend` and `updater` images together. To download the Chrome image before the first export, run `docker compose pull chrome`.
 
 > **Troubleshooting:** if one of the JSON files from step 1 is missing, Docker creates a **directory** with that name and the app won't start. Stop the services, delete that directory, create the file and start again.
 

@@ -1,14 +1,15 @@
 /** @fileoverview Servidor HTTP del actualizador. Solo escucha en la red interna de Docker y solo atiende al
- *  backend de Xiro!, que se autentica con UPDATER_TOKEN (compartido a través del .env). Una única acción:
- *  actualizar backend y backup a la versión indicada. */
+ *  backend de Xiro!, que se autentica con UPDATER_TOKEN para actualizar el despliegue o usar Chrome. */
 'use strict';
 const http = require('http');
 const crypto = require('crypto');
 const { discoverDeployment, linkWorkingDir } = require('./deployment');
 const { createJob } = require('./update-job');
+const { createChromeService } = require('./chrome-service');
 
 const MIN_TOKEN_LENGTH = 32;
 const MAX_BODY_BYTES = 1024;
+const CHROME_LEASE_PATH = /^\/chrome\/leases\/([0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})$/;
 
 /**
  * Comprueba si la solicitud está autorizada
@@ -130,6 +131,7 @@ function createServer(options) {
     const ctx = {
         token: options.token || '',
         getJob: options.getJob,
+        getChrome: options.getChrome || (() => null),
         getSetupError: options.getSetupError || (() => null)
     };
     return http.createServer((req, res) => {
@@ -152,7 +154,7 @@ async function handleRequest(req, res, ctx) {
             sendJson(res, 200, {
                 ok: true,
                 tokenConfigured: ctx.token.length >= MIN_TOKEN_LENGTH,
-                ready: !!ctx.getJob(),
+                ready: !!(ctx.getJob() || ctx.getChrome()),
                 setupError: ctx.getSetupError()
             });
             return;
@@ -168,6 +170,15 @@ async function handleRequest(req, res, ctx) {
             return;
         }
 
+        const lease = CHROME_LEASE_PATH.exec(pathname);
+        if (lease) {
+            await handleChromeLease(req, res, ctx.getChrome(), lease[1]);
+            return;
+        }
+        if (pathname.startsWith('/chrome/')) {
+            sendJson(res, 404, { error: 'Ruta de Chrome no encontrada' });
+            return;
+        }
         const job = ctx.getJob();
         if (!job) {
             sendJson(res, 503, { error: ctx.getSetupError() || 'El actualizador aún se está preparando' });
@@ -182,12 +193,33 @@ async function handleRequest(req, res, ctx) {
 }
 
 /**
+ * Gestiona la reserva de Chrome para una exportación autenticada.
+ * @param {Object} req - Solicitud HTTP.
+ * @param {Object} res - Respuesta HTTP.
+ * @param {Object|null} chrome - Controlador de Chrome.
+ * @param {string} id - Identificador UUID de la exportación.
+ * @returns {Promise<void>}
+ */
+async function handleChromeLease(req, res, chrome, id) {
+    if (!chrome) return sendJson(res, 503, { error: 'El controlador de Chrome no está disponible' });
+    if (req.method === 'PUT') {
+        await chrome.acquire(id);
+    } else if (req.method === 'DELETE') {
+        await chrome.release(id);
+    } else {
+        return sendJson(res, 405, { error: 'Método no permitido' });
+    }
+    res.writeHead(204, { 'Cache-Control': 'no-store' }).end();
+}
+
+/**
  * Función principal del servidor
  */
 function main() {
     const token = process.env.UPDATER_TOKEN || '';
     const port = Number(process.env.PORT) || 8080;
     let job = null;
+    let chrome = null;
     let setupError = null;
 
     if (token.length < MIN_TOKEN_LENGTH) {
@@ -199,6 +231,7 @@ function main() {
     const server = createServer({
         token,
         getJob: () => job,
+        getChrome: () => chrome,
         getSetupError: () => setupError
     });
 
@@ -209,7 +242,12 @@ function main() {
     discoverDeployment()
         .then(d => {
             linkWorkingDir(d.workingDir);
-            job = createJob({ deployment: d });
+            if (process.env.XIRO_INSTALL !== 'source') job = createJob({ deployment: d });
+            if (process.env.CHROME_ON_DEMAND === 'true') {
+                chrome = createChromeService(d);
+                // Recoge Chrome tras una caída del controlador o al migrar un despliegue anterior.
+                chrome.reconcile().catch(error => console.error('Error al reconciliar Chrome:', error.message));
+            }
             console.log('Despliegue detectado: proyecto ' + d.project + ' en ' + d.workingDir);
         })
         .catch(err => {

@@ -6,6 +6,7 @@
 
 const puppeteer = require('puppeteer-core');
 const logger = require('../config/logger');
+const { withPdfChrome } = require('./pdf-chrome-lease');
 const { generateWordSearchQuestionHTML } = require('./pdf-word-search');
 const { generateFillBlanksQuestionHTML } = require('./pdf-fill-blanks');
 const { generateWordCloudQuestionHTML } = require('./pdf-word-cloud');
@@ -60,60 +61,36 @@ function openBrowser() {
  */
 async function generateQuizPDF(gameData, res) {
     const { game, questions } = gameData;
+    const pdfBuffer = await withPdfChrome(() => renderPdf(game, questions));
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', `attachment; filename="${sanitizeFilename(game.name)}.pdf"`);
+    res.setHeader('Content-Length', pdfBuffer.length);
+    res.end(pdfBuffer, 'binary');
+}
 
-    let browser;
+async function renderPdf(game, questions) {
+    const browser = await openBrowser();
     try {
-        browser = await openBrowser();
-
         const page = await browser.newPage();
-
-        // Configurar viewport a 1280x1024
-        await page.setViewport({
-            width: 1280,
-            height: 1024,
-            deviceScaleFactor: 1
-        });
-
-        // Generar HTML completo con todas las páginas
-        const fullHTML = generateFullPDFHTML(game, questions);
-
-        logger.debug('Generando PDF para:', game.name);
-        logger.debug('Total de preguntas:', questions.length);
-
-        // Configurar headers para descarga ANTES de generar el PDF
-        res.setHeader('Content-Type', 'application/pdf');
-        res.setHeader('Content-Disposition', `attachment; filename="${sanitizeFilename(game.name)}.pdf"`);
-        res.setHeader('Content-Length', '0'); // Temporal, se actualizará
-
-        await page.setContent(fullHTML, { waitUntil: 'load', timeout: 60000 });
+        await page.setViewport({ width: 1280, height: 1024, deviceScaleFactor: 1 });
+        await page.setContent(generateFullPDFHTML(game, questions), { waitUntil: 'load', timeout: 60000 });
 
         // Esperar un poco para que las imágenes carguen
         await new Promise(resolve => setTimeout(resolve, 1500));
 
-        // Generar PDF como Buffer
-        const pdfBuffer = await page.pdf({
+        return await page.pdf({
             format: 'A4',
             landscape: true,
             printBackground: true,
             preferCSSPageSize: false,
             margin: { top: 0, right: 0, bottom: 0, left: 0 }
         });
-
-        await browser.close();
-        browser = null;
-
-        // Actualizar Content-Length y enviar
-        res.setHeader('Content-Length', pdfBuffer.length);
-        res.end(pdfBuffer, 'binary');
-    } catch (error) {
-        if (browser) {
-            try {
-                await browser.close();
-            } catch (closeError) {
-                logger.error('Error cerrando browser:', closeError);
-            }
+    } finally {
+        try {
+            await browser.close();
+        } catch (error) {
+            logger.error('Error cerrando browser:', error);
         }
-        throw error;
     }
 }
 

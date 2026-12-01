@@ -15,7 +15,7 @@ case "$1" in
 
     stop)
         echo "🛑 Deteniendo Xiro!..."
-        "${COMPOSE[@]}" down
+        "${COMPOSE[@]}" --profile pdf down
         echo "✅ Servicios detenidos"
         ;;
 

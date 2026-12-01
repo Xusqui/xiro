@@ -248,11 +248,11 @@ Los datos viven en las subcarpetas (`postgres_data/`, `redis_data/`, `public/`, 
 
 `docker compose pull` actualiza las imágenes, no `docker-compose.yml`. Cuando una versión cambie tu plantilla (`docker-compose.deploy.yml` o `docker-compose.deploy.nas.yml`), vuelve a copiarla encima de tu `docker-compose.yml` (en A, pon otra vez tu dominio en el servicio `caddy`, paso 2A) antes de `docker compose up -d`.
 
-**Pasar de A a B** (p. ej. pones el servidor detrás de tu propio proxy): ejecuta `docker compose down`, copia `docker-compose.deploy.nas.yml` encima de `docker-compose.yml`, configura el proxy (paso 2B) y ejecuta `docker compose up -d`. Los datos siguen en las subcarpetas.
+**Pasar de A a B** (p. ej. pones el servidor detrás de tu propio proxy): ejecuta `docker compose --profile pdf down`, copia `docker-compose.deploy.nas.yml` encima de `docker-compose.yml`, configura el proxy (paso 2B) y ejecuta `docker compose up -d`. Los datos siguen en las subcarpetas.
 
 **¿Instalaste Xiro! antes de que existiera el botón?** Copia tu plantilla actual encima de tu `docker-compose.yml` (en A, vuelve a poner tu dominio, paso 2A), y ejecuta `docker compose pull && docker compose up -d`. La clave del actualizador se genera sola (y tus contraseñas y claves actuales se conservan). A partir de ahí, las actualizaciones se instalan desde el panel.
 
-> **La exportación a PDF falla con "Error al generar el PDF":** el backend no llega al contenedor `chrome`. Comprueba que `docker compose exec backend printenv CHROME_WS_ENDPOINT` devuelve `ws://chrome:3000` y que el contenedor `xiro_chrome` está en marcha. Si sale vacío, vuelve a copiar tu plantilla actual (ya fija esta variable) o añade `CHROME_WS_ENDPOINT=ws://chrome:3000` a `.env`, y ejecuta `docker compose up -d`.
+> **La exportación a PDF falla con «Error al generar el PDF»:** comprueba `docker compose logs backend updater`. Chrome se inicia durante la exportación y se detiene al terminar. En una instalación con imágenes, aplica la plantilla Compose actual y actualiza las imágenes de `backend` y `updater` conjuntamente. Si la primera exportación tarda por la descarga de la imagen de Chrome, puedes descargarla antes con `docker compose pull chrome`.
 
 > **Si algo falla:** si falta alguno de los ficheros JSON del paso 1, Docker crea un **directorio** con ese nombre y la app no arranca. Para los servicios, borra ese directorio, crea el fichero y vuelve a arrancar.
 
