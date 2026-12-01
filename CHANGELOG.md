@@ -1,5 +1,21 @@
 # Historial de versiones de XiRo!
 
+## 3.18.x
+
+### 3.18.0 — 2026-12-01 · `v3.18.0`
+- **Standalone:** el abandono ya no se pierde al cerrar la página
+  - Al cerrar o recargar la página se enviaba abandon-game y se cortaba la conexión en el mismo instante. Socket.IO procesa cada evento un instante después y descarta los que llegan con el socket ya desconectado, así que a veces el abandono se perdía y la sesión seguía abierta 15 minutos (HEPATO-2743 en producción, 30-11-2026). Ahora, al cerrar la página, abandonOnUnload() envía el abandono y deja que el navegador cierre la conexión.
+- **Visor de resultados:** sin datos del idioma, la lista de números no sale en inglés
+- **Salud del servidor:** dispositivos en los logs, rendimiento de los móviles y panel en el admin
+  - Los logs de socket llevan el tipo aproximado de dispositivo (dev: sistema, navegador y versión principal de listas cerradas, nunca el User-Agent completo) y una etiqueta diaria (tag: HMAC del playerId con una clave en Redis que caduca a las 25 h). El logger quita cualquier campo de apodo, y se han limpiado los mensajes que interpolaban apodos o volcaban estructuras con apodos.
+  - Contadores agregados por tipo de dispositivo (conexiones, reconexiones, motivo de desconexión, avisos, errores) en memoria, volcados a Redis cada 10 s. Los móviles miden su latencia, la llegada y el pintado de cada pregunta, la confirmación de respuestas y los bloqueos, y lo envían por tramos cada 30 s solo en momentos tranquilos (client-health). GET /api/health/devices da tasas por cada 100 conexiones y marca lo que dobla al resto. Medido: sin coste apreciable en el camino de las respuestas.
+  - Nueva sección Configuración → Servidor → «Salud del servidor»: el panel de health.html en la consola clara del admin, con la sesión del admin, refresco solo con la sección abierta y visible, y pestañas Resumen / Dispositivos / Registros. Textos en los 10 idiomas.
+  - assetVersioning: el hash de los JSON de i18n se fijaba una vez por proceso; con varios workers, i18n-core.js podía quedar en caché un año con una versión vieja dentro (claves en crudo en castellano). Ahora se recalcula en caliente, no se sirve immutable si el ?v= no coincide con el contenido y la URL de i18n-core.js cambia una vez para descartar las copias malas.
+  - Visor de resultados: sin datos del idioma, Intl.ListFormat ya no enumera en inglés.
+  - Política de privacidad (es/en) actualizada.
+
+---
+
 ## 3.17.x
 
 ### 3.17.11 — 2026-11-30 · `v3.17.11`
