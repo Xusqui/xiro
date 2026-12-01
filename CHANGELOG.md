@@ -2,6 +2,11 @@
 
 ## 3.18.x
 
+### 3.18.1 — 2026-12-01 · `v3.18.1`
+- **fix:** libera el estado de las partidas cerradas
+- **fix:** avisa por uso sostenido de memoria del contenedor
+- **feat:** iniciar Chrome bajo demanda para exportar PDF
+
 ### 3.18.0 — 2026-12-01 · `v3.18.0`
 - **Standalone:** el abandono ya no se pierde al cerrar la página
   - Al cerrar o recargar la página se enviaba abandon-game y se cortaba la conexión en el mismo instante. Socket.IO procesa cada evento un instante después y descarta los que llegan con el socket ya desconectado, así que a veces el abandono se perdía y la sesión seguía abierta 15 minutos (HEPATO-2743 en producción, 30-11-2026). Ahora, al cerrar la página, abandonOnUnload() envía el abandono y deja que el navegador cierre la conexión.
