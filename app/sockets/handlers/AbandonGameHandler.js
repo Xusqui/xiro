@@ -4,6 +4,7 @@
  */
 
 const { validateSocket, schemas } = require('../../validation');
+const { removeAdapter } = require('../../domain/state/GameStateAdapter');
 const { saveAbortedSession } = require('../utils/AbortedSessionSave');
 const { pushSessionLog } = require('../../services/game-logs.service');
 const SessionStore = require('../../services/SessionStore');
@@ -75,6 +76,7 @@ function cleanupRoomState(roomId, dependencies, sockets) {
         dependencies;
 
     activeGames.delete(roomId);
+    removeAdapter(roomId);
     lobbyPlayers.delete(roomId);
     teamConfigs.delete(roomId);
     clearGameTimer(roomId);

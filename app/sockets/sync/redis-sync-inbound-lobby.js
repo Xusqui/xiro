@@ -4,6 +4,7 @@
  */
 
 const logger = require('../../config/logger');
+const { removeAdapter } = require('../../domain/state/GameStateAdapter');
 const { addPlayerToLobby } = require('../utils/LobbyPlayerSync');
 const { applyTeamMembership, emitLocalTeamUpdate } = require('../utils/TeamMembershipSync');
 const { clearGameTimer, timerPausedState, roomPresenterMap } = require('../../state/globalState');
@@ -103,6 +104,7 @@ module.exports = {
         const { roomId } = data;
         const { activeGames, lobbyPlayers, teamConfigs, players } = this.state;
         activeGames.delete(roomId);
+        removeAdapter(roomId);
         lobbyPlayers.delete(roomId);
         teamConfigs.delete(roomId);
         roomPresenterMap.delete(roomId);

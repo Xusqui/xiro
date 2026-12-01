@@ -12,6 +12,7 @@ const {
     timerPausedState
 } = require('../../state/globalState');
 const runtimeConfig = require('../../config/runtime-config');
+const { removeAdapter } = require('../../domain/state/GameStateAdapter');
 const { bestEffort } = require('../../services/best-effort');
 const logger = require('../../config/logger');
 
@@ -78,6 +79,7 @@ async function terminateExpiredPresenterSession(roomId, io) {
 
     // Limpiar estado local
     activeGames.delete(roomId);
+    removeAdapter(roomId);
     lobbyPlayers.delete(roomId);
     teamConfigs.delete(roomId);
     clearGameTimer(roomId);
@@ -167,6 +169,7 @@ function cleanupInactiveGames() {
         if (gameAge > inactiveThreshold) {
             logger.debug(`Limpiando juego inactivo (> umbral): ${pin}`);
             activeGames.delete(pin);
+            removeAdapter(pin);
             clearGameTimer(pin);
             lobbyPlayers.delete(pin);
             teamConfigs.delete(pin);
