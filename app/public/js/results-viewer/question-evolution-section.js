@@ -45,9 +45,12 @@
         return value == null ? '—' : Number(value).toLocaleString(lang());
     }
 
+    // Sin datos del idioma, Intl.ListFormat responde en inglés («1, 3, and 4»): mejor solo comas.
     function formatRounds(rounds) {
-        if (typeof Intl !== 'undefined' && Intl.ListFormat) {
-            return new Intl.ListFormat(lang(), { type: 'conjunction' }).format(rounds);
+        const locale = lang();
+        const ListFormat = typeof Intl !== 'undefined' ? Intl.ListFormat : undefined;
+        if (locale && ListFormat && ListFormat.supportedLocalesOf(locale).length > 0) {
+            return new ListFormat(locale, { type: 'conjunction' }).format(rounds);
         }
         return rounds.join(', ');
     }
