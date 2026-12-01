@@ -8,6 +8,7 @@
  */
 
 const { checkDatabase, checkRedis, checkSocketIO } = require('./DependencyChecker');
+const { containerMemoryMonitor } = require('./container-memory');
 const logger = require('../../config/logger');
 const { getWorkerContext } = require('../../config/log-context');
 
@@ -72,7 +73,7 @@ class HealthCheckService {
     async runChecks() {
         const now = new Date().toISOString();
 
-        const [db, redis] = await Promise.allSettled([checkDatabase(), checkRedis()]);
+        const [db, redis] = await Promise.allSettled([checkDatabase(), checkRedis(), containerMemoryMonitor.sample()]);
 
         const socketIO = checkSocketIO(this._io);
 
@@ -136,6 +137,7 @@ class HealthCheckService {
             uptime: Math.floor((Date.now() - this._startedAt) / 1000),
             timestamp: new Date().toISOString(),
             dependencies: deps,
+            containerMemory: containerMemoryMonitor.get(),
             pid: process.pid
         };
     }

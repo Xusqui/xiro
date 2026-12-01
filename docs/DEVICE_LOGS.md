@@ -50,7 +50,8 @@ Configuración → Servidor → Sistema → «Salud del servidor»: el panel de 
 
 - `public/js/admin/modules/server-health.js`: registro en `_PARAM_SECTIONS` (`isHealth`), refresco y ciclo de vida. Lecturas encadenadas con `setTimeout` (nunca dos a la vez), cada 10 s por defecto (en pausa, 10 s, 30 s o 1 min; se guarda en `localStorage`). Se para sola al salir de la sección y no lee con la pestaña del navegador oculta.
 - `server-health-tabs.js`: pestañas WAI-ARIA. Dispositivos se pide al abrirla (nunca en el refresco). Registros relee los logs en cada lectura salvo si hay metadatos abiertos.
-- `server-health-summary.js`: veredicto (estado del servidor, dependencias, CPU ≥ 80 %, bucle de eventos p99 ≥ 50 ms, memoria ≥ 85 %) y cifras de **todo el clúster** (`health.cluster`), no del worker que responde.
+- `server-health-summary.js`: veredicto (estado del servidor, dependencias, CPU ≥ 80 %, bucle de eventos p99 ≥ 50 ms, contenedor ≥ 85 % de su límite durante al menos 60 s) y cifras de **todo el clúster** (`health.cluster`), no del worker que responde.
+- El heap de JavaScript se muestra en MB. El aviso de memoria usa las lecturas del cgroup del backend cada 30 s, descontando la caché de archivos inactiva. Sin límite medible, el aviso de memoria del contenedor queda desactivado.
 - Pintado puro y escapado en `server-health-format/-overview(-more)/-trends/-logs.js`. Textos `admin.health.*` en `language_xx_admin_health.json`; el admin carga también `health` (`xiro-i18n-sections`) para las tablas de dispositivos.
 
 ## Rendimiento: no tocar las partidas

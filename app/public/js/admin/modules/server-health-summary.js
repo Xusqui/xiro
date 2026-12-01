@@ -9,7 +9,6 @@ const _XSH_RANK = { ok: 0, warn: 1, fail: 2 };
 // Umbrales de aviso (no de fallo): el servidor sigue funcionando, pero conviene mirarlo
 const _XSH_CPU_WARN = 80;
 const _XSH_EVENT_LOOP_WARN_MS = 50;
-const _XSH_HEAP_WARN = 85;
 
 function _xshWorse(a, b) {
     return (_XSH_RANK[b] || 0) > (_XSH_RANK[a] || 0) ? b : a;
@@ -33,10 +32,11 @@ function _xshResourceIssues(raw) {
     const issues = [];
     const cpu = _xshToNumber(raw.perf && raw.perf.system && raw.perf.system.cpuPercent);
     const loop = _xshToNumber(raw.perf && raw.perf.eventLoop && raw.perf.eventLoop.p99Ms);
-    const heap = _xshToNumber(raw.health && raw.health.memory && raw.health.memory.heap && raw.health.memory.heap.percentUsed);
+    const container = raw.health?.memory?.container;
+    const memory = _xshToNumber(container?.percentUsed);
     if (cpu !== null && cpu >= _XSH_CPU_WARN) issues.push(['admin.health.issue.cpu', Math.round(cpu)]);
     if (loop !== null && loop >= _XSH_EVENT_LOOP_WARN_MS) issues.push(['admin.health.issue.event_loop', Math.round(loop)]);
-    if (heap !== null && heap >= _XSH_HEAP_WARN) issues.push(['admin.health.issue.heap', Math.round(heap)]);
+    if (container?.warning === true && memory !== null) issues.push(['admin.health.issue.container_memory', Math.round(memory)]);
     return issues.map(([key, value]) => ({ level: 'warn', text: _t(key, { value }) }));
 }
 

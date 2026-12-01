@@ -109,7 +109,7 @@ async function runDirectDbHealthCheck(dbHealth) {
     }
 }
 
-function memoryHealth(processMemory) {
+function memoryHealth(processMemory, container) {
     return {
         heap: {
             usedMB: Math.round(processMemory.heapUsed / 1024 / 1024),
@@ -121,7 +121,8 @@ function memoryHealth(processMemory) {
         },
         external: {
             usedMB: Math.round(processMemory.external / 1024 / 1024)
-        }
+        },
+        container: container ?? null
     };
 }
 
@@ -199,7 +200,7 @@ function buildApiHealthPayload({
         uptimeFormatted: formatUptime(process.uptime()),
         timestamp: new Date().toISOString(),
         dependencies: depHealth.dependencies,
-        memory: memoryHealth(processMemory),
+        memory: memoryHealth(processMemory, depHealth.containerMemory),
         database: databaseHealth(dbHealth),
         cache: {
             questionBanks: {
@@ -225,7 +226,7 @@ function buildApiHealthPayload({
             pid: process.pid
         },
         performance: performanceHealth(appMetrics),
-        // games/players/memory de arriba son del worker que responde; cluster suma todos (ver worker-stats.js)
+        // El heap y los contadores locales son del worker. La memoria del cgroup y los agregados abarcan el backend.
         cluster: aggregateWorkerStats(workerList)
     };
 }

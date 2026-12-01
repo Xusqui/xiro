@@ -35,7 +35,8 @@ function _xshProcessPanel(raw) {
     const heap = memory.heap || {};
     if (!raw.perf && !raw.health) return _xshPanel({ id: 'process', icon: 'fa-microchip', title: _t('admin.health.panel.process'), body: _xshEmpty('admin.health.empty') });
     const [load1, load5, load15] = system.loadavg || [];
-    const heapPercent = _xshToNumber(heap.percentUsed);
+    const container = memory.container;
+    const containerPercent = _xshToNumber(container?.percentUsed);
     const body =
         _xshStats([
             { label: _t('admin.health.stat.cpu'), value: _xshNum(system.cpuPercent, 1), unit: '%', level: _xshThreshold(system.cpuPercent, 50, 80) },
@@ -43,13 +44,14 @@ function _xshProcessPanel(raw) {
             { label: _t('admin.health.stat.load', { cores: _xshNum(system.cpuCount) }), value: `${_xshNum(load1, 2)} · ${_xshNum(load5, 2)} · ${_xshNum(load15, 2)}` },
             { label: _t('admin.health.stat.requests'), value: _xshNum(raw.metrics && raw.metrics.http && raw.metrics.http.requests_per_minute), unit: '/min' }
         ]) +
-        _xshMeter({
-            label: _t('admin.health.meter.heap'),
-            value: `${_xshNum(heap.usedMB)} / ${_xshNum(heap.totalMB)} MB`,
-            percent: heapPercent,
-            level: _xshThreshold(heapPercent, 60, 85)
-        }) +
+        (containerPercent !== null ? _xshMeter({
+            label: _t('admin.health.meter.container_memory'),
+            value: `${_xshNum(container.usedMB)} / ${_xshNum(container.limitMB)} MB`,
+            percent: containerPercent,
+            level: container.warning === true ? 'warn' : 'ok'
+        }) : '') +
         _xshStats([
+            { label: _t('admin.health.stat.js_heap'), value: _xshNum(heap.usedMB), unit: 'MB' },
             { label: 'RSS', value: _xshNum(memory.rss && memory.rss.usedMB), unit: 'MB' },
             { label: _t('admin.health.stat.external'), value: _xshNum(memory.external && memory.external.usedMB), unit: 'MB' }
         ]);
