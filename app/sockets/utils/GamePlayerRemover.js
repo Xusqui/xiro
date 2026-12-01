@@ -89,7 +89,7 @@ async function removePlayerFromActiveGame({ roomId, nickname, activeGames, playe
     }
 
     game.players.splice(playerIndex, 1);
-    logger.debug(`${nickname} removido del juego activo. Jugadores restantes: ${game.players.length}`);
+    logger.debug(`Jugador removido del juego activo. Jugadores restantes: ${game.players.length}`);
 
     // Si el juego está en progreso (canAnswer = true), verificar si los demás ya respondieron.
     // Trivial usa su propio registro de respuestas por epoch (TrivialAnswerGuard).

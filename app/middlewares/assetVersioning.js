@@ -47,27 +47,39 @@ const I18N_DIR = path.join(PUBLIC_DIR, 'js', 'i18n');
 const I18N_CORE = path.join(I18N_DIR, 'i18n-core.js');
 const I18N_VERSION_REGEX = /(version:\s*)(['"])[^'"]*\2/;
 
-let i18nJsonHash; // se calcula una sola vez por proceso: cambiar un JSON exige reiniciar
+// Se recalcula en caliente (como mucho una vez por segundo; solo relee los JSON cuya fecha cambió).
+// Antes se fijaba al arrancar cada proceso: con varios workers de PM2, uno generaba el HTML con el
+// ?v= nuevo de i18n-core.js y otro servía ese mismo URL con la versión vieja dentro, y el navegador
+// lo guardaba un año (immutable). Ver también cacheControlFor().
+const I18N_HASH_TTL_MS = 1000;
+let i18nJsonCache = null; // { hash, at }
+// Cambiarlo cambia una vez la URL de i18n-core.js en todos los navegadores. Se subió a 2 para que
+// descarten las copias «URL nueva, contenido viejo» que dejó el hash fijado por proceso.
+const I18N_URL_GENERATION = 2;
 
 function sha1(data) {
     return crypto.createHash('sha1').update(data).digest('hex').slice(0, 10);
 }
 
-function getI18nJsonHash() {
-    if (i18nJsonHash === undefined) {
-        try {
-            const files = fs
-                .readdirSync(I18N_DIR, { recursive: true })
-                .filter(file => file.endsWith('.json'))
-                .sort();
-            i18nJsonHash = files.length
-                ? sha1(files.map(file => `${file}:${sha1(fs.readFileSync(path.join(I18N_DIR, file)))}`).join('\n'))
-                : null;
-        } catch {
-            i18nJsonHash = null;
-        }
+/** Hash de todos los JSON de i18n, o null si no hay ninguno legible. */
+function computeI18nJsonHash() {
+    try {
+        const files = fs
+            .readdirSync(I18N_DIR, { recursive: true })
+            .filter(file => file.endsWith('.json'))
+            .sort();
+        const parts = files.map(file => `${file}:${getFileInfo(path.join(I18N_DIR, file))?.hash ?? ''}`);
+        return files.length ? sha1(parts.join('\n')) : null;
+    } catch {
+        return null;
     }
-    return i18nJsonHash;
+}
+
+function getI18nJsonHash() {
+    if (!i18nJsonCache || Date.now() - i18nJsonCache.at >= I18N_HASH_TTL_MS) {
+        i18nJsonCache = { hash: computeI18nJsonHash(), at: Date.now() };
+    }
+    return i18nJsonCache.hash;
 }
 
 // Dependencias de un .js (imports y SVG en literales) o de un .css (SVG en url()).
@@ -144,7 +156,7 @@ function hashFor(assetPath, baseDir) {
     if (!abs) return null;
     if (!/\.(js|css)$/.test(abs)) return getFileInfo(abs)?.hash ?? null;
     const hash = getModuleVersion(abs);
-    return hash && abs === I18N_CORE ? sha1(`${hash}:${getI18nJsonHash()}`) : hash;
+    return hash && abs === I18N_CORE ? sha1(`${hash}:${getI18nJsonHash()}:${I18N_URL_GENERATION}`) : hash;
 }
 
 // Versiona referencias a assets externos: src="...js", href="...css", src/href="...svg".
@@ -222,6 +234,23 @@ function versionFile(kind, absFile, content) {
 }
 
 /**
+ * immutable solo si el ?v= pedido es el del contenido que se sirve. Si no coincide (otro worker
+ * acaba de ver un cambio, o el HTML es de antes), se sirve sin caché larga: así nunca se guarda
+ * un año una URL con un contenido que no le corresponde.
+ * @param {string} kind 'html' | 'js' | 'css'
+ * @param {import("express").Request} req
+ * @param {string} absFile
+ * @returns {string} Valor de Cache-Control
+ */
+function cacheControlFor(kind, req, absFile) {
+    if (kind === 'html') return 'no-cache';
+    const requested = req.query && req.query.v;
+    const own = hashFor('/' + path.relative(PUBLIC_DIR, absFile).split(path.sep).join('/'), PUBLIC_DIR);
+    if (requested && requested !== own) return 'no-cache';
+    return 'public, max-age=31536000, immutable';
+}
+
+/**
  * Sirve HTML, JS y CSS con las referencias a assets versionadas por contenido (ver @fileoverview). Solo actúa en GET y HEAD.
  * @param {import("express").Request} req - Petición
  * @param {import("express").Response} res - Respuesta
@@ -251,7 +280,7 @@ function assetVersioningMiddleware(req, res, next) {
             return next();
         }
         res.type(CONTENT_TYPES[kind]);
-        res.setHeader('Cache-Control', kind === 'html' ? 'no-cache' : 'public, max-age=31536000, immutable');
+        res.setHeader('Cache-Control', cacheControlFor(kind, req, absFile));
         res.send(versioned);
     });
 }

@@ -114,6 +114,8 @@ class QuestionRevealedHandler extends EventHandler {
             question: sanitizedQuestion,
             currentIndex: questionIndex,
             totalQuestions,
+            // Hora de envío: el móvil mide cuánto tarda en llegar (panel de salud, docs/DEVICE_LOGS.md)
+            sentAt: Date.now(),
             ...(typeof randomPoints === 'number' && { randomPoints }),
             // En Trivial el índice es siempre 0: el móvil devuelve la ronda al responder
             ...(game?.isTrivial && Number.isInteger(game.trivialQuestionEpoch) && { questionEpoch: game.trivialQuestionEpoch })

@@ -39,7 +39,7 @@ module.exports = {
         }
 
         emitLocalTeamUpdate(this.io, data.roomId, teamConfig);
-        logger.debug(`Equipo de ${data.nickname} actualizado en ${data.roomId} (desde worker ${data.originWorkerId})`);
+        logger.debug(`Equipo de un jugador actualizado en ${data.roomId} (desde worker ${data.originWorkerId})`);
     },
 
     /**
@@ -56,7 +56,7 @@ module.exports = {
         const added = addPlayerToLobby(this.state.lobbyPlayers, data.roomId, data.nickname);
         if (added) {
             logger.debug(
-                `Jugador ${data.nickname} añadido al lobby ${data.roomId} (desde worker ${data.originWorkerId})`
+                `Jugador añadido al lobby ${data.roomId} (desde worker ${data.originWorkerId})`
             );
         }
     },
@@ -84,7 +84,7 @@ module.exports = {
 
         lobby.splice(idx, 1);
         logger.debug(
-            `Jugador ${data.nickname} eliminado del lobby ${data.roomId} (desde worker ${data.originWorkerId})`
+            `Jugador eliminado del lobby ${data.roomId} (desde worker ${data.originWorkerId})`
         );
     },
 
@@ -142,7 +142,7 @@ module.exports = {
         if (!existing || (normalizedPlayer.lastSeen && normalizedPlayer.lastSeen >= (existing.lastSeen || 0))) {
             this.state.players.set(playerId, normalizedPlayer);
             logger.debug(
-                `Player data synced: ${normalizedPlayer.nickname} (playerId: ${playerId}, from worker ${originWorkerId})`
+                `Player data synced (playerId: ${playerId}, from worker ${originWorkerId})`
             );
         }
     },
@@ -174,7 +174,7 @@ module.exports = {
 
         this.state.players.set(playerId, mergedPlayer);
         logger.debug(
-            `${mergedPlayer.nickname} marcado como ${mergedPlayer.status} (playerId: ${playerId}, desde worker ${originWorkerId})`
+            `Jugador marcado como ${mergedPlayer.status} (playerId: ${playerId}, desde worker ${originWorkerId})`
         );
     }
 };

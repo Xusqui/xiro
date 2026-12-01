@@ -32,6 +32,7 @@ import { registerReconnectionEvents } from './player-reconnection.js?v=202609221
 import { registerTrivialPlayerSocketHandlers } from './player-trivial-socket.js?v=20260922172926';
 import { registerReactionEvents } from './player-reactions.js?v=20261030180000';
 import { registerPlayerTimer } from './player-timer.js?v=20261121180000';
+import { registerPlayerHealth } from './player-health.js?v=20261201120000';
 
 if (window.XiroI18n && typeof window.XiroI18n.addSections === 'function') {
     void window.XiroI18n.addSections(['player'], { reload: false });
@@ -153,7 +154,8 @@ document.addEventListener('DOMContentLoaded', () => {
     registerReviewEvents();
     registerResultsEvents();
     registerGameFlowEvents();
-    registerPlayerTimer();
+    // Mediciones de rendimiento para el panel de salud (solo escucha; envía en momentos tranquilos)
+    registerPlayerHealth(registerPlayerTimer());
     registerTrivialPlayerSocketHandlers();
 
     // Activar detección de visibilidad (wake lock + reconnect on resume)

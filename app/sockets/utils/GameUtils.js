@@ -110,7 +110,7 @@ async function expirePlayer(playerId, io = null) {
         const { nickname, roomId } = player;
         const isPresenter = player.role === 'presenter' || nickname === 'HOST';
 
-        logger.debug(`${isPresenter ? 'Presentador' : 'Jugador'} ${nickname} expirado por inactividad`);
+        logger.debug(`${isPresenter ? 'Presentador' : 'Jugador'} expirado por inactividad`, { playerId });
 
         players.delete(playerId);
 
@@ -123,7 +123,7 @@ async function expirePlayer(playerId, io = null) {
         const { removePlayerFromLobby } = require('./LobbyManager');
         const removed = await removePlayerFromLobby(lobbyPlayers, roomId, nickname);
         if (removed) {
-            logger.debug(`${nickname} eliminado del lobby ${roomId} (expirado)`);
+            logger.debug(`Jugador eliminado del lobby ${roomId} (expirado)`, { playerId });
         }
 
         if (roomId && io) {
@@ -206,7 +206,7 @@ async function checkExpiredPlayers(io = null) {
             player.expiresAt &&
             now > player.expiresAt
         ) {
-            logger.debug(`Marcando jugador como expirado: ${player.nickname} (playerId: ${playerId})`);
+            logger.debug(`Marcando jugador como expirado (playerId: ${playerId})`);
             expiredPlayers.push(playerId);
         }
     }

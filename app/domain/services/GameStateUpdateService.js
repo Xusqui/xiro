@@ -30,7 +30,7 @@ class GameStateUpdateService {
                 nickname,
                 score,
                 currentIndex,
-                allScoresBeforePublish: JSON.stringify(allScores),
+                playerCount: Object.keys(allScores || {}).length,
                 workerId: process.pid
             });
         }

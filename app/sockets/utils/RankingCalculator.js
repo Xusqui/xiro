@@ -31,9 +31,9 @@ function rankTeams(game, teamConfig, debugEnabled) {
             if (debugEnabled) {
                 logger.debug('[DEBUG] Team score calculated:', {
                     teamName: team.name,
-                    players: team.players,
+                    playerCount: team.players.length,
                     teamScore,
-                    individualScores: team.players.map(p => ({ nickname: p, score: game.scores[p] }))
+                    individualScores: team.players.map(p => game.scores[p])
                 });
             }
             // Miembros con sus puntos individuales: el visor de resultados los
@@ -73,10 +73,8 @@ function calculateFinalRanking(game, teamConfig) {
     if (debugEnabled) {
         logger.debug('[DEBUG] calculateFinalRanking - Input:', {
             isTeamMode,
-            gameScores: game.scores,
-            scoresKeys: Object.keys(game.scores || {}),
             scoresValues: Object.values(game.scores || {}),
-            teamConfigTeams: teamConfig?.teams?.map(t => ({ name: t.name, players: t.players }))
+            teamConfigTeams: teamConfig?.teams?.map(t => ({ name: t.name, playerCount: t.players.length }))
         });
     }
 

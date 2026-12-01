@@ -62,16 +62,29 @@ function traceMiddleware(req, res, next) {
  * contexto. Socket.IO entrega el evento en un process.nextTick programado
  * dentro de next(), que hereda el contexto.
  * @param {Object} socket
+ * @param {() => Object} [contextOf] Campos extra del socket (dispositivo, etiqueta), leídos en cada evento
  * @returns {Function}
  */
-function socketTraceMiddleware(_socket) {
+function socketTraceMiddleware(_socket, contextOf = () => ({})) {
     return (packet, next) => {
         const event = Array.isArray(packet) && typeof packet[0] === 'string' ? packet[0] : undefined;
-        storage.run({ traceId: newTraceId(), socketEvent: event }, next);
+        runWithSocketContext(event, contextOf(), next);
     };
 }
 
-/** @returns {{traceId: string, socketEvent?: string}|undefined} */
+/**
+ * Ejecuta fn en un contexto de evento de socket nuevo. Para eventos que no
+ * pasan por `socket.use` (connection, disconnect, error).
+ * @param {string|undefined} event
+ * @param {Object} extra Campos extra del contexto
+ * @param {Function} fn
+ * @returns {*} Lo que devuelva fn
+ */
+function runWithSocketContext(event, extra, fn) {
+    return storage.run({ ...extra, traceId: newTraceId(), socketEvent: event }, fn);
+}
+
+/** @returns {{traceId: string, socketEvent?: string, dev?: string, tag?: string}|undefined} */
 function getTraceContext() {
     return storage.getStore();
 }
@@ -79,6 +92,7 @@ function getTraceContext() {
 module.exports = {
     traceMiddleware,
     socketTraceMiddleware,
+    runWithSocketContext,
     getTraceContext,
     traceIdFromHeaders,
     parseTraceparent

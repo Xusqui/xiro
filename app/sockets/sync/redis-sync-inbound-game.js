@@ -63,10 +63,6 @@ module.exports = {
         }
 
         const debugEnabled = typeof logger.isDebugEnabled !== 'function' || logger.isDebugEnabled();
-        let scoresBefore = '';
-        if (debugEnabled) {
-            scoresBefore = JSON.stringify(game.scores);
-        }
         const oldScore = game.scores[nickname] || 0;
         if (nickname && score !== undefined) {
             game.scores[nickname] = score;
@@ -80,7 +76,7 @@ module.exports = {
 
         if (debugEnabled) {
             logger.debug(
-                `Redis sync recibido: worker=${process.pid}, origin=${originWorkerId}, room=${roomId}, player=${nickname}, oldScore=${oldScore}, newScore=${score}, epoch=${incomingEpoch}, allScoresBefore=${scoresBefore}, allScoresAfter=${JSON.stringify(game.scores)}`
+                `Redis sync recibido: worker=${process.pid}, origin=${originWorkerId}, room=${roomId}, oldScore=${oldScore}, newScore=${score}, epoch=${incomingEpoch}, players=${Object.keys(game.scores).length}`
             );
         }
     },

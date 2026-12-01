@@ -1,0 +1,97 @@
+/* Tarjeta «Dispositivos» del panel de salud (health.html, js/health-devices*.js).
+   Solo variables de health.css: sirve igual en tema claro y oscuro. */
+
+.devices-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.devices-legend {
+    margin: 0 0 0.75rem;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+}
+
+.devices-summary {
+    margin: 0 0 0.75rem;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--text);
+}
+
+.devices-table-wrap {
+    overflow-x: auto;
+}
+
+.devices-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.devices-table th,
+.devices-table td {
+    padding: 0.45rem 0.6rem;
+    border-bottom: 1px solid var(--border);
+    text-align: right;
+    white-space: nowrap;
+}
+
+.devices-table thead th {
+    color: var(--text-muted);
+    font-weight: 500;
+    font-size: 0.72rem;
+}
+
+.devices-table th[scope='row'],
+.devices-table thead th:first-child {
+    text-align: left;
+    font-weight: 500;
+    color: var(--text);
+}
+
+.devices-table tbody tr:hover {
+    background: var(--bg-card-hover);
+}
+
+.devices-table td.is-anomaly {
+    background: var(--red-bg);
+    color: var(--red);
+    font-weight: 600;
+}
+
+.device-badge {
+    display: inline-block;
+    margin-left: 0.3rem;
+    padding: 0 0.35rem;
+    border-radius: 999px;
+    border: 1px solid currentColor;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+}
+
+/* Casos reales junto a la tasa: con pocas conexiones, «100» puede ser 1 solo caso */
+.device-count {
+    margin-left: 0.15rem;
+    color: var(--text-muted);
+    font-size: 0.7rem;
+    font-weight: 400;
+}
+
+/* Menos de 20 conexiones: tasas aún no fiables */
+.devices-table tr.is-low-sample th,
+.devices-table tr.is-low-sample td {
+    opacity: 0.6;
+}
+
+/* «Rendimiento en el móvil»: segunda tabla de la tarjeta */
+.devices-subtitle {
+    margin: 1.5rem 0 0.4rem;
+    font-family: var(--display);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text);
+}

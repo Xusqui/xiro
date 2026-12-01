@@ -13,7 +13,10 @@ import { createPlayerTimer } from './player-timer-view.js?v=20261121180000';
 // Al acabar la pregunta (o la partida) la marca ya no vale
 const CLEAR_EVENTS = ['blocked-answer', 'reveal-answer', 'game-ended', 'question-review'];
 
-/** Registra el temporizador del móvil en el socket del jugador. */
+/**
+ * Registra el temporizador del móvil en el socket del jugador.
+ * @returns {Object} Reloj del servidor, para reutilizarlo sin otra sincronización
+ */
 export function registerPlayerTimer() {
     const clock = createServerClock(socket);
     clock.sync();
@@ -32,4 +35,5 @@ export function registerPlayerTimer() {
         if (anchorIndex !== (data && data.currentIndex)) timer.clear();
     });
     CLEAR_EVENTS.forEach(event => socket.on(event, () => timer.clear()));
+    return clock;
 }

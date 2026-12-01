@@ -286,7 +286,7 @@ async function startCenterQuestion({ io, roomId, state, question, actorNick, cat
         roomId,
         actorNick,
         epoch: game.trivialQuestionEpoch,
-        players: game.players
+        playerCount: game.players.length
     });
 
     await resetRoundRedisState(roomId, game);

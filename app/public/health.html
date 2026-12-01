@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="/css/fonts.css">
     <link rel="stylesheet" href="./css/tokens.css?v=20260922172926">
     <link rel="stylesheet" href="./css/health.css?v=20260922172926">
+    <link rel="stylesheet" href="./css/health-devices.css?v=20260922172926">
     <script src="/js/i18n/i18n-core.js?v=20260922172926"></script>
     <script src="/js/i18n/i18n-dom.js?v=20260922172926"></script>
     <script src="/js/i18n/i18n-ui.js?v=20260922172926"></script>
@@ -220,6 +221,36 @@
                 </div>
             </div>
 
+            <!-- Dispositivos (health-devices.js; se carga bajo demanda, no en el refresco periódico) -->
+            <div class="card full-width">
+                <div class="card-header">
+                    <h2><span class="ci ci-cyan">📱</span> <span data-i18n="health.devices.card">...</span></h2>
+                    <div class="devices-controls">
+                        <select class="btn" id="devicesPeriod" aria-label="Periodo" data-i18n-aria-label="health.devices.period_label">
+                            <option data-i18n="health.devices.period.24h" value="24h">...</option>
+                            <option data-i18n="health.devices.period.7d" value="7d">...</option>
+                            <option data-i18n="health.devices.period.30d" value="30d">...</option>
+                        </select>
+                        <select class="btn" id="devicesOs" aria-label="Sistema" data-i18n-aria-label="health.devices.filter.os_label">
+                            <option data-i18n="health.devices.filter.all_os" value="">...</option>
+                        </select>
+                        <select class="btn" id="devicesBrowser" aria-label="Navegador" data-i18n-aria-label="health.devices.filter.browser_label">
+                            <option data-i18n="health.devices.filter.all_browsers" value="">...</option>
+                        </select>
+                        <button data-i18n="health.devices.refresh" class="btn" id="btnDevicesRefresh">...</button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <p data-i18n="health.devices.legend" class="devices-legend">...</p>
+                    <div id="devicesBody">
+                        <div data-i18n="health.empty.loading" class="empty-state">...</div>
+                    </div>
+                    <h3 data-i18n="health.devices.perf.title" class="devices-subtitle">...</h3>
+                    <p data-i18n="health.devices.perf.legend" class="devices-legend">...</p>
+                    <div id="devicesPerfBody"></div>
+                </div>
+            </div>
+
             <!-- Errores recientes -->
             <div class="card full-width">
                 <div class="card-header">
@@ -270,6 +301,9 @@
     </div>
 
     <script src="/js/health.js?v=20260922172926"></script>
+    <script src="/js/health-devices-view.js?v=20260922172926"></script>
+    <script src="/js/health-devices-perf-view.js?v=20260922172926"></script>
+    <script src="/js/health-devices.js?v=20260922172926"></script>
     <script src="/js/core/site-badge.js?v=20260922172926"></script>
 </body>
 

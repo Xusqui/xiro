@@ -362,7 +362,7 @@ async function notifyTeamWaitingFastPath(team, game, io, sPin, players) {
                     teamName: team.name
                 });
                 logger.debug(
-                    `Actualizado contador para ${teamMemberNick} (fast path): ${teamAnswers.length}/${connectedTeamLength}`
+                    `Actualizado contador de ${team.name} (fast path): ${teamAnswers.length}/${connectedTeamLength}`
                 );
             }
         }
@@ -402,7 +402,7 @@ async function notifyTeamWaitingFallback(team, game, io, sPin) {
                 teamName: team.name
             });
             logger.debug(
-                `Actualizado contador para ${teamMemberNick} (fallback): ${teamAnswers.length}/${connectedTeamLength}`
+                `Actualizado contador de ${team.name} (fallback): ${teamAnswers.length}/${connectedTeamLength}`
             );
         }
     }

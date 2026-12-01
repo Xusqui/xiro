@@ -83,7 +83,7 @@ class RankingCache {
             // Pipeline update and TTL using MULTI/EXEC
             await redis.multi().zAdd(key, { score, value: nickname }).expire(key, ttlToUse).exec();
 
-            logger.debug(`RankingCache: Actualizado ${nickname} → ${score} en ${sessionId}`);
+            logger.debug(`RankingCache: Actualizado → ${score} en ${sessionId}`);
             return true;
         } catch (error) {
             logger.error('RankingCache: Error en updateIncremental', {

@@ -206,7 +206,7 @@ async function startTrivialQuestion(io, roomId, state, { question, catIdx, posit
         roomId,
         actorNick,
         epoch: game.trivialQuestionEpoch,
-        players: game.players
+        playerCount: game.players.length
     });
 
     await initRedisRoundAndPublish(roomId, game);

@@ -40,6 +40,7 @@ const aiGeneratorOllamaRoutes = require('./ai-generator/ollama-routes');
 const aiGeneratorCanvasRoutes = require('./ai-generator/canvas-slides/routes');
 const aiGeneratorMusicSongRoutes = require('./ai-generator/music-song/routes');
 const healthRoutes = require('./routes/health.routes');
+const deviceStatsRoutes = require('./routes/device-stats.routes');
 const adminRoutes = require('./routes/admin.routes');
 const adminRemoteRoutes = require('./routes/admin.remote.routes');
 const adminPasswordResetRoutes = require('./routes/admin-password-reset.routes');
@@ -161,6 +162,7 @@ app.use(maintenanceMiddleware);
 
 // ===== REGISTRAR RUTAS =====
 app.use(healthRoutes);
+app.use(deviceStatsRoutes);
 app.use(adminRoutes);
 app.use(adminRemoteRoutes);
 app.use(adminPasswordResetRoutes);

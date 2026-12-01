@@ -41,7 +41,7 @@ module.exports = {
         const localGame = this.state?.activeGames?.get(roomId);
         const epoch = localGame?._epoch;
         logger.debug(
-            `Publicando delta: worker=${process.pid}, room=${roomId}, player=${nickname}, score=${score}, index=${currentIndex}, epoch=${epoch}`
+            `Publicando delta: worker=${process.pid}, room=${roomId}, score=${score}, index=${currentIndex}, epoch=${epoch}`
         );
         await this.publish('game-state-updated', {
             roomId,
@@ -51,7 +51,7 @@ module.exports = {
             originWorkerId: process.pid,
             _epoch: epoch
         });
-        logger.debug(`Delta publicado exitosamente: ${roomId} - ${nickname}: ${score} pts (worker ${process.pid})`);
+        logger.debug(`Delta publicado exitosamente: ${roomId} - ${score} pts (worker ${process.pid})`);
     },
 
     /**
@@ -109,7 +109,7 @@ module.exports = {
      */
     async publishTeamMembership(roomId, nickname, teamIndex) {
         await this.publish('team-membership-sync', { roomId, nickname, teamIndex, originWorkerId: process.pid });
-        logger.debug(`team-membership-sync publicado: ${roomId} ${nickname} -> ${teamIndex} (worker ${process.pid})`);
+        logger.debug(`team-membership-sync publicado: ${roomId} -> ${teamIndex} (worker ${process.pid})`);
     },
 
     /**
@@ -179,7 +179,7 @@ module.exports = {
      */
     async publishLobbyPlayerJoined(roomId, nickname) {
         await this.publish('lobby-player-joined', { roomId, nickname, originWorkerId: process.pid });
-        logger.debug(`lobby-player-joined publicado: ${roomId} - ${nickname} (worker ${process.pid})`);
+        logger.debug(`lobby-player-joined publicado: ${roomId} (worker ${process.pid})`);
     },
 
     /**
@@ -191,7 +191,7 @@ module.exports = {
      */
     async publishLobbyPlayerLeft(roomId, nickname) {
         await this.publish('lobby-player-left', { roomId, nickname, originWorkerId: process.pid });
-        logger.debug(`lobby-player-left publicado: ${roomId} - ${nickname} (worker ${process.pid})`);
+        logger.debug(`lobby-player-left publicado: ${roomId} (worker ${process.pid})`);
     },
 
     /**
@@ -223,7 +223,7 @@ module.exports = {
             originWorkerId: process.pid
         });
         logger.debug(
-            `streak-restored-sync publicado: ${roomId} - ${nickname} streak=${streak} (worker ${process.pid})`
+            `streak-restored-sync publicado: ${roomId} streak=${streak} (worker ${process.pid})`
         );
     },
 
@@ -259,7 +259,7 @@ module.exports = {
     async publishPlayerDisconnected(playerId, playerData) {
         await this.publish('player-disconnected-sync', { playerId, playerData, originWorkerId: process.pid });
         logger.debug(
-            `player-disconnected-sync publicado: ${playerData.nickname} (playerId: ${playerId}, worker ${process.pid})`
+            `player-disconnected-sync publicado (playerId: ${playerId}, worker ${process.pid})`
         );
     },
 
@@ -270,7 +270,7 @@ module.exports = {
     async publishPlayerData(playerId, playerData) {
         await this.publish('player-data-sync', { playerId, playerData, originWorkerId: process.pid });
         logger.debug(
-            `player-data-sync publicado: ${playerData.nickname} (playerId: ${playerId}, worker ${process.pid})`
+            `player-data-sync publicado (playerId: ${playerId}, worker ${process.pid})`
         );
     }
 };

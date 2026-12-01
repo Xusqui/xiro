@@ -180,9 +180,9 @@ class JoinGameUseCase {
 
             // Logging para monitoreo
             if (result.success) {
-                logger.info(`JoinGameUseCase: ${nickname} unido a ${pin || sessionId}`);
+                logger.info(`JoinGameUseCase: jugador unido a ${pin || sessionId}`);
             } else {
-                logger.warn(`JoinGameUseCase: Error al unir ${nickname} a ${pin || sessionId}`, {
+                logger.warn(`JoinGameUseCase: Error al unir un jugador a ${pin || sessionId}`, {
                     error: result.error
                 });
             }

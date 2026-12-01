@@ -1,0 +1,92 @@
+/* «Salud del servidor»: servicios, tablas, tendencias, registros, dispositivos y esqueletos de
+   carga. Variables --xsh-* de admin-server-health.css. Las tablas de dispositivos son las mismas
+   vistas que health.html (js/health-devices*-view.js), aquí en versión clara. */
+
+/* ===== Servicios ===== */
+.xsh-services { margin: 0; padding: 0; list-style: none; }
+.xsh-service { display: grid; grid-template-columns: minmax(0, 1fr) auto 5rem; align-items: center; gap: 0.25rem 0.75rem; padding: 0.625rem 0; border-top: 1px solid var(--xsh-soft); font-size: 0.875rem; }
+.xsh-service:first-child { border-top: 0; padding-top: 0; }
+.xsh-service__name { font-weight: 600; color: var(--console-ink); }
+.xsh-service .xsh-data { text-align: right; color: #334155; font-size: 0.8125rem; }
+.xsh-service__details { grid-column: 1 / -1; font-family: var(--font-mono); font-size: 0.72rem; color: var(--xsh-muted); overflow-wrap: anywhere; }
+
+/* ===== Bloques y tablas ===== */
+.xsh-block + .xsh-block { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--xsh-soft); }
+.xsh-block__title { margin: 0; font-size: 0.8125rem; font-weight: 600; color: var(--console-ink); }
+.xsh-table { width: 100%; margin-top: 1rem; border-collapse: collapse; font-size: 0.8125rem; }
+.xsh-table th { padding: 0.375rem 0.5rem 0.375rem 0; border-bottom: 1px solid var(--xsh-line); text-align: left; font-size: 0.72rem; font-weight: 600; color: var(--xsh-muted); }
+.xsh-table td { padding: 0.4375rem 0.5rem 0.4375rem 0; border-bottom: 1px solid var(--xsh-soft); font-family: var(--font-mono); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+
+/* ===== Evolución ===== */
+.xsh-trends { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 1rem 1.5rem; }
+/* Seis series: 3 × 2 en cuanto caben, en vez de 4 + 2 */
+@container xsh (min-width: 46rem) {
+    .xsh-trends { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.xsh-trend__head { display: flex; justify-content: space-between; gap: 0.5rem; font-size: 0.75rem; color: var(--xsh-muted); }
+.xsh-trend__head .xsh-data { font-size: 0.875rem; font-weight: 600; color: var(--console-ink); }
+.xsh-trend__chart { display: block; width: 100%; height: 2.25rem; margin-top: 0.375rem; }
+.xsh-trend__chart polyline { fill: none; stroke: var(--aubergine-500); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.xsh-trend__empty { display: flex; align-items: center; height: 2.25rem; margin-top: 0.375rem; border-bottom: 1px dashed var(--xsh-line); font-size: 0.72rem; color: #94a3b8; }
+
+/* ===== Registros ===== */
+.xsh-toolbar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.75rem; margin-bottom: 1rem; }
+.xsh-events { margin: 0; padding: 0; list-style: none; }
+.xsh-events li { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 0.75rem; padding: 0.5rem 0; border-top: 1px solid var(--xsh-soft); font-size: 0.8125rem; overflow-wrap: anywhere; }
+.xsh-events li:first-child { border-top: 0; }
+.xsh-events time, .xsh-log time { font-size: 0.72rem; color: var(--xsh-muted); }
+.xsh-logs {
+    max-height: 32rem; margin: 0; padding: 0; overflow-y: auto; list-style: none; border: 1px solid var(--xsh-line); border-radius: 10px;
+    scrollbar-width: thin; scrollbar-color: #cbd5e1 transparent; overscroll-behavior: contain;
+}
+.xsh-log { display: grid; grid-template-columns: 9.5rem 3.75rem minmax(0, 1fr); gap: 0.75rem; align-items: baseline; padding: 0.5rem 0.75rem; border-top: 1px solid var(--xsh-soft); }
+.xsh-log:first-child { border-top: 0; }
+.xsh-log:hover { background: #f8fafc; }
+.xsh-log__level { justify-self: start; padding: 0.0625rem 0.375rem; border-radius: 6px; background: var(--xsh-soft); color: #475569; font: 600 0.6875rem/1.4 var(--font-mono); }
+.xsh-log[data-xsh-log="error"] .xsh-log__level { background: var(--xsh-fail-bg); color: var(--xsh-fail); }
+.xsh-log[data-xsh-log="warn"] .xsh-log__level { background: var(--xsh-warn-bg); color: var(--xsh-warn); }
+.xsh-log[data-xsh-log="http"] .xsh-log__level { background: var(--aubergine-50); color: var(--aubergine-700); }
+.xsh-log[data-xsh-log="debug"] .xsh-log__level { background: var(--reef-cyan-tint); color: var(--reef-cyan-ink); }
+.xsh-log__message { margin: 0; font-family: var(--font-mono); font-size: 0.78rem; line-height: 1.5; color: var(--console-slate); overflow-wrap: anywhere; }
+.xsh-log__meta summary { margin-top: 0.25rem; width: fit-content; font-size: 0.72rem; font-weight: 600; color: var(--plum-700); cursor: pointer; }
+.xsh-log__meta summary:focus-visible { outline: 2px solid var(--plum-500); outline-offset: 2px; border-radius: 4px; }
+.xsh-log__meta pre { margin: 0.375rem 0 0; padding: 0.5rem 0.625rem; border-radius: 8px; background: #f8fafc; font: 0.72rem/1.5 var(--font-mono); color: #334155; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* ===== Dispositivos (vistas de health-devices*-view.js) ===== */
+.xsh .devices-summary { margin: 0 0 0.75rem; font-family: var(--font-mono); font-size: 0.75rem; color: var(--console-slate); }
+.xsh .devices-table-wrap { overflow-x: auto; scrollbar-width: thin; scrollbar-color: #cbd5e1 transparent; }
+.xsh .devices-table { width: 100%; border-collapse: collapse; font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
+.xsh .devices-table th, .xsh .devices-table td { padding: 0.5rem 0.625rem; border-bottom: 1px solid var(--xsh-soft); text-align: right; white-space: nowrap; }
+.xsh .devices-table thead th { border-bottom-color: var(--xsh-line); font-size: 0.72rem; font-weight: 600; color: var(--xsh-muted); }
+.xsh .devices-table th[scope="row"], .xsh .devices-table thead th:first-child { text-align: left; font-weight: 600; color: var(--console-ink); }
+/* Al desplazar la tabla en horizontal, el nombre del dispositivo se queda a la vista (y puede partirse) */
+.xsh .devices-table th:first-child { position: sticky; left: 0; z-index: 1; min-width: 9.5rem; max-width: 13rem; white-space: normal; background: var(--surface-white); box-shadow: 1px 0 0 var(--xsh-soft); }
+.xsh .devices-table tbody tr:hover th:first-child { background: #f8fafc; }
+.xsh .devices-table td { font-family: var(--font-mono); }
+.xsh .devices-table tbody tr:hover { background: #f8fafc; }
+.xsh .devices-table td.is-anomaly { background: var(--xsh-fail-bg); color: var(--xsh-fail); font-weight: 600; }
+.xsh .devices-table tr.is-low-sample > * { color: #94a3b8; }
+.xsh .device-count { margin-left: 0.15rem; color: var(--xsh-muted); font-size: 0.72rem; font-weight: 400; }
+.xsh .device-badge { display: inline-block; margin-left: 0.3rem; padding: 0 0.35rem; border: 1px solid currentColor; border-radius: 999px; font-size: 0.68rem; }
+.xsh .empty-state { padding: 1rem 0; font-size: 0.875rem; color: var(--xsh-muted); }
+
+/* ===== Esqueletos de carga ===== */
+.xsh-skeleton { border-radius: 12px; background: linear-gradient(90deg, #eef2f6 0%, #f8fafc 50%, #eef2f6 100%) 0 0 / 200% 100%; animation: xsh-shimmer 1.4s linear infinite; }
+.xsh-skeleton--verdict { height: 4.25rem; }
+.xsh-skeleton--figures { height: 4.75rem; }
+.xsh-skeleton--grid { height: 18rem; }
+.xsh-skeleton--table { height: 8rem; }
+@keyframes xsh-shimmer { to { background-position: -200% 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+    .xsh-skeleton { animation: none; }
+    .xsh-meter__fill, .xsh-tab, .xsh-btn { transition: none; }
+}
+@media (forced-colors: active) {
+    .xsh-tab[aria-selected="true"] { outline: 2px solid Highlight; }
+    .xsh-meter__fill { background: Highlight; }
+}
+@container xsh (max-width: 34rem) {
+    .xsh-log, .xsh-events li { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
+    .xsh-log__level { grid-row: 1; justify-self: end; margin-top: -1.4rem; }
+}

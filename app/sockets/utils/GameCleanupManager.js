@@ -18,11 +18,11 @@ async function sendTeamFinalPositions({ io, roomId, ranking, teamConfig }) {
     ranking.forEach(team => {
         const teamData = teamConfig.teams.find(t => t.name === team.name);
         if (teamData) {
-            logger.debug(`Procesando equipo: ${team.name}, miembros:`, teamData.players);
+            logger.debug(`Procesando equipo: ${team.name}, miembros: ${teamData.players.length}`);
             teamData.players.forEach(playerNick => {
                 const playerSocket = socketByNickname.get(playerNick);
                 if (playerSocket) {
-                    logger.debug(`Enviando posición a ${playerNick} (${playerSocket.id}) - Pos: ${team.position}`);
+                    logger.debug(`Enviando posición a ${playerSocket.id} - Pos: ${team.position}`);
                     io.to(playerSocket.id).emit('player-final-position', {
                         position: team.position,
                         totalPlayers: ranking.length,
@@ -32,7 +32,7 @@ async function sendTeamFinalPositions({ io, roomId, ranking, teamConfig }) {
                         teamName: team.name
                     });
                 } else {
-                    logger.warn(`No se encontró socket para jugador: ${playerNick}`);
+                    logger.warn(`No se encontró socket para un jugador del equipo ${team.name}`);
                 }
             });
         } else {
@@ -45,18 +45,13 @@ async function sendIndividualFinalPositions({ io, roomId, ranking }) {
     // Individual mode
     const sockets = await io.in(`${roomId}:players`).fetchSockets();
     logger.debug(`Sockets en room '${roomId}:players': ${sockets.length}`);
-    logger.debug(
-        `Nicknames en sockets:`,
-        sockets.map(s => s.data?.nickname || 'NO_NICKNAME')
-    );
+    logger.debug(`Sockets sin apodo: ${sockets.filter(s => !s.data?.nickname).length}`);
     const socketByNickname = new Map(sockets.map(s => [s.data?.nickname, s]));
 
     ranking.forEach(player => {
         const playerSocket = socketByNickname.get(player.name);
         if (playerSocket) {
-            logger.debug(
-                `Enviando posición a ${player.name} (${playerSocket.id}) - Pos: ${player.position}, Score: ${player.pts}`
-            );
+            logger.debug(`Enviando posición a ${playerSocket.id} - Pos: ${player.position}, Score: ${player.pts}`);
             io.to(playerSocket.id).emit('player-final-position', {
                 position: player.position,
                 totalPlayers: ranking.length,
@@ -65,11 +60,9 @@ async function sendIndividualFinalPositions({ io, roomId, ranking }) {
                 isTeam: false
             });
         } else {
-            logger.warn(`No se encontró socket para jugador: ${player.name}`);
-            logger.debug(
-                `Sockets disponibles:`,
-                sockets.map(s => `${s.id}:${s.data?.nickname}`)
-            );
+            logger.warn(`No se encontró socket para el jugador en posición ${player.position}`, {
+                availableSockets: sockets.length
+            });
         }
     });
 }

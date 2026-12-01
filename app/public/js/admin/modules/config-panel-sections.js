@@ -121,7 +121,7 @@ const _CONFIG_NAV_GROUPS = [
     { id: 'juego', titleKey: 'admin.config.nav.group.juego', ids: ['partidas', 'puntuacion', 'lambda'] },
     { id: 'pantalla', titleKey: 'admin.config.nav.group.pantalla', ids: ['ui', 'music', 'fireworks'] },
     { id: 'conexiones', titleKey: 'admin.config.nav.group.conexiones', ids: ['conexion', 'smtp', 'groq'] },
-    { id: 'sistema', titleKey: 'admin.config.nav.group.sistema', ids: ['licencia', 'legal', 'updates', 'backup', 'logging'] }
+    { id: 'sistema', titleKey: 'admin.config.nav.group.sistema', ids: ['salud', 'licencia', 'legal', 'updates', 'backup', 'logging'] }
 ];
 
 /**

@@ -59,6 +59,7 @@ const { createWordCloudHandlers, registerWordCloudEvents } = require('./handlers
 const { hideWord } = require('./utils/WordCloudRevealStats');
 const { flushWordCloudUpdate } = require('./utils/WordCloudLiveBroadcast');
 const { registerTimerSyncEvents } = require('./handlers/TimerSyncHandler');
+const { registerClientHealthEvents } = require('./handlers/ClientHealthHandler');
 const { createReactionsFeature } = require('./services/ReactionsFeature');
 const { createAvatarsFeature, registerAvatarEvents } = require('./services/AvatarsFeature');
 
@@ -80,7 +81,7 @@ const { handleWordSearchFound, handleWordSearchSync } = require('./handlers/Word
 const { handleFillBlanksHint, handleFillBlanksCheck, handleFillBlanksSync } = require('./handlers/FillBlanksHandler');
 const AnswerBatchService = require('./services/AnswerBatchService');
 const PresenterNotificationService = require('./services/PresenterNotificationService');
-const { observeSocket } = require('../infrastructure/observability/socket-observability');
+const { observeSocket, runInSocketContext } = require('../infrastructure/observability/socket-observability');
 let answerBatchService = null;
 let presenterNotificationService = null;
 
@@ -356,7 +357,7 @@ function registerTrivialSocketEvents(socket, handlers) {
 }
 
 function registerDisconnectAndErrorEvents(socket, handlers, ackManager) {
-    socket.on('disconnect', reason => {
+    socket.on('disconnect', reason => runInSocketContext(socket, 'disconnect', () => {
         if (ackManager && typeof ackManager.cleanupSocket === 'function') {
             ackManager.cleanupSocket(socket.id);
         }
@@ -366,19 +367,21 @@ function registerDisconnectAndErrorEvents(socket, handlers, ackManager) {
         }
 
         handlers.handleDisconnect(socket, reason);
-    });
+    }));
 
-    socket.on('error', error => handlers.handleError(socket, error));
+    socket.on('error', error => runInSocketContext(socket, 'error', () => handlers.handleError(socket, error)));
 }
 
 function onSocketConnection(socket, handlers, ackManager) {
     socket.join(GLOBAL_ROOM);
-    logger.info('Connection joined global room', {
-        socketId: socket.id,
-        role: socket.data.role,
-        pid: process.pid,
-        room: GLOBAL_ROOM
-    });
+    runInSocketContext(socket, 'connection', () =>
+        logger.info('Connection joined global room', {
+            socketId: socket.id,
+            role: socket.data.role,
+            pid: process.pid,
+            room: GLOBAL_ROOM
+        })
+    );
 
     heartbeatService.startMonitoring(socket);
     metrics.incrementPlayers();
@@ -391,6 +394,7 @@ function onSocketConnection(socket, handlers, ackManager) {
     registerWordCloudEvents(socket, handlers.wordCloud);
     registerAvatarEvents(socket, handlers.avatars);
     registerTimerSyncEvents(socket, { io, activeGames, assertIsPresenter });
+    registerClientHealthEvents(socket);
     registerDisconnectAndErrorEvents(socket, handlers, ackManager);
     observeSocket(socket);
 }

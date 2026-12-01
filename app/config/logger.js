@@ -11,6 +11,11 @@ const Transport = require('winston-transport');
 const { NODE_ENV } = require('./constants');
 const { getLogsBufferService } = require('../services/logs-buffer.service');
 const { getTraceContext } = require('../infrastructure/observability/trace-context');
+const { stripNicknameFields } = require('./log-privacy');
+const { getDeviceStats } = require('../infrastructure/observability/device-stats');
+
+// Niveles que se cuentan por tipo de dispositivo (panel de salud → Dispositivos)
+const DEVICE_COUNTED_LEVELS = { warn: 'warns', error: 'errors' };
 
 // Definir niveles personalizados con colores
 const customLevels = {
@@ -129,9 +134,24 @@ const traceContextFormat = winston.format(info => {
     if (ctx) {
         if (info.traceId === undefined) info.traceId = ctx.traceId;
         if (ctx.socketEvent && info.socketEvent === undefined) info.socketEvent = ctx.socketEvent;
+        // Perfil aproximado y etiqueta diaria del dispositivo (docs/DEVICE_LOGS.md)
+        if (ctx.dev && info.dev === undefined) info.dev = ctx.dev;
+        if (ctx.tag && info.tag === undefined) info.tag = ctx.tag;
+        const counter = DEVICE_COUNTED_LEVELS[info.level];
+        if (counter && ctx.dev) getDeviceStats().record(ctx.dev, counter);
     }
     return info;
 });
+
+// Winston pasa por los formatos del logger todas las líneas, también los debug que
+// luego ningún transporte escribe. Descartarlas aquí evita ese trabajo en el camino
+// de las respuestas. Se mira cada transporte (no logger.level) porque guardan su
+// propio nivel desde el arranque.
+function someTransportAccepts(level) {
+    const wanted = customLevels.levels[level];
+    if (wanted === undefined) return true;
+    return logger.transports.some(transport => customLevels.levels[transport.level || logger.level] >= wanted);
+}
 
 // LOG_FORMAT=json: consola en JSON (una línea por log) para enviarla a Loki u otro agregador
 const useJsonConsole = process.env.LOG_FORMAT === 'json';
@@ -249,7 +269,11 @@ transports.push(new BufferTransport({ level: logLevel }));
 // Crear logger
 const logger = winston.createLogger({
     levels: customLevels.levels,
-    format: traceContextFormat(),
+    format: winston.format.combine(
+        winston.format(info => someTransportAccepts(info.level) && info)(),
+        traceContextFormat(),
+        winston.format(stripNicknameFields)()
+    ),
     defaultMeta: {
         workerId: process.env.NODE_APP_INSTANCE || 'unknown',
         pid: process.pid

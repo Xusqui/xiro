@@ -908,6 +908,8 @@ function showAuthGate(message) {
 function hideAuthGate() {
     document.getElementById('authGate').classList.remove('visible');
     document.getElementById('authError').textContent = '';
+    // La tarjeta «Dispositivos» (health-devices.js) se carga aparte, no en refreshAll
+    document.dispatchEvent(new Event('health:authenticated'));
 }
 
 async function handleLogin(event) {

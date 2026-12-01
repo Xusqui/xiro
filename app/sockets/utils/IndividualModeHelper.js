@@ -59,7 +59,7 @@ function playerAnswered(nickname, localPlayer, playerSocket, currentIndex) {
         // Player has no socket and no local data — they are disconnected.
         // Disconnected players cannot answer, so exclude them from both lists
         // to avoid permanently blocking the "all answered" threshold.
-        logger.warn('Player not found in playerIndex nor sockets (disconnected) - skipping:', nickname);
+        logger.warn('Player not found in playerIndex nor sockets (disconnected) - skipping');
         return null;
     }
 

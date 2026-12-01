@@ -1,0 +1,133 @@
+/* «Salud del servidor» en Configuración → Servidor (js/admin/modules/server-health*.js).
+   Consola clara del admin: tarjetas blancas como el resto de Configuración, títulos en Syne,
+   cifras en mono con números tabulares. Los estados llevan siempre icono y texto; el color solo
+   refuerza (ok = verde camaleón, aviso = ámbar, fallo = coral). Tablas, tendencias, registros y
+   dispositivos: admin-server-health-data.css. Colores de tokens.css. */
+
+.xsh {
+    --xsh-line: #e2e8f0;
+    --xsh-soft: #f1f5f9;
+    --xsh-muted: #64748b;
+    --xsh-ok: var(--camaleon-700, #445e02);
+    --xsh-ok-bg: var(--camaleon-50, #f6fbe7);
+    --xsh-warn: var(--signal-amber-ink, #b45309);
+    --xsh-warn-bg: #fff7e0;
+    --xsh-fail: var(--admin-coral-ink, #b42d2c);
+    --xsh-fail-bg: #fff1f1;
+    --xsh-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    container: xsh / inline-size;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    color: var(--console-slate);
+}
+.xsh ::selection { background: var(--plum-100); color: var(--plum-800); }
+.xsh-data { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.xsh-unit { color: var(--xsh-muted); font-size: 0.75em; font-weight: 400; }
+
+/* ===== Cabecera ===== */
+.xsh-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0.75rem 1.5rem; }
+.xsh-title { margin: 0; font-family: var(--font-display-console); font-size: 1.25rem; font-weight: 700; line-height: 1.3; color: var(--console-ink); }
+.xsh-subtitle { margin: 0.25rem 0 0; max-width: 60ch; font-size: 0.875rem; color: var(--xsh-muted); }
+.xsh-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.625rem; }
+.xsh-updated { font-size: 0.75rem; color: var(--xsh-muted); }
+
+/* ===== Controles ===== */
+.xsh-field { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.75rem; font-weight: 600; color: var(--xsh-muted); }
+.xsh-field--inline { flex-direction: row; align-items: center; gap: 0.5rem; }
+.xsh-field--grow { flex: 1 1 14rem; }
+.xsh select, .xsh input[type="search"] {
+    height: 2.25rem; padding: 0 0.75rem; border: 1px solid #cbd5e1; border-radius: 10px; background: var(--surface-white);
+    color: var(--console-slate); font: 500 0.8125rem/1 var(--font-body);
+    transition: border-color 150ms ease-out, box-shadow 150ms ease-out;
+}
+.xsh input[type="search"] { width: 100%; }
+.xsh select:hover, .xsh input[type="search"]:hover { border-color: #94a3b8; }
+.xsh select:focus-visible, .xsh input[type="search"]:focus-visible { outline: 2px solid var(--plum-500); outline-offset: 1px; border-color: var(--plum-500); }
+.xsh-btn {
+    display: inline-flex; align-items: center; gap: 0.5rem; height: 2.25rem; padding: 0 0.875rem; border: 1px solid #cbd5e1;
+    border-radius: 10px; background: var(--surface-white); color: var(--console-slate); font: 600 0.8125rem/1 var(--font-body); cursor: pointer;
+    transition: background-color 150ms ease-out, border-color 150ms ease-out, transform 120ms ease-out;
+}
+.xsh-btn:hover { background: #f8fafc; border-color: #94a3b8; }
+.xsh-btn:active { transform: scale(0.97); }
+.xsh-btn:focus-visible, .xsh-tab:focus-visible { outline: 2px solid var(--plum-500); outline-offset: 2px; }
+
+/* ===== Veredicto ===== */
+.xsh-verdict { display: flex; align-items: flex-start; gap: 0.875rem; padding: 1rem 1.25rem; border: 1px solid var(--xsh-line); border-radius: 12px; background: var(--surface-white); }
+.xsh-verdict__icon { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 2.25rem; height: 2.25rem; border-radius: 999px; font-size: 1.125rem; }
+.xsh-verdict__title { margin: 0.375rem 0 0; font-family: var(--font-display-console); font-size: 1.0625rem; font-weight: 700; color: var(--console-ink); }
+.xsh-verdict__issues { margin: 0.375rem 0 0; padding-left: 1.1rem; font-size: 0.875rem; line-height: 1.5; color: #334155; }
+.xsh-verdict--ok { background: var(--xsh-ok-bg); border-color: var(--camaleon-200, #d9eda0); }
+.xsh-verdict--ok .xsh-verdict__icon { background: var(--surface-white); color: var(--xsh-ok); }
+.xsh-verdict--warn { background: var(--xsh-warn-bg); border-color: #fde3a3; }
+.xsh-verdict--warn .xsh-verdict__icon { background: var(--surface-white); color: var(--xsh-warn); }
+.xsh-verdict--fail { background: var(--xsh-fail-bg); border-color: #fbc5c4; }
+.xsh-verdict--fail .xsh-verdict__icon { background: var(--surface-white); color: var(--xsh-fail); }
+.xsh-verdict--unknown { background: #f8fafc; }
+.xsh-verdict--unknown .xsh-verdict__icon { background: var(--surface-white); color: var(--xsh-muted); }
+
+/* ===== Cifras clave: una franja, no tarjetas ===== */
+.xsh-figures {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); margin: 0; border: 1px solid var(--xsh-line);
+    border-radius: 12px; background: var(--surface-white); box-shadow: 0 1px 2px rgb(15 23 42 / 0.05); overflow: hidden;
+}
+.xsh-figures > div { padding: 0.875rem 1.125rem; box-shadow: -1px 0 0 var(--xsh-soft); }
+.xsh-figures dt { font-size: 0.75rem; font-weight: 600; color: var(--xsh-muted); }
+.xsh-figures dd { margin: 0.25rem 0 0; font-size: 1.375rem; font-weight: 600; line-height: 1.2; color: var(--console-ink); }
+
+/* ===== Pestañas: como la columna de Configuración, la abierta se levanta en blanco ===== */
+.xsh-tabs { display: flex; gap: 0.25rem; width: fit-content; max-width: 100%; padding: 0.25rem; border-radius: 12px; background: #e2e8f0; overflow-x: auto; }
+.xsh-tab {
+    display: inline-flex; align-items: center; gap: 0.5rem; height: 2.25rem; padding: 0 0.875rem; border: 0; border-radius: 9px;
+    background: transparent; color: #475569; font: 600 0.8125rem/1 var(--font-body); white-space: nowrap; cursor: pointer;
+    transition: background-color 180ms var(--xsh-ease), color 150ms ease-out, box-shadow 180ms var(--xsh-ease);
+}
+.xsh-tab:hover { color: var(--console-ink); background: rgb(255 255 255 / 0.55); }
+.xsh-tab[aria-selected="true"] { background: var(--surface-white); color: var(--console-ink); box-shadow: 0 1px 2px rgb(15 23 42 / 0.08), 0 6px 14px -10px rgb(15 23 42 / 0.45); }
+.xsh-tab .fas { color: #94a3b8; }
+.xsh-tab[aria-selected="true"] .fas { color: var(--plum-600); }
+.xsh-tab__badge { min-width: 1.25rem; padding: 0.125rem 0.375rem; border-radius: 999px; background: var(--xsh-fail); color: #fff; font: 600 0.6875rem/1 var(--font-mono); text-align: center; }
+
+/* ===== Paneles ===== */
+.xsh-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+@container xsh (min-width: 46rem) {
+    .xsh-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .xsh-panel--wide { grid-column: 1 / -1; }
+}
+.xsh-tabpanel { display: flex; flex-direction: column; gap: 1rem; }
+.xsh-tabpanel[hidden] { display: none; }
+.xsh-panel { min-width: 0; padding: 1.125rem 1.25rem 1.25rem; border: 1px solid var(--xsh-line); border-radius: 12px; background: var(--surface-white); box-shadow: 0 1px 2px rgb(15 23 42 / 0.05); }
+.xsh-panel__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; margin-bottom: 0.875rem; }
+.xsh-panel__head h3 { display: flex; align-items: center; gap: 0.5rem; margin: 0; font-family: var(--font-display-console); font-size: 0.975rem; font-weight: 700; color: var(--console-ink); }
+.xsh-panel__head h3 .fas { width: 1rem; color: #94a3b8; font-size: 0.875rem; text-align: center; }
+.xsh-aside { font-size: 0.75rem; color: var(--xsh-muted); }
+.xsh-subhead { margin: 1.5rem 0 0.25rem; font-family: var(--font-display-console); font-size: 0.9rem; font-weight: 700; color: var(--console-ink); }
+.xsh-note { margin: 0 0 0.75rem; max-width: 75ch; font-size: 0.8125rem; line-height: 1.5; color: var(--xsh-muted); }
+.xsh-note--fail { margin-top: 0.75rem; color: var(--xsh-fail); }
+.xsh-empty { margin: 0; padding: 0.75rem 0; font-size: 0.875rem; color: var(--xsh-muted); }
+.xsh-empty--ok { display: flex; align-items: center; gap: 0.5rem; color: var(--xsh-ok); }
+.xsh-empty--fail { color: var(--xsh-fail); }
+
+/* ===== Cifras de un panel ===== */
+.xsh-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); gap: 0.875rem 1rem; margin: 0; }
+.xsh-stats dt { font-size: 0.75rem; color: var(--xsh-muted); }
+.xsh-stats dd { margin: 0.125rem 0 0; font-size: 1rem; font-weight: 600; color: var(--console-ink); }
+.xsh-stat--warn dd { color: var(--xsh-warn); }
+.xsh-stat--fail dd { color: var(--xsh-fail); }
+
+/* ===== Medidor ===== */
+.xsh-meter { margin: 1rem 0; }
+.xsh-meter__head { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: 0.375rem; font-size: 0.8125rem; }
+.xsh-meter__track { height: 0.375rem; border-radius: 999px; background: var(--xsh-soft); overflow: hidden; }
+.xsh-meter__fill { display: block; height: 100%; border-radius: inherit; background: var(--chamaleon-green); transition: width 400ms var(--xsh-ease); }
+.xsh-meter--warn .xsh-meter__fill { background: var(--signal-amber); }
+.xsh-meter--fail .xsh-meter__fill { background: var(--admin-coral); }
+.xsh-meter--unknown .xsh-meter__fill { background: #cbd5e1; }
+
+/* ===== Pastilla de estado ===== */
+.xsh-pill { display: inline-flex; align-items: center; gap: 0.375rem; padding: 0.1875rem 0.5rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; white-space: nowrap; }
+.xsh-pill--ok { background: var(--xsh-ok-bg); color: var(--xsh-ok); }
+.xsh-pill--warn { background: var(--xsh-warn-bg); color: var(--xsh-warn); }
+.xsh-pill--fail { background: var(--xsh-fail-bg); color: var(--xsh-fail); }
+.xsh-pill--unknown { background: var(--xsh-soft); color: var(--xsh-muted); }

@@ -26,6 +26,10 @@ function _renderTabContent(config) {
         setTimeout(renderLicenseTab, 0);
         return `<div class="text-slate-400 flex items-center gap-2"><i class="fas fa-spin fa-circle-notch"></i> ${_t('admin.config.server.loading')}</div>`;
     }
+    if (sec.isHealth) {
+        setTimeout(renderServerHealthTab, 0);
+        return `<div class="text-slate-400 flex items-center gap-2"><i class="fas fa-spin fa-circle-notch"></i> ${_t('admin.config.server.loading')}</div>`;
+    }
     if (sec.isUpdates) {
         setTimeout(renderUpdatesTab, 0);
         return `<div class="text-slate-400 flex items-center gap-2"><i class="fas fa-spin fa-circle-notch"></i> ${_t('admin.updates.loading')}</div>`;
@@ -66,7 +70,8 @@ function _paintConfigForm(area) {
     area.innerHTML = _tHtml(_renderConfigForm(_configData));
     unbindSaveBar();
     const sec = _PARAM_SECTIONS.find(s => s.id === _activeTab) || {};
-    if (sec.isGroq || sec.isLicense || sec.isUpdates) return;
+    // Sin barra de guardar: se guardan solos (IA, Licencia) o no guardan nada (Actualizaciones, Salud)
+    if (sec.isGroq || sec.isLicense || sec.isUpdates || sec.isHealth) return;
 
     const discard = () => switchConfigTab(_activeTab);
     if (sec.isUi) bindSaveBar({ snapshot: uiTabSnapshot, save: saveUiTab, discard });

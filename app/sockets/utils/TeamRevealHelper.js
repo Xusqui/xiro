@@ -264,12 +264,12 @@ function findSocketByNickname(allSockets, nickname) {
     return allSockets.find(s => s.data?.nickname === nickname);
 }
 
-function shouldSkipPlayerReveal(playerSocket, game, playerNick) {
+function shouldSkipPlayerReveal(playerSocket, game) {
     if (playerSocket && hasAnsweredCurrentRound(playerSocket, game)) {
         return false;
     }
 
-    logger.debug(`Player not answered, skipping reveal: ${playerNick}`);
+    logger.debug('Player not answered, skipping reveal');
     return true;
 }
 
@@ -313,7 +313,7 @@ function emitTeamPlayerResult(io, playerSocket, playerNick, payload, isCorrect) 
 
     io.to(playerSocket.id).emit('answer-result', payload);
 
-    logger.debug(`✅ Answer revealed to: ${playerNick}`, {
+    logger.debug(`✅ Answer revealed to: ${playerSocket.id}`, {
         isCorrect,
         points: payload.points
     });
@@ -413,13 +413,13 @@ async function revealTeamFastPath({ team, game, question, io, roomId, players })
         const playerObj = playerObjectsByNick.get(playerNick);
 
         if (!isPlayerReachable(playerObj)) {
-            logger.debug(`Player not connected, skipping reveal: ${playerNick}`);
+            logger.debug('Player not connected, skipping reveal');
             continue;
         }
 
         const playerAnswer = rawSocketAnswers[playerNick];
         if (!playerAnswer) {
-            logger.debug(`Player not answered, skipping reveal: ${playerNick}`);
+            logger.debug('Player not answered, skipping reveal');
             continue;
         }
 
@@ -473,7 +473,7 @@ async function revealTeamFallbackPath({ team, game, question, io, roomId }) {
     for (const playerNick of team.players) {
         const playerSocket = findSocketByNickname(allSockets, playerNick);
 
-        if (shouldSkipPlayerReveal(playerSocket, game, playerNick)) {
+        if (shouldSkipPlayerReveal(playerSocket, game)) {
             continue;
         }
 

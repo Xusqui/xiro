@@ -220,7 +220,7 @@ function createStartHandler({ io, lobbyPlayers }) {
                 roomId,
                 N: state.board.N,
                 M: state.board.M,
-                players: Object.keys(state.players)
+                playerCount: Object.keys(state.players).length
             });
         } catch (err) {
             logger.error('trivial-start error', { error: err.message, stack: err.stack });
@@ -236,8 +236,8 @@ function logRollRequest(roomId, claimedNickname, socketNickname, state) {
         socketNickname,
         hasState: !!state,
         phase: state?.phase,
-        turnOrder: state?.turnOrder,
-        players: state ? Object.keys(state.players) : []
+        turnOrderLength: state?.turnOrder?.length,
+        playerCount: state ? Object.keys(state.players).length : 0
     });
 }
 
