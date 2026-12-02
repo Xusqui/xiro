@@ -186,9 +186,10 @@ const questionSchema = Joi.object({
         switch: [
             { is: Joi.valid('numeric_approximation', 'word_scramble', 'hotspot', 'word_cloud'), then: Joi.optional() },
             { is: 'word_search', then: wordSearchOptionsSchema },
-            // Opcionales a nivel de clave: con la frase entre corchetes (JSON importado) las
-            // palabras las genera fillBlanksQuestionRule, que exige después que cuadren
-            { is: 'fill_blanks', then: fillBlanksOptionsSchema.optional() }
+            // Opcionales y posiblemente vacías a nivel de clave: con la frase entre corchetes
+            // (JSON importado, que llega con options: []) las palabras las genera
+            // fillBlanksQuestionRule, que exige después que cuadren con los huecos
+            { is: 'fill_blanks', then: fillBlanksOptionsSchema.min(0).optional() }
         ],
         otherwise: Joi.array()
             .items(
