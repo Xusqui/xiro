@@ -2,6 +2,19 @@
 
 ## 3.18.x
 
+### 3.18.3 — 2026-12-02 · `v3.18.3`
+- **fix:** importar JSON con preguntas «Completa la frase»
+  - El import del admin envía options: [] y el esquema de fill_blanks exigía
+  - al menos una palabra, así que la frase con corchetes se rechazaba con
+  - «La frase necesita al menos una palabra entre corchetes». Ahora una lista
+  - vacía deja que fillBlanksQuestionRule saque las palabras de los corchetes.
+- **fix:** soltar archivos sobre el texto de las zonas de arrastre del admin
+  - Firefox y Safari lanzan los eventos de arrastre sobre el nodo de texto,
+  - que no tiene closest(): el drop solo funcionaba en el borde o el icono.
+  - Pasar a un hijo de la zona ya no apaga su resaltado.
+  - «Importar archivo» de las diapositivas libres pasa a berenjena sólida con
+  - borde discontinuo y el aviso «o arrástralo y suéltalo aquí» (10 idiomas).
+
 ### 3.18.2 — 2026-12-01 · `v3.18.2`
 - **docs(legal):** menciona el registro del código de XiRo! en España
 
