@@ -77,9 +77,9 @@ function mostrarSelectorLienzo() {
                     <i class="fas fa-magic" aria-hidden="true"></i>
                     <span><strong>${th('ai.tile')}</strong><small>${th('ai.tile_desc')}</small></span>
                 </button>
-                <button type="button" class="xsce-io-tile" data-admin-click="importarSlidesLienzo()">
+                <button type="button" class="xsce-io-tile xsce-io-tile--drop" data-admin-click="importarSlidesLienzo()">
                     <i class="fas fa-file-import" aria-hidden="true"></i>
-                    <span><strong>${th('io.import_file')}</strong><small>${th('io.import_file_desc')}</small></span>
+                    <span><strong>${th('io.import_file')}</strong><small>${th('io.import_file_desc')}</small><small class="xsce-io-drop-hint">${th('io.import_file_drop')}</small></span>
                 </button>
                 <button type="button" class="xsce-io-tile" data-admin-click="pegarSlidesLienzo()">
                     <i class="fas fa-paste" aria-hidden="true"></i>

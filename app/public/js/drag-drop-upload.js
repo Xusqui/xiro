@@ -162,7 +162,8 @@ function attachFileDrop(zone, options) {
 
     const targetOf = event => {
         if (!selector) return zone;
-        const origin = event.target;
+        // Firefox y Safari lanzan los eventos de arrastre sobre el nodo de texto, que no tiene closest()
+        const origin = event.target && event.target.nodeType === 3 ? event.target.parentElement : event.target;
         return origin && origin.closest ? origin.closest(selector) : null;
     };
     const markActive = event => {
@@ -173,7 +174,10 @@ function attachFileDrop(zone, options) {
     };
     const clearActive = event => {
         const target = targetOf(event);
-        if (target) target.classList.remove(activeClass);
+        // Pasar a un hijo de la zona también lanza dragleave: la zona sigue activa
+        if (target && !(event.relatedTarget && target.contains(event.relatedTarget))) {
+            target.classList.remove(activeClass);
+        }
     };
     const handleDrop = event => {
         const target = targetOf(event);

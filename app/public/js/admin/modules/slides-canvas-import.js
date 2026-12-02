@@ -139,6 +139,7 @@ function _lienzoBindImportDrop() {
     attachFileDrop(document, {
         selector: '[data-admin-click="importarSlidesLienzo()"]',
         accept: _LIENZO_IMPORT_ACCEPT,
+        activeClass: 'xsce-io-tile--over',
         onFiles: ([file]) => _lienzoImportFileToGame(file)
     });
 }

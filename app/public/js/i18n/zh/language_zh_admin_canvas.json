@@ -277,6 +277,7 @@
     "admin.canvas.io.default_name": "幻灯片 {n}",
     "admin.canvas.io.import_file": "导入文件",
     "admin.canvas.io.import_file_desc": "从 XiRo! 导出的幻灯片 (.xiroslide)",
+    "admin.canvas.io.import_file_drop": "或拖放到此处",
     "admin.canvas.io.paste": "粘贴",
     "admin.canvas.io.paste_desc": "使用“复制”按钮复制的幻灯片",
     "admin.canvas.io.paste_title": "粘贴幻灯片",

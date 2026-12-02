@@ -277,6 +277,7 @@
     "admin.canvas.io.default_name": "Diapositivo {n}",
     "admin.canvas.io.import_file": "Importar ficheiro",
     "admin.canvas.io.import_file_desc": "Diapositivos exportados do XiRo! (.xiroslide)",
+    "admin.canvas.io.import_file_drop": "ou arraste e solte-o aqui",
     "admin.canvas.io.paste": "Colar",
     "admin.canvas.io.paste_desc": "Diapositivos copiados com o botão Copiar",
     "admin.canvas.io.paste_title": "Colar diapositivos",

@@ -277,6 +277,7 @@
     "admin.canvas.io.default_name": "Folie {n}",
     "admin.canvas.io.import_file": "Datei importieren",
     "admin.canvas.io.import_file_desc": "Von XiRo! exportierte Folien (.xiroslide)",
+    "admin.canvas.io.import_file_drop": "oder hierher ziehen und ablegen",
     "admin.canvas.io.paste": "Einfügen",
     "admin.canvas.io.paste_desc": "Mit dem Kopieren-Button kopierte Folien",
     "admin.canvas.io.paste_title": "Folien einfügen",

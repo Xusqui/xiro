@@ -277,6 +277,7 @@
     "admin.canvas.io.default_name": "Slide {n}",
     "admin.canvas.io.import_file": "Import file",
     "admin.canvas.io.import_file_desc": "Slides exported from XiRo! (.xiroslide)",
+    "admin.canvas.io.import_file_drop": "or drag and drop it here",
     "admin.canvas.io.paste": "Paste",
     "admin.canvas.io.paste_desc": "Slides copied with the Copy button",
     "admin.canvas.io.paste_title": "Paste slides",

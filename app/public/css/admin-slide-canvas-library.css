@@ -25,6 +25,34 @@
 /* «Generar con IA» ocupa toda la fila, encima de importar y pegar */
 .xsce-io-tile--wide { grid-column: 1 / -1; }
 
+/* «Importar archivo» es también zona de soltar: berenjena sólida con borde discontinuo interior para que se
+   vea a la primera; --over es la clase que pone attachFileDrop mientras se arrastra un archivo encima */
+.xsce-io-tile--drop {
+    border: 0;
+    outline: 2px dashed rgba(255, 255, 255, 0.55);
+    outline-offset: -6px;
+    padding: 16px 18px;
+    background: var(--aubergine-700, #684374);
+    color: #ffffff;
+    box-shadow: 0 6px 16px -6px rgba(63, 39, 70, 0.55);
+    transition: background-color 0.15s ease, outline-color 0.15s ease, box-shadow 0.2s ease;
+}
+.xsce-io-tile--drop:hover { background: var(--aubergine-800, #52335b); border-color: transparent; }
+.xsce-io-tile--drop:focus-visible { box-shadow: 0 0 0 3px #ffffff, 0 0 0 6px var(--plum-500, #b05baa); }
+.xsce-io-tile--drop i { font-size: 24px; transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1); }
+.xsce-io-tile--drop strong { color: #ffffff; }
+.xsce-io-tile--drop small { color: var(--aubergine-100, #f4e8f8); }
+.xsce-io-tile--drop .xsce-io-drop-hint { margin-top: 4px; font-weight: 700; color: #ffffff; }
+.xsce-io-tile--drop.xsce-io-tile--over {
+    background: var(--aubergine-600, #7f548d);
+    outline: 2px solid #ffffff;
+    box-shadow: 0 10px 24px -8px rgba(63, 39, 70, 0.7);
+}
+.xsce-io-tile--over i { transform: translateY(-3px) scale(1.08); }
+@media (prefers-reduced-motion: reduce) {
+    .xsce-io-tile--over i { transform: none; }
+}
+
 .xsce-lib { margin-top: 24px; padding-top: 20px; border-top: 1px solid #e2e8f0; }
 .xsce-lib-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .xsce-lib-head h4 { margin: 0; font-size: 16px; font-weight: 900; color: #1e293b; }

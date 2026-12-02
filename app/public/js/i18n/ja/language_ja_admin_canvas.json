@@ -277,6 +277,7 @@
     "admin.canvas.io.default_name": "スライド {n}",
     "admin.canvas.io.import_file": "ファイルをインポート",
     "admin.canvas.io.import_file_desc": "XiRo! からエクスポートされたスライド (.xiroslide)",
+    "admin.canvas.io.import_file_drop": "またはここにドラッグ＆ドロップ",
     "admin.canvas.io.paste": "貼り付け",
     "admin.canvas.io.paste_desc": "「コピー」ボタンでコピーしたスライド",
     "admin.canvas.io.paste_title": "スライドを貼り付け",

@@ -277,6 +277,7 @@
     "admin.canvas.io.default_name": "Diapositiva {n}",
     "admin.canvas.io.import_file": "Importar archivo",
     "admin.canvas.io.import_file_desc": "Diapositivas exportadas desde XiRo! (.xiroslide)",
+    "admin.canvas.io.import_file_drop": "o arrástralo y suéltalo aquí",
     "admin.canvas.io.paste": "Pegar",
     "admin.canvas.io.paste_desc": "Diapositivas copiadas con el botón Copiar",
     "admin.canvas.io.paste_title": "Pegar diapositivas",
