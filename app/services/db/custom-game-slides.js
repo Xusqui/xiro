@@ -116,4 +116,10 @@ async function keepExistingQuestions(client, questions) {
     return { questions: kept, removed: list.length - kept.length };
 }
 
-module.exports = { insertCustomGameQuestion, keepExistingQuestions, normalizeSlideFooter, SLIDE_FOOTER_MAX };
+module.exports = {
+    insertCustomGameQuestion,
+    keepExistingQuestions,
+    normalizeSlideFooter,
+    SLIDE_FOOTER_MAX,
+    SLIDE_INSERTS
+};
