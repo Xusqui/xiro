@@ -2,6 +2,12 @@
 
 ## 3.18.x
 
+### 3.18.4 — 2026-12-04 · `v3.18.4`
+- **feat(game-package):** formato .xirogame y validador con errores ubicados
+- **feat(game-package):** exportar juego personalizado como .xirogame
+- **feat(game-package):** importar .xirogame (servidor y diálogo del admin); guardar la puntuación de la selección múltiple
+- **fix(banks):** identifica los juegos que impiden borrar un banco
+
 ### 3.18.3 — 2026-12-02 · `v3.18.3`
 - **fix:** importar JSON con preguntas «Completa la frase»
   - El import del admin envía options: [] y el esquema de fill_blanks exigía
