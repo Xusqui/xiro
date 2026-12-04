@@ -97,32 +97,70 @@ async function createBank(name, createdByRole = 'admin', createdByUserId = null)
     return result.rows[0];
 }
 
+async function findBankDeleteDependencies(client, bankId) {
+    const { rows } = await client.query(
+        `SELECT 'mix' AS type, g.id, g.name
+         FROM game_banks gb
+         JOIN games g ON g.id = gb.game_id
+         WHERE gb.bank_id = $1
+         UNION ALL
+         SELECT DISTINCT 'custom' AS type, cg.id, cg.name
+         FROM questions q
+         JOIN custom_game_questions cgq ON cgq.question_id = q.id
+         JOIN custom_games cg ON cg.id = cgq.custom_game_id
+         WHERE q.bank_id = $1
+         ORDER BY type DESC, name, id`,
+        [bankId]
+    );
+    return rows;
+}
+
+function bankInUseError(dependencies) {
+    const games = dependencies.map(({ type, name }) => {
+        const label = type === 'mix' ? 'Mezcla de preguntas' : 'Juego personalizado';
+        return `${label} «${name}»`;
+    });
+    return {
+        success: false,
+        error: `No se puede eliminar un banco que está siendo usado en un juego. Juegos afectados: ${games.join(', ')}.`,
+        code: 'BANK_IN_USE'
+    };
+}
+
 /**
- * Elimina un banco de preguntas si no está en uso
- * @param {number} bankId - ID del banco
- * @returns {Promise<{success: boolean, error?: string}>}
+ * Elimina un banco de preguntas si no está en uso.
+ * @param {number|string} bankId - ID del banco
+ * @param {number|null} actorUserId - ID del editor, si corresponde
+ * @returns {Promise<{success: boolean, error?: string, code?: string}>}
+ * @throws {Error} Si falla la autorización o la operación de base de datos
  */
 async function deleteBank(bankId, actorUserId = null) {
-    await assertEditorCanModifyResource('bank', bankId, actorUserId, pool);
+    const client = await pool.connect();
+    let pin;
+    try {
+        await client.query('BEGIN');
+        await assertEditorCanModifyResource('bank', bankId, actorUserId, client);
+        // Las referencias nuevas por clave foránea deben esperar hasta que termine el borrado.
+        const bank = await client.query('SELECT pin FROM question_banks WHERE id = $1 FOR UPDATE', [bankId]);
+        pin = bank.rows[0]?.pin;
+        await client.query('SELECT id FROM questions WHERE bank_id = $1 FOR UPDATE', [bankId]);
 
-    const bankData = await pool.query('SELECT pin FROM question_banks WHERE id = $1', [bankId]);
+        const dependencies = await findBankDeleteDependencies(client, bankId);
+        if (dependencies.length) {
+            await client.query('ROLLBACK');
+            return bankInUseError(dependencies);
+        }
 
-    const usage = await pool.query('SELECT COUNT(*) as count FROM game_banks WHERE bank_id = $1', [bankId]);
-    if (parseInt(usage.rows[0].count) > 0) {
-        return {
-            success: false,
-            error: 'No se puede eliminar un banco que está siendo usado en un juego',
-            code: 'BANK_IN_USE'
-        };
+        await client.query('DELETE FROM question_banks WHERE id = $1', [bankId]);
+        await client.query('COMMIT');
+    } catch (error) {
+        await client.query('ROLLBACK');
+        throw error;
+    } finally {
+        client.release();
     }
 
-    await pool.query('DELETE FROM question_banks WHERE id = $1', [bankId]);
-
-    if (bankData.rows[0]?.pin) {
-        pinCache.invalidate(bankData.rows[0].pin);
-        pinCache.invalidate(`presenter:${bankData.rows[0].pin}`);
-    }
-
+    invalidatePinCaches(pin);
     return { success: true };
 }
 
