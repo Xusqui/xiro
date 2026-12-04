@@ -14,7 +14,12 @@ const { storeHashedBuffer, IMAGE_EXTENSIONS, MAX_IMAGE_BYTES } = require('./imag
 
 // Mismo límite que la subida de audio del editor (config/multer.js)
 const MAX_BANK_AUDIO_BYTES = 10 * 1024 * 1024;
-const AUDIO_EXTENSIONS = Object.freeze({ 'audio/mpeg': 'mp3', 'audio/wav': 'wav', 'audio/ogg': 'ogg', 'audio/webm': 'webm' });
+const AUDIO_EXTENSIONS = Object.freeze({
+    'audio/mpeg': 'mp3',
+    'audio/wav': 'wav',
+    'audio/ogg': 'ogg',
+    'audio/webm': 'webm'
+});
 const STORE_PREFIX = 'import';
 
 /** Error con `code` BANK_MEDIA_* para que la ruta elija el estado HTTP. */
@@ -51,4 +56,4 @@ async function storeBankMedia(buffer, { store = storeHashedBuffer } = {}) {
     return { url, tipo_contenido: kind.tipo_contenido };
 }
 
-module.exports = { storeBankMedia, BankMediaError, MAX_BANK_AUDIO_BYTES };
+module.exports = { storeBankMedia, BankMediaError, MAX_BANK_AUDIO_BYTES, AUDIO_EXTENSIONS };

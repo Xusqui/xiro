@@ -54,7 +54,7 @@ function slideItem(row) {
     SLIDE_INSERTS[row.slide_type].fields.forEach(field => {
         item[field] = row[field];
     });
-    item.slide_footer = row.slide_footer ?? null;
+    if (row.slide_footer) item.slide_footer = row.slide_footer;
     return item;
 }
 

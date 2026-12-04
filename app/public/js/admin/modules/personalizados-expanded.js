@@ -23,7 +23,7 @@ async function renderVistaPersonalizados() {
     const area = document.getElementById('editorArea');
     area.innerHTML = _tHtml(`
         <div class="max-w-7xl mx-auto p-10">
-            <div class="flex justify-between items-center mb-8">
+            <div class="flex flex-wrap justify-between items-center gap-4 mb-8">
                 <div>
                     <h1 class="text-4xl font-black text-slate-900 mb-2 flex items-center gap-3">
                         <div class="w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center">
@@ -42,8 +42,9 @@ async function renderVistaPersonalizados() {
                         class="w-14 h-14 bg-teal-100 hover:bg-teal-200 text-teal-700 rounded-xl transition flex items-center justify-center flex-shrink-0">
                         <i class="fas fa-eye text-lg"></i>
                     </button>
+                    ${customGameImportButtonHtml()}
                     <button data-admin-click="prepararNuevoJuegoPersonalizado()"
-                        class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-4 rounded-xl font-bold text-lg shadow-lg transition transform hover:-translate-y-1 flex items-center gap-3">
+                        class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-4 rounded-xl font-bold text-lg shadow-lg transition transform hover:-translate-y-1 flex items-center gap-3 whitespace-nowrap">
                         <i class="fas fa-plus-circle text-xl"></i>
                         ${_t('admin.custom.btn_add', null, 'Añadir Nuevo Personalizado')}
                     </button>

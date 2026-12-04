@@ -30,7 +30,8 @@ function customGameExportCardButtonHtml(gameId, canModify) {
 function customGameExportRowHtml(game) {
     if (!game.id) return '';
     const id = Number(game.id);
-    const base = 'w-full text-white px-6 py-4 rounded-2xl font-bold text-lg transition shadow-xl flex items-center justify-center gap-3 transform hover:-translate-y-1 active:scale-95';
+    const base =
+        'w-full text-white px-6 py-4 rounded-2xl font-bold text-lg transition shadow-xl flex items-center justify-center gap-3 transform hover:-translate-y-1 active:scale-95';
     return `
             <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <button type="button" data-admin-click="exportarJuegoAPDF(${id}, '${escapeHtml(jsStringContent(game.name))}')" class="${base} bg-plum-600 hover:bg-plum-700 shadow-plum-200">
@@ -93,7 +94,11 @@ async function _runXirogameExport(gameId, saveBlob) {
     try {
         res = await fetchWithAuth(`/api/custom-games/${Number(gameId)}/export`, { method: 'GET' });
     } catch {
-        mostrarModalError(errorTitle, _t('admin.common.error_server', null, 'Error de conexión con el servidor'), 'error');
+        mostrarModalError(
+            errorTitle,
+            _t('admin.common.error_server', null, 'Error de conexión con el servidor'),
+            'error'
+        );
         return;
     }
     if (!res.ok) {
@@ -128,7 +133,11 @@ async function exportarJuegoXirogame(gameId, deps = {}) {
     }
     mostrarModalConfirmacion(
         _t('admin.unsaved.title', null, '⚠️ Cambios sin guardar'),
-        _t('admin.custom.package.unsaved', null, 'Hay cambios sin guardar. Se exporta el juego guardado: ¿guardar antes?'),
+        _t(
+            'admin.custom.package.unsaved',
+            null,
+            'Hay cambios sin guardar. Se exporta el juego guardado: ¿guardar antes?'
+        ),
         () => _saveThenExportXirogame(gameId, saveBlob),
         null,
         _t('admin.custom.package.save_and_export', null, 'Guardar y exportar'),

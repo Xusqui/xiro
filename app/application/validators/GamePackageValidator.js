@@ -15,7 +15,6 @@ const { createCustomGameSchema, customGameQuestionSchema } = require('../../vali
 
 // Base64 estándar sin saltos de línea
 const BASE64_RE = /^[A-Za-z0-9+/]*={0,2}$/;
-const QUESTION_LABEL_MAX = 60;
 // El esquema del lienzo solo admite /uploads/ o http(s): las referencias media: se validan con
 // esta ruta ficticia y se restauran después
 const PLACEHOLDER_PREFIX = '/uploads/__xirogame__/';
@@ -57,13 +56,7 @@ function pathWhere(path) {
 }
 
 /** Ubicación de una pregunta del banco: su número, el primer elemento que la usa y su enunciado. */
-function questionWhere(ctx, index) {
-    const question = ctx.questions[index];
-    const text = isObject(question) && typeof question.questionText === 'string' ? question.questionText : '';
-    const where = { bank_question: index + 1, question: text.trim().slice(0, QUESTION_LABEL_MAX) };
-    if (ctx.firstItemOf.has(index)) where.item = ctx.firstItemOf.get(index);
-    return where;
-}
+const questionWhere = (ctx, index) => GP.locate(ctx.pkg, { bank_question: index + 1 });
 
 function pushJoiErrors(ctx, code, error, baseWhere) {
     error.details.forEach(detail => {
@@ -130,21 +123,11 @@ function validateMediaTable(ctx, media) {
 /** Cada imagen o audio debe ser media:<clave> y la clave debe estar en la tabla. */
 function checkMediaRefs(ctx, pkg, media) {
     GP.listMediaSites(pkg).forEach(({ value, where }) => {
-        const located = where.bank_question ? { ...questionWhere(ctx, where.bank_question - 1), ...where } : where;
+        const located = GP.locate(pkg, where);
         const key = GP.mediaKeyOf(value);
         if (key === null) ctx.errors.push(fail('external_media', located, { value: value.slice(0, 200) }));
         else if (!Object.hasOwn(media, key)) ctx.errors.push(fail('missing_media', located, { key }));
     });
-}
-
-/** Primer elemento (desde 1) que usa cada pregunta del banco. */
-function firstItemByQuestion(items) {
-    const first = new Map();
-    items.forEach((entry, i) => {
-        if (entry.kind === 'question' && Number.isInteger(entry.index) && !first.has(entry.index))
-            first.set(entry.index, i + 1);
-    });
-    return first;
 }
 
 /** Sobre: formato, versión y forma general. Devuelve el sobre validado, o sus errores. */
@@ -168,7 +151,7 @@ function validateGamePackage(data) {
     const { envelope, errors } = checkEnvelope(data);
     if (!envelope) return { value: null, errors };
     const questions = envelope.bank ? envelope.bank.questions : [];
-    const ctx = { errors: [], questions, firstItemOf: firstItemByQuestion(envelope.items) };
+    const ctx = { errors: [], questions, pkg: envelope };
     const game = validateGame(ctx, envelope.game);
     const bankQuestions = questions.map((q, i) => validateQuestion(ctx, q, i));
     const items = envelope.items.map((entry, i) => validateItem(ctx, entry, i));

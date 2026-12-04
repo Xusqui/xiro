@@ -194,6 +194,25 @@ function hotspotValues(question) {
     ];
 }
 
+// Valores por defecto de las columnas mc_* (migración 20260307000002)
+const MC_DEFAULTS = Object.freeze({ points: 10, penalty: 10, bonus: 20 });
+
+/** Entero de la columna mc_*, o su valor por defecto si falta o no es un número. */
+function mcValue(raw, fallback) {
+    const value = Number(raw);
+    return raw === null || raw === undefined || raw === '' || !Number.isFinite(value) ? fallback : Math.trunc(value);
+}
+
+/** Puntos por acierto, penalización y bonus de la selección múltiple; los demás tipos, los de siempre. */
+function mcScoringValues(question) {
+    if (question.type !== 'multiple_choice') return [MC_DEFAULTS.points, MC_DEFAULTS.penalty, MC_DEFAULTS.bonus];
+    return [
+        mcValue(question.mc_points_per_correct, MC_DEFAULTS.points),
+        mcValue(question.mc_penalty_per_incorrect, MC_DEFAULTS.penalty),
+        mcValue(question.mc_perfect_bonus, MC_DEFAULTS.bonus)
+    ];
+}
+
 function buildQuestionValues(bankId, question) {
     return [
         bankId,
@@ -210,7 +229,8 @@ function buildQuestionValues(bankId, question) {
         question.toleranceCap ?? null,
         question.correctWord ?? null,
         question.question_image_url ?? null,
-        ...hotspotValues(question)
+        ...hotspotValues(question),
+        ...mcScoringValues(question)
     ];
 }
 
@@ -308,7 +328,8 @@ async function updateExistingQuestion(client, question) {
              time_limit = $5, correct_answer = $7, max_points = $8, hint_text = $9,
              tolerance_mode = $10, tolerance_value = $11, tolerance_cap = $12,
              correct_word = $13, question_image_url = $14,
-             hotspot_area = $15, hotspot_tolerance = $16, image_credit = $17, max_words = $18
+             hotspot_area = $15, hotspot_tolerance = $16, image_credit = $17, max_words = $18,
+             mc_points_per_correct = $19, mc_penalty_per_incorrect = $20, mc_perfect_bonus = $21
          WHERE id = $6`,
         [
             question.questionText,
@@ -325,7 +346,8 @@ async function updateExistingQuestion(client, question) {
             question.toleranceCap ?? null,
             question.correctWord ?? null,
             question.question_image_url ?? null,
-            ...hotspotValues(question)
+            ...hotspotValues(question),
+            ...mcScoringValues(question)
         ]
     );
 }
@@ -335,8 +357,9 @@ async function insertQuestion(client, bankId, question) {
         `INSERT INTO questions
          (bank_id, question_text, question_type, tipo_contenido, url_recurso, time_limit,
           correct_answer, max_points, hint_text, tolerance_mode, tolerance_value, tolerance_cap,
-          correct_word, question_image_url, hotspot_area, hotspot_tolerance, image_credit, max_words)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18)
+          correct_word, question_image_url, hotspot_area, hotspot_tolerance, image_credit, max_words,
+          mc_points_per_correct, mc_penalty_per_incorrect, mc_perfect_bonus)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21)
          RETURNING id`,
         buildQuestionValues(bankId, question)
     );
@@ -373,11 +396,15 @@ async function syncExistingBankQuestions(client, bankId, questions, keepIds = []
     }
 }
 
+/** Inserta las preguntas en orden y devuelve sus ids nuevos, en el mismo orden. */
 async function insertQuestionsForNewBank(client, bankId, questions) {
+    const questionIds = [];
     for (const question of questions) {
         const questionId = await insertQuestion(client, bankId, question);
         await batchInsertOptions(client, questionId, question.options);
+        questionIds.push(questionId);
     }
+    return questionIds;
 }
 
 async function createBankRecord(client, payload) {
@@ -519,12 +546,29 @@ async function applyBankEdit(client, { bankId, pin, questions, settings, removed
     return { dependentResources, keepIds };
 }
 
-async function createNewBank(client, { pin, questions, settings, owner }) {
+/**
+ * Crea un banco con sus preguntas dentro de una transacción ya abierta (no la abre ni la cierra).
+ * La usa también la importación de .xirogame, que necesita los ids de las preguntas.
+ * @param {Object} client - Cliente pg de la transacción
+ * @param {Object} data
+ * @param {string|null} data.pin - PIN del banco (uno al azar si falta)
+ * @param {Array<Object>} data.questions - Preguntas ya validadas (questionSchema)
+ * @param {Object} data.settings - Ajustes de bankSettings()
+ * @param {{ownerRole: string, ownerUserId: number|null}} data.owner - Propietario
+ * @returns {Promise<{bankId: number, questionIds: number[]}>}
+ * @throws {Error} Si falla alguna consulta
+ */
+async function createBankWithQuestions(client, { pin, questions, settings, owner }) {
     const upperPin = normalizePin(pin) || generateFallbackPin();
     const bankId = await createBankRecord(client, { ...settings, upperPin, ...owner });
 
     invalidatePinCaches(upperPin);
-    await insertQuestionsForNewBank(client, bankId, questions);
+    const questionIds = await insertQuestionsForNewBank(client, bankId, questions || []);
+    return { bankId, questionIds };
+}
+
+async function createNewBank(client, payload) {
+    const { bankId } = await createBankWithQuestions(client, payload);
     return bankId;
 }
 
@@ -675,5 +719,7 @@ module.exports = {
     createBank,
     deleteBank,
     saveBankComplete,
-    getBankQuestions
+    getBankQuestions,
+    createBankWithQuestions,
+    bankSettings
 };

@@ -123,11 +123,14 @@ async function writeSlideTheme(client, customGameId, theme) {
 }
 
 /**
- * Crea un juego personalizado
- * @param {Object} data - {name, pin, questions}
- * @returns {Promise<Object>}
+ * Crea un juego personalizado con sus elementos dentro de una transacción ya abierta (no la abre
+ * ni la cierra). La usa también la importación de .xirogame.
+ * @param {Object} client - Cliente pg de la transacción
+ * @param {Object} data - {name, pin, language, questions, ajustes, created_by_role, created_by_user_id}
+ * @returns {Promise<Object>} Fila del juego creado, con removedQuestions
+ * @throws {Error} Si falla alguna consulta
  */
-async function createCustomGame(data) {
+async function insertCustomGame(client, data) {
     const {
         name,
         pin,
@@ -143,36 +146,37 @@ async function createCustomGame(data) {
         Number.isInteger(Number(created_by_user_id)) && Number(created_by_user_id) > 0
             ? Number(created_by_user_id)
             : null;
+
+    const result = await client.query(
+        `INSERT INTO custom_games
+            (name, pin, language, visible_to_presenter, created_by_role, created_by_user_id,
+             use_streaks, streak_threshold, streak_bonus_percentage,
+             use_double_streaks, double_streak_threshold, double_streak_bonus_percentage,
+             image_url,
+             use_random_points, random_points_min, random_points_max)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16) RETURNING *`,
+        [name, finalPin, language, visible_to_presenter, ownerRole, ownerUserId, ...customGameSettingsParams(data)]
+    );
+    const customGameId = result.rows[0].id;
+
+    const kept = await insertKeptQuestions(client, customGameId, questions);
+    await writeSlideTheme(client, customGameId, data.slide_theme);
+    return { ...result.rows[0], removedQuestions: kept.removed };
+}
+
+/**
+ * Crea un juego personalizado
+ * @param {Object} data - {name, pin, questions}
+ * @returns {Promise<Object>}
+ */
+async function createCustomGame(data) {
     const client = await pool.connect();
 
     try {
         await client.query('BEGIN');
-
-        const result = await client.query(
-            `INSERT INTO custom_games
-                (name, pin, language, visible_to_presenter, created_by_role, created_by_user_id,
-                 use_streaks, streak_threshold, streak_bonus_percentage,
-                 use_double_streaks, double_streak_threshold, double_streak_bonus_percentage,
-                 image_url,
-                 use_random_points, random_points_min, random_points_max)
-             VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16) RETURNING *`,
-            [
-                name,
-                finalPin,
-                language,
-                visible_to_presenter,
-                ownerRole,
-                ownerUserId,
-                ...customGameSettingsParams(data)
-            ]
-        );
-        const customGameId = result.rows[0].id;
-
-        const kept = await insertKeptQuestions(client, customGameId, questions);
-        await writeSlideTheme(client, customGameId, data.slide_theme);
-
+        const created = await insertCustomGame(client, data);
         await client.query('COMMIT');
-        return { ...result.rows[0], removedQuestions: kept.removed };
+        return created;
     } catch (err) {
         await client.query('ROLLBACK');
         throw err;
@@ -296,14 +300,7 @@ async function updateCustomGame(customGameId, data, actorUserId = null) {
                 image_url = $11,
                 use_random_points = $12, random_points_min = $13, random_points_max = $14
              WHERE id = $15`,
-            [
-                name,
-                upperPin,
-                language,
-                visible_to_presenter,
-                ...customGameSettingsParams(data),
-                customGameId
-            ]
+            [name, upperPin, language, visible_to_presenter, ...customGameSettingsParams(data), customGameId]
         );
         await client.query('DELETE FROM custom_game_questions WHERE custom_game_id = $1', [customGameId]);
 
@@ -448,6 +445,7 @@ module.exports = {
     getAllCustomGames,
     getAllCustomGamesPaginated,
     createCustomGame,
+    insertCustomGame,
     getCustomGameWithQuestions,
     updateCustomGame,
     deleteCustomGame,

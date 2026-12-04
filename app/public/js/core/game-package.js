@@ -15,6 +15,7 @@
     const MAX_PACKAGE_BYTES = 100 * 1024 * 1024;
     const MAX_ITEMS = 1000;
     const MAX_FILE_NAME = 60;
+    const QUESTION_LABEL_MAX = 60;
     const MEDIA_PREFIX = 'media:';
     const MEDIA_KEY_RE = /^m\d{1,5}$/;
     const MEDIA_MIMES = [
@@ -128,6 +129,27 @@
     }
 
     /**
+     * Completa la ubicación de una pregunta del banco con el primer elemento que la usa y su
+     * enunciado recortado, para que quien corrige el archivo la encuentre. Las demás, igual.
+     * @param {Object} pkg - Paquete
+     * @param {Object} where - Ubicación de forEachMediaSite o de un error
+     * @returns {Object} Copia de la ubicación
+     */
+    function locate(pkg, where) {
+        const copy = Object.assign({}, where);
+        if (!where || !Number.isInteger(where.bank_question)) return copy;
+        const index = where.bank_question - 1;
+        const question = listOf(pkg && pkg.bank && pkg.bank.questions)[index];
+        const text = isObject(question) && typeof question.questionText === 'string' ? question.questionText : '';
+        copy.question = text.trim().slice(0, QUESTION_LABEL_MAX);
+        const first = listOf(pkg && pkg.items).findIndex(
+            entry => isObject(entry) && entry.kind === 'question' && entry.index === index
+        );
+        if (first !== -1) copy.item = first + 1;
+        return copy;
+    }
+
+    /**
      * Nombre de archivo a partir del nombre del juego: minúsculas ASCII y guiones (cabe en
      * Content-Disposition sin codificar).
      * @param {*} name - Nombre del juego
@@ -136,7 +158,7 @@
     function fileNameFor(name) {
         const base = String(name || '')
             .normalize('NFD')
-            .replace(/[̀-ͯ]/g, '')
+            .replace(/[\u0300-\u036f]/g, '')
             .toLowerCase()
             .replace(/[^a-z0-9]+/g, '-')
             .replace(/^-+|-+$/g, '')
@@ -160,6 +182,7 @@
         forEachMediaSite: forEachMediaSite,
         listMediaSites: listMediaSites,
         mapMedia: mapMedia,
+        locate: locate,
         fileNameFor: fileNameFor
     };
 
