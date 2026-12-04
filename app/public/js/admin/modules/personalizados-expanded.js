@@ -103,6 +103,7 @@ async function renderVistaPersonalizados() {
                                         title="Exportar a PDF">
                                         <i class="fas fa-file-pdf"></i>
                                     </button>
+                                    ${customGameExportCardButtonHtml(juego.id, canModify)}
                                     <button data-admin-action="${canModify ? 'delete-custom-game' : 'ownership-denied'}" data-game-id="${juego.id}" data-owner-user-id="${juego.created_by_user_id ?? ''}" data-resource-label="este juego personalizado" 
                                         class="${canModify ? 'bg-red-50 hover:bg-red-100 text-red-600 w-12 h-12 rounded-xl font-bold transition flex items-center justify-center' : `w-12 h-12 rounded-xl font-bold transition flex items-center justify-center ${getLockedButtonClasses()}`}" ${canModify ? '' : 'title="Bloqueado: creado por otro usuario"'}>
                                         <i class="fas fa-trash"></i>
@@ -301,7 +302,7 @@ async function renderEditorJuegoPersonalizado(game) {
                 </div>
             </div>
 
-            ${_customExportPdfHtml(game)}
+            ${customGameExportRowHtml(game)}
             ${customCanvasExportAllHtml()}
             ${renderSaveBar(_t('admin.savebar.btn_save_changes'))}
         </div>`);
@@ -338,20 +339,6 @@ function _customToolbarHtml() {
                     <i class="fas fa-circle-question" aria-hidden="true"></i> ${_t('admin.custom.btn_short_howto', null, 'Instrucciones')}
                 </button>
                 ${customCanvasThemeBarHtml()}
-            </div>`;
-}
-
-/**
- * Botón de exportar a PDF (solo si el juego ya existe). La barra de guardado va fuera,
- * como hija directa del editor: sticky solo se pega dentro de su contenedor.
- */
-function _customExportPdfHtml(game) {
-    if (!game.id) return '';
-    return `
-            <div class="mt-8">
-                <button data-admin-click="exportarJuegoAPDF(${game.id}, '${escapeHtml(jsStringContent(game.name))}')" class="w-full bg-plum-600 text-white px-6 py-4 rounded-2xl font-bold text-lg hover:bg-plum-700 transition shadow-xl shadow-plum-200 flex items-center justify-center gap-3 transform hover:-translate-y-1 active:scale-95">
-                    <i class="fas fa-file-pdf text-xl"></i> ${_t('admin.custom.btn_export_pdf', null, 'EXPORTAR A PDF')}
-                </button>
             </div>`;
 }
 

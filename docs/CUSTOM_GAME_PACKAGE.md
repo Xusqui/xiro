@@ -27,10 +27,21 @@ Un `.xirogame` lleva un juego personalizado entero (ajustes, preguntas y diaposi
 - `media`: una tabla para todo el archivo, como en el JSON de bancos (`docs/BANK_JSON_MEDIA.md`). Clave `m<número>`; MIME de imagen (PNG, JPEG, GIF, WebP, SVG) o de audio (MP3, WAV, OGG, WebM); datos en base64 sin saltos de línea.
 - Sitios con recurso: portada del juego (`image_url`), `url_recurso`, `question_image_url` y `option_image_url` de las preguntas, `slide_image` de las diapositivas `image` y `text-image`, y fondo (`background.image`) e imágenes (`src`) del lienzo. Todos llevan `media:<clave>`. Los vídeos conservan su URL.
 - Límite: 100 MB por archivo y 1000 elementos.
+- `warnings` (opcional, solo al exportar): recursos que no se pudieron meter en el archivo, `{ code, value, where }` con `code` `media_unreadable` (no existe o no se puede leer), `media_unsupported` (no es imagen ni audio admitido) o `external_media` (URL de otra web, que no se descarga). Esos sitios conservan su ruta, así que al importar dan `external_media`: el archivo dice qué falta y dónde.
+
+## Exportar
+
+`GET /api/custom-games/:id/export` (sesión de admin o editor). Un editor solo exporta sus juegos (`assertEditorCanModifyResource`); el admin, todos. Responde el archivo como adjunto (`<nombre-del-juego>.xirogame`) con la cabecera `X-Xiro-Export-Warnings` (número de avisos). Errores: 400 id no válido, 403 `OWNER_FORBIDDEN`, 404 `GAME_NOT_FOUND`, 413 `GAME_PACKAGE_TOO_LARGE` (más de 100 MB; con los recursos se para en cuanto se pasa).
+
+- `services/game-package/export-query.js`: dos consultas (ajustes del juego; elementos en orden con su pregunta y opciones en JSON).
+- `services/game-package/question-from-row.js`: fila de `questions` → pregunta del formato (inversa de `bank.service.js`; «Completa la frase» vuelve con corchetes).
+- `services/game-package/package-media.js`: lee cada fichero de `/uploads/` una vez, tipo por sus bytes, y deja los avisos.
+- `services/game-package/export.service.js`: junta todo; una pregunta repetida va una vez al banco.
+- Admin, `public/js/admin/modules/custom-game-export.js`: botón de icono en la tarjeta de cada juego (entre PDF y borrar, solo si el juego es tuyo) y fila «Exportar a PDF» + «Exportar juego» en el editor (solo con el juego guardado). Con cambios sin guardar pregunta antes, porque se exporta lo guardado en el servidor. Tras descargar dice cuántos recursos no entraron.
 
 ## Código
 
-- `public/js/core/game-package.js` (UMD, `window.XiroGamePackage`): constantes, `mediaRef`/`mediaKeyOf`, `forEachMediaSite`/`listMediaSites` (recorrido de los sitios con recurso, con su ubicación) y `mapMedia` (copia con cada recurso cambiado; comparte la tabla `media` sin copiarla).
+- `public/js/core/game-package.js` (UMD, `window.XiroGamePackage`): constantes, `mediaRef`/`mediaKeyOf`, `forEachMediaSite`/`listMediaSites` (recorrido de los sitios con recurso, con su ubicación), `mapMedia` (copia con cada recurso cambiado; comparte la tabla `media` sin copiarla) y `fileNameFor`.
 - `application/validators/GamePackageValidator.js`: `validateGamePackage(data)` devuelve `{ value, errors }`. Valida todo y devuelve todos los errores; `value` es null si hay alguno. Los bytes de cada recurso no se miran aquí: se comprueban al importar.
 
 ## Errores

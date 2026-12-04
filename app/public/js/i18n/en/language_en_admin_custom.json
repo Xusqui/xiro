@@ -88,6 +88,15 @@
     "admin.custom.insert_position_label": "Position number",
     "admin.custom.times_in_game": "In the game {n} times",
     "admin.custom.insert_range_hint": "from {min} to {max}",
-    "admin.custom.insert_go_title": "Insert at position {n}"
+    "admin.custom.insert_go_title": "Insert at position {n}",
+    "admin.custom.btn_export_game": "Export game",
+    "admin.custom.btn_export_game_upper": "EXPORT GAME",
+    "admin.custom.package.export_title": "Export game",
+    "admin.custom.package.export_done": "Game exported",
+    "admin.custom.package.export_warnings": "Game exported. {n} image(s) or audio file(s) could not be included: the file says which ones and where.",
+    "admin.custom.package.export_error": "The game could not be exported",
+    "admin.custom.package.too_large": "The game takes up more than 100 MB with its images and audio",
+    "admin.custom.package.unsaved": "There are unsaved changes. The saved game is what gets exported: save first?",
+    "admin.custom.package.save_and_export": "Save and export"
   }
 }

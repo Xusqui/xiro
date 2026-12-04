@@ -20,6 +20,7 @@ router.use(require('./canvas-slide-theme.routes'));
 router.use(require('./banks.routes'));
 router.use(require('./games.routes'));
 router.use(require('./custom-games.routes'));
+router.use(require('./custom-game-package.routes'));
 router.use(require('./pins.routes'));
 router.use(require('./quizzes.routes'));
 

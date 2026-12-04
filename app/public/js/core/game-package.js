@@ -14,6 +14,7 @@
     const FILE_EXTENSION = '.xirogame';
     const MAX_PACKAGE_BYTES = 100 * 1024 * 1024;
     const MAX_ITEMS = 1000;
+    const MAX_FILE_NAME = 60;
     const MEDIA_PREFIX = 'media:';
     const MEDIA_KEY_RE = /^m\d{1,5}$/;
     const MEDIA_MIMES = [
@@ -126,6 +127,24 @@
         return copy;
     }
 
+    /**
+     * Nombre de archivo a partir del nombre del juego: minúsculas ASCII y guiones (cabe en
+     * Content-Disposition sin codificar).
+     * @param {*} name - Nombre del juego
+     * @returns {string} p. ej. «repaso-de-historia.xirogame»
+     */
+    function fileNameFor(name) {
+        const base = String(name || '')
+            .normalize('NFD')
+            .replace(/[̀-ͯ]/g, '')
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, '-')
+            .replace(/^-+|-+$/g, '')
+            .slice(0, MAX_FILE_NAME)
+            .replace(/-+$/, '');
+        return (base || 'juego') + FILE_EXTENSION;
+    }
+
     const api = {
         FORMAT: FORMAT,
         FORMAT_VERSION: FORMAT_VERSION,
@@ -140,7 +159,8 @@
         mediaKeyOf: mediaKeyOf,
         forEachMediaSite: forEachMediaSite,
         listMediaSites: listMediaSites,
-        mapMedia: mapMedia
+        mapMedia: mapMedia,
+        fileNameFor: fileNameFor
     };
 
     root.XiroGamePackage = api;

@@ -88,6 +88,15 @@
     "admin.custom.insert_position_label": "位置番号",
     "admin.custom.times_in_game": "ゲーム内に{n}回",
     "admin.custom.insert_range_hint": "{min}から{max}まで",
-    "admin.custom.insert_go_title": "{n}番目に挿入"
+    "admin.custom.insert_go_title": "{n}番目に挿入",
+    "admin.custom.btn_export_game": "ゲームをエクスポート",
+    "admin.custom.btn_export_game_upper": "ゲームをエクスポート",
+    "admin.custom.package.export_title": "ゲームのエクスポート",
+    "admin.custom.package.export_done": "ゲームをエクスポートしました",
+    "admin.custom.package.export_warnings": "ゲームをエクスポートしました。{n} 件の画像または音声を含められませんでした。どれがどこにあるかはファイルに記載されています。",
+    "admin.custom.package.export_error": "ゲームをエクスポートできませんでした",
+    "admin.custom.package.too_large": "画像と音声を含めるとゲームが 100 MB を超えています",
+    "admin.custom.package.unsaved": "保存されていない変更があります。エクスポートされるのは保存済みのゲームです。先に保存しますか？",
+    "admin.custom.package.save_and_export": "保存してエクスポート"
   }
 }

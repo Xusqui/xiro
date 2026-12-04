@@ -55,7 +55,7 @@
     "admin.custom.error_name": "Si us plau, dona un nom al joc",
     "admin.custom.error_questions": "Afegeix almenys una pregunta",
     "admin.custom.success_saved": "Joc personalitzat desat correctament.",
-    "admin.custom.success_saved_removed": "Joc desat. S’han tret {n} pregunta(es) que ja no existeixen al seu banc.",
+    "admin.custom.success_saved_removed": "Joc desat. S'han tret {n} pregunta(es) que ja no existeixen al seu banc.",
     "admin.custom.confirm_delete": "Vols eliminar aquest joc personalitzat per sempre?",
     "admin.custom.error_delete": "No s'ha pogut eliminar el joc personalitzat",
     "admin.slides.comment_title": "Activitat lliure",
@@ -88,6 +88,15 @@
     "admin.custom.insert_position_label": "Número de posició",
     "admin.custom.times_in_game": "Al joc {n} vegades",
     "admin.custom.insert_range_hint": "de {min} a {max}",
-    "admin.custom.insert_go_title": "Inserir a la posició {n}"
+    "admin.custom.insert_go_title": "Inserir a la posició {n}",
+    "admin.custom.btn_export_game": "Exporta el joc",
+    "admin.custom.btn_export_game_upper": "EXPORTA EL JOC",
+    "admin.custom.package.export_title": "Exporta el joc",
+    "admin.custom.package.export_done": "Joc exportat",
+    "admin.custom.package.export_warnings": "Joc exportat. {n} imatge(s) o àudio(s) no s'han pogut incloure: el fitxer diu quins i on.",
+    "admin.custom.package.export_error": "No s'ha pogut exportar el joc",
+    "admin.custom.package.too_large": "El joc ocupa més de 100 MB amb les imatges i els àudios",
+    "admin.custom.package.unsaved": "Hi ha canvis sense desar. S'exporta el joc desat: el vols desar abans?",
+    "admin.custom.package.save_and_export": "Desa i exporta"
   }
 }

@@ -88,6 +88,15 @@
     "admin.custom.insert_position_label": "Número de posición",
     "admin.custom.times_in_game": "No xogo {n} veces",
     "admin.custom.insert_range_hint": "de {min} a {max}",
-    "admin.custom.insert_go_title": "Inserir na posición {n}"
+    "admin.custom.insert_go_title": "Inserir na posición {n}",
+    "admin.custom.btn_export_game": "Exportar xogo",
+    "admin.custom.btn_export_game_upper": "EXPORTAR XOGO",
+    "admin.custom.package.export_title": "Exportar xogo",
+    "admin.custom.package.export_done": "Xogo exportado",
+    "admin.custom.package.export_warnings": "Xogo exportado. Non se puideron incluír {n} imaxe(s) ou audio(s): o ficheiro indica cales e onde.",
+    "admin.custom.package.export_error": "Non se puido exportar o xogo",
+    "admin.custom.package.too_large": "O xogo ocupa máis de 100 MB coas súas imaxes e audios",
+    "admin.custom.package.unsaved": "Hai cambios sen gardar. Expórtase o xogo gardado: gardalo antes?",
+    "admin.custom.package.save_and_export": "Gardar e exportar"
   }
 }

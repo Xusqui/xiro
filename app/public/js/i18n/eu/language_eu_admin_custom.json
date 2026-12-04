@@ -88,6 +88,15 @@
     "admin.custom.insert_position_label": "Posizio zenbakia",
     "admin.custom.times_in_game": "Jokoan {n} aldiz",
     "admin.custom.insert_range_hint": "{min} – {max}",
-    "admin.custom.insert_go_title": "{n}. posizioan txertatu"
+    "admin.custom.insert_go_title": "{n}. posizioan txertatu",
+    "admin.custom.btn_export_game": "Jokoa esportatu",
+    "admin.custom.btn_export_game_upper": "JOKOA ESPORTATU",
+    "admin.custom.package.export_title": "Jokoa esportatu",
+    "admin.custom.package.export_done": "Jokoa esportatu da",
+    "admin.custom.package.export_warnings": "Jokoa esportatu da. Ezin izan dira {n} irudi edo audio sartu: fitxategiak dio zein diren eta non dauden.",
+    "admin.custom.package.export_error": "Ezin izan da jokoa esportatu",
+    "admin.custom.package.too_large": "Jokoak 100 MB baino gehiago hartzen ditu irudi eta audioekin",
+    "admin.custom.package.unsaved": "Gorde gabeko aldaketak daude. Gordetako jokoa esportatzen da: lehenago gorde?",
+    "admin.custom.package.save_and_export": "Gorde eta esportatu"
   }
 }

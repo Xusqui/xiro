@@ -55,7 +55,7 @@
     "admin.custom.error_name": "Veuillez donner un nom au jeu",
     "admin.custom.error_questions": "Ajoutez au moins une question",
     "admin.custom.success_saved": "Jeu personnalisé enregistré avec succès.",
-    "admin.custom.success_saved_removed": "Jeu enregistré. {n} question(s) qui n’existent plus dans leur banque ont été retirées.",
+    "admin.custom.success_saved_removed": "Jeu enregistré. {n} question(s) qui n'existent plus dans leur banque ont été retirées.",
     "admin.custom.confirm_delete": "Voulez-vous supprimer définitivement ce jeu personnalisé ?",
     "admin.custom.error_delete": "Impossible de supprimer le jeu personnalisé",
     "admin.slides.comment_title": "Activité libre",
@@ -88,6 +88,15 @@
     "admin.custom.insert_position_label": "Numéro de position",
     "admin.custom.times_in_game": "Dans le jeu {n} fois",
     "admin.custom.insert_range_hint": "de {min} à {max}",
-    "admin.custom.insert_go_title": "Insérer à la position {n}"
+    "admin.custom.insert_go_title": "Insérer à la position {n}",
+    "admin.custom.btn_export_game": "Exporter le jeu",
+    "admin.custom.btn_export_game_upper": "EXPORTER LE JEU",
+    "admin.custom.package.export_title": "Exporter le jeu",
+    "admin.custom.package.export_done": "Jeu exporté",
+    "admin.custom.package.export_warnings": "Jeu exporté. {n} image(s) ou fichier(s) audio n'ont pas pu être inclus : le fichier indique lesquels et où.",
+    "admin.custom.package.export_error": "Impossible d'exporter le jeu",
+    "admin.custom.package.too_large": "Le jeu dépasse 100 Mo avec ses images et ses fichiers audio",
+    "admin.custom.package.unsaved": "Certaines modifications ne sont pas enregistrées. C'est le jeu enregistré qui est exporté : l'enregistrer d'abord ?",
+    "admin.custom.package.save_and_export": "Enregistrer et exporter"
   }
 }
