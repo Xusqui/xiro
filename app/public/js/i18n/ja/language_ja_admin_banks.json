@@ -130,6 +130,10 @@
     "admin.banks.export_skipped": "問題文のない {n} 問は除外されました。",
     "admin.banks.export_media_failed": "{n} 件の画像または音声を JSON に含められませんでした。パスのままなので、別のインストールでは表示されません。",
     "admin.banks.question_count": "問題数: {n}",
-    "admin.banks.delete_aria": "バンク「{name}」を削除"
+    "admin.banks.delete_aria": "バンク「{name}」を削除",
+    "admin.banks.error_in_use": "ゲームで使用中のバンクは削除できません。影響を受けるゲーム: {games}。",
+    "admin.banks.delete_in_use_mix": "問題ミックス「{name}」",
+    "admin.banks.delete_in_use_custom": "カスタムゲーム「{name}」",
+    "admin.banks.delete_in_use_more": "他{count}件"
   }
 }

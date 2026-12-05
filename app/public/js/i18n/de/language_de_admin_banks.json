@@ -130,6 +130,10 @@
     "admin.banks.export_skipped": "{n} Frage(n) ohne Fragetext wurde(n) ausgelassen.",
     "admin.banks.export_media_failed": "{n} Bild(er) oder Audiodatei(en) konnten nicht in die JSON-Datei aufgenommen werden: Sie behalten ihren Pfad und erscheinen in einer anderen Installation nicht.",
     "admin.banks.question_count": "Fragen: {n}",
-    "admin.banks.delete_aria": "Fragenbank „{name}“ löschen"
+    "admin.banks.delete_aria": "Fragenbank „{name}“ löschen",
+    "admin.banks.error_in_use": "Eine Fragenbank, die in einem Spiel verwendet wird, kann nicht gelöscht werden. Betroffene Spiele: {games}.",
+    "admin.banks.delete_in_use_mix": "Fragenmix „{name}“",
+    "admin.banks.delete_in_use_custom": "Benutzerdefiniertes Spiel „{name}“",
+    "admin.banks.delete_in_use_more": "und {count} weitere"
   }
 }

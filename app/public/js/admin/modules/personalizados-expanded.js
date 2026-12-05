@@ -709,9 +709,10 @@ function borrarJuegoPersonalizado(id, ownerUserId = null) {
                     const err = await res.json();
                     mostrarModalError(
                         _t('admin.common.error_title', null, '❌ Error'),
-                        err.error ||
-                            err.message ||
-                            _t('admin.custom.error_delete', null, 'No se pudo eliminar el juego personalizado'),
+                        deleteErrorHtml(
+                            err,
+                            _t('admin.custom.error_delete', null, 'No se pudo eliminar el juego personalizado')
+                        ),
                         'error'
                     );
                 }

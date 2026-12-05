@@ -130,6 +130,10 @@
     "admin.banks.export_skipped": "已排除 {n} 个没有题干的问题。",
     "admin.banks.export_media_failed": "有 {n} 个图片或音频无法包含在 JSON 中：它们保留原路径，在其他安装中将无法显示。",
     "admin.banks.question_count": "问题数：{n}",
-    "admin.banks.delete_aria": "删除题库“{name}”"
+    "admin.banks.delete_aria": "删除题库“{name}”",
+    "admin.banks.error_in_use": "无法删除正在游戏中使用的题库。受影响的游戏：{games}。",
+    "admin.banks.delete_in_use_mix": "题目混合“{name}”",
+    "admin.banks.delete_in_use_custom": "自定义游戏“{name}”",
+    "admin.banks.delete_in_use_more": "等另外 {count} 个"
   }
 }

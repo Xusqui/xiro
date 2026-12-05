@@ -130,6 +130,10 @@
     "admin.banks.export_skipped": "{n} question(s) without text were left out.",
     "admin.banks.export_media_failed": "{n} image(s) or audio file(s) could not be included in the JSON: they keep their path and will not show in another installation.",
     "admin.banks.question_count": "Questions: {n}",
-    "admin.banks.delete_aria": "Delete the bank “{name}”"
+    "admin.banks.delete_aria": "Delete the bank “{name}”",
+    "admin.banks.error_in_use": "Cannot delete a bank that is being used in a game. Affected games: {games}.",
+    "admin.banks.delete_in_use_mix": "Question Mix “{name}”",
+    "admin.banks.delete_in_use_custom": "Custom Game “{name}”",
+    "admin.banks.delete_in_use_more": "and {count} more"
   }
 }

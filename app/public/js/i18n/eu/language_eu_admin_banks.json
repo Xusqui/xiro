@@ -130,6 +130,10 @@
     "admin.banks.export_skipped": "Enuntziaturik gabeko {n} galdera kanpoan utzi dira.",
     "admin.banks.export_media_failed": "{n} irudi edo audio ezin izan dira JSONean sartu: bide-izena mantentzen dute eta ez dira beste instalazio batean ikusiko.",
     "admin.banks.question_count": "Galderak: {n}",
-    "admin.banks.delete_aria": "Ezabatu «{name}» bankua"
+    "admin.banks.delete_aria": "Ezabatu «{name}» bankua",
+    "admin.banks.error_in_use": "Ezin da ezabatu joko batean erabiltzen ari den bankua. Eragindako jokoak: {games}.",
+    "admin.banks.delete_in_use_mix": "Galderen nahasmendua «{name}»",
+    "admin.banks.delete_in_use_custom": "Joko pertsonalizatua «{name}»",
+    "admin.banks.delete_in_use_more": "eta {count} gehiago"
   }
 }

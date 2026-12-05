@@ -130,6 +130,10 @@
     "admin.banks.export_skipped": "S'han deixat fora {n} pregunta(es) sense enunciat.",
     "admin.banks.export_media_failed": "No s’han pogut incloure {n} imatge(s) o àudio(s) al JSON: conserven la ruta i no es veuran en una altra instal·lació.",
     "admin.banks.question_count": "Preguntes: {n}",
-    "admin.banks.delete_aria": "Elimina el banc «{name}»"
+    "admin.banks.delete_aria": "Elimina el banc «{name}»",
+    "admin.banks.error_in_use": "No es pot eliminar un banc que està sent utilitzat en un joc. Jocs afectats: {games}.",
+    "admin.banks.delete_in_use_mix": "Mescla de preguntes «{name}»",
+    "admin.banks.delete_in_use_custom": "Joc personalitzat «{name}»",
+    "admin.banks.delete_in_use_more": "i {count} més"
   }
 }

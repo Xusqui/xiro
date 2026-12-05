@@ -292,11 +292,9 @@ function borrarBanco(id, e, ownerUserId = null) {
                     renderVistaBancos();
                 } else {
                     const err = await res.json();
-                    const message = err.message || err.error ||
-                        _t('admin.banks.error_delete', null, 'No se pudo eliminar el banco');
                     mostrarModalError(
                         _t('admin.common.error_title', null, '❌ Error'),
-                        escapeHtml(message),
+                        deleteErrorHtml(err, _t('admin.banks.error_delete', null, 'No se pudo eliminar el banco')),
                         'error'
                     );
                 }

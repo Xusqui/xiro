@@ -495,9 +495,7 @@ function borrarJuego(id, event, ownerUserId = null) {
                     const err = await res.json();
                     mostrarModalError(
                         _t('admin.common.error_title', null, '❌ Error'),
-                        err.error ||
-                            err.message ||
-                            _t('admin.games.error_delete', null, 'No se pudo eliminar el juego'),
+                        deleteErrorHtml(err, _t('admin.games.error_delete', null, 'No se pudo eliminar el juego')),
                         'error'
                     );
                 }

@@ -84,7 +84,7 @@ router.delete('/api/banks/:id', authenticateAdmin, checkUsageBeforeDelete('bank'
         const actorUserId = req.user?.role === 'editor' ? req.user?.userId : null;
         const result = await dbService.deleteBank(req.params.id, actorUserId);
         if (!result.success) {
-            return handleBusinessError(res, result.error, result.code);
+            return handleBusinessError(res, result.error, result.code, result.params);
         }
         res.json({ message: 'Banco eliminado', code: 'BANK_DELETED' });
     } catch (err) {

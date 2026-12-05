@@ -130,6 +130,10 @@
     "admin.banks.export_skipped": "Ficaram de fora {n} pergunta(s) sem enunciado.",
     "admin.banks.export_media_failed": "Não foi possível incluir {n} imagem(ns) ou áudio(s) no JSON: mantêm o caminho e não aparecerão noutra instalação.",
     "admin.banks.question_count": "Perguntas: {n}",
-    "admin.banks.delete_aria": "Excluir o banco «{name}»"
+    "admin.banks.delete_aria": "Excluir o banco «{name}»",
+    "admin.banks.error_in_use": "Não é possível excluir um banco que está sendo usado em um jogo. Jogos afetados: {games}.",
+    "admin.banks.delete_in_use_mix": "Mix de perguntas «{name}»",
+    "admin.banks.delete_in_use_custom": "Jogo personalizado «{name}»",
+    "admin.banks.delete_in_use_more": "e mais {count}"
   }
 }

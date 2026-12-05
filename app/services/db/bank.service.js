@@ -9,6 +9,7 @@ const { assertEditorCanModifyResource, normalizeCreatorRole } = require('./resou
 const { DEFAULTS: RANDOM_POINTS_DEFAULTS } = require('./random-points-config.service');
 const runtimeConfig = require('../../config/runtime-config');
 const { findRemovedQuestionsInUse, REMOVED_IN_USE } = require('./bank-question-usage');
+const { findBankDeleteDependencies, bankInUseError, rollbackKeepingError } = require('./bank-delete');
 
 /** time_limit de la pregunta o, si no trae, el de Config → Partidas (QUESTION_TIME_LIMIT). */
 function resolveTimeLimit(question) {
@@ -97,36 +98,6 @@ async function createBank(name, createdByRole = 'admin', createdByUserId = null)
     return result.rows[0];
 }
 
-async function findBankDeleteDependencies(client, bankId) {
-    const { rows } = await client.query(
-        `SELECT 'mix' AS type, g.id, g.name
-         FROM game_banks gb
-         JOIN games g ON g.id = gb.game_id
-         WHERE gb.bank_id = $1
-         UNION ALL
-         SELECT DISTINCT 'custom' AS type, cg.id, cg.name
-         FROM questions q
-         JOIN custom_game_questions cgq ON cgq.question_id = q.id
-         JOIN custom_games cg ON cg.id = cgq.custom_game_id
-         WHERE q.bank_id = $1
-         ORDER BY type DESC, name, id`,
-        [bankId]
-    );
-    return rows;
-}
-
-function bankInUseError(dependencies) {
-    const games = dependencies.map(({ type, name }) => {
-        const label = type === 'mix' ? 'Mezcla de preguntas' : 'Juego personalizado';
-        return `${label} «${name}»`;
-    });
-    return {
-        success: false,
-        error: `No se puede eliminar un banco que está siendo usado en un juego. Juegos afectados: ${games.join(', ')}.`,
-        code: 'BANK_IN_USE'
-    };
-}
-
 /**
  * Elimina un banco de preguntas si no está en uso.
  * @param {number|string} bankId - ID del banco
@@ -154,7 +125,7 @@ async function deleteBank(bankId, actorUserId = null) {
         await client.query('DELETE FROM question_banks WHERE id = $1', [bankId]);
         await client.query('COMMIT');
     } catch (error) {
-        await client.query('ROLLBACK');
+        await rollbackKeepingError(client);
         throw error;
     } finally {
         client.release();
