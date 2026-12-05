@@ -2,6 +2,9 @@
 
 ## 3.18.x
 
+### 3.18.5 — 2026-12-05 · `v3.18.5`
+- **fix(banks):** Banco en uso con lista traducida y recortada; escapar rechazos del borrado
+
 ### 3.18.4 — 2026-12-04 · `v3.18.4`
 - **feat(game-package):** formato .xirogame y validador con errores ubicados
 - **feat(game-package):** exportar juego personalizado como .xirogame
