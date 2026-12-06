@@ -2,44 +2,17 @@
 
 /**
  * @fileoverview robots.txt y sitemap.xml generados al vuelo.
- * Las URL absolutas usan la «URL pública del servidor» (PUBLIC_BASE_URL, Configuración → Licencia);
- * si está vacía, el dominio desde el que se pide, igual que los enlaces de los correos.
+ * Las URL absolutas salen de services/seo/public-origin.js.
  * GET /robots.txt, GET /sitemap.xml
  */
 
 const express = require('express');
-const runtimeConfig = require('../config/runtime-config');
 const { SITEMAP_PAGES, ROBOTS_DISALLOW } = require('../config/seo-pages');
+const { resolvePublicOrigin } = require('../services/seo/public-origin');
 
 const router = express.Router();
 
 const CACHE_CONTROL = 'public, max-age=3600';
-const HOST_PATTERN = /^[a-z0-9.-]+(:\d{1,5})?$/i;
-
-/**
- * @param {string} value - URL candidata
- * @returns {string|null} Su origen (sin barra final) o null si no es http(s)
- */
-function toOrigin(value) {
-    try {
-        const url = new URL(value);
-        return ['http:', 'https:'].includes(url.protocol) ? url.origin : null;
-    } catch (_error) {
-        return null;
-    }
-}
-
-/**
- * @param {import('express').Request} req - Petición
- * @returns {string} Origen público, p. ej. https://xiro.pro
- */
-function resolveBaseUrl(req) {
-    const configured = toOrigin(String(runtimeConfig.get('PUBLIC_BASE_URL') || '').trim());
-    if (configured) return configured;
-    const host = String(req.get('host') || '');
-    const protocol = req.protocol === 'https' ? 'https' : 'http';
-    return HOST_PATTERN.test(host) ? `${protocol}://${host.toLowerCase()}` : 'https://xiro.pro';
-}
 
 /**
  * @param {string} baseUrl - Origen público
@@ -77,14 +50,13 @@ function buildSitemapXml(baseUrl) {
 }
 
 router.get('/robots.txt', (req, res) => {
-    res.set('Cache-Control', CACHE_CONTROL).type('text/plain').send(buildRobotsTxt(resolveBaseUrl(req)));
+    res.set('Cache-Control', CACHE_CONTROL).type('text/plain').send(buildRobotsTxt(resolvePublicOrigin(req)));
 });
 
 router.get('/sitemap.xml', (req, res) => {
-    res.set('Cache-Control', CACHE_CONTROL).type('application/xml').send(buildSitemapXml(resolveBaseUrl(req)));
+    res.set('Cache-Control', CACHE_CONTROL).type('application/xml').send(buildSitemapXml(resolvePublicOrigin(req)));
 });
 
 module.exports = router;
 module.exports.buildRobotsTxt = buildRobotsTxt;
 module.exports.buildSitemapXml = buildSitemapXml;
-module.exports.resolveBaseUrl = resolveBaseUrl;

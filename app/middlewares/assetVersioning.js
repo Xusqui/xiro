@@ -23,6 +23,7 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const { svgRefs, versionSvgRefs } = require('./svgAssetRefs');
+const { injectSeoHead } = require('../services/seo/seo-head');
 
 const PUBLIC_DIR = path.join(__dirname, '..', 'public');
 
@@ -281,7 +282,8 @@ function assetVersioningMiddleware(req, res, next) {
         }
         res.type(CONTENT_TYPES[kind]);
         res.setHeader('Cache-Control', cacheControlFor(kind, req, absFile));
-        res.send(versioned);
+        // Canónico, og:url y og:image necesitan el dominio: solo se pueden añadir al servir
+        res.send(kind === 'html' ? injectSeoHead(req, versioned) : versioned);
     });
 }
 
