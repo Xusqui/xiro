@@ -38,7 +38,6 @@
     "manual_legacy.cta.tag.have_fun": "Diverteix-te!",
     "manual_legacy.cta.button": "Que comenci el joc!",
     "manual_legacy.footer.version": "XiRo! v3.0.0 - Sistema de Quiz Multijugador",
-
     "manual_presenter.qs.s1.title": "Accedeix a presentador.html",
     "manual_presenter.qs.s1.text": "Vés a <strong>xiro.pro</strong> i prem <strong>«Presentador»</strong>. La pantalla de selecció de joc es carrega automàticament. Activa la pantalla completa (<kbd>F11</kbd>) abans de començar si projectes.",
     "manual_presenter.qs.s2.title": "Selecciona el joc",
@@ -49,7 +48,6 @@
     "manual_presenter.qs.s4.text": "L'<strong>ID de sessió</strong> i el <strong>codi QR</strong> apareixen en pantalla. Els jugadors s'uneixen des de xiro.pro. El botó <strong>«INICIAR!»</strong> s'activa quan hi ha almenys un jugador connectat.",
     "manual_presenter.qs.s5.title": "Prem «INICIAR!» i dirigeix el joc",
     "manual_presenter.qs.s5.text": "Apareixerà un compte enrere (3, 2, 1…) i començarà la primera pregunta. El teu únic control és el botó <strong>«Següent»</strong> per avançar: pregunta → resultat → rànquing → següent pregunta.",
-
     "manual_presenter.ctrl.fullscreen.title": "Pantalla completa",
     "manual_presenter.ctrl.fullscreen.text": "Botó a la <strong>cantonada superior dreta</strong>. Activa'l en projectar en una pantalla gran. També pots usar <kbd>F11</kbd> a la majoria de navegadors.",
     "manual_presenter.ctrl.timer.title": "Temporitzador",
@@ -58,7 +56,6 @@
     "manual_presenter.ctrl.next.text": "Apareix a la <strong>cantonada inferior dreta</strong> quan s'acaba el temps o després de mostrar la justificació. Text dinàmic: <em>«Pregunta Següent»</em> si en queden més o <em>«Veure Rànquing»</em> a l'última.",
     "manual_presenter.ctrl.manual_pts.title": "Punts manuals",
     "manual_presenter.ctrl.manual_pts.text": "Només disponible als <strong>slides de comentari</strong>. Apareix una graella amb tots els jugadors i botons <strong>+1</strong>, <strong>+5</strong> i <strong>+10</strong>. Usa'ls per recompensar participació oral.",
-
     "manual_presenter.game.text_q.title": "Pregunta de text",
     "manual_presenter.game.text_q.text": "Mostra la pregunta en gran, les opcions de colors, el temporitzador i un comptador de quants jugadors ja han respost. Espera que tots responguin o que s'esgoti el temps.",
     "manual_presenter.game.img_q.title": "Pregunta amb imatge",
@@ -69,7 +66,6 @@
     "manual_presenter.game.info_slide.text": "No hi ha temporitzador ni respostes. Serveix per explicar conceptes o mostrar context. Prem <strong>«Següent»</strong> quan hagis acabat la teva explicació.",
     "manual_presenter.game.comment_slide.title": "Slide de comentari",
     "manual_presenter.game.comment_slide.text": "Pausa el joc per a la interacció. Pots plantejar una pregunta oberta o debat i després <strong>assignar punts manualment</strong> usant els botons +1, +5, +10. Prem «Següent» quan acabis.",
-
     "manual_presenter.trivial.intro.title": "Què és el Mode Trivial?",
     "manual_presenter.trivial.intro.text": "XiRo! es converteix en <strong>Trivial XiRo!</strong>, un joc de tauler. Els jugadors mouen fitxes sobre un tauler circular responent preguntes per categories. Qui aconsegueixi el <strong>token</strong> de cada categoria guanya la partida.",
     "manual_presenter.trivial.board.title": "El tauler",

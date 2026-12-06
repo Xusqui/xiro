@@ -157,12 +157,12 @@
                     'howto-step',
                     q('.howto-steps'),
                     '<i class="howto-n">' +
-                        (i + 1) +
-                        '</i><div><b>' +
-                        esc(s[0]) +
-                        '</b><span>' +
-                        esc(s[1]) +
-                        '</span></div>'
+                    (i + 1) +
+                    '</i><div><b>' +
+                    esc(s[0]) +
+                    '</b><span>' +
+                    esc(s[1]) +
+                    '</span></div>'
                 )
             );
         });

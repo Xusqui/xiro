@@ -129,10 +129,10 @@ window.TVApp.RenderQuestion = (function () {
         }
         const lettersHTML = letterTiles
             ? '<div style="border-top:1px solid rgba(251,191,36,0.3);padding-top:12px;margin-top:5px"><div style="font-size:12px;color:rgba(255,255,255,0.5);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.1em">' +
-              _t('presenter.wordscramble.available_letters', null, 'Letras disponibles') +
-              '</div><div style="display:flex;flex-wrap:wrap;justify-content:center">' +
-              letterTiles +
-              '</div></div>'
+            _t('presenter.wordscramble.available_letters', null, 'Letras disponibles') +
+            '</div><div style="display:flex;flex-wrap:wrap;justify-content:center">' +
+            letterTiles +
+            '</div></div>'
             : '';
         return (
             '<div id="word-scramble-placeholder" style="text-align:center;padding:30px 20px;background:rgba(245,158,11,0.1);border-radius:15px;margin:20px 0;border:2px solid #f59e0b"><div style="font-size:18px;color:#fbbf24;font-weight:bold;margin-bottom:10px">🔤 ANAGRAMA</div><div style="font-size:14px;color:rgba(255,255,255,0.7);margin-bottom:15px">Palabra de <strong style="color:#fde68a">' +

@@ -295,8 +295,8 @@ function htmlRejillaPINs() {
             filtroActivo === 'Juego Personalizado'
                 ? t('presenter.selector.empty.custom', 'No hay PINs disponibles. Crea un juego o banco primero.')
                 : t('presenter.selector.empty.by_type', 'No hay {type} disponibles.', {
-                      type: pinsTextos[filtroActivo] || filtroActivo
-                  })
+                    type: pinsTextos[filtroActivo] || filtroActivo
+                })
         );
     }
 
@@ -491,7 +491,7 @@ export function volverAJuegos() {
     if (!document.fullscreenElement) {
         const root = document.documentElement;
         if (root.requestFullscreen) {
-            root.requestFullscreen().catch(() => {});
+            root.requestFullscreen().catch(() => { });
         } else if (root.webkitRequestFullscreen) {
             root.webkitRequestFullscreen();
         }

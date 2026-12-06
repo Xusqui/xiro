@@ -155,8 +155,7 @@
                     data-i18n="presenter.lobby.start" disabled>...</button>
             </div>
         </div>
-        <div id="players-zone"
-            class="rounded-[40px] pt-8 px-8 pb-14 overflow-y-auto"
+        <div id="players-zone" class="rounded-[40px] pt-8 px-8 pb-14 overflow-y-auto"
             style="height: 50%; background: rgb(15 23 42 / 0.6);">
             <h2 class="text-2xl font-black uppercase italic mb-6"><span data-i18n="presenter.lobby.players">...</span>
                 <span id="p-count" class="px-4 py-1 rounded-full ml-2 text-white" style="background: #557400;">0</span>
@@ -173,8 +172,8 @@
         <i class="fas fa-ellipsis-h"></i>
     </button>
     <div id="stage-menu-panel" hidden>
-        <button id="fullscreen-btn" data-presenter-action="toggle-fullscreen"
-            class="stage-menu-item" title="Pantalla completa" data-i18n-title="presenter.fullscreen.title">
+        <button id="fullscreen-btn" data-presenter-action="toggle-fullscreen" class="stage-menu-item"
+            title="Pantalla completa" data-i18n-title="presenter.fullscreen.title">
             <i id="fullscreen-icon" class="fas fa-expand"></i>
             <span data-i18n="presenter.fullscreen.title">...</span>
         </button>
@@ -196,20 +195,19 @@
                     aria-label="Volumen de la música" data-i18n-aria-label="presenter.music.volume">
             </label>
         </div>
-    <div id="game-action-btns" class="flex flex-col gap-2"
-        style="display: none;">
-        <button id="terminate-btn" data-presenter-action="terminate-game" style="display: none;"
-            class="bg-amber-700/80 hover:bg-amber-600 text-amber-100 px-5 py-1.5 rounded-lg transition duration-200 shadow-lg backdrop-blur-sm border border-amber-500/50"
-            title="Finalizar la partida y mostrar el podio con la clasificación actual"
-            data-i18n-title="presenter.game.terminate.title">
-            <i class="fas fa-flag-checkered mr-2"></i><span data-i18n="presenter.game.terminate">...</span>
-        </button>
-        <button id="abandon-btn" data-presenter-action="abandon-game"
-            class="bg-red-900/60 hover:bg-red-800 text-red-100 px-6 py-1.5 rounded-lg transition duration-200 shadow-lg backdrop-blur-sm border border-red-700/50"
-            title="Abandonar sesión" data-i18n-title="presenter.game.abandon.title">
-            <i class="fas fa-door-open mr-2"></i><span data-i18n="presenter.game.abandon">...</span>
-        </button>
-    </div>
+        <div id="game-action-btns" class="flex flex-col gap-2" style="display: none;">
+            <button id="terminate-btn" data-presenter-action="terminate-game" style="display: none;"
+                class="bg-amber-700/80 hover:bg-amber-600 text-amber-100 px-5 py-1.5 rounded-lg transition duration-200 shadow-lg backdrop-blur-sm border border-amber-500/50"
+                title="Finalizar la partida y mostrar el podio con la clasificación actual"
+                data-i18n-title="presenter.game.terminate.title">
+                <i class="fas fa-flag-checkered mr-2"></i><span data-i18n="presenter.game.terminate">...</span>
+            </button>
+            <button id="abandon-btn" data-presenter-action="abandon-game"
+                class="bg-red-900/60 hover:bg-red-800 text-red-100 px-6 py-1.5 rounded-lg transition duration-200 shadow-lg backdrop-blur-sm border border-red-700/50"
+                title="Abandonar sesión" data-i18n-title="presenter.game.abandon.title">
+                <i class="fas fa-door-open mr-2"></i><span data-i18n="presenter.game.abandon">...</span>
+            </button>
+        </div>
         <!-- Créditos: dentro del menú, fuera de la vista del público -->
         <footer class="stage-menu-footer">
             <a href="/about.html" class="hover:text-plum-400 transition-colors" title="Acerca de XiRo!"

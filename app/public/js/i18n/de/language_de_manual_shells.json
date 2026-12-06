@@ -38,7 +38,6 @@
     "manual_legacy.cta.tag.have_fun": "Viel Spaß!",
     "manual_legacy.cta.button": "Lass das Spiel beginnen!",
     "manual_legacy.footer.version": "XiRo! v3.0.0 – Multiplayer-Quizsystem",
-
     "manual_presenter.qs.s1.title": "Öffne presenter.html",
     "manual_presenter.qs.s1.text": "Gehe zu <strong>xiro.pro</strong> und tippe auf <strong>«Moderator»</strong>. Der Spielauswahlbildschirm lädt automatisch. Aktiviere den Vollbildmodus (<kbd>F11</kbd>) vor dem Start, wenn du projizierst.",
     "manual_presenter.qs.s2.title": "Wähle das Spiel",
@@ -49,7 +48,6 @@
     "manual_presenter.qs.s4.text": "Die <strong>Sitzungs-ID</strong> und der <strong>QR-Code</strong> erscheinen auf dem Bildschirm. Spieler treten von xiro.pro bei. Die Schaltfläche <strong>«STARTEN!»</strong> aktiviert sich, sobald mindestens ein Spieler verbunden ist.",
     "manual_presenter.qs.s5.title": "Drücke «STARTEN!» und leite das Spiel",
     "manual_presenter.qs.s5.text": "Ein Countdown (3, 2, 1…) erscheint und die erste Frage beginnt. Deine einzige Steuerung ist die Schaltfläche <strong>«Weiter»</strong>: Frage → Ergebnis → Rangliste → nächste Frage.",
-
     "manual_presenter.ctrl.fullscreen.title": "Vollbild",
     "manual_presenter.ctrl.fullscreen.text": "Schaltfläche in der <strong>oberen rechten Ecke</strong>. Aktiviere sie beim Projizieren auf einem großen Bildschirm. Du kannst auch <kbd>F11</kbd> in den meisten Browsern verwenden.",
     "manual_presenter.ctrl.timer.title": "Timer",
@@ -58,7 +56,6 @@
     "manual_presenter.ctrl.next.text": "Erscheint in der <strong>unteren rechten Ecke</strong>, wenn die Zeit abläuft oder nach dem Anzeigen der Erklärung. Dynamischer Text: <em>«Nächste Frage»</em> bei weiteren oder <em>«Rangliste anzeigen»</em> bei der letzten.",
     "manual_presenter.ctrl.manual_pts.title": "Manuelle Punkte",
     "manual_presenter.ctrl.manual_pts.text": "Nur bei <strong>Kommentar-Slides</strong> verfügbar. Ein Raster mit allen Spielern und Schaltflächen <strong>+1</strong>, <strong>+5</strong> und <strong>+10</strong> erscheint. Damit belohnst du mündliche Teilnahme.",
-
     "manual_presenter.game.text_q.title": "Textfrage",
     "manual_presenter.game.text_q.text": "Zeigt die Frage groß, die farbigen Optionen, den Timer und einen Zähler, wie viele Spieler bereits geantwortet haben. Warte, bis alle geantwortet haben oder die Zeit abläuft.",
     "manual_presenter.game.img_q.title": "Bildfrage",
@@ -69,7 +66,6 @@
     "manual_presenter.game.info_slide.text": "Kein Timer oder Antworten. Dient zum Erklären von Konzepten oder Zeigen von Kontext. Drücke <strong>«Weiter»</strong>, wenn du deine Erklärung beendet hast.",
     "manual_presenter.game.comment_slide.title": "Kommentar-Folie",
     "manual_presenter.game.comment_slide.text": "Pausiert das Spiel für die Interaktion. Du kannst eine offene Frage stellen und dann mit den Schaltflächen +1, +5, +10 <strong>manuell Punkte vergeben</strong>. Drücke «Weiter», wenn du fertig bist.",
-
     "manual_presenter.trivial.intro.title": "Was ist der Trivia-Modus?",
     "manual_presenter.trivial.intro.text": "XiRo! wird zu <strong>Trivial XiRo!</strong>, einem Brettspiel. Spieler bewegen Spielfiguren auf einem kreisförmigen Brett und beantworten Fragen nach Kategorien. Wer den <strong>Token</strong> jeder Kategorie sammelt, gewinnt.",
     "manual_presenter.trivial.board.title": "Das Spielbrett",

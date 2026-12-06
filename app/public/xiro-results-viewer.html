@@ -517,7 +517,7 @@
 
             const cards = data.wedges.map(w => `
     <div class="wedge-card">
-      <h4>🎲 ${esc(w.name)} <span style="color:var(--text-muted); font-weight:500; font-size:.8rem">(${_t('xiro_results_viewer.wedges.count', {count: w.total || 0}, '{count} cuñas')})</span></h4>
+      <h4>🎲 ${esc(w.name)} <span style="color:var(--text-muted); font-weight:500; font-size:.8rem">(${_t('xiro_results_viewer.wedges.count', { count: w.total || 0 }, '{count} cuñas')})</span></h4>
       <div class="wedge-list">
         ${w.cats.length
                     ? w.cats.map(c => `<div class="wedge-item">🧩 ${esc(c)}</div>`).join('')
@@ -736,7 +736,7 @@
                             : `~ ${_t('xiro_results_viewer.badge.survey', null, 'Encuesta')}`;
                     const badgeClass = a.correct === 'Sí' ? 'yes' : a.correct === 'No' ? 'no' : 'enc';
                     const cBadge = `<span class="badge badge-${badgeClass}">${cBadgeText}</span>`;
-                    
+
                     const wedgeBadge = a.wedge ? `<span class="badge badge-wedge">🧩 ${esc(a.wedge)}</span>` : '';
                     const timeStr = a.time ? (Math.round(parseFloat(a.time) / 100) / 10) + ' s' : '—';
                     let answerHtml;
@@ -768,7 +768,7 @@
                 // Answer distribution bar
                 const barHtml = total ? `
       <div class="answer-bar-wrap" style="max-width:300px; margin-top:8px;">
-        <div class="answer-bar-label"><span>${_t('xiro_results_viewer.detail.correct_answers', {correct: correct, total: total}, `Aciertos ${correct}/${total}`)}</span><span>${rate}%</span></div>
+        <div class="answer-bar-label"><span>${_t('xiro_results_viewer.detail.correct_answers', { correct: correct, total: total }, `Aciertos ${correct}/${total}`)}</span><span>${rate}%</span></div>
         <div class="answer-bar"><div class="answer-bar-fill fill-green" style="width:${rate}%"></div></div>
       </div>` : '';
 

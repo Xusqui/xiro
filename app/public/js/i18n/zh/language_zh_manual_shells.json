@@ -38,7 +38,6 @@
     "manual_legacy.cta.tag.have_fun": "玩得开心！",
     "manual_legacy.cta.button": "让游戏开始吧！",
     "manual_legacy.footer.version": "西罗！ v3.0.0 - 多人测验系统",
-
     "manual_presenter.qs.s1.title": "打开 presenter.html",
     "manual_presenter.qs.s1.text": "前往 <strong>xiro.pro</strong>，点击 <strong>「主持人」</strong>。游戏选择界面自动加载。如果要投影，请在开始前激活全屏 (<kbd>F11</kbd>)。",
     "manual_presenter.qs.s2.title": "选择游戏",
@@ -49,7 +48,6 @@
     "manual_presenter.qs.s4.text": "<strong>会话 ID</strong> 和 <strong>QR 码</strong>出现在屏幕上。玩家从 xiro.pro 加入。一旦有至少一名玩家连接，<strong>「开始！」</strong>按钮将激活。",
     "manual_presenter.qs.s5.title": "按「开始！」并主持游戏",
     "manual_presenter.qs.s5.text": "倒计时（3, 2, 1…）出现，第一道题开始。您唯一的控制是<strong>「下一步」</strong>按钮推进：问题 → 结果 → 排行榜 → 下一题。",
-
     "manual_presenter.ctrl.fullscreen.title": "全屏",
     "manual_presenter.ctrl.fullscreen.text": "<strong>右上角</strong>的按钮。在大屏幕上投影时激活。也可以在大多数浏览器中使用 <kbd>F11</kbd>。",
     "manual_presenter.ctrl.timer.title": "计时器",
@@ -58,7 +56,6 @@
     "manual_presenter.ctrl.next.text": "时间耗尽或显示解释后出现在<strong>右下角</strong>。动态文本：如果还有更多则显示<em>「下一题」</em>，最后一题则显示<em>「查看排行榜」</em>。",
     "manual_presenter.ctrl.manual_pts.title": "手动积分",
     "manual_presenter.ctrl.manual_pts.text": "仅在<strong>评论幻灯片</strong>中可用。出现包含所有玩家的网格以及 <strong>+1</strong>、<strong>+5</strong> 和 <strong>+10</strong> 按钮。用于奖励口头参与。",
-
     "manual_presenter.game.text_q.title": "文字题",
     "manual_presenter.game.text_q.text": "显示大字问题、彩色选项、计时器以及已回答玩家人数的计数器。等待所有人回答或时间耗尽。",
     "manual_presenter.game.img_q.title": "图片题",
@@ -69,7 +66,6 @@
     "manual_presenter.game.info_slide.text": "无计时器或答案。用于解释概念或显示上下文。完成解释后按<strong>「下一步」</strong>。",
     "manual_presenter.game.comment_slide.title": "评论幻灯片",
     "manual_presenter.game.comment_slide.text": "暂停游戏进行互动。可以提出开放性问题或讨论，然后用 +1、+5、+10 按钮<strong>手动分配积分</strong>。完成后按「下一步」。",
-
     "manual_presenter.trivial.intro.title": "什么是知识竞赛模式？",
     "manual_presenter.trivial.intro.text": "XiRo! 变成了 <strong>Trivial XiRo!</strong> 棋盘游戏。玩家在圆形棋盘上移动棋子，按类别回答问题。第一个获得每个类别的<strong>代币</strong>的人获胜。",
     "manual_presenter.trivial.board.title": "棋盘",

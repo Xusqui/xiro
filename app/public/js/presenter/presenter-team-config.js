@@ -199,12 +199,12 @@ export async function seleccionarNumEquipos(numTeams, selectedPin) {
                                     data-num-teams="${numTeams}"
                                     class="w-56 shrink-0 p-4 border-4 border-slate-700 bg-slate-900 text-white rounded-xl font-bold text-lg focus:border-plum-500 outline-none">
                                 ${getTeamColors()
-        .map(
-            (color, idx) => `
+                .map(
+                    (color, idx) => `
                                     <option value="${color.value}" ${idx === i % getTeamColors().length ? 'selected' : ''}>${color.name}</option>
                                 `
-        )
-        .join('')}
+                )
+                .join('')}
                             </select>
                         </div>
                     `

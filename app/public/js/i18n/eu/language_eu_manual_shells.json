@@ -38,7 +38,6 @@
     "manual_legacy.cta.tag.have_fun": "Ondo pasa!",
     "manual_legacy.cta.button": "Hasi dadila jokoa!",
     "manual_legacy.footer.version": "XiRo! v3.0.0 - Jokalari anitzeko galdetegien sistema",
-
     "manual_presenter.qs.s1.title": "Ireki presenter.html",
     "manual_presenter.qs.s1.text": "Joan <strong>xiro.pro</strong>-ra eta sakatu <strong>«Aurkezlea»</strong>. Joko hautaketa pantaila automatikoki kargatzen da. Aktibatu pantaila osoa (<kbd>F11</kbd>) proiektatu aurretik.",
     "manual_presenter.qs.s2.title": "Hautatu jokoa",
@@ -49,7 +48,6 @@
     "manual_presenter.qs.s4.text": "<strong>Saio IDa</strong> eta <strong>QR kodea</strong> pantailan agertzen dira. Jokalariak xiro.pro-tik sartzen dira. <strong>«HASI!»</strong> botoia aktibatzen da gutxienez jokalari bat konektatu bezain laster.",
     "manual_presenter.qs.s5.title": "Sakatu «HASI!» eta zuzendu jokoa",
     "manual_presenter.qs.s5.text": "Atzerako kontaketa bat agertuko da (3, 2, 1…) eta lehen galdera hasiko da. Zure kontrol bakarra <strong>«Hurrengoa»</strong> botoia da: galdera → emaitza → sailkapena → hurrengo galdera.",
-
     "manual_presenter.ctrl.fullscreen.title": "Pantaila osoa",
     "manual_presenter.ctrl.fullscreen.text": "Botoia <strong>eskuineko goiko izkinan</strong>. Aktibatu pantaila handian proiektatzean. <kbd>F11</kbd> ere erabil dezakezu nabigatzaile gehienetan.",
     "manual_presenter.ctrl.timer.title": "Tenporizadorea",
@@ -58,7 +56,6 @@
     "manual_presenter.ctrl.next.text": "Denbora amaitzen denean edo azalpena erakutsi ondoren agertzen da <strong>eskuineko beheko izkinan</strong>. Testu dinamikoa: <em>«Hurrengo Galdera»</em> gehiago badaude edo <em>«Sailkapena Ikusi»</em> azkenean.",
     "manual_presenter.ctrl.manual_pts.title": "Eskuzko puntuak",
     "manual_presenter.ctrl.manual_pts.text": "<strong>Iruzkinen diapositibetan</strong> bakarrik erabilgarri. Jokalari guztien sareta eta <strong>+1</strong>, <strong>+5</strong> eta <strong>+10</strong> botoiak agertzen dira. Ahozko parte hartzea saritzeko.",
-
     "manual_presenter.game.text_q.title": "Testu galdera",
     "manual_presenter.game.text_q.text": "Galdera handietan, kolore aukerak, tenporizadorea eta zenbat jokalarik erantzun duten kontagailua erakusten ditu. Itxaron denek erantzun dezaten edo denbora amaitu arte.",
     "manual_presenter.game.img_q.title": "Irudi galdera",
@@ -69,7 +66,6 @@
     "manual_presenter.game.info_slide.text": "Ez dago tenporizadorerik edo erantzunik. Kontzeptuak azaltzeko edo testuingurua erakusteko balio du. Sakatu <strong>«Hurrengoa»</strong> zure azalpena amaitu ondoren.",
     "manual_presenter.game.comment_slide.title": "Iruzkin diapositiba",
     "manual_presenter.game.comment_slide.text": "Jokoa interakziorako gelditzen da. Galdera irekia edo eztabaida plantea dezakezu eta gero +1, +5, +10 botoiekin <strong>puntuak eskuz esleitu</strong>. Sakatu «Hurrengoa» amaitzean.",
-
     "manual_presenter.trivial.intro.title": "Zer da Trivial Modua?",
     "manual_presenter.trivial.intro.text": "XiRo! <strong>Trivial XiRo!</strong> izeneko mahai-jokoaldia bihurtzen da. Jokalariek fitxak mugitzen dituzte taula zirkular batean kategorien arabera galderak erantzunez. Kategoria bakoitzeko <strong>tokena</strong> lortzen duenak irabazten du.",
     "manual_presenter.trivial.board.title": "Taula",

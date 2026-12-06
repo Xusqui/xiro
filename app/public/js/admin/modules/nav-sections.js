@@ -222,8 +222,8 @@ function _adminHomeLiveRow(session, playersLabel) {
         session.state === 'lobby'
             ? _t('admin.home.lobby', null, 'En sala')
             : _t('admin.home.question_of', { n: question, total }, 'Pregunta {n} de {total}')
-                  .replace('{n}', question)
-                  .replace('{total}', total);
+                .replace('{n}', question)
+                .replace('{total}', total);
     return `<li class="admin-home-live-row px-5 py-3 flex items-center justify-between gap-4 text-sm">
                 <span class="font-mono font-bold text-slate-700">${escapeHtml(session.sessionId || session.pin || '')}</span>
                 <span class="text-slate-500">${where}</span>
@@ -260,16 +260,16 @@ async function _renderAdminHomeRecent() {
         sessions.length === 0
             ? `<p class="px-5 py-6 text-sm text-slate-400">${_t('admin.history.empty_title', null, 'No hay partidas registradas todavía')}</p>`
             : `<ul class="admin-home-list">${sessions
-                  .map(
-                      s => `
+                .map(
+                    s => `
             <li class="px-5 py-3 flex items-center gap-4 text-sm">
                 <span class="font-mono font-bold text-slate-700 w-24 shrink-0">${escapeHtml(s.pin || '')}</span>
                 <span class="text-slate-500 flex-1">${fmtDate(s.played_at)}</span>
                 <span class="bg-slate-100 text-slate-700 text-xs font-bold px-2 py-0.5 rounded-full whitespace-nowrap">${escapeHtml(fmtType(s.game_type))}</span>
                 <span class="text-slate-500 whitespace-nowrap w-12 text-right">${s.player_count ?? '—'} <i class="fas fa-user text-xs"></i></span>
             </li>`
-                  )
-                  .join('')}</ul>`;
+                )
+                .join('')}</ul>`;
     const seeAll = `<button data-admin-action="show-view" data-view="historial"
         class="text-sm font-bold text-aubergine-600 whitespace-nowrap">${_t('admin.home.see_all', null, 'Ver historial completo')} <i class="fas fa-arrow-right text-xs"></i></button>`;
     box.innerHTML = _tHtml(_adminHomePanel(_t('admin.home.recent_title', null, 'Últimas partidas'), body, seeAll));
