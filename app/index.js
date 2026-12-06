@@ -61,6 +61,8 @@ const uiSettingsRoutes = require('./routes/ui-settings.routes');
 const resultsRoutes = require('./routes/results.routes');
 const contactRoutes = require('./routes/contact.routes');
 const legalInfoRoutes = require('./routes/legal-info.routes');
+const seoRoutes = require('./routes/seo.routes');
+const { seoNoindex } = require('./middlewares/seo-noindex');
 const { startAdminTokenCleanup } = require('./services/db/admin-token-cleanup.service');
 const addinLogRoutes = require('./routes/addin-log.routes');
 
@@ -142,6 +144,9 @@ app.use(assetVersioningMiddleware);
 // SVG de /uploads/: CSP de sandbox para que no ejecuten nada aunque se abran directamente
 app.use(uploadsSvgPolicy);
 
+// X-Robots-Tag: noindex en pantallas de juego y panel (lista en config/seo-pages.js)
+app.use(seoNoindex);
+
 app.use(
     express.static('public', {
         maxAge: '1d',
@@ -182,6 +187,7 @@ app.use(uiSettingsRoutes);
 app.use(resultsRoutes);
 app.use(contactRoutes);
 app.use(legalInfoRoutes);
+app.use(seoRoutes); // /robots.txt y /sitemap.xml
 app.use(addinLogRoutes);
 
 app.use(aiGeneratorRoutes);

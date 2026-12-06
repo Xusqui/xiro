@@ -122,6 +122,7 @@ Read the feature's doc before touching it. Rules that apply outside the feature 
 - `docs/METRICS.md` — `/metrics` only when `METRICS_PORT` set, internal network. No Prometheus/Grafana stack; never expose `/metrics` through Caddy or a published port; never a label whose values come from the client.
 - `docs/PODIUM_3D.md` — three.js 3D podium, presenter only, loaded with `import()`; classic rows on any failure.
 - `docs/PLAYER_TIMER.md` — informative timer pill on player phones; presenter countdown is the source of truth (`presenter-timer-sync` anchors in server time, `clock-sync` offset). Never decides question closing.
+- SEO: `/robots.txt` and `/sitemap.xml` generated in `routes/seo.routes.js` from the public URL (`PUBLIC_BASE_URL`, else request host). New public page → add to `SITEMAP_PAGES` in `config/seo-pages.js` and give it `<meta name="description">`; new game/panel screen → must match `NOINDEX_PATTERNS` (sent as `X-Robots-Tag`).
 - `docs/GAME_MUSIC.md` — Tone.js music, presenter only (plus admin «Música» preview); never on player, TV or standalone. Admin «Música» settings are binding. Never pause on `visibilitychange`/blur. CSP needs `worker-src 'self' blob:`. Tests: `npm test -- --testPathPattern=public/js/audio`.
 
 ### Key data flow
