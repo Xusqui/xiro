@@ -1,11 +1,11 @@
 #!/bin/bash
 
-# Monitorización rápida de Xiro!
+# Monitorización rápida de XiRo!
 # Uso: ./monitor.sh
 
 source "$(dirname "$0")/scripts/xiro-env.sh"
 
-echo "🔍 Estado de Xiro!"
+echo "🔍 Estado de XiRo!"
 echo "==================="
 echo ""
 

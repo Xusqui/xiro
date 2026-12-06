@@ -1,8 +1,8 @@
-# Arquitectura de Xiro!
+# Arquitectura de XiRo!
 
 ## Vision general
 
-Xiro! es un juego en tiempo real con presentador y jugadores, construido sobre Node.js, Socket.IO y PostgreSQL, con Redis para sincronizacion en modo cluster. La arquitectura busca separacion estricta de responsabilidades y alta resiliencia.
+XiRo! es un juego en tiempo real con presentador y jugadores, construido sobre Node.js, Socket.IO y PostgreSQL, con Redis para sincronizacion en modo cluster. La arquitectura busca separacion estricta de responsabilidades y alta resiliencia.
 
 ## Capas
 

@@ -1,5 +1,5 @@
 /**
- * @fileoverview Intro de partida: logo de Xiro! animado + cuenta atrás 3-2-1-0.
+ * @fileoverview Intro de partida: logo de XiRo! animado + cuenta atrás 3-2-1-0.
  *
  * Se muestra en presentador, TV y móviles antes de la primera pregunta (o del
  * tablero en Trivial) si el administrador la tiene activada en Interfaz. Igual

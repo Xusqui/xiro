@@ -1,5 +1,5 @@
 /**
- * Xiro! shared design tokens — operator surfaces (admin, presenter-remote, health, manuals).
+ * XiRo! shared design tokens — operator surfaces (admin, presenter-remote, health, manuals).
  * Source of truth: DESIGN.md. Load this BEFORE any page-specific stylesheet that consumes
  * these custom properties (plain CSS cascade, no build step required).
  *
@@ -9,111 +9,119 @@
  */
 
 :root {
-    /* ---- Brand primitives (DESIGN.md Colors) ----
+   /* ---- Brand primitives (DESIGN.md Colors) ----
        Los nombres --chamaleon-purple/indigo se mantienen por compatibilidad; los valores
        son ahora Chamaleon Plum (ciruela, plum-600/700) y Chamaleon Aubergine
        (berenjena, aubergine-700). Escalas completas más abajo. */
-    --chamaleon-purple: #94438e;
-    --chamaleon-purple-deep: #793475;
-    --chamaleon-indigo: #684374;
-    --chamaleon-green: #8ab817;
-    --chamaleon-green-tint: #e7f4c0;
-    /* Acción principal de las superficies de operador (admin): verde camaleón oscurecido
+   --chamaleon-purple: #94438e;
+   --chamaleon-purple-deep: #793475;
+   --chamaleon-indigo: #684374;
+   --chamaleon-green: #8ab817;
+   --chamaleon-green-tint: #e7f4c0;
+   /* Acción principal de las superficies de operador (admin): verde camaleón oscurecido
        para texto blanco AA (camaleon-600 5.4:1, camaleon-700 7.4:1). */
-    --action-primary: #557400;
-    --action-primary-hover: #445e02;
+   --action-primary: #557400;
+   --action-primary-hover: #445e02;
 
-    /* ---- Escalas de marca (50–950), las mismas que usan las clases bg-/text-/border-plum|aubergine|camaleon-* de common.css ---- */
-    --plum-50: #fdf4fb;
-    --plum-100: #f9e6f7;
-    --plum-200: #f2ceed;
-    --plum-300: #e4abde;
-    --plum-400: #cd81c6;
-    --plum-500: #b05baa;
-    --plum-600: #94438e;
-    --plum-700: #793475;
-    --plum-800: #5f285b;
-    --plum-900: #482045;
-    --plum-950: #2d132b;
+   /* ---- Escalas de marca (50–950), las mismas que usan las clases bg-/text-/border-plum|aubergine|camaleon-* de common.css ---- */
+   --plum-50: #fdf4fb;
+   --plum-100: #f9e6f7;
+   --plum-200: #f2ceed;
+   --plum-300: #e4abde;
+   --plum-400: #cd81c6;
+   --plum-500: #b05baa;
+   --plum-600: #94438e;
+   --plum-700: #793475;
+   --plum-800: #5f285b;
+   --plum-900: #482045;
+   --plum-950: #2d132b;
 
-    --aubergine-50: #faf4fc;
-    --aubergine-100: #f4e8f8;
-    --aubergine-200: #e8d2ef;
-    --aubergine-300: #d4b3df;
-    --aubergine-400: #b98dc7;
-    --aubergine-500: #9a6ba9;
-    --aubergine-600: #7f548d;
-    --aubergine-700: #684374;
-    --aubergine-800: #52335b;
-    --aubergine-900: #3f2746;
-    --aubergine-950: #27172c;
+   --aubergine-50: #faf4fc;
+   --aubergine-100: #f4e8f8;
+   --aubergine-200: #e8d2ef;
+   --aubergine-300: #d4b3df;
+   --aubergine-400: #b98dc7;
+   --aubergine-500: #9a6ba9;
+   --aubergine-600: #7f548d;
+   --aubergine-700: #684374;
+   --aubergine-800: #52335b;
+   --aubergine-900: #3f2746;
+   --aubergine-950: #27172c;
 
-    --camaleon-50: #f2fbe5;
-    --camaleon-100: #e3f5c9;
-    --camaleon-200: #c9e898;
-    --camaleon-300: #a7d356;
-    --camaleon-400: #84b202;
-    --camaleon-500: #6a8f02;
-    --camaleon-600: #557400;
-    --camaleon-700: #445e02;
-    --camaleon-800: #344901;
-    --camaleon-900: #283801;
-    --camaleon-950: #172300;
-    --signal-amber: #f9b518;
-    --signal-amber-tint: #fff0c2;
-    --reef-cyan: #0891b2;
-    --reef-cyan-tint: #cffafe;
-    --solo-emerald: #10b981;
-    --solo-emerald-tint: #d1fae5;
-    --admin-coral: #e65453;
-    --admin-coral-tint: #ffd8d8;
-    --admin-coral-rgb: 230, 84, 83; /* for rgba(var(--admin-coral-rgb), alpha) */
-    /* Role ink: role accent darkened until it passes AA as text on white
+   --camaleon-50: #f2fbe5;
+   --camaleon-100: #e3f5c9;
+   --camaleon-200: #c9e898;
+   --camaleon-300: #a7d356;
+   --camaleon-400: #84b202;
+   --camaleon-500: #6a8f02;
+   --camaleon-600: #557400;
+   --camaleon-700: #445e02;
+   --camaleon-800: #344901;
+   --camaleon-900: #283801;
+   --camaleon-950: #172300;
+   --signal-amber: #f9b518;
+   --signal-amber-tint: #fff0c2;
+   --reef-cyan: #0891b2;
+   --reef-cyan-tint: #cffafe;
+   --solo-emerald: #10b981;
+   --solo-emerald-tint: #d1fae5;
+   --admin-coral: #e65453;
+   --admin-coral-tint: #ffd8d8;
+   --admin-coral-rgb: 230, 84, 83;
+   /* for rgba(var(--admin-coral-rgb), alpha) */
+   /* Role ink: role accent darkened until it passes AA as text on white
        (landing CTAs). Player ink is --camaleon-600. */
-    --signal-amber-ink: #b45309;
-    --reef-cyan-ink: #0e7490;
-    --solo-emerald-ink: #047857;
-    --admin-coral-ink: #b42d2c;
+   --signal-amber-ink: #b45309;
+   --reef-cyan-ink: #0e7490;
+   --solo-emerald-ink: #047857;
+   --admin-coral-ink: #b42d2c;
 
-    /* ---- Neutrals ---- */
-    --surface-white: #ffffff;
-    --console-ink: #0f172a;
-    --console-slate: #1e293b;
-    --ink-muted: #94a3b8;
+   /* ---- Neutrals ---- */
+   --surface-white: #ffffff;
+   --console-ink: #0f172a;
+   --console-slate: #1e293b;
+   --ink-muted: #94a3b8;
 
-    /* ---- Standalone tool shared accent (see DESIGN.md "Documented Exception —
+   /* ---- Standalone tool shared accent (see DESIGN.md "Documented Exception —
        Standalone Tool Palettes"). Not a role accent — do not add to the 5-role set.
        Shared so health.css and xiro-result-viewer.css don't each hardcode the same
        violet independently and drift apart over time. ---- */
-    --tool-violet: #7c3aed;
+   --tool-violet: #7c3aed;
 
-    /* ---- Derived contrast-safe shades ----
+   /* ---- Derived contrast-safe shades ----
        Not in DESIGN.md's frontmatter; hand-verified this session against WCAG AA
        (4.5:1 for text-bearing surfaces) where the base role color falls short.
        Use the role color for borders/large-bold text/decoration (>=3:1 is enough);
        use the "-deep" step wherever body-sized text sits directly on the fill. */
-    --admin-coral-deep: #d33d3c;   /* verified: safe as a gradient partner / hover-darken for admin-coral */
-    --admin-coral-darker: #7f1d1d; /* deep anchor for atmospheric gradients (e.g. login backdrop) */
-    --reef-cyan-deep: #0e7490;     /* verified 5.35:1 with white text — use wherever text sits on the fill */
-    --reef-cyan-darker: #155e75;   /* hover-darken step for reef-cyan-deep surfaces */
-    --reef-cyan-light: #a5f3fc;    /* light accent text/icons on dark surfaces */
+   --admin-coral-deep: #d33d3c;
+   /* verified: safe as a gradient partner / hover-darken for admin-coral */
+   --admin-coral-darker: #7f1d1d;
+   /* deep anchor for atmospheric gradients (e.g. login backdrop) */
+   --reef-cyan-deep: #0e7490;
+   /* verified 5.35:1 with white text — use wherever text sits on the fill */
+   --reef-cyan-darker: #155e75;
+   /* hover-darken step for reef-cyan-deep surfaces */
+   --reef-cyan-light: #a5f3fc;
+   /* light accent text/icons on dark surfaces */
 
-    /* ---- Typography (DESIGN.md Typography) ---- */
-    --font-display-game: ui-sans-serif, system-ui, -apple-system, sans-serif; /* weight 900, game-facing only */
-    --font-display-console: 'Syne', system-ui, sans-serif;                   /* weight 700-800, operator headers */
-    --font-body: 'DM Sans', system-ui, sans-serif;
-    --font-mono: 'JetBrains Mono', 'DM Mono', 'Menlo', monospace;
+   /* ---- Typography (DESIGN.md Typography) ---- */
+   --font-display-game: ui-sans-serif, system-ui, -apple-system, sans-serif;
+   /* weight 900, game-facing only */
+   --font-display-console: 'Syne', system-ui, sans-serif;
+   /* weight 700-800, operator headers */
+   --font-body: 'DM Sans', system-ui, sans-serif;
+   --font-mono: 'JetBrains Mono', 'DM Mono', 'Menlo', monospace;
 
-    /* ---- Radius (DESIGN.md rounded scale) ---- */
-    --radius-lg: 8px;
-    --radius-xl: 12px;
-    --radius-2xl: 16px;
-    --radius-3xl: 24px;
-    --radius-full: 9999px;
+   /* ---- Radius (DESIGN.md rounded scale) ---- */
+   --radius-lg: 8px;
+   --radius-xl: 12px;
+   --radius-2xl: 16px;
+   --radius-3xl: 24px;
+   --radius-full: 9999px;
 
-    /* ---- Spacing (DESIGN.md spacing scale) ---- */
-    --space-sm: 8px;
-    --space-md: 16px;
-    --space-lg: 32px;
-    --space-xl: 40px;
+   /* ---- Spacing (DESIGN.md spacing scale) ---- */
+   --space-sm: 8px;
+   --space-md: 16px;
+   --space-lg: 32px;
+   --space-xl: 40px;
 }

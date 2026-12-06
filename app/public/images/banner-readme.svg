@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" role="img" aria-label="XIRO! — Juego de Preguntas y Respuestas en Tiempo Real">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" role="img" aria-label="XiRo! — Juego de Preguntas y Respuestas en Tiempo Real">
   <defs>
     <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
       <stop offset="0%"   stop-color="#0b1210"/>
@@ -32,13 +32,13 @@
   <!-- Left accent bar -->
   <rect x="62"  y="46"  width="6"    height="188" fill="url(#stripe)" rx="3"/>
 
-  <!-- XIRO! main title -->
+  <!-- XiRo! main title -->
   <text x="88" y="163"
         font-family="'Arial Black', 'Arial Bold', Arial, sans-serif"
         font-size="112"
         font-weight="900"
         fill="url(#titleGrad)"
-        letter-spacing="-2">XIRO!</text>
+        letter-spacing="-2">XiRo!</text>
 
   <!-- Subtitle -->
   <text x="90" y="197"

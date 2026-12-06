@@ -1,11 +1,12 @@
-/* XIRO! Presentador Ultra-Lite - Optimizado para WebOS 3.5 */
+/* XiRo! Presentador Ultra-Lite - Optimizado para WebOS 3.5 */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box
 }
 
-html, body {
+html,
+body {
     height: 100%;
     margin: 0;
     padding: 0;
@@ -207,7 +208,7 @@ body {
         justify-content: space-between
     }
 
-    .options-grid > .option {
+    .options-grid>.option {
         width: 49%;
         box-sizing: border-box;
         margin: 0 0 12px;

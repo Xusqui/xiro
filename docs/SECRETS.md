@@ -1,6 +1,6 @@
 # Secretos generados al primer arranque
 
-Xiro! no pide escribir contraseñas ni claves. La primera vez que arrancas el proyecto, el servicio
+XiRo! no pide escribir contraseñas ni claves. La primera vez que arrancas el proyecto, el servicio
 `secrets` las crea y las guarda; después no las toca nunca.
 
 ## Cómo funciona

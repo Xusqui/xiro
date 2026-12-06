@@ -139,7 +139,7 @@ function generatePortadaHTML(game, questions) {
 <div class="page" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
     <div style="text-align: center; color: white;">
         <div style="font-size: 72px; font-weight: 900; margin-bottom: 40px; text-shadow: 0 10px 30px rgba(0,0,0,0.3);">
-            XIRO!
+            XiRo!
         </div>
         <div style="font-size: 48px; font-weight: 700; margin-bottom: 30px; max-width: 900px;">
             ${escapeHtml(game.name)}

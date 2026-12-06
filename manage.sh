@@ -1,33 +1,33 @@
 #!/bin/bash
 
-# Xiro! - Comandos Rápidos de Gestión
+# XiRo! - Comandos Rápidos de Gestión
 # =======================================
 
 source "$(dirname "$0")/scripts/xiro-env.sh"
 
 case "$1" in
     start)
-        echo "🚀 Iniciando Xiro!..."
+        echo "🚀 Iniciando XiRo!..."
         "${COMPOSE[@]}" up -d
         echo "✅ Servicios iniciados"
         "${COMPOSE[@]}" ps
         ;;
 
     stop)
-        echo "🛑 Deteniendo Xiro!..."
+        echo "🛑 Deteniendo XiRo!..."
         "${COMPOSE[@]}" --profile pdf down
         echo "✅ Servicios detenidos"
         ;;
 
     restart)
-        echo "🔄 Reiniciando Xiro!..."
+        echo "🔄 Reiniciando XiRo!..."
         "${COMPOSE[@]}" restart
         echo "✅ Servicios reiniciados"
         "${COMPOSE[@]}" ps
         ;;
 
     status)
-        echo "📊 Estado de Xiro!:"
+        echo "📊 Estado de XiRo!:"
         "$XIRO_DIR/monitor.sh"
         ;;
 
@@ -53,7 +53,7 @@ case "$1" in
         ;;
 
     update)
-        echo "📦 Actualizando Xiro!..."
+        echo "📦 Actualizando XiRo!..."
         "${COMPOSE[@]}" pull --quiet db redis chrome
         # -V: node_modules es un volumen anónimo y Compose lo conservaría al recrear el
         # backend, tapando las dependencias nuevas de la imagen. Los datos (Postgres,
@@ -85,7 +85,7 @@ case "$1" in
         ;;
 
     *)
-        echo "Xiro! - Gestión de Servicios"
+        echo "XiRo! - Gestión de Servicios"
         echo "=============================="
         echo ""
         echo "Uso: ./manage.sh [comando]"

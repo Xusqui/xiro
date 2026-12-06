@@ -1,5 +1,5 @@
 /**
- * @fileoverview Módulo de validación para Xiro! (Joi).
+ * @fileoverview Módulo de validación para XiRo! (Joi).
  * Punto de entrada: reexporta la misma API que el antiguo validation.js, repartida por dominio:
  * primitives (base), questions, quizzes, auth, banks-games, websocket-lobby, websocket-game y middleware.
  */

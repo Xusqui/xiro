@@ -1,4 +1,4 @@
-# 🛠️ MANUAL DE MANTENIMIENTO RÁPIDO - Xiro!
+# 🛠️ MANUAL DE MANTENIMIENTO RÁPIDO - XiRo!
 
 **Versión**: Post-FASE 3 (Blindaje y Sincronización)  
 **Fecha**: 22 de Abril de 2026
@@ -202,7 +202,7 @@ watch -n 2 'curl -s http://localhost:3000/api/metrics | jq .players.active_now'
 ```bash
 #!/bin/bash
 # diagnostico-xiro.sh
-echo "=== DIAGNÓSTICO Xiro! ==="
+echo "=== DIAGNÓSTICO XiRo! ==="
 echo ""
 echo "🔢 Métricas:"
 curl -s http://localhost:3000/api/metrics | jq '{players: .players.active_now, games: .games.active_now, memory_mb: .system.memory_mb}'

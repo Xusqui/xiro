@@ -118,7 +118,7 @@ function _getDefault(key) {
         SMTP_SECURE: 'false',
         SMTP_USER: '',
         SMTP_PASS: '',
-        SMTP_FROM: '"XIRO! Contacto" <noreply@xiro.pro>',
+        SMTP_FROM: '"XiRo! Contacto" <noreply@xiro.pro>',
         CONTACT_TOKEN_SECRET: 'xiro-contact-default-secret-2026',
         AI_CHUNK_CHARS: 3500
     };

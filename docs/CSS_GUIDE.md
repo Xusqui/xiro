@@ -1,6 +1,6 @@
 # Guía de CSS
 
-Todo el CSS de Xiro! se escribe a mano. No hay paso de compilación, ni
+Todo el CSS de XiRo! se escribe a mano. No hay paso de compilación, ni
 `npm run`, ni ficheros de entrada que generen otros: lo que hay en
 `app/public/css/` es exactamente lo que sirve el navegador.
 

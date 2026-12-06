@@ -1,4 +1,4 @@
-/** @fileoverview Comprueba en Docker Hub si hay una versión de Xiro! más nueva que la instalada.
+/** @fileoverview Comprueba en Docker Hub si hay una versión de XiRo! más nueva que la instalada.
  *  El resultado se guarda en Redis una hora (compartido por todos los workers): como mucho una consulta por hora. */
 'use strict';
 const logger = require('../config/logger');

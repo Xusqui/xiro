@@ -1,10 +1,10 @@
 # =====================================================================
-# Xiro! — despliegue detrás de TU proxy inverso (opción B del README)
+# XiRo! — despliegue detrás de TU proxy inverso (opción B del README)
 #
 # Para un NAS (Synology, QNAP…) o un servidor donde ya hay un proxy inverso
 # (DSM, QTS, nginx, Nginx Proxy Manager…). No incluye Caddy: el backend se
 # publica en 127.0.0.1:3000 y tu proxy debe:
-#   - servir HTTPS con un certificado válido (a Xiro! se entra por https://),
+#   - servir HTTPS con un certificado válido (a XiRo! se entra por https://),
 #   - reenviar a http://127.0.0.1:3000 (o el APP_PORT del .env),
 #   - dejar pasar WebSocket (cabeceras Upgrade y Connection),
 #   - enviar X-Forwarded-For y X-Forwarded-Proto.

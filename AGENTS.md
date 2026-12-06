@@ -2,9 +2,9 @@
 
 Guidance for Codex (claude.ai/code) working in this repo.
 
-## What is Xiro!
+## What is XiRo!
 
-Xiro! = self-hosted real-time quiz platform (Kahoot-style). Presenter controls game flow; players join via QR/PIN on phones. 11 question types, 4 game modes, team play, AI question generation via Groq, Gemini or Ollama, Trivial Pursuit-style board mode.
+XiRo! = self-hosted real-time quiz platform (Kahoot-style). Presenter controls game flow; players join via QR/PIN on phones. 11 question types, 4 game modes, team play, AI question generation via Groq, Gemini or Ollama, Trivial Pursuit-style board mode.
 
 ## Important
 Al editar ficheros, intentar no superar 200 líneas de código efectivo.

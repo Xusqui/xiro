@@ -11,7 +11,7 @@ function getSmtpConfig() {
     const secure = runtimeConfig.get('SMTP_SECURE') === 'true';
     const user = runtimeConfig.get('SMTP_USER');
     const pass = runtimeConfig.get('SMTP_PASS');
-    const from = runtimeConfig.get('SMTP_FROM') || `"XIRO!" <${user}>`;
+    const from = runtimeConfig.get('SMTP_FROM') || `"XiRo!" <${user}>`;
 
     if (!host || !user || !pass) {
         const err = new Error('SMTP no configurado');
@@ -67,7 +67,7 @@ function buildHtmlTemplate(innerHtml) {
 <body>
     <div class="container">
         <div class="header">
-            <img class="logo" src="${baseUrl}/images/logo.svg" alt="XIRO!">
+            <img class="logo" src="${baseUrl}/images/logo.svg" alt="XiRo!">
         </div>
         <div class="content">
             <div class="mascot-container">
@@ -76,7 +76,7 @@ function buildHtmlTemplate(innerHtml) {
             ${innerHtml}
         </div>
         <div class="footer">
-            © ${year} XIRO! - Plataforma de Quiz
+            © ${year} XiRo! - Plataforma de Quiz
         </div>
     </div>
 </body>
@@ -96,11 +96,11 @@ async function sendAdminRegistrationConfirmationEmail({ to, username, confirmati
     const smtp = getSmtpConfig();
     const transporter = nodemailer.createTransport(smtp);
 
-    const subject = 'Confirma tu cuenta de XIRO!';
+    const subject = 'Confirma tu cuenta de XiRo!';
     const text = [
         `Hola ${username},`,
         '',
-        'Hemos recibido una solicitud para crear tu cuenta en XIRO!.',
+        'Hemos recibido una solicitud para crear tu cuenta en XiRo!.',
         'Confirma el registro haciendo clic en este enlace:',
         confirmationUrl,
         '',
@@ -110,7 +110,7 @@ async function sendAdminRegistrationConfirmationEmail({ to, username, confirmati
 
     const htmlContent = `
         <p>Hola <strong>${username}</strong>,</p>
-        <p>Hemos recibido una solicitud para crear tu cuenta en <strong>XIRO!</strong>.</p>
+        <p>Hemos recibido una solicitud para crear tu cuenta en <strong>XiRo!</strong>.</p>
         <div class="btn-container">
             <a href="${confirmationUrl}" class="button">Confirmar cuenta</a>
         </div>
@@ -140,7 +140,7 @@ async function sendAdminEmailChangeConfirmationEmail({ to, username, confirmatio
     const smtp = getSmtpConfig();
     const transporter = nodemailer.createTransport(smtp);
 
-    const subject = 'Confirma el cambio de correo en XIRO!';
+    const subject = 'Confirma el cambio de correo en XiRo!';
     const text = [
         `Hola ${username},`,
         '',
@@ -184,7 +184,7 @@ async function sendAdminEmailChangeAlertEmail({ to, username, newEmail }) {
     const smtp = getSmtpConfig();
     const transporter = nodemailer.createTransport(smtp);
 
-    const subject = 'Aviso de solicitud de cambio de correo en XIRO!';
+    const subject = 'Aviso de solicitud de cambio de correo en XiRo!';
     const text = [
         `Hola ${username},`,
         '',
@@ -222,11 +222,11 @@ async function sendAdminDeletionConfirmationEmail({ to, username, confirmationUr
     const smtp = getSmtpConfig();
     const transporter = nodemailer.createTransport(smtp);
 
-    const subject = 'Confirma la eliminación de tu cuenta en XIRO!';
+    const subject = 'Confirma la eliminación de tu cuenta en XiRo!';
     const text = [
         `Hola ${username},`,
         '',
-        'Hemos recibido una solicitud para eliminar permanentemente tu cuenta en XIRO!.',
+        'Hemos recibido una solicitud para eliminar permanentemente tu cuenta en XiRo!.',
         'Al confirmar, perderás acceso a todos tus juegos y configuraciones de forma irreversible.',
         'Confirma la eliminación haciendo clic en este enlace:',
         confirmationUrl,
@@ -237,7 +237,7 @@ async function sendAdminDeletionConfirmationEmail({ to, username, confirmationUr
 
     const htmlContent = `
         <p>Hola <strong>${username}</strong>,</p>
-        <p>Hemos recibido una solicitud para <strong class="warning-text">eliminar permanentemente</strong> tu cuenta en XIRO!.</p>
+        <p>Hemos recibido una solicitud para <strong class="warning-text">eliminar permanentemente</strong> tu cuenta en XiRo!.</p>
         <p>Al confirmar, perderás acceso a todos tus juegos y configuraciones de forma irreversible.</p>
         <div class="btn-container">
             <a href="${confirmationUrl}" class="button button-danger">Sí, eliminar mi cuenta definitivamente</a>
@@ -268,7 +268,7 @@ async function sendAdminPasswordResetEmail({ to, username, resetUrl }) {
     const smtp = getSmtpConfig();
     const transporter = nodemailer.createTransport(smtp);
 
-    const subject = 'Recupera tu contraseña de XIRO!';
+    const subject = 'Recupera tu contraseña de XiRo!';
     const text = [
         `Hola ${username},`,
         '',

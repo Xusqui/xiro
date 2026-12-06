@@ -1,6 +1,6 @@
 # Event-Driven Architecture - Arquitectura Basada en Eventos
 
-**Proyecto**: Xiro!
+**Proyecto**: XiRo!
 **Patrón**: Event-Driven Architecture
 **Código**: `app/domain/events/`
 
@@ -19,7 +19,7 @@ Arquitectura donde los componentes se comunican mediante **eventos** en lugar de
 
 ---
 
-## 🏗️ Implementación en Xiro!
+## 🏗️ Implementación en XiRo!
 
 ### Estructura real
 

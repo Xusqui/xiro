@@ -1,4 +1,4 @@
-# Xiro! — Add-in para PowerPoint
+# XiRo! — Add-in para PowerPoint
 
 **Versión:** 3.0.0  
 **Plataforma:** Office 365 Desktop (Mac y Windows) / PowerPoint Online  
@@ -8,7 +8,7 @@
 
 ## Qué hace
 
-El add-in permite **controlar una partida de Xiro! directamente desde PowerPoint**, sin salir de la presentación. Cada diapositiva puede tener asignado un rol XIRO (Lobby, Pregunta, Podio), y al avanzar por las diapositivas durante la presentación se abre automáticamente el diálogo de juego correspondiente en pantalla completa.
+El add-in permite **controlar una partida de XiRo! directamente desde PowerPoint**, sin salir de la presentación. Cada diapositiva puede tener asignado un rol XIRO (Lobby, Pregunta, Podio), y al avanzar por las diapositivas durante la presentación se abre automáticamente el diálogo de juego correspondiente en pantalla completa.
 
 ### Flujo de uso
 
@@ -121,13 +121,13 @@ cp /ruta/al/manifest.xml \
    ~/Library/Containers/com.microsoft.PowerPoint/Data/Documents/wef/xiro-presenter.xml
 ```
 
-Cierra PowerPoint completamente y vuelve a abrirlo. El botón **Xiro!** aparecerá en la pestaña **Inicio**.
+Cierra PowerPoint completamente y vuelve a abrirlo. El botón **XiRo!** aparecerá en la pestaña **Inicio**.
 
 ### Windows (sideload local)
 
 1. Abre PowerPoint → **Archivo → Opciones → Centro de confianza → Configuración del Centro de confianza → Catálogos de aplicaciones de confianza**.
 2. Añade la URL del catálogo o usa un directorio compartido local con `manifest.xml`.
-3. Reinicia PowerPoint → **Insertar → Mis complementos → Xiro!**
+3. Reinicia PowerPoint → **Insertar → Mis complementos → XiRo!**
 
 ### Despliegue organizacional (Microsoft 365 Admin Center)
 
@@ -140,7 +140,7 @@ Cierra PowerPoint completamente y vuelve a abrirlo. El botón **Xiro!** aparecer
 ## Uso — Modo edición
 
 1. Abre una presentación en PowerPoint en modo **Edición** (no Presentación).
-2. Haz clic en **Xiro!** en la cinta → se abre el panel lateral.
+2. Haz clic en **XiRo!** en la cinta → se abre el panel lateral.
 3. El panel muestra **Modo: EDITAR**.
 4. Selecciona una diapositiva. El panel muestra su rol actual.
 5. Usa el desplegable para asignar un rol:
@@ -164,7 +164,7 @@ Cierra PowerPoint completamente y vuelve a abrirlo. El botón **Xiro!** aparecer
 ## Uso — Modo presentación
 
 1. Inicia la presentación con **F5** o el botón de presentación de PowerPoint.
-2. El panel de Xiro! pasa a **Modo: PRESENTAR** (solo visible para el presentador).
+2. El panel de XiRo! pasa a **Modo: PRESENTAR** (solo visible para el presentador).
 3. **Diapositiva Lobby**: se abre automáticamente el diálogo de sala de espera con el código QR. Los participantes van a `xiro.pro/join` y escriben el código. Cuando estén todos, pulsa **▶ Iniciar partida**.
 4. **Diapositiva Pregunta**: al llegar a esta diapositiva se abre el diálogo con la pregunta en pantalla completa. El timer corre localmente. Cuando quieras revelar la respuesta, pulsa **Revelar respuesta** → se muestra el ranking intermedio → pulsa **Continuar presentación** para cerrar el diálogo.
 5. **Diapositiva Podio**: se carga el podio final desde el servidor. Puedes pulsar **Insertar diapositiva** para añadir una diapositiva con el ranking al final de la presentación.
@@ -217,7 +217,7 @@ La URL base se infiere del origen del documento (`window.location.origin`), por 
 
 | Síntoma | Causa probable | Solución |
 |---------|---------------|----------|
-| El botón Xiro! no aparece | Manifest no cargado | Cierra PowerPoint completamente y reabre |
+| El botón XiRo! no aparece | Manifest no cargado | Cierra PowerPoint completamente y reabre |
 | El panel muestra "Error al leer diapositiva" | API de PowerPoint no disponible | Comprueba que estás en PowerPoint ≥ 2019 o M365 |
 | No aparece el marcador en la diapositiva | `addTextBox` requiere API 1.4 | Actualiza Office |
 | El diálogo no se abre en presentación | Política de ventanas emergentes | Asegúrate de que el dominio `xiro.pro` está en AppDomains del manifest |

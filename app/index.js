@@ -1,5 +1,5 @@
 /**
- * @fileoverview Entry point de la aplicación Xiro!
+ * @fileoverview Entry point de la aplicación XiRo!
  * Arquitectura modular que integra Express, Socket.io y PostgreSQL
  *
  * Estructura:
@@ -284,7 +284,7 @@ async function main() {
             // Ping anónimo de instalación (opt-out: XIRO_TELEMETRY=false, ver README)
             sendInstallPing();
 
-            logger.info('🚀 XIRO! Server started', {
+            logger.info('🚀 XiRo! Server started', {
                 ...getWorkerContext(),
                 port: PORT,
                 environment: process.env.NODE_ENV,

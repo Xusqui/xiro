@@ -8,8 +8,8 @@
   <Version>3.0.0</Version>
   <ProviderName>Xiro</ProviderName>
   <DefaultLocale>es-ES</DefaultLocale>
-  <DisplayName DefaultValue="Xiro!" />
-  <Description DefaultValue="Controla partidas de Xiro! directamente desde PowerPoint" />
+  <DisplayName DefaultValue="XiRo!" />
+  <Description DefaultValue="Controla partidas de XiRo! directamente desde PowerPoint" />
   <IconUrl DefaultValue="https://xiro.pro/ppt-addin/assets/icon-32.png" />
   <HighResolutionIconUrl DefaultValue="https://xiro.pro/ppt-addin/assets/icon-80.png" />
   <SupportUrl DefaultValue="https://xiro.pro" />
@@ -96,13 +96,13 @@
         <bt:Url id="LearnMoreUrl" DefaultValue="https://xiro.pro" />
       </bt:Urls>
       <bt:ShortStrings>
-        <bt:String id="GetStarted.Title" DefaultValue="Xiro!" />
+        <bt:String id="GetStarted.Title" DefaultValue="XiRo!" />
         <bt:String id="XiroGroup.Label" DefaultValue="Xiro" />
-        <bt:String id="XiroButton.Label" DefaultValue="Xiro!" />
+        <bt:String id="XiroButton.Label" DefaultValue="XiRo!" />
       </bt:ShortStrings>
       <bt:LongStrings>
-        <bt:String id="GetStarted.Description" DefaultValue="Integra partidas de Xiro! en tu presentación de PowerPoint." />
-        <bt:String id="XiroButton.Tooltip" DefaultValue="Abre el editor Xiro! para configurar diapositivas interactivas." />
+        <bt:String id="GetStarted.Description" DefaultValue="Integra partidas de XiRo! en tu presentación de PowerPoint." />
+        <bt:String id="XiroButton.Tooltip" DefaultValue="Abre el editor XiRo! para configurar diapositivas interactivas." />
       </bt:LongStrings>
     </Resources>
 
@@ -197,13 +197,13 @@
           <bt:Url id="LearnMoreUrl" DefaultValue="https://xiro.pro" />
         </bt:Urls>
         <bt:ShortStrings>
-          <bt:String id="GetStarted.Title" DefaultValue="Xiro!" />
+          <bt:String id="GetStarted.Title" DefaultValue="XiRo!" />
           <bt:String id="XiroGroup.Label" DefaultValue="Xiro" />
           <bt:String id="XiroButton.Label" DefaultValue="Configurar" />
           <bt:String id="XiroStartButton.Label" DefaultValue="Iniciar XIRO" />
         </bt:ShortStrings>
         <bt:LongStrings>
-          <bt:String id="GetStarted.Description" DefaultValue="Integra partidas de Xiro! en tu presentación de PowerPoint." />
+          <bt:String id="GetStarted.Description" DefaultValue="Integra partidas de XiRo! en tu presentación de PowerPoint." />
           <bt:String id="XiroButton.Tooltip" DefaultValue="Abre el panel para configurar el rol de cada diapositiva." />
           <bt:String id="XiroStartButton.Tooltip" DefaultValue="Activa XIRO en background. Los diálogos se abrirán automáticamente al presentar. No abre el panel lateral." />
         </bt:LongStrings>

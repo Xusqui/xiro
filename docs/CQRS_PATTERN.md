@@ -1,6 +1,6 @@
 # CQRS Pattern - Command Query Responsibility Segregation
 
-**Proyecto**: Xiro!
+**Proyecto**: XiRo!
 **Patrón**: CQRS (Command Query Responsibility Segregation)
 **Código**: `app/application/commands/`, `app/application/queries/`
 
@@ -19,7 +19,7 @@ CQRS separa las operaciones de **lectura** (Queries) de las operaciones de **esc
 
 ---
 
-## 🏗️ Implementación en Xiro!
+## 🏗️ Implementación en XiRo!
 
 ### Estructura real
 

@@ -55,8 +55,8 @@ async function sendInstallPing() {
     try {
         await fetch(NTFY_URL, {
             method: 'POST',
-            headers: { Title: 'Xiro! instalado' },
-            body: `Xiro! v${version} arrancado`,
+            headers: { Title: 'XiRo! instalado' },
+            body: `XiRo! v${version} arrancado`,
             signal: AbortSignal.timeout(TIMEOUT_MS)
         });
         markSent();

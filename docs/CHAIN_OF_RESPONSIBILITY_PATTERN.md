@@ -1,6 +1,6 @@
 # Chain of Responsibility Pattern - Cadena de Responsabilidad
 
-**Proyecto**: Xiro!
+**Proyecto**: XiRo!
 **Patrón**: Chain of Responsibility
 **Código**: `app/application/chain/`
 
@@ -19,7 +19,7 @@ Patrón que permite pasar requests a través de una **cadena de handlers**, dond
 
 ---
 
-## 🏗️ Implementación en Xiro!
+## 🏗️ Implementación en XiRo!
 
 ### Estructura real
 

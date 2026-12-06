@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# Backup manual de la base de datos de Xiro!
+# Backup manual de la base de datos de XiRo!
 # Uso: ./backup.sh
 
 set -o pipefail
@@ -9,7 +9,7 @@ source "$(dirname "$0")/scripts/xiro-env.sh"
 TIMESTAMP=$(date +"%Y%m%d_%H%M%S")
 BACKUP_FILE="${BACKUP_DIR}/xiro_backup_${TIMESTAMP}.sql.gz"
 
-echo "💾 Iniciando backup de Xiro!..."
+echo "💾 Iniciando backup de XiRo!..."
 mkdir -p "$BACKUP_DIR"
 
 echo "📦 Exportando base de datos..."

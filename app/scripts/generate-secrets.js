@@ -1,5 +1,5 @@
 /**
- * @fileoverview Crea los secretos de Xiro! la primera vez que se arranca (db, redis, JWT y
+ * @fileoverview Crea los secretos de XiRo! la primera vez que se arranca (db, redis, JWT y
  * actualizador). Cada secreto es un fichero en la carpeta de destino (un volumen de Docker),
  * que el resto de contenedores leen con las variables *_FILE. Idempotente: nunca reescribe
  * un fichero que ya existe, y adopta los valores de un .env anterior para no rotar nada.

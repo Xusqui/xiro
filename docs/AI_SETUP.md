@@ -102,7 +102,7 @@ La lista de modelos de Groq, Gemini y OpenAI vive en `AI_PROVIDER_META` (`public
 
 Ollama no usa API key: basta la URL del servidor y un modelo instalado (`ollama pull qwen3:8b`, por ejemplo).
 
-- La URL la consulta el **servidor de Xiro!**, no el navegador. Si Xiro! corre en Docker, `localhost` es el propio contenedor: usa la IP del NAS o del equipo con Ollama (`http://192.168.1.10:11434`).
+- La URL la consulta el **servidor de XiRo!**, no el navegador. Si XiRo! corre en Docker, `localhost` es el propio contenedor: usa la IP del NAS o del equipo con Ollama (`http://192.168.1.10:11434`).
 - Ollama escucha por defecto solo en `127.0.0.1`. Para aceptar conexiones del contenedor hay que arrancarlo con `OLLAMA_HOST=0.0.0.0:11434`. **No lo expongas a Internet tal cual**: no tiene autenticación y cualquiera podría usarlo o descargar y borrar modelos (`/api/pull`, `/api/delete`). Si tiene que ser accesible desde fuera, ponlo detrás de un proxy con API key (ver abajo).
 - **API key (opcional):** se envía como `Authorization: Bearer <clave>`. Sirve para un proxy con autenticación o para Ollama Cloud. Va en el cuerpo de la petición, nunca en la URL. Si se deja vacía al guardar, se mantiene la guardada, pero solo si la URL no cambia: la clave nunca se envía a otro servidor. En las respuestas del panel solo aparece enmascarada.
 - **Cargar modelos** llama a `POST /api/ai-generator/ollama/models` (`{ baseUrl, apiKey? }`), que consulta `/api/tags` de Ollama. Al abrir la pestaña, si ya hay URL guardada, la lista se carga sola.
@@ -114,7 +114,7 @@ Peticiones: `/api/chat` sin streaming, `think: false` (los modelos con razonamie
 
 ### Ollama expuesto a Internet: proxy con API key
 
-Ollama no comprueba ninguna clave, así que la comprobación la hace un proxy. El proxy inverso de DSM (Portal de inicio de sesión) no puede exigir cabeceras: usa un contenedor nginx o Caddy, publica solo el proxy con HTTPS y no abras el puerto 11434 en el router. Genera una clave larga (`openssl rand -hex 32`) y ponla también en el panel de Xiro!.
+Ollama no comprueba ninguna clave, así que la comprobación la hace un proxy. El proxy inverso de DSM (Portal de inicio de sesión) no puede exigir cabeceras: usa un contenedor nginx o Caddy, publica solo el proxy con HTTPS y no abras el puerto 11434 en el router. Genera una clave larga (`openssl rand -hex 32`) y ponla también en el panel de XiRo!.
 
 nginx:
 
@@ -155,11 +155,11 @@ Si el dominio pasa por Cloudflare (registro DNS con la nube naranja, «Proxied»
    (http.host eq "ollama.midominio.com" and not any(http.request.headers["authorization"][*] eq "Bearer CAMBIA_ESTA_CLAVE"))
    ```
 2. En DSM, asigna a la regla de proxy inverso de Ollama un **perfil de control de acceso** que solo permita la red local y los rangos de IP de Cloudflare (https://www.cloudflare.com/ips/). Si no, quien conozca tu IP puede saltarse Cloudflare.
-3. En Xiro!: URL `https://ollama.midominio.com` y, como API key, `CAMBIA_ESTA_CLAVE` (sin «Bearer»).
+3. En XiRo!: URL `https://ollama.midominio.com` y, como API key, `CAMBIA_ESTA_CLAVE` (sin «Bearer»).
 
-Cloudflare corta las peticiones que tardan más de 100 s (error 524) y Xiro! pide a Ollama sin streaming: con modelos lentos puede fallar. Si Xiro! y Ollama están en la misma red, usa la IP local en Xiro! y deja el dominio solo para los usos externos.
+Cloudflare corta las peticiones que tardan más de 100 s (error 524) y XiRo! pide a Ollama sin streaming: con modelos lentos puede fallar. Si XiRo! y Ollama están en la misma red, usa la IP local en XiRo! y deja el dominio solo para los usos externos.
 
-Con HTTP plano la clave viaja sin cifrar: por Internet, usa siempre `https://`. Si Xiro! y Ollama están en la misma red, lo más seguro es no exponer Ollama y usar la IP local.
+Con HTTP plano la clave viaja sin cifrar: por Internet, usa siempre `https://`. Si XiRo! y Ollama están en la misma red, lo más seguro es no exponer Ollama y usar la IP local.
 
 ## Respaldo automático (fallback)
 

@@ -171,7 +171,7 @@ function formatSessionLogsAsText(session, logs) {
     const lines = [];
     const safeLogs = Array.isArray(logs) ? logs : [];
 
-    lines.push('XIRO! - Session Logs');
+    lines.push('XiRo! - Session Logs');
     lines.push(`Session ID: ${session?.id ?? '-'}`);
     lines.push(`PIN: ${session?.pin ?? '-'}`);
     lines.push(`Game Type: ${session?.game_type ?? '-'}`);

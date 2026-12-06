@@ -55,7 +55,7 @@ const dbQueryDuration = new client.Histogram({
 
 const buildInfo = new client.Gauge({
     name: 'xiro_build_info',
-    help: 'Versión de Xiro! en ejecución',
+    help: 'Versión de XiRo! en ejecución',
     labelNames: ['version'],
     registers: [registry]
 });

@@ -1,4 +1,4 @@
-# ADDIN_SOCKET_MAP — Xiro! Add-in (arquitectura por diapositivas)
+# ADDIN_SOCKET_MAP — XiRo! Add-in (arquitectura por diapositivas)
 
 ## Eventos Socket.IO — Presentador → Servidor
 
@@ -49,7 +49,7 @@
 | `GET /api/quizzes/validate/:pin` | No | Validar PIN y obtener gameId |
 | `GET /api/results/session/:id/export.csv` | No | Descargar CSV resultados |
 .md
-## Mapa de Eventos Socket.IO — Xiro! PowerPoint Add-in
+## Mapa de Eventos Socket.IO — XiRo! PowerPoint Add-in
 
 > Generado a partir de análisis de:
 > - `/app/sockets/handlers/`

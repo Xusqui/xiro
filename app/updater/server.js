@@ -1,5 +1,5 @@
 /** @fileoverview Servidor HTTP del actualizador. Solo escucha en la red interna de Docker y solo atiende al
- *  backend de Xiro!, que se autentica con UPDATER_TOKEN para actualizar el despliegue o usar Chrome. */
+ *  backend de XiRo!, que se autentica con UPDATER_TOKEN para actualizar el despliegue o usar Chrome. */
 'use strict';
 const http = require('http');
 const crypto = require('crypto');

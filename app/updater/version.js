@@ -1,4 +1,4 @@
-/** @fileoverview Versiones de Xiro!: x.y.z con una letra opcional de revisión (3.7.8a en Docker Hub,
+/** @fileoverview Versiones de XiRo!: x.y.z con una letra opcional de revisión (3.7.8a en Docker Hub,
  *  3.7.8-a en package.json, porque npm añade el guion). La revisión va después de su versión base:
  *  3.7.8 < 3.7.8a < 3.7.8b < 3.7.9. Lo usan el backend y el actualizador (que solo copia esta carpeta). */
 'use strict';

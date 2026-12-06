@@ -163,10 +163,10 @@ function sendContactEmail({ nameStr, emailStr, messageStr }) {
     });
 
     return transporter.sendMail({
-        from: runtimeConfig.get('SMTP_FROM') || `"XIRO! Contacto" <${runtimeConfig.get('SMTP_USER')}>`,
+        from: runtimeConfig.get('SMTP_FROM') || `"XiRo! Contacto" <${runtimeConfig.get('SMTP_USER')}>`,
         to: DEST_EMAIL,
         replyTo: emailStr,
-        subject: `Contacto XIRO! de ${nameStr}`,
+        subject: `Contacto XiRo! de ${nameStr}`,
         text: `Nombre: ${nameStr}\nEmail: ${emailStr}\n\n${messageStr}`,
         html:
             `<p><strong>Nombre:</strong> ${escapeHtml(nameStr)}</p>` +

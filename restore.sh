@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# Restauración de un backup de Xiro!
+# Restauración de un backup de XiRo!
 # Uso: ./restore.sh backups/xiro_backup_YYYYMMDD_HHMMSS.sql.gz
 #
 # Sustituye por completo la base de datos actual: para el backend, borra y

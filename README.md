@@ -43,7 +43,7 @@
 ### Requirements
 
 - A **Linux** server or a **NAS** with **Docker** and **Docker Compose**
-- A **domain** pointing to it (Xiro! must be accessed via `https://`)
+- A **domain** pointing to it (XiRo! must be accessed via `https://`)
 
 ### Which installation?
 
@@ -103,7 +103,7 @@ If the proxy runs on another machine, or in a container that cannot reach the ho
 
 DSM already uses ports 80 and 443, which is why Caddy is not needed here.
 
-1. **Start Xiro!** Run step 1 in `/volume1/docker/xiro` over SSH with template **B**, fill in `.env` (step 3) and start it, either with `sudo docker compose up -d` in that folder or from **Container Manager → Project → Create**: path `/volume1/docker/xiro`, source *Use existing docker-compose.yml*.
+1. **Start XiRo!** Run step 1 in `/volume1/docker/xiro` over SSH with template **B**, fill in `.env` (step 3) and start it, either with `sudo docker compose up -d` in that folder or from **Container Manager → Project → Create**: path `/volume1/docker/xiro`, source *Use existing docker-compose.yml*.
 2. **Certificate.** **Control Panel → Security → Certificate → Add → Add a new certificate → Get a certificate from Let's Encrypt**, with your domain.
 3. **Reverse proxy.** **Control Panel → Login Portal → Advanced → Reverse Proxy → Create**:
    - **Source:** protocol `HTTPS`, hostname `quiz.example.com`, port `443`, *Enable HSTS*.
@@ -119,7 +119,7 @@ DSM already uses ports 80 and 443, which is why Caddy is not needed here.
 
 <br>
 
-1. **Start Xiro!** Run step 1 in `/share/Container/xiro` over SSH with template **B**, fill in `.env` and start it with `docker compose up -d` in that folder. A Container Station app created by pasting the YAML does not see the `.env` or the folders of step 1.
+1. **Start XiRo!** Run step 1 in `/share/Container/xiro` over SSH with template **B**, fill in `.env` and start it with `docker compose up -d` in that folder. A Container Station app created by pasting the YAML does not see the `.env` or the folders of step 1.
 2. **Certificate.** **Control Panel → Security → SSL Certificate & Private Key → Replace Certificate → Get from Let's Encrypt**, with your domain.
 3. **Reverse proxy.** **Control Panel → Network & File Services → Network Access → Reverse Proxy → Add**: source `HTTPS`, your domain, port `443`; destination `HTTP`, `localhost`, port `3000`.
 4. **Router.** Forward ports 80 and 443 to the NAS.
@@ -137,12 +137,12 @@ If players get stuck on "connecting", the QTS proxy is not passing WebSocket: us
 
 TOS uses ports 80 and 443 for its own web interface, so a proxy cannot take them directly. The simplest way that does not touch any TOS setting is Nginx Proxy Manager (NPM) on other ports, with your router translating them:
 
-1. **Start Xiro!** Run step 1 in a folder on a data volume over SSH with template **B**, fill in `.env` (step 3), uncomment `APP_BIND=0.0.0.0` and start it with `docker compose up -d` in that folder.
+1. **Start XiRo!** Run step 1 in a folder on a data volume over SSH with template **B**, fill in `.env` (step 3), uncomment `APP_BIND=0.0.0.0` and start it with `docker compose up -d` in that folder.
 2. **Install NPM** from TOS **Docker Manager** (or with Docker Compose), publishing its ports as `8080:80`, `8443:443` and `81:81` (its admin panel) instead of the usual 80 and 443.
 3. **Proxy host.** Follow the *Nginx Proxy Manager* example below: your domain, scheme `http`, the NAS's LAN IP, port `3000`, **Websockets Support**, and an SSL certificate from Let's Encrypt.
 4. **Router.** Forward external port **80 → NAS port 8080** and external port **443 → NAS port 8443**, never 3000. Let's Encrypt needs the external port 80 to reach NPM.
 
-Don't use TOS's built-in proxy app (Zoraxy) for Xiro!: users report WebSocket problems with it, and without WebSocket players can't join.
+Don't use TOS's built-in proxy app (Zoraxy) for XiRo!: users report WebSocket problems with it, and without WebSocket players can't join.
 
 </details>
 
@@ -155,7 +155,7 @@ Don't use TOS's built-in proxy app (Zoraxy) for Xiro!: users report WebSocket pr
 
 UGOS Pro has no reverse proxy app that we could confirm. Its own web interface uses ports 9999 (HTTP) and 9443 (HTTPS) by default, so ports 80 and 443 are normally free for Nginx Proxy Manager (NPM). The built-in DDNS is optional: if your domain already points to your router, you don't need it.
 
-1. **Start Xiro!** Run step 1 in a folder on a data volume over SSH with template **B**, fill in `.env` (step 3), uncomment `APP_BIND=0.0.0.0` and start it with `docker compose up -d` in that folder.
+1. **Start XiRo!** Run step 1 in a folder on a data volume over SSH with template **B**, fill in `.env` (step 3), uncomment `APP_BIND=0.0.0.0` and start it with `docker compose up -d` in that folder.
 2. **Install NPM** from the UGOS **Docker** app (or with Docker Compose), publishing `80:80`, `443:443` and `81:81` (its admin panel).
 3. **Proxy host.** Follow the *Nginx Proxy Manager* example below: your domain, scheme `http`, the NAS's LAN IP, port `3000`, **Websockets Support**, and an SSL certificate from Let's Encrypt.
 4. **Router.** Forward ports 80 and 443 to the NAS, never 3000.
@@ -215,7 +215,7 @@ server {
 | `CORS_ORIGIN`, `ALLOWED_ORIGINS` | Your public URL, e.g. `https://quiz.example.com` |
 | `SERVER_HOST` | Your domain without `https://`, e.g. `quiz.example.com` |
 
-Leave the rest as it is. **You don't have to invent any password or key**: the first time you start Xiro!, it generates the database password, the Redis password, the login key (`JWT_SECRET`) and the key of the **Update** button (`UPDATER_TOKEN`) and keeps them in the Docker volume `xiro_secrets`. Include that volume in your backups and never delete it with `docker compose down -v`: without it the database can't be opened. Details in [docs/SECRETS.md](docs/SECRETS.md).
+Leave the rest as it is. **You don't have to invent any password or key**: the first time you start XiRo!, it generates the database password, the Redis password, the login key (`JWT_SECRET`) and the key of the **Update** button (`UPDATER_TOKEN`) and keeps them in the Docker volume `xiro_secrets`. Include that volume in your backups and never delete it with `docker compose down -v`: without it the database can't be opened. Details in [docs/SECRETS.md](docs/SECRETS.md).
 
 ### Step 4 — Start
 
@@ -232,7 +232,7 @@ Open `https://<your-domain>/admin.html`. **The first account you register become
 
 ### Updating
 
-**From the admin panel (recommended).** Xiro! checks Docker Hub once an hour. When a new version is out, a **New version** badge appears in the admin sidebar. In **Config → Updates**, **Update now** backs up the database, downloads the new images, restarts `backend` and `backup` and checks that the new version starts; if it doesn't, it goes back to the previous one by itself. Games in progress are cut, so the panel warns you first.
+**From the admin panel (recommended).** XiRo! checks Docker Hub once an hour. When a new version is out, a **New version** badge appears in the admin sidebar. In **Config → Updates**, **Update now** backs up the database, downloads the new images, restarts `backend` and `backup` and checks that the new version starts; if it doesn't, it goes back to the previous one by itself. Games in progress are cut, so the panel warns you first.
 
 The button is handled by the `updater` container. It has access to the Docker socket (it can manage the server's containers), so it publishes no ports and only accepts requests from the backend signed with `UPDATER_TOKEN`.
 
@@ -263,7 +263,7 @@ Data lives in the folder's subdirectories (`postgres_data/`, `redis_data/`, `pub
 
 <br>
 
-Use this if you want to build the images yourself, or run Xiro! on a computer you control (Linux, NAS, Mac). You need Docker with Compose v2 and Git. On a public server you also need your own reverse proxy with HTTPS in front (see [step 2B](#step-2b--configure-your-reverse-proxy)). Run every command below from the repository folder.
+Use this if you want to build the images yourself, or run XiRo! on a computer you control (Linux, NAS, Mac). You need Docker with Compose v2 and Git. On a public server you also need your own reverse proxy with HTTPS in front (see [step 2B](#step-2b--configure-your-reverse-proxy)). Run every command below from the repository folder.
 
 **1. Get the code and create `.env`**
 
@@ -284,7 +284,7 @@ Edit `.env`. These are **required** (they are at the very top of the file):
 
 | Variable | Value |
 |----------|-------|
-| `APP_BIND` | Comes commented out: Xiro! answers **only on this computer** (`127.0.0.1`). To reach it from other devices on your network (a phone, for instance), remove the `#` so it reads `APP_BIND=0.0.0.0`. Never on a public server. |
+| `APP_BIND` | Comes commented out: XiRo! answers **only on this computer** (`127.0.0.1`). To reach it from other devices on your network (a phone, for instance), remove the `#` so it reads `APP_BIND=0.0.0.0`. Never on a public server. |
 
 You **don't** have to invent passwords or keys: they are generated on first start and kept in the Docker volume `xiro_secrets` (see [docs/SECRETS.md](docs/SECRETS.md)). Don't delete that volume with `docker compose down -v`. No path to set either: the compose file uses relative paths.
 
@@ -428,7 +428,7 @@ From `/admin.html` you can:
 - Generate questions with **AI** (enter the Groq or Gemini API key, and pick the active provider, in the Config section)
 - Adjust game parameters, scoring, fireworks, UI and backups without restarting
 - See the **game history** and download results
-- **Update** Xiro! with one click when a new version is published (**Config → Updates**)
+- **Update** XiRo! with one click when a new version is published (**Config → Updates**)
 - Take control of a game in progress from your phone (**Config → Games In Progress → Control**)
 - Manage the **license** (Config → Licencia). Without a valid license, sessions are limited to 11 participants (presenter and 10 players).
 
@@ -472,5 +472,5 @@ Technical documentation for developers is in [`docs/`](docs/): [architecture](do
 <div align="center">
   <img src="https://xiro.pro/images/chamaleon/thumbs_up.svg" alt="" width="80">
   <br><br>
-  <em>XIRO! © Fernández Villatoro Family</em>
+  <em>XiRo! © Fernández Villatoro Family</em>
 </div>

@@ -2,7 +2,7 @@
 
 // Variables used by Scriptable.
 // icon-color: purple; icon-glyph: heartbeat
-// Script: Xiro! — estado del servidor
+// Script: XiRo! — estado del servidor
 
 // /api/health exige sesión de admin: el widget inicia sesión con una cuenta admin guardada
 // en el Keychain de iOS y envía el JWT como Bearer. La primera vez, ejecútalo desde la app para
@@ -47,7 +47,7 @@ const TEXTS = {
     needAccount: ['Falta la cuenta', 'Account missing', 'Falta el compte', 'Konto fehlt', 'Kontua falta da', 'Compte manquant', 'Falta a conta', 'アカウント未設定', 'Falta a conta', '缺少账户'],
     openApp: ['Abre el script en Scriptable para configurarla', 'Open the script in Scriptable to set it up', "Obre l'script a Scriptable per configurar-lo", 'Öffne das Skript in Scriptable, um es einzurichten', 'Ireki scripta Scriptable-n konfiguratzeko', 'Ouvrez le script dans Scriptable pour le configurer', 'Abre o script en Scriptable para configurala', 'Scriptable でスクリプトを開いて設定してください', 'Abra o script no Scriptable para a configurar', '在 Scriptable 中打开脚本进行设置'],
     noConnection: ['No se pudo conectar', 'Could not connect', "No s'ha pogut connectar", 'Keine Verbindung möglich', 'Ezin izan da konektatu', 'Connexion impossible', 'Non se puido conectar', '接続できませんでした', 'Não foi possível ligar', '无法连接'],
-    askTitle: ['Xiro!: cuenta de administrador', 'Xiro!: admin account', "Xiro!: compte d'administrador", 'Xiro!: Admin-Konto', 'Xiro!: administratzaile-kontua', 'Xiro! : compte administrateur', 'Xiro!: conta de administrador', 'Xiro!：管理者アカウント', 'Xiro!: conta de administrador', 'Xiro!：管理员账户'],
+    askTitle: ['XiRo!: cuenta de administrador', 'XiRo!: admin account', "XiRo!: compte d'administrador", 'XiRo!: Admin-Konto', 'XiRo!: administratzaile-kontua', 'XiRo! : compte administrateur', 'XiRo!: conta de administrador', 'XiRo!：管理者アカウント', 'XiRo!: conta de administrador', 'XiRo!：管理员账户'],
     user: ['Usuario', 'Username', 'Usuari', 'Benutzername', 'Erabiltzailea', "Nom d'utilisateur", 'Usuario', 'ユーザー名', 'Utilizador', '用户名'],
     password: ['Contraseña', 'Password', 'Contrasenya', 'Passwort', 'Pasahitza', 'Mot de passe', 'Contrasinal', 'パスワード', 'Palavra-passe', '密码'],
     save: ['Guardar', 'Save', 'Desa', 'Speichern', 'Gorde', 'Enregistrer', 'Gardar', '保存', 'Guardar', '保存'],
@@ -101,7 +101,7 @@ const MASCOT_VERSION = 'v1';
 async function presentDetail(view) {
     await createWidget(view, 'large').presentLarge();
     const alert = new Alert();
-    alert.title = 'Xiro!';
+    alert.title = 'XiRo!';
     alert.addAction(T.openPanel);
     alert.addCancelAction(T.close);
     if ((await alert.presentSheet()) === 0) Safari.open(`${BASE_URL}/health.html`);
@@ -467,7 +467,7 @@ function addHeader(widget, view, { headlineSize, markSize, showBrand }) {
     row.addSpacer(8);
     addText(row, view.headline, { font: Font.boldRoundedSystemFont(headlineSize), color: headlineColor(view) });
     row.addSpacer();
-    if (showBrand) addText(row, 'Xiro!', { font: Font.boldRoundedSystemFont(13), color: PALETTE.brand });
+    if (showBrand) addText(row, 'XiRo!', { font: Font.boldRoundedSystemFont(13), color: PALETTE.brand });
 }
 
 function addLine(widget, text, lines = 1) {
@@ -564,7 +564,7 @@ function createMediumErrorWidget(view) {
     widget.addSpacer();
     const brand = widget.addStack();
     brand.addSpacer();
-    addText(brand, 'Xiro!', { font: Font.boldRoundedSystemFont(13), color: PALETTE.brand });
+    addText(brand, 'XiRo!', { font: Font.boldRoundedSystemFont(13), color: PALETTE.brand });
     return widget;
 }
 
@@ -588,7 +588,7 @@ function createLargeErrorWidget(view) {
     const detail = addText(centeredRow(widget), view.detail, { font: Font.regularSystemFont(15), color: PALETTE.muted, lines: 2 });
     detail.centerAlignText();
     widget.addSpacer();
-    addText(centeredRow(widget), 'Xiro!', { font: Font.boldRoundedSystemFont(13), color: PALETTE.brand });
+    addText(centeredRow(widget), 'XiRo!', { font: Font.boldRoundedSystemFont(13), color: PALETTE.brand });
     return widget;
 }
 

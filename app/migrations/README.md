@@ -1,6 +1,6 @@
 # Sistema de Migraciones de Base de Datos
 
-Sistema integrado de migraciones para Xiro!, completamente integrado en el backend.
+Sistema integrado de migraciones para XiRo!, completamente integrado en el backend.
 
 ## 📁 Estructura
 

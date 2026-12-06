@@ -3,7 +3,7 @@
 ## 📋 Resumen
 
 Esta migración agrega soporte para **estrategias de puntuación configurables**
-(`time_based`, `streak_bonus`, `betting`) en Xiro!.
+(`time_based`, `streak_bonus`, `betting`) en XiRo!.
 
 **Archivo principal**: `app/migrations/20260203192100_add_scoring_strategies.sql` (2026-02-03)
 

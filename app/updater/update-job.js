@@ -1,4 +1,4 @@
-/** @fileoverview Una actualización de Xiro!: copia de la base de datos, descarga de las imágenes nuevas,
+/** @fileoverview Una actualización de XiRo!: copia de la base de datos, descarga de las imágenes nuevas,
  *  recreación de backend y backup, comprobación de que arranca la versión pedida y vuelta atrás si no. */
 'use strict';
 const { runDocker } = require('./docker');
@@ -8,7 +8,7 @@ const { isValidVersion, isAtLeast } = require('./version');
 const SERVICES = ['backend', 'backup'];
 const MAX_LOG_LINES = 100;
 
-/** Trabajo de actualización de Xiro! */
+/** Trabajo de actualización de XiRo! */
 class UpdateJob {
     /** @param {Object} options - Opciones del trabajo */
     constructor(options) {
@@ -118,7 +118,7 @@ class UpdateJob {
             this.beginStep('pull');
             await this.run(this.compose(['pull', ...SERVICES]), { timeoutMs: 900000 });
         } catch (err) {
-            await this.restoreTags(snapshots).catch(() => {});
+            await this.restoreTags(snapshots).catch(() => { });
             this.finish('failed', 'No se pudieron descargar las imágenes: ' + err.message);
             return;
         }
@@ -181,10 +181,10 @@ class UpdateJob {
         }
         throw new Error(
             'El backend no ha arrancado con la versión ' +
-                version +
-                ' en ' +
-                Math.round(this.verifyTimeoutMs / 1000) +
-                ' s'
+            version +
+            ' en ' +
+            Math.round(this.verifyTimeoutMs / 1000) +
+            ' s'
         );
     }
 

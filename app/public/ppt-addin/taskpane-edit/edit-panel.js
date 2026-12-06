@@ -21,7 +21,7 @@ const XiroEditPanel = (() => {
         _container.innerHTML = `
             <div class="edit-panel">
                 <div class="edit-panel__header">
-                    <span class="xiro-logo">⚡ Xiro!</span>
+                    <span class="xiro-logo">⚡ XiRo!</span>
                     <span class="edit-badge">Modo edición</span>
                 </div>
                 <div id="ep-slide-info" class="slide-info">

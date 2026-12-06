@@ -1,5 +1,5 @@
 # =====================================================================
-# Xiro! — despliegue en un servidor público CON Caddy (opción A del README)
+# XiRo! — despliegue en un servidor público CON Caddy (opción A del README)
 #
 # Para un VPS o servidor sin proxy inverso delante: el contenedor «caddy»
 # ocupa los puertos 80 y 443 y obtiene el certificado HTTPS él solo.
