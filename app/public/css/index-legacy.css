@@ -1,0 +1,59 @@
+/* Portada en navegadores sin variables CSS (webOS 3.5, Chromium 38). Un navegador actual ignora
+   todo el bloque. Allí se descartan var(), gap, inset, clamp(), max() y rgb() sin comas, así que
+   aquí se repiten esas reglas con valores fijos (colores de tokens.css). */
+@supports not (--legacy-probe: 0) {
+    html.page-index { font-size: 1.944vmin; }
+
+    /* Fondo: degradado y hojas ocupan la ventana */
+    body.bg-gradient-to-br::after,
+    body.bg-gradient-to-br .hojas-bg-layer { top: 0; right: 0; bottom: 0; left: 0; }
+
+    html.page-index #main-content { max-width: 96rem; }
+    .index-heading { color: #27172c; margin-bottom: 1.5rem; }
+
+    #cards-grid { max-width: 96rem; }
+    #cards-grid > .role-card { margin: 0 0.75rem 1.5rem; }
+
+    .role-card__panel { min-height: 18rem; color: #1e293b; border-bottom: 8px solid #94a3b8; }
+    .role-card__foot > * + * { margin-top: 0.5rem; }
+    .role-card__desc { color: #475569; }
+    .stretched-link:after { top: 0; right: 0; bottom: 0; left: 0; }
+
+    .role-card--player .role-card__panel { border-bottom-color: #8ab817; }
+    .role-card--player .role-card__icon { background: #e7f4c0; color: #8ab817; }
+    .role-card--player .role-card__cta { color: #557400; }
+    .role-card--standalone .role-card__panel { border-bottom-color: #10b981; }
+    .role-card--standalone .role-card__icon { background: #d1fae5; color: #10b981; }
+    .role-card--standalone .role-card__cta { color: #047857; }
+    .role-card--presenter .role-card__panel { border-bottom-color: #f9b518; }
+    .role-card--presenter .role-card__icon { background: #fff0c2; color: #f9b518; }
+    .role-card--presenter .role-card__cta { color: #b45309; }
+    .role-card--tv .role-card__panel { border-bottom-color: #0891b2; }
+    .role-card--tv .role-card__icon { background: #cffafe; color: #0891b2; }
+    .role-card--tv .role-card__cta { color: #0e7490; }
+    .role-card--admin .role-card__panel { border-bottom-color: #e65453; }
+    .role-card--admin .role-card__icon { background: #ffd8d8; color: #e65453; }
+    .role-card--admin .role-card__cta { color: #b42d2c; }
+
+    .join-panel {
+        margin: 0.5rem calc((100% - 46rem) / 2) 0;
+        color: #1e293b;
+        border-bottom: 8px solid #8ab817;
+    }
+    .join-panel__icon { margin-right: 1.25rem; background: #e7f4c0; color: #8ab817; }
+    .join-panel__title { margin-right: 1.25rem; }
+    .join-panel__input { margin-right: 0.5rem; color: #0f172a; }
+    .join-panel__btn { background: #557400; }
+    .join-panel__btn i { margin-left: 0.5rem; }
+
+    .index-footer { background: rgba(15, 23, 42, 0.55); color: #fff; }
+
+    /* Su entrada es una animación sin prefijo: sin esto se queda invisible */
+    .player-chameleon { width: 8rem; right: -1rem; bottom: -1rem; opacity: 0.52; }
+
+    @media (max-width: 700px) {
+        html.page-index { font-size: 16px; }
+        .join-panel { margin: 0 0 1.5rem; }
+        .join-panel__row { -webkit-flex-basis: 100%; flex-basis: 100%; margin-top: 1rem; }
+    }
+}
