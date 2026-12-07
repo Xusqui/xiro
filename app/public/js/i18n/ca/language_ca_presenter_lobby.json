@@ -35,6 +35,13 @@
     "presenter.selector.mode.individual.desc": "Cada jugador competeix pel seu compte",
     "presenter.selector.mode.teams.title": "PER EQUIPS",
     "presenter.selector.mode.teams.desc": "Els jugadors s'uneixen en equips i competeixen junts",
-    "presenter.selector.actions.back_list": "Tornar a la llista"
+    "presenter.selector.actions.back_list": "Tornar a la llista",
+    "presenter.selector.card.lock_label": "Contrasenya",
+    "presenter.selector.card.enter_password": "Introdueix la contrasenya",
+    "presenter.selector.card.password_hint": "Demana-la a qui ha creat el joc.",
+    "presenter.selector.card.password_checking": "Comprovant…",
+    "presenter.selector.card.password_close": "Tanca",
+    "presenter.selector.card.password_empty": "Escriu la contrasenya.",
+    "presenter.selector.card.password_too_many": "Massa intents. Torna a provar en {time}."
   }
 }

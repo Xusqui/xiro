@@ -27,7 +27,21 @@
     "tv.lobby.type.games": "ゲーム",
     "tv.lobby.type.banks": "問題バンク",
     "tv.lobby.type.trivial": "トリビアゲーム",
-    "tv.slides.chart_no_data": "データなし"
+    "tv.slides.chart_no_data": "データなし",
+    "tv.launch_password.title": "保護されたゲーム",
+    "tv.launch_password.message": "このゲームを起動するにはパスワードが必要です。",
+    "tv.launch_password.wrong": "パスワードが違います。",
+    "tv.launch_password.too_many": "試行回数が多すぎます。数分待ってからお試しください。",
+    "tv.launch_password.failed": "パスワードの確認に失敗しました。",
+    "tv.launch_password.confirm": "起動",
+    "tv.launch_password.cancelled": "このゲームを起動するにはパスワードが必要です。",
+    "tv.lobby.lock_label": "パスワード",
+    "tv.lobby.enter_password": "パスワードを入力してください",
+    "tv.lobby.password_hint": "ゲーム作成者に尋ねてください。",
+    "tv.lobby.password_checking": "確認中…",
+    "tv.lobby.password_close": "閉じる",
+    "tv.lobby.password_empty": "パスワードを入力してください。",
+    "tv.lobby.password_too_many": "試行回数が多すぎます。{time} 後に再試行してください。"
   },
   "literals": {
     "Error al cargar PINs": "PINの読み込みエラー",

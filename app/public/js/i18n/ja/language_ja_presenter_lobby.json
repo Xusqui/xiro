@@ -35,6 +35,13 @@
     "presenter.selector.mode.individual.desc": "各プレイヤーが個別に競います",
     "presenter.selector.mode.teams.title": "チーム戦",
     "presenter.selector.mode.teams.desc": "プレイヤーはチームを組んで一緒に競います",
-    "presenter.selector.actions.back_list": "一覧に戻る"
+    "presenter.selector.actions.back_list": "一覧に戻る",
+    "presenter.selector.card.lock_label": "パスワード",
+    "presenter.selector.card.enter_password": "パスワードを入力してください",
+    "presenter.selector.card.password_hint": "ゲーム作成者に尋ねてください。",
+    "presenter.selector.card.password_checking": "確認中…",
+    "presenter.selector.card.password_close": "閉じる",
+    "presenter.selector.card.password_empty": "パスワードを入力してください。",
+    "presenter.selector.card.password_too_many": "試行回数が多すぎます。{time} 後に再試行してください。"
   }
 }

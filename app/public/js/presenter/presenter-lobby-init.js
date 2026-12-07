@@ -165,6 +165,12 @@ export async function iniciarLobby() {
             lobbyData.sessionSecret = presenterSessionSecret;
         }
 
+        // Contraseña de lanzamiento: token de POST /api/launch-unlock guardado para este PIN
+        const launchToken = window.XiroLaunchUnlock ? window.XiroLaunchUnlock.getStoredToken(pin) : null;
+        if (launchToken) {
+            lobbyData.launchToken = launchToken;
+        }
+
         // Solo incluir teamConfig si existe
         if (getTeamConfig()) {
             lobbyData.teamConfig = getTeamConfig();

@@ -602,6 +602,52 @@ body {
     color: #a5f3fc
 }
 
+/* Fila del PIN centrada, como el resto de la tarjeta */
+.pin-card .launch-card-pin-row {
+    -webkit-box-pack: center;
+    -webkit-justify-content: center;
+    justify-content: center
+}
+
+/* Abierta, el formulario sustituye al pie */
+.pin-card.launch-card-open .pin-card-footer {
+    display: none
+}
+
+.pin-card-footer .launch-lock-icon {
+    width: 16px;
+    height: 16px;
+    margin: -2px 4px 0 0
+}
+
+/* Pie de la tarjeta: «Introduce la contraseña» si la pide; vacío guarda el mismo alto (dos líneas) */
+.pin-card-footer {
+    min-height: 40px;
+    margin-top: 10px;
+    font-size: 14px;
+    font-weight: bold;
+    line-height: 20px;
+    color: #ffffff
+}
+
+/* En la tarjeta de 230 px solo cabe el candado junto al PIN: el texto lo dice el pie */
+.pin-card .launch-lock-pill {
+    padding: 4px 8px
+}
+
+/* Sin margen bajo la pastilla: la fila del PIN mide lo mismo con candado o sin él */
+.pin-card .launch-card-pin-row .launch-lock-pill {
+    margin-bottom: 0
+}
+
+.pin-card .launch-lock-pill .launch-lock-icon {
+    margin-right: 0
+}
+
+.pin-card .launch-lock-pill span {
+    display: none
+}
+
 .countdown-overlay {
     position: fixed;
     top: 0;

@@ -21,6 +21,9 @@ router.use(require('./banks.routes'));
 router.use(require('./games.routes'));
 router.use(require('./custom-games.routes'));
 router.use(require('./custom-game-package.routes'));
+router.use(require('./launch-protection.routes'));
+router.use(require('./launch-unlock.routes'));
+router.use(require('./bank-package-cipher.routes'));
 router.use(require('./pins.routes'));
 router.use(require('./quizzes.routes'));
 

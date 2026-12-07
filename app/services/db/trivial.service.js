@@ -4,6 +4,7 @@
  */
 
 const { pool } = require('../../config/database');
+const { hideLaunchPasswordHash, hideLaunchPasswordHashInRows } = require('./launch-protection-fields');
 const logger = require('../../config/logger');
 const { questionBankCache } = require('../cache.service');
 const pinCache = require('../pin-cache.service');
@@ -34,7 +35,7 @@ async function getAllTrivialGames() {
         GROUP BY tg.id, au.username
         ORDER BY tg.created_at DESC
     `);
-    return result.rows;
+    return hideLaunchPasswordHashInRows(result.rows);
 }
 
 /**
@@ -58,7 +59,7 @@ async function getTrivialGameById(id) {
         [id]
     );
 
-    return { game: game.rows[0], categories: cats.rows };
+    return { game: hideLaunchPasswordHash(game.rows[0]), categories: cats.rows };
 }
 
 /**
@@ -194,7 +195,7 @@ async function createTrivialGame(data) {
         const gameId = res.rows[0].id;
         await insertTrivialCategories(client, gameId, categories);
         await client.query('COMMIT');
-        return res.rows[0];
+        return hideLaunchPasswordHash(res.rows[0]);
     } catch (err) {
         await client.query('ROLLBACK');
         throw err;
@@ -228,15 +229,7 @@ async function updateTrivialGame(id, data, actorUserId = null) {
                 image_url=$12,
                 use_random_points=$13, random_points_min=$14, random_points_max=$15
              WHERE id=$16`,
-            [
-                name,
-                upperPin,
-                language,
-                outer_casillas,
-                visible_to_presenter,
-                ...trivialSettingsParams(data),
-                id
-            ]
+            [name, upperPin, language, outer_casillas, visible_to_presenter, ...trivialSettingsParams(data), id]
         );
         await client.query('DELETE FROM trivial_categories WHERE trivial_id=$1', [id]);
         await insertTrivialCategories(client, id, categories);
@@ -349,7 +342,7 @@ async function checkTrivialUsage(sourceType, sourceId) {
     let whereClause;
     let params;
     if (sourceType === 'bank') {
-        whereClause = '(tc.source_type = \'bank\' AND tc.source_id = $1) OR tc.bank_id = $1';
+        whereClause = "(tc.source_type = 'bank' AND tc.source_id = $1) OR tc.bank_id = $1";
         params = [sourceId];
     } else {
         whereClause = 'tc.source_type = $2 AND tc.source_id = $1';

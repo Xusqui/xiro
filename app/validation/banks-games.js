@@ -14,6 +14,7 @@ const {
     randomPointsFields
 } = require('./primitives');
 const { questionSchema } = require('./questions');
+const { launchPasswordSchema } = require('./launch-protection');
 const { slideVideoSchema } = require('../application/validators/VideoSlideValidator');
 const { slideCanvasSchema } = require('../application/validators/CanvasSlideValidator');
 const { themeSchema } = require('../application/validators/CanvasThemeValidator');
@@ -36,6 +37,11 @@ const saveBankSchema = Joi.object({
     ...randomPointsFields,
     // Qué hacer con las preguntas borradas que usa algún juego personalizado (sin él, 409)
     removed_in_use: Joi.string().valid('delete', 'keep').optional(),
+    // Banco importado de un JSON cifrado: misma contraseña de lanzamiento y fecha (solo al crearlo)
+    launch_protection: Joi.object({
+        password: launchPasswordSchema.required(),
+        releasedAt: Joi.date().iso().allow(null)
+    }).optional(),
     questions: Joi.array()
         .items(questionSchema)
         .min(1)

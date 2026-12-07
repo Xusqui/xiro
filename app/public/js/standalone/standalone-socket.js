@@ -78,7 +78,10 @@ const StandaloneSocket = (() => {
             }
             function onError(data) {
                 cleanup();
-                reject(new Error(data?.message || 'join-error'));
+                const joinError = new Error(data?.message || 'join-error');
+                // El código permite reaccionar, p. ej. pedir la contraseña de lanzamiento
+                joinError.code = data?.code || null;
+                reject(joinError);
             }
             function cleanup() {
                 clearTimeout(timeout);
@@ -116,13 +119,14 @@ const StandaloneSocket = (() => {
         playerSocket = _createSocket(playerPlayerId);
         _wirePlayerEvents(playerSocket);
 
+        const presenterJoinData = { pin, sessionId, playerId: presenterPlayerId, isTeamMode: false };
+        // Contraseña de lanzamiento: token de POST /api/launch-unlock guardado para este PIN
+        const launchUnlock = typeof window === 'undefined' ? null : window.XiroLaunchUnlock;
+        const launchToken = launchUnlock ? launchUnlock.getStoredToken(pin) : null;
+        if (launchToken) presenterJoinData.launchToken = launchToken;
+
         const presenterJoinPromise = _waitForJoinSuccess(presenterSocket);
-        presenterSocket.emit('join-presenter-lobby', {
-            pin,
-            sessionId,
-            playerId: presenterPlayerId,
-            isTeamMode: false
-        });
+        presenterSocket.emit('join-presenter-lobby', presenterJoinData);
         await presenterJoinPromise;
 
         const playerJoinPromise = _waitForJoinSuccess(playerSocket);

@@ -2,6 +2,15 @@
   "keys": {
     "presenter.lobby.presenter_error": "プレゼンターエラー",
     "presenter.lobby.unknown_error": "不明なエラー",
-    "presenter.lobby.create_error": "ロビーを作成できませんでした"
+    "presenter.lobby.create_error": "ロビーを作成できませんでした",
+    "presenter.launch_password.title": "保護されたゲーム",
+    "presenter.launch_password.message": "このゲームを起動するにはパスワードが必要です。",
+    "presenter.launch_password.wrong": "パスワードが違います。",
+    "presenter.launch_password.too_many": "試行回数が多すぎます。数分待ってからお試しください。",
+    "presenter.launch_password.failed": "パスワードの確認に失敗しました。",
+    "presenter.launch_password.placeholder": "パスワード",
+    "presenter.launch_password.confirm": "起動",
+    "presenter.launch_password.cancel": "キャンセル",
+    "presenter.launch_password.cancelled": "このゲームを起動するにはパスワードが必要です。"
   }
 }

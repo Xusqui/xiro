@@ -2,6 +2,15 @@
   "keys": {
     "presenter.lobby.presenter_error": "Präsentator-Fehler",
     "presenter.lobby.unknown_error": "Unbekannter Fehler",
-    "presenter.lobby.create_error": "Lobby konnte nicht erstellt werden"
+    "presenter.lobby.create_error": "Lobby konnte nicht erstellt werden",
+    "presenter.launch_password.title": "Gesperrtes Spiel",
+    "presenter.launch_password.message": "Dieses Spiel braucht ein Passwort zum Starten.",
+    "presenter.launch_password.wrong": "Falsches Passwort.",
+    "presenter.launch_password.too_many": "Zu viele Versuche. Warte ein paar Minuten.",
+    "presenter.launch_password.failed": "Konnte das Passwort nicht prüfen.",
+    "presenter.launch_password.placeholder": "Passwort",
+    "presenter.launch_password.confirm": "Starten",
+    "presenter.launch_password.cancel": "Abbrechen",
+    "presenter.launch_password.cancelled": "Dieses Spiel braucht ein Passwort zum Starten."
   }
 }

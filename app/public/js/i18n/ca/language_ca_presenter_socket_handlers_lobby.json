@@ -2,6 +2,15 @@
   "keys": {
     "presenter.lobby.presenter_error": "Error del presentador",
     "presenter.lobby.unknown_error": "Error desconegut",
-    "presenter.lobby.create_error": "No sha pogut crear el lobby"
+    "presenter.lobby.create_error": "No sha pogut crear el lobby",
+    "presenter.launch_password.title": "Joc protegit",
+    "presenter.launch_password.message": "Aquest joc necessita contrasenya per llançar-lo.",
+    "presenter.launch_password.wrong": "Contrasenya incorrecta.",
+    "presenter.launch_password.too_many": "Massa intents. Espera uns minuts.",
+    "presenter.launch_password.failed": "No s'ha pogut comprovar la contrasenya.",
+    "presenter.launch_password.placeholder": "Contrasenya",
+    "presenter.launch_password.confirm": "Llançar",
+    "presenter.launch_password.cancel": "Cancel·lar",
+    "presenter.launch_password.cancelled": "Aquest joc necessita contrasenya per llançar-lo."
   }
 }

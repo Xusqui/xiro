@@ -72,8 +72,10 @@ function _saveBarShowDirtyState() {
  * @param {{ snapshot: Function, save: Function, discard: Function, guard?: string, root?: string, cleanText?: string }} opts
  */
 function bindSaveBar(opts) {
-    const initial = _saveBarSignature(opts.snapshot);
-    const bar = { guard: 'config', root: 'config-tab-content', ...opts, initial, lastSeen: initial, touched: false };
+    // Editores con contraseña de lanzamiento: lo escrito en ella también es un cambio (launch-protection-savebar.js)
+    const options = typeof withLaunchProtectionDraft === 'function' ? withLaunchProtectionDraft(opts) : opts;
+    const initial = _saveBarSignature(options.snapshot);
+    const bar = { guard: 'config', root: 'config-tab-content', ...options, initial, lastSeen: initial, touched: false };
     _saveBar = bar;
     // El guard caduca cuando esta vista deja de estar en pantalla; antes de que decida,
     // se recalcula la barra para absorber lo que haya cargado en el último segundo
@@ -81,7 +83,7 @@ function bindSaveBar(opts) {
         refreshSaveBar();
         return _saveBar === bar && Boolean(document.getElementById('savebar'));
     };
-    if (typeof setUnsavedChangesGuard === 'function') setUnsavedChangesGuard(bar.guard, opts.snapshot, isActive);
+    if (typeof setUnsavedChangesGuard === 'function') setUnsavedChangesGuard(bar.guard, options.snapshot, isActive);
     clearInterval(_saveBarTimer);
     _saveBarTimer = setInterval(refreshSaveBar, _SAVE_BAR_POLL_MS);
     _saveBarShowDirtyState();

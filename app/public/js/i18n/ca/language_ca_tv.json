@@ -27,7 +27,21 @@
     "tv.lobby.type.games": "Jocs",
     "tv.lobby.type.banks": "Bancs de preguntes",
     "tv.lobby.type.trivial": "Jocs Trivial",
-    "tv.slides.chart_no_data": "Sense dades"
+    "tv.slides.chart_no_data": "Sense dades",
+    "tv.launch_password.title": "Joc protegit",
+    "tv.launch_password.message": "Aquest joc necessita contrasenya per llançar-lo.",
+    "tv.launch_password.wrong": "Contrasenya incorrecta.",
+    "tv.launch_password.too_many": "Massa intents. Espera uns minuts.",
+    "tv.launch_password.failed": "No s'ha pogut comprovar la contrasenya.",
+    "tv.launch_password.confirm": "Llançar",
+    "tv.launch_password.cancelled": "Aquest joc necessita contrasenya per llançar-lo.",
+    "tv.lobby.lock_label": "Contrasenya",
+    "tv.lobby.enter_password": "Introdueix la contrasenya",
+    "tv.lobby.password_hint": "Demana-la a qui ha creat el joc.",
+    "tv.lobby.password_checking": "Comprovant…",
+    "tv.lobby.password_close": "Tanca",
+    "tv.lobby.password_empty": "Escriu la contrasenya.",
+    "tv.lobby.password_too_many": "Massa intents. Torna a provar en {time}."
   },
   "literals": {
     "Error al cargar PINs": "Error en carregar els PINs",

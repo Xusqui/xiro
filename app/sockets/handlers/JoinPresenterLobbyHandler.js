@@ -6,6 +6,8 @@
 const { validateSocket, schemas } = require('../../validation');
 const { buildJoinGameUseCase } = require('../utils/JoinGameUseCaseFactory');
 const { validatePanelToken } = require('../utils/RemoteControlHelper');
+const { authorizePresenterLaunch } = require('../../application/helpers/LaunchAuthorization');
+const { grantLaunch } = require('../../services/LaunchGrantStore');
 const logger = require('../../config/logger');
 
 // El token del panel llega en el payload o en la cookie del handshake
@@ -29,6 +31,15 @@ function resolvePanelUser(socket, payloadToken, playerId) {
         });
     }
     return panelUser || null;
+}
+
+/** Guarda el permiso de lanzamiento de la sesión; si falla, el presentador sigue dentro (solo se registra). */
+async function storeLaunchGrant(sessionId) {
+    try {
+        await grantLaunch(sessionId);
+    } catch (error) {
+        logger.error('No se pudo guardar el permiso de lanzamiento', { sessionId, error: error.message });
+    }
 }
 
 function completePresenterJoin(socket, result, panelUser, playerId) {
@@ -67,10 +78,17 @@ module.exports = function createJoinPresenterLobbyHandler(dependencies) {
             return;
         }
 
-        const { pin, sessionId, playerId, sessionSecret, isTeamMode, teamConfig } = validation.value;
+        const { pin, sessionId, playerId, sessionSecret, isTeamMode, teamConfig, launchToken } = validation.value;
         const panelUser = resolvePanelUser(socket, validation.value.token, playerId);
 
         try {
+            // Contraseña de lanzamiento: sin permiso no se crea la sala
+            const launch = await authorizePresenterLaunch({ pin, sessionId, launchToken });
+            if (!launch.allowed) {
+                socket.emit('join-error', launch.error);
+                return;
+            }
+
             const result = await joinGameUseCase.execute({
                 pin,
                 sessionId,
@@ -90,6 +108,7 @@ module.exports = function createJoinPresenterLobbyHandler(dependencies) {
             }
 
             completePresenterJoin(socket, result, panelUser, playerId);
+            if (launch.grantSessionId) await storeLaunchGrant(launch.grantSessionId);
         } catch (error) {
             logger.error('Error in join-presenter-lobby handler', {
                 error: error.message,

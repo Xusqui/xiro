@@ -88,7 +88,7 @@ function _xgRender(html) {
 }
 
 /** Subida con progreso (fetch no lo da). La sesión viaja en la cookie, como en fetchWithAuth. */
-function _xgUploadXhr(file, onProgress) {
+function _xgUploadXhr(file, onProgress, password) {
     return new Promise(resolve => {
         const xhr = new XMLHttpRequest();
         xhr.open('POST', '/api/custom-games/import');
@@ -107,6 +107,8 @@ function _xgUploadXhr(file, onProgress) {
         };
         xhr.onerror = () => resolve({ status: 0, body: {} });
         const form = new FormData();
+        // Archivo con contraseña de lanzamiento: el campo va antes que el archivo
+        if (password) form.append('password', password);
         form.append('file', file, file.name);
         xhr.send(form);
     });
@@ -128,7 +130,18 @@ async function _xgCopy(text) {
     return copied;
 }
 
-async function _xgStart(file) {
+/** ¿El servidor pide la contraseña del archivo? Si se escribe, lo vuelve a subir con ella. */
+async function _xgRetryWithLaunchPassword(file, body) {
+    const code = body && body.code;
+    if (code !== 'GAME_PACKAGE_PASSWORD_REQUIRED' && code !== 'PACKAGE_PASSWORD_INVALID') return false;
+    if (typeof promptLaunchPasswordForFile !== 'function') return false;
+    const password = await promptLaunchPasswordForFile({ wrong: code === 'PACKAGE_PASSWORD_INVALID' });
+    if (!password || !_xgDialog) return false;
+    await _xgStart(file, password);
+    return true;
+}
+
+async function _xgStart(file, password) {
     if (!/\.(xirogame|json)$/i.test(file.name || '')) {
         _xgRender(_xgIdleHtml(_xgT('wrong_type', null, 'Elige un archivo .xirogame')));
         return;
@@ -137,7 +150,8 @@ async function _xgStart(file) {
     _xgRender(_xgProgressHtml(file.name, 0));
     const { status, body } = await _xgDialog.deps.upload(
         file,
-        fraction => _xgDialog && _xgRender(_xgProgressHtml(file.name, fraction))
+        fraction => _xgDialog && _xgRender(_xgProgressHtml(file.name, fraction)),
+        password
     );
     if (!_xgDialog) return;
     _xgDialog.busy = false;
@@ -146,6 +160,8 @@ async function _xgStart(file) {
         _xgRender(_xgSuccessHtml(body));
         return;
     }
+    // Archivo con contraseña de lanzamiento: se pide (launch-protection-files.js) y se vuelve a subir
+    if (await _xgRetryWithLaunchPassword(file, body)) return;
     const params = body && body.params;
     _xgDialog.failure =
         body && body.code === 'GAME_PACKAGE_REJECTED' && params

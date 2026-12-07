@@ -2,6 +2,15 @@
   "keys": {
     "presenter.lobby.presenter_error": "Erro do presentador",
     "presenter.lobby.unknown_error": "Erro descoñecido",
-    "presenter.lobby.create_error": "Non se puido crear o lobby"
+    "presenter.lobby.create_error": "Non se puido crear o lobby",
+    "presenter.launch_password.title": "Xogo protexido",
+    "presenter.launch_password.message": "Este xogo precisa contrasinal para lanzalo.",
+    "presenter.launch_password.wrong": "Contrasinal incorrecto.",
+    "presenter.launch_password.too_many": "Demasiados intentos. Agarda uns minutos.",
+    "presenter.launch_password.failed": "Non se puido comprobar o contrasinal.",
+    "presenter.launch_password.placeholder": "Contrasinal",
+    "presenter.launch_password.confirm": "Lanzar",
+    "presenter.launch_password.cancel": "Cancelar",
+    "presenter.launch_password.cancelled": "Este xogo precisa contrasinal para lanzalo."
   }
 }

@@ -57,7 +57,8 @@ router.get('/api/ui-settings/standalone-games', presenterPinsLimiter, async (req
             type: pin.type || 'bank',
             language: pin.language || null,
             questionCount: pin.question_count || 0,
-            imageUrl: pin.image_url || null
+            imageUrl: pin.image_url || null,
+            isLaunchProtected: pin.isLaunchProtected === true
         }));
         res.json({ games });
     } catch (err) {

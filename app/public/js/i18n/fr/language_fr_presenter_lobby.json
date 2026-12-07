@@ -35,6 +35,13 @@
     "presenter.selector.mode.individual.desc": "Chaque joueur joue pour son propre compte",
     "presenter.selector.mode.teams.title": "PAR EQUIPES",
     "presenter.selector.mode.teams.desc": "Les joueurs se regroupent en equipes et jouent ensemble",
-    "presenter.selector.actions.back_list": "Retour a la liste"
+    "presenter.selector.actions.back_list": "Retour a la liste",
+    "presenter.selector.card.lock_label": "Mot de passe",
+    "presenter.selector.card.enter_password": "Saisissez le mot de passe",
+    "presenter.selector.card.password_hint": "Demandez-le à la personne ayant créé le jeu.",
+    "presenter.selector.card.password_checking": "Vérification…",
+    "presenter.selector.card.password_close": "Fermer",
+    "presenter.selector.card.password_empty": "Saisissez le mot de passe.",
+    "presenter.selector.card.password_too_many": "Trop de tentatives. Réessayez dans {time}."
   }
 }

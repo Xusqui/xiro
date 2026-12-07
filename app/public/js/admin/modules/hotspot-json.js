@@ -24,6 +24,10 @@ function abrirBancoParaCompletarHotspot(bank) {
     renderEditorBanco({ name: bank.name || '', id: null, language: bank.language || 'es' });
     dibujarPreguntas();
     _bindBankSaveBar(null);
+    // Banco de un JSON cifrado: se guarda con la misma contraseña de lanzamiento
+    if (bank.launch_protection && typeof rememberImportedLaunchProtection === 'function') {
+        rememberImportedLaunchProtection(bank.launch_protection);
+    }
     mostrarModalError(
         _t('admin.common.warning_title', null, '⚠️ Advertencia'),
         _t(

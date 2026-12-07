@@ -6,6 +6,12 @@
 
 // ===== EXPORTAR BANCO =====
 
+/** JSON que se descarga: cifrado si el banco tiene contraseña de lanzamiento sin liberar; null si se cancela. */
+function _bankExportFileContent(bankId, payload) {
+    if (typeof isLaunchProtectionActive !== 'function' || !isLaunchProtectionActive('bank')) return payload;
+    return encryptBankExport(bankId, payload);
+}
+
 // Exportar el banco actualmente en edición al formato de la base de datos
 async function exportarBanco() {
     const id = document.getElementById('editId').value;
@@ -38,7 +44,10 @@ async function exportarBanco() {
         questions: preguntasValidas.map(q => mapQuestionForExport(q))
     });
 
-    const jsonStr = JSON.stringify(payload, null, 2);
+    // Contraseña de lanzamiento sin liberar: el archivo sale cifrado con ella (se pide aquí)
+    const fileContent = await _bankExportFileContent(id, payload);
+    if (!fileContent) return;
+    const jsonStr = JSON.stringify(fileContent, null, 2);
     const blob = new Blob([jsonStr], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -180,7 +189,9 @@ async function guardarBanco() {
         ..._readBankStreaks(),
         image_url: form.imageUrl,
         ...randomPoints,
-        questions: preguntasData.map(mapBankQuestionForSave)
+        questions: preguntasData.map(mapBankQuestionForSave),
+        // Banco nuevo importado de un JSON cifrado: misma contraseña de lanzamiento (launch-protection-files.js)
+        ...(form.id || typeof importedLaunchProtectionField !== 'function' ? {} : importedLaunchProtectionField())
     };
 
     try {

@@ -27,7 +27,21 @@
     "tv.lobby.type.games": "Games",
     "tv.lobby.type.banks": "Question Banks",
     "tv.lobby.type.trivial": "Trivia Games",
-    "tv.slides.chart_no_data": "No data"
+    "tv.slides.chart_no_data": "No data",
+    "tv.launch_password.title": "Protected Game",
+    "tv.launch_password.message": "This game requires a password to launch.",
+    "tv.launch_password.wrong": "Incorrect password.",
+    "tv.launch_password.too_many": "Too many attempts. Wait a few minutes.",
+    "tv.launch_password.failed": "Could not verify password.",
+    "tv.launch_password.confirm": "Launch",
+    "tv.launch_password.cancelled": "This game requires a password to launch.",
+    "tv.lobby.lock_label": "Password",
+    "tv.lobby.enter_password": "Enter the password",
+    "tv.lobby.password_hint": "Ask the person who created the game for it.",
+    "tv.lobby.password_checking": "Checking…",
+    "tv.lobby.password_close": "Close",
+    "tv.lobby.password_empty": "Type the password.",
+    "tv.lobby.password_too_many": "Too many attempts. Try again in {time}."
   },
   "literals": {
     "Error al cargar PINs": "Error loading PINs",

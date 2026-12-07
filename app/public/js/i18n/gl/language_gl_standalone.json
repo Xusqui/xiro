@@ -86,6 +86,22 @@
     "standalone.game.chart_no_data": "Sen datos",
     "standalone.game.hotspot_instructions": "Toca a imaxe onde está a resposta",
     "standalone.game.hotspot_inside": "Dentro!",
-    "standalone.game.hotspot_distance": "Distancia á área"
+    "standalone.game.hotspot_distance": "Distancia á área",
+    "standalone.launch_password.title": "Xogo protexido",
+    "standalone.launch_password.message": "Este xogo precisa contrasinal para xogalo.",
+    "standalone.launch_password.wrong": "Contrasinal incorrecto.",
+    "standalone.launch_password.too_many": "Demasiados intentos. Agarda uns minutos.",
+    "standalone.launch_password.failed": "Non se puido comprobar o contrasinal.",
+    "standalone.launch_password.placeholder": "Contrasinal",
+    "standalone.launch_password.confirm": "Xogar",
+    "standalone.launch_password.cancel": "Cancelar",
+    "standalone.launch_password.cancelled": "Este xogo precisa contrasinal para xogalo.",
+    "standalone.lobby.lock_label": "Contrasinal",
+    "standalone.lobby.enter_password": "Introduce o contrasinal",
+    "standalone.lobby.password_hint": "Pídelle á persoa que creou o xogo.",
+    "standalone.lobby.password_checking": "Comprobando…",
+    "standalone.lobby.password_close": "Pechar",
+    "standalone.lobby.password_empty": "Escribe o contrasinal.",
+    "standalone.lobby.password_too_many": "Demasiados intentos. Téntao de novo en {time}."
   }
 }

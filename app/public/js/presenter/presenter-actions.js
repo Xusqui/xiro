@@ -29,6 +29,7 @@ import { getSocket } from './presenter-socket-config.js?v=20260922172926';
 import { getSessionId } from './presenter-state.js?v=20260922172926';
 import { emitPreviousSlide } from './presenter-slide-nav.js?v=20261026120000';
 import { abandonarJuego, concluirJuegoYVolver, terminarJuego } from './presenter-session-control.js?v=20261026120000';
+import { selectPinCard, activateCardWithKeyboard } from './presenter-pin-card.js?v=20261206180000';
 
 function toNumberOrNull(value) {
     const parsed = Number(value);
@@ -140,7 +141,7 @@ const PRESENTER_CLICK_ACTIONS = {
     'reset-presenter-session': resetPresenterSession,
     'volver-juegos': () => volverAJuegos(),
     'change-filter': el => cambiarFiltro(el.dataset.filter || 'todos'),
-    'select-pin': withPin(seleccionarPIN),
+    'select-pin': el => selectPinCard(el, seleccionarPIN),
     'select-individual-mode': withPin(configurarModoIndividual),
     'show-team-config': withPin(mostrarConfiguracionEquipos),
     'show-mode-selection': withPin(mostrarSeleccionModo),
@@ -167,6 +168,9 @@ export function setupPresenterActionDelegation() {
         const action = actionElement.dataset.presenterAction;
         if (Object.hasOwn(PRESENTER_CLICK_ACTIONS, action)) PRESENTER_CLICK_ACTIONS[action](actionElement);
     });
+
+    // Tarjetas de juego: Enter o espacio las eligen como un clic
+    document.addEventListener('keydown', activateCardWithKeyboard);
 
     document.addEventListener('input', event => {
         const inputElement = event.target.closest('[data-presenter-input]');

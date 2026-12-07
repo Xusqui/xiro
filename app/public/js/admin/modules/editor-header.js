@@ -70,6 +70,7 @@ function renderEditorHeader(cfg) {
                         ${_ehStreakHtml(cfg.doubleStreaks, entity, true)}
                         ${renderRandomPointsHtml(cfg.randomPrefix, entity)}
                     </section>
+                    ${typeof renderLaunchProtectionSection === 'function' ? renderLaunchProtectionSection(cfg.coverKind, entity) : ''}
                 </div>
                 <div class="xeh-panel__foot">
                     <span class="xeh-panel__id">${entity.id ? `ID ${escapeHtml(entity.id)}` : ''}</span>

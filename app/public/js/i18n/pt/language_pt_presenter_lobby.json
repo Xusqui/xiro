@@ -35,6 +35,13 @@
     "presenter.selector.mode.individual.desc": "Cada jogador compete por conta propria",
     "presenter.selector.mode.teams.title": "EM EQUIPES",
     "presenter.selector.mode.teams.desc": "Os jogadores se unem em equipes e competem juntos",
-    "presenter.selector.actions.back_list": "Voltar para a lista"
+    "presenter.selector.actions.back_list": "Voltar para a lista",
+    "presenter.selector.card.lock_label": "Senha",
+    "presenter.selector.card.enter_password": "Digite a senha",
+    "presenter.selector.card.password_hint": "Peça à pessoa que criou o jogo.",
+    "presenter.selector.card.password_checking": "Verificando…",
+    "presenter.selector.card.password_close": "Fechar",
+    "presenter.selector.card.password_empty": "Digite a senha.",
+    "presenter.selector.card.password_too_many": "Muitas tentativas. Tente novamente em {time}."
   }
 }

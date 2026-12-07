@@ -4,6 +4,7 @@
  */
 
 const { pool } = require('../../config/database');
+const { hideLaunchPasswordHash, hideLaunchPasswordHashInRows } = require('./launch-protection-fields');
 const metrics = require('../../state/metrics');
 const logger = require('../../config/logger');
 const { questionBankCache } = require('../cache.service');
@@ -30,7 +31,7 @@ async function getAllCustomGames() {
         ) q ON q.custom_game_id = cg.id
         ORDER BY cg.created_at DESC
     `);
-    return result.rows;
+    return hideLaunchPasswordHashInRows(result.rows);
 }
 
 /**
@@ -70,7 +71,7 @@ async function getAllCustomGamesPaginated({ page = 1, limit = 50 } = {}) {
         total,
         duration: `${Date.now() - startTime}ms`
     });
-    return { games: result.rows, total, page, limit };
+    return { games: hideLaunchPasswordHashInRows(result.rows), total, page, limit };
 }
 
 // Mismo orden en el INSERT y en el UPDATE: rachas, imagen y puntuación aleatoria
@@ -161,7 +162,7 @@ async function insertCustomGame(client, data) {
 
     const kept = await insertKeptQuestions(client, customGameId, questions);
     await writeSlideTheme(client, customGameId, data.slide_theme);
-    return { ...result.rows[0], removedQuestions: kept.removed };
+    return { ...hideLaunchPasswordHash(result.rows[0]), removedQuestions: kept.removed };
 }
 
 /**
@@ -225,7 +226,7 @@ async function getCustomGameWithQuestions(customGameId) {
         );
 
         logger.debug('Custom game loaded', { customGameId, questionCount: questions.rows.length });
-        return { game: game.rows[0], questions: questions.rows || [] };
+        return { game: hideLaunchPasswordHash(game.rows[0]), questions: questions.rows || [] };
     } catch (err) {
         logger.error('Error en getCustomGameWithQuestions:', { customGameId, error: err.message });
         throw err;

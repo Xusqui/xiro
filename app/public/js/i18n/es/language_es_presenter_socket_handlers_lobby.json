@@ -2,6 +2,15 @@
   "keys": {
     "presenter.lobby.presenter_error": "Error del presentador",
     "presenter.lobby.unknown_error": "Error desconocido",
-    "presenter.lobby.create_error": "No se pudo crear el lobby"
+    "presenter.lobby.create_error": "No se pudo crear el lobby",
+    "presenter.launch_password.title": "Juego protegido",
+    "presenter.launch_password.message": "Este juego necesita contraseña para lanzarlo.",
+    "presenter.launch_password.wrong": "Contraseña incorrecta.",
+    "presenter.launch_password.too_many": "Demasiados intentos. Espera unos minutos.",
+    "presenter.launch_password.failed": "No se ha podido comprobar la contraseña.",
+    "presenter.launch_password.placeholder": "Contraseña",
+    "presenter.launch_password.confirm": "Lanzar",
+    "presenter.launch_password.cancel": "Cancelar",
+    "presenter.launch_password.cancelled": "Este juego necesita contraseña para lanzarlo."
   }
 }

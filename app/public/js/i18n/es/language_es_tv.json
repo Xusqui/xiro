@@ -27,7 +27,21 @@
     "tv.lobby.type.games": "Juegos",
     "tv.lobby.type.banks": "Bancos de Preguntas",
     "tv.lobby.type.trivial": "Juegos Trivial",
-    "tv.slides.chart_no_data": "Sin datos"
+    "tv.slides.chart_no_data": "Sin datos",
+    "tv.launch_password.title": "Juego protegido",
+    "tv.launch_password.message": "Este juego necesita contraseña para lanzarlo.",
+    "tv.launch_password.wrong": "Contraseña incorrecta.",
+    "tv.launch_password.too_many": "Demasiados intentos. Espera unos minutos.",
+    "tv.launch_password.failed": "No se ha podido comprobar la contraseña.",
+    "tv.launch_password.confirm": "Lanzar",
+    "tv.launch_password.cancelled": "Este juego necesita contraseña para lanzarlo.",
+    "tv.lobby.lock_label": "Contraseña",
+    "tv.lobby.enter_password": "Introduce la contraseña",
+    "tv.lobby.password_hint": "Pídela a quien creó el juego.",
+    "tv.lobby.password_checking": "Comprobando…",
+    "tv.lobby.password_close": "Cerrar",
+    "tv.lobby.password_empty": "Escribe la contraseña.",
+    "tv.lobby.password_too_many": "Demasiados intentos. Vuelve a probar en {time}."
   },
   "literals": {
     "Error al cargar PINs": "Error al cargar PINs",

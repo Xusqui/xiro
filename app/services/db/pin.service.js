@@ -242,17 +242,22 @@ async function getAllPins() {
 const PRESENTER_PIN_QUERIES = {
     games: `
             SELECT g.pin, g.name, g.language, g.image_url,
+                (g.launch_password_hash IS NOT NULL AND (g.launch_released_at IS NULL OR g.launch_released_at > NOW()))
+                    AS is_launch_protected,
                 COALESCE(SUM(gb.question_count), 0)
                     + CASE WHEN BOOL_OR(gb.question_count IS NULL) THEN COALESCE(g.pool_question_count, 0) ELSE 0 END
                     AS question_count
             FROM games g
             LEFT JOIN game_banks gb ON gb.game_id = g.id
             WHERE g.pin IS NOT NULL AND g.visible_to_presenter = true
-            GROUP BY g.id, g.pin, g.name, g.language, g.image_url, g.pool_question_count, g.created_at
+            GROUP BY g.id, g.pin, g.name, g.language, g.image_url, g.pool_question_count, g.created_at,
+                g.launch_password_hash, g.launch_released_at
             ORDER BY g.created_at DESC
         `,
     custom_games: `
-            SELECT cg.pin, cg.name, cg.language, cg.image_url, COALESCE(q.question_count, 0) AS question_count
+            SELECT cg.pin, cg.name, cg.language, cg.image_url, COALESCE(q.question_count, 0) AS question_count,
+                (cg.launch_password_hash IS NOT NULL AND (cg.launch_released_at IS NULL OR cg.launch_released_at > NOW()))
+                    AS is_launch_protected
             FROM custom_games cg
             LEFT JOIN (
                 SELECT custom_game_id, COUNT(*) AS question_count
@@ -263,7 +268,9 @@ const PRESENTER_PIN_QUERIES = {
             ORDER BY cg.created_at DESC
         `,
     banks: `
-            SELECT qb.pin, qb.name, qb.language, qb.image_url, COALESCE(q.question_count, 0) AS question_count
+            SELECT qb.pin, qb.name, qb.language, qb.image_url, COALESCE(q.question_count, 0) AS question_count,
+                (qb.launch_password_hash IS NOT NULL AND (qb.launch_released_at IS NULL OR qb.launch_released_at > NOW()))
+                    AS is_launch_protected
             FROM question_banks qb
             LEFT JOIN (
                 SELECT bank_id, COUNT(*) AS question_count
@@ -284,7 +291,14 @@ const PRESENTER_PIN_QUERIES = {
             WHERE qz.pin IS NOT NULL
             ORDER BY qz.created_at DESC
         `,
-    trivials: 'SELECT pin, name, language, image_url FROM trivial_games WHERE pin IS NOT NULL AND visible_to_presenter = true ORDER BY created_at DESC'
+    trivials: `
+            SELECT pin, name, language, image_url,
+                (launch_password_hash IS NOT NULL AND (launch_released_at IS NULL OR launch_released_at > NOW()))
+                    AS is_launch_protected
+            FROM trivial_games
+            WHERE pin IS NOT NULL AND visible_to_presenter = true
+            ORDER BY created_at DESC
+        `
 };
 
 function presenterPinEntry(row, type) {
@@ -294,7 +308,9 @@ function presenterPinEntry(row, type) {
         type,
         language: row.language,
         image_url: row.image_url,
-        question_count: Number(row.question_count) || 0
+        question_count: Number(row.question_count) || 0,
+        // Candado en la lista: contraseña de lanzamiento sin liberar
+        isLaunchProtected: row.is_launch_protected === true
     };
 }
 
@@ -316,14 +332,16 @@ async function getPinsForPresenter() {
             pin: row.pin,
             name: `Quiz ${row.pin}`,
             type: 'Quiz',
-            question_count: Number(row.question_count) || 0
+            question_count: Number(row.question_count) || 0,
+            isLaunchProtected: false
         })),
         ...trivials.rows.map(row => ({
             pin: row.pin,
             name: row.name,
             type: 'Trivial',
             language: row.language,
-            image_url: row.image_url
+            image_url: row.image_url,
+            isLaunchProtected: row.is_launch_protected === true
         }))
     ];
 }

@@ -53,7 +53,8 @@ const StandaloneGame = (() => {
     function _showReveal(kind, data) {
         if (revealedForCurrentQuestion) {
             // Toca la imagen: la revelación tras el resultado dibuja el área sobre su imagen
-            if (kind === 'reveal-answer' && data && data.hotspot) StandaloneQuestionHotspot.applyReveal(_mainContainer(), data.hotspot);
+            if (kind === 'reveal-answer' && data && data.hotspot)
+                StandaloneQuestionHotspot.applyReveal(_mainContainer(), data.hotspot);
             return;
         }
         revealedForCurrentQuestion = true;
@@ -192,6 +193,14 @@ const StandaloneGame = (() => {
                 );
             } catch (err) {
                 StandaloneSocket.abandonAndDisconnect();
+                // Contraseña de lanzamiento: se pide y se vuelve a empezar con el token
+                if (typeof StandaloneLaunchPassword !== 'undefined' && StandaloneLaunchPassword.canHandle(err)) {
+                    StandaloneLaunchPassword.ask(pin, {
+                        onToken: () => StandaloneGame.startGame(pin),
+                        onCancel: _showErrorAndReturn
+                    });
+                    return;
+                }
                 _showErrorAndReturn(
                     err?.message || window.XiroI18n?.t('standalone.game.join_error') || 'No se pudo iniciar la partida.'
                 );

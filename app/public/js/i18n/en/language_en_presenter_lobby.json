@@ -35,6 +35,13 @@
     "presenter.selector.mode.individual.desc": "Each player competes individually",
     "presenter.selector.mode.teams.title": "TEAM MODE",
     "presenter.selector.mode.teams.desc": "Players join teams and compete together",
-    "presenter.selector.actions.back_list": "Back to list"
+    "presenter.selector.actions.back_list": "Back to list",
+    "presenter.selector.card.lock_label": "Password",
+    "presenter.selector.card.enter_password": "Enter the password",
+    "presenter.selector.card.password_hint": "Ask the person who created the game for it.",
+    "presenter.selector.card.password_checking": "Checking…",
+    "presenter.selector.card.password_close": "Close",
+    "presenter.selector.card.password_empty": "Type the password.",
+    "presenter.selector.card.password_too_many": "Too many attempts. Try again in {time}."
   }
 }

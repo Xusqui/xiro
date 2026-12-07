@@ -35,6 +35,13 @@
     "presenter.selector.mode.individual.desc": "Jokalari bakoitza bere kabuz lehiatzen da",
     "presenter.selector.mode.teams.title": "TALDEKA",
     "presenter.selector.mode.teams.desc": "Jokalariak taldetan elkartzen dira eta elkarrekin lehiatzen dira",
-    "presenter.selector.actions.back_list": "Itzuli zerrendara"
+    "presenter.selector.actions.back_list": "Itzuli zerrendara",
+    "presenter.selector.card.lock_label": "Pasahitza",
+    "presenter.selector.card.enter_password": "Idatzi pasahitza",
+    "presenter.selector.card.password_hint": "Eskatu jokoaren sortzaileari.",
+    "presenter.selector.card.password_checking": "Egiaztatzen…",
+    "presenter.selector.card.password_close": "Itxi",
+    "presenter.selector.card.password_empty": "Idatzi pasahitza.",
+    "presenter.selector.card.password_too_many": "Saiakera gehiegi. Saiatu berriro {time} barru."
   }
 }

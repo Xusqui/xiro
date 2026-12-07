@@ -188,6 +188,8 @@ window.TVApp.SocketConnection = (function () {
 
         socket.on('join-error', function (data) {
             console.log('Error uniendo lobby:', data);
+            // Contraseña de lanzamiento: tv-launch-password.js la pide y reintenta el alta
+            if (window.TVApp.LaunchPassword && window.TVApp.LaunchPassword.handleJoinError(socket, data)) return;
             const msg = data && data.message ? data.message : 'Error al crear la sala';
             showTvModal('Error', msg, 'error');
         });

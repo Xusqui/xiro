@@ -5,6 +5,9 @@
 
 // ===== PANIC RESTART =====
 
+// Protección del banco abierto de un JSON cifrado ({ password, releasedAt }); se manda al guardarlo
+let importedBankLaunchProtection = null;
+
 function panicRestart() {
     if (!isAdmin()) {
         mostrarModalError(
@@ -466,17 +469,36 @@ function setupFileUpload() {
 
         // Leer el archivo
         const reader = new FileReader();
+        function showLoadedFile(content) {
+            cuestionarioCargado = content;
+            const resultado = document.getElementById('resultadoCarga');
+            resultado.classList.remove('hidden', 'bg-red-100');
+            resultado.classList.add('bg-blue-100');
+            resultado.innerHTML = _tHtml(`
+                <p class="text-blue-800 font-bold">${_t('admin.tools.upload_file_loaded_prefix', null, '✓ Archivo cargado:')} ${escapeHtml(cuestionarioCargado.name || file.name)}</p>
+                <p class="text-blue-700">${_t('admin.tools.upload_questions_prefix', null, 'Preguntas:')} ${cuestionarioCargado.questions?.length || 0}</p>
+            `);
+        }
+
         reader.onload = e => {
             try {
-                cuestionarioCargado = JSON.parse(e.target.result);
-
-                const resultado = document.getElementById('resultadoCarga');
-                resultado.classList.remove('hidden', 'bg-red-100');
-                resultado.classList.add('bg-blue-100');
-                resultado.innerHTML = _tHtml(`
-                    <p class="text-blue-800 font-bold">${_t('admin.tools.upload_file_loaded_prefix', null, '✓ Archivo cargado:')} ${escapeHtml(cuestionarioCargado.name || file.name)}</p>
-                    <p class="text-blue-700">${_t('admin.tools.upload_questions_prefix', null, 'Preguntas:')} ${cuestionarioCargado.questions?.length || 0}</p>
-                `);
+                const parsedFile = JSON.parse(e.target.result);
+                importedBankLaunchProtection = null;
+                // Banco exportado con contraseña de lanzamiento: se pide para abrirlo (launch-protection-files.js)
+                if (typeof isEncryptedLaunchFile === 'function' && isEncryptedLaunchFile(parsedFile)) {
+                    openEncryptedBankFile(parsedFile)
+                        .then(opened => {
+                            if (!opened) return clearFile();
+                            importedBankLaunchProtection = opened.launchProtection;
+                            return showLoadedFile(opened.package);
+                        })
+                        .catch(error => {
+                            console.error('No se pudo abrir el banco cifrado', error);
+                            clearFile();
+                        });
+                    return;
+                }
+                showLoadedFile(parsedFile);
             } catch (err) {
                 cuestionarioCargado = null;
                 const resultado = document.getElementById('resultadoCarga');
@@ -501,6 +523,7 @@ function setupFileUpload() {
 
     function clearFile() {
         cuestionarioCargado = null;
+        importedBankLaunchProtection = null;
         fileInput.value = '';
         fileInfo.classList.add('hidden');
         dropZone.classList.remove('hidden');
@@ -552,7 +575,9 @@ async function cargarBancoDesdeJSON() {
             pin: pin || null,
             language: cuestionarioCargado.language || 'es',
             image_url: restored.image_url || null,
-            questions: restored.questions.map(q => mapQuestionForImport(q))
+            questions: restored.questions.map(q => mapQuestionForImport(q)),
+            // Banco de un JSON cifrado: misma contraseña de lanzamiento y fecha
+            ...(importedBankLaunchProtection ? { launch_protection: importedBankLaunchProtection } : {})
         };
         // Toca la imagen sin imagen o sin área: se completa en el editor antes de guardar
         if (needsHotspotEditing(bankData.questions)) {

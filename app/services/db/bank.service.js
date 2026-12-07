@@ -4,6 +4,8 @@
  */
 
 const { pool } = require('../../config/database');
+const { hideLaunchPasswordHash } = require('./launch-protection-fields');
+const { applyLaunchProtection } = require('./launch-protection.service');
 const pinCache = require('../pin-cache.service');
 const { assertEditorCanModifyResource, normalizeCreatorRole } = require('./resource-ownership.service');
 const { DEFAULTS: RANDOM_POINTS_DEFAULTS } = require('./random-points-config.service');
@@ -73,7 +75,7 @@ async function getBankWithQuestions(bankId) {
         [bankId]
     );
 
-    return { bank: bank.rows[0], questions: questions.rows || [] };
+    return { bank: hideLaunchPasswordHash(bank.rows[0]), questions: questions.rows || [] };
 }
 
 /**
@@ -95,7 +97,7 @@ async function createBank(name, createdByRole = 'admin', createdByUserId = null)
         pinCache.invalidate(`presenter:${result.rows[0].pin}`);
     }
 
-    return result.rows[0];
+    return hideLaunchPasswordHash(result.rows[0]);
 }
 
 /**
@@ -620,6 +622,8 @@ async function saveBankComplete(data, actorUserId = null) {
                 ownerUserId: normalizeOwnerUserId(created_by_user_id)
             };
             bankId = await createNewBank(client, { pin, questions, settings, owner });
+            // Banco importado de un JSON cifrado: misma contraseña de lanzamiento y fecha que el original
+            if (data.launch_protection) await applyLaunchProtection('bank', bankId, data.launch_protection, client);
         }
 
         await client.query('COMMIT');

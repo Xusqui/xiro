@@ -35,6 +35,13 @@
     "presenter.selector.mode.individual.desc": "每位玩家单独竞争",
     "presenter.selector.mode.teams.title": "团队模式",
     "presenter.selector.mode.teams.desc": "玩家组成团队并一起竞争",
-    "presenter.selector.actions.back_list": "返回列表"
+    "presenter.selector.actions.back_list": "返回列表",
+    "presenter.selector.card.lock_label": "密码",
+    "presenter.selector.card.enter_password": "请输入密码",
+    "presenter.selector.card.password_hint": "请向游戏创建者索取。",
+    "presenter.selector.card.password_checking": "验证中…",
+    "presenter.selector.card.password_close": "关闭",
+    "presenter.selector.card.password_empty": "请输入密码。",
+    "presenter.selector.card.password_too_many": "尝试次数过多。{time}后重试。"
   }
 }

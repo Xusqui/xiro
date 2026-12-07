@@ -27,7 +27,21 @@
     "tv.lobby.type.games": "Spiele",
     "tv.lobby.type.banks": "Fragenbanken",
     "tv.lobby.type.trivial": "Trivial-Spiele",
-    "tv.slides.chart_no_data": "Keine Daten"
+    "tv.slides.chart_no_data": "Keine Daten",
+    "tv.launch_password.title": "Gesperrtes Spiel",
+    "tv.launch_password.message": "Dieses Spiel braucht ein Passwort zum Starten.",
+    "tv.launch_password.wrong": "Falsches Passwort.",
+    "tv.launch_password.too_many": "Zu viele Versuche. Warte ein paar Minuten.",
+    "tv.launch_password.failed": "Konnte das Passwort nicht prüfen.",
+    "tv.launch_password.confirm": "Starten",
+    "tv.launch_password.cancelled": "Dieses Spiel braucht ein Passwort zum Starten.",
+    "tv.lobby.lock_label": "Passwort",
+    "tv.lobby.enter_password": "Passwort eingeben",
+    "tv.lobby.password_hint": "Frag die Person, die das Spiel erstellt hat.",
+    "tv.lobby.password_checking": "Wird geprüft…",
+    "tv.lobby.password_close": "Schließen",
+    "tv.lobby.password_empty": "Passwort eingeben.",
+    "tv.lobby.password_too_many": "Zu viele Versuche. Versuch es in {time} erneut."
   },
   "literals": {
     "Error al cargar PINs": "Fehler beim Laden der PINs",

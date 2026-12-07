@@ -86,6 +86,22 @@
     "standalone.game.chart_no_data": "Daturik ez",
     "standalone.game.hotspot_instructions": "Ukitu irudia erantzuna dagoen tokian",
     "standalone.game.hotspot_inside": "Barruan!",
-    "standalone.game.hotspot_distance": "Eremurako distantzia"
+    "standalone.game.hotspot_distance": "Eremurako distantzia",
+    "standalone.launch_password.title": "Jokoa babestua",
+    "standalone.launch_password.message": "Joko honek pasahitza behar du jokatzeko.",
+    "standalone.launch_password.wrong": "Pasahitz okerra.",
+    "standalone.launch_password.too_many": "Saiakera gehiegi. Itxaron minutu batzuk.",
+    "standalone.launch_password.failed": "Ezin izan da pasahitza egiaztatu.",
+    "standalone.launch_password.placeholder": "Pasahitza",
+    "standalone.launch_password.confirm": "Jokatu",
+    "standalone.launch_password.cancel": "Utzi",
+    "standalone.launch_password.cancelled": "Joko honek pasahitza behar du jokatzeko.",
+    "standalone.lobby.lock_label": "Pasahitza",
+    "standalone.lobby.enter_password": "Idatzi pasahitza",
+    "standalone.lobby.password_hint": "Eskatu jokoaren sortzaileari.",
+    "standalone.lobby.password_checking": "Egiaztatzen…",
+    "standalone.lobby.password_close": "Itxi",
+    "standalone.lobby.password_empty": "Idatzi pasahitza.",
+    "standalone.lobby.password_too_many": "Saiakera gehiegi. Saiatu berriro {time} barru."
   }
 }

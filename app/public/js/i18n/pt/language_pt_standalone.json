@@ -86,6 +86,22 @@
     "standalone.game.chart_no_data": "Sem dados",
     "standalone.game.hotspot_instructions": "Toca na imagem onde está a resposta",
     "standalone.game.hotspot_inside": "Dentro!",
-    "standalone.game.hotspot_distance": "Distância à área"
+    "standalone.game.hotspot_distance": "Distância à área",
+    "standalone.launch_password.title": "Jogo protegido",
+    "standalone.launch_password.message": "Este jogo precisa de senha para ser jogado.",
+    "standalone.launch_password.wrong": "Senha incorreta.",
+    "standalone.launch_password.too_many": "Muitas tentativas. Espere alguns minutos.",
+    "standalone.launch_password.failed": "Não foi possível verificar a senha.",
+    "standalone.launch_password.placeholder": "Senha",
+    "standalone.launch_password.confirm": "Jogar",
+    "standalone.launch_password.cancel": "Cancelar",
+    "standalone.launch_password.cancelled": "Este jogo precisa de senha para ser jogado.",
+    "standalone.lobby.lock_label": "Senha",
+    "standalone.lobby.enter_password": "Digite a senha",
+    "standalone.lobby.password_hint": "Peça à pessoa que criou o jogo.",
+    "standalone.lobby.password_checking": "Verificando…",
+    "standalone.lobby.password_close": "Fechar",
+    "standalone.lobby.password_empty": "Digite a senha.",
+    "standalone.lobby.password_too_many": "Muitas tentativas. Tente novamente em {time}."
   }
 }

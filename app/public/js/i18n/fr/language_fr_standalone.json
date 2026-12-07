@@ -86,6 +86,22 @@
     "standalone.game.chart_no_data": "Aucune donnée",
     "standalone.game.hotspot_instructions": "Touche l'image là où se trouve la réponse",
     "standalone.game.hotspot_inside": "Dedans !",
-    "standalone.game.hotspot_distance": "Distance à la zone"
+    "standalone.game.hotspot_distance": "Distance à la zone",
+    "standalone.launch_password.title": "Jeu protégé",
+    "standalone.launch_password.message": "Ce jeu nécessite un mot de passe pour être joué.",
+    "standalone.launch_password.wrong": "Mot de passe incorrect.",
+    "standalone.launch_password.too_many": "Trop de tentatives. Veuillez patienter quelques minutes.",
+    "standalone.launch_password.failed": "Impossible de vérifier le mot de passe.",
+    "standalone.launch_password.placeholder": "Mot de passe",
+    "standalone.launch_password.confirm": "Jouer",
+    "standalone.launch_password.cancel": "Annuler",
+    "standalone.launch_password.cancelled": "Ce jeu nécessite un mot de passe pour être joué.",
+    "standalone.lobby.lock_label": "Mot de passe",
+    "standalone.lobby.enter_password": "Saisissez le mot de passe",
+    "standalone.lobby.password_hint": "Demandez-le à la personne ayant créé le jeu.",
+    "standalone.lobby.password_checking": "Vérification…",
+    "standalone.lobby.password_close": "Fermer",
+    "standalone.lobby.password_empty": "Saisissez le mot de passe.",
+    "standalone.lobby.password_too_many": "Trop de tentatives. Réessayez dans {time}."
   }
 }

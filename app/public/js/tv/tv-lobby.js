@@ -220,8 +220,8 @@ window.TVApp.Lobby = (function () {
             state.filtroActivo === 'todos'
                 ? origen
                 : origen.filter(function (p) {
-                    return p.type === state.filtroActivo;
-                });
+                      return p.type === state.filtroActivo;
+                  });
 
         let cardsHTML = '';
         if (pinsFiltrados.length === 0) {
@@ -238,26 +238,17 @@ window.TVApp.Lobby = (function () {
                     state.filtroActivo === 'todos'
                         ? _t('tv.lobby.empty.all', null, 'No hay PINs disponibles. Crea un juego o banco primero.')
                         : _t(
-                            'tv.lobby.empty.by_type',
-                            { type: pinsTextos[state.filtroActivo] || state.filtroActivo },
-                            'No hay {type} disponibles.'
-                        ).replace('{type}', pinsTextos[state.filtroActivo] || state.filtroActivo);
+                              'tv.lobby.empty.by_type',
+                              { type: pinsTextos[state.filtroActivo] || state.filtroActivo },
+                              'No hay {type} disponibles.'
+                          ).replace('{type}', pinsTextos[state.filtroActivo] || state.filtroActivo);
             }
             cardsHTML = htmlMensajeRejilla(emptyMsg);
         } else {
             cardsHTML = '<div class="pins-grid">';
             for (let i = 0; i < pinsFiltrados.length; i++) {
                 const p = pinsFiltrados[i];
-                cardsHTML +=
-                    '<div class="pin-card" data-tv-action="select-pin" data-pin="' +
-                    escapeHtml(p.pin) +
-                    '"><div class="pin-card-type">' +
-                    escapeHtml(p.type) +
-                    '</div><div class="pin-card-pin">' +
-                    escapeHtml(p.pin) +
-                    '</div><div class="pin-card-name">' +
-                    escapeHtml(p.name) +
-                    '</div></div>';
+                cardsHTML += window.TVApp.PinCard.html(p, pinsTextos[p.type] || p.type);
             }
             cardsHTML += '</div>';
         }
@@ -359,6 +350,12 @@ window.TVApp.Lobby = (function () {
             if (state.teamConfig) {
                 lobbyData.teamConfig = state.teamConfig;
             }
+
+            // Contraseña de lanzamiento: token guardado para este PIN; el alta queda pendiente por si el
+            // servidor pide la contraseña (tv-launch-password.js reintenta con el token)
+            const launchToken = window.XiroLaunchUnlock ? window.XiroLaunchUnlock.getStoredToken(lobbyData.pin) : null;
+            if (launchToken) lobbyData.launchToken = launchToken;
+            state.pendingLobbyData = lobbyData;
 
             const safeLobbyData = {
                 pin: lobbyData.pin,

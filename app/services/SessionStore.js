@@ -11,6 +11,7 @@
 
 const { getRedisClient } = require('../config/redis');
 const logger = require('../config/logger');
+const { revokeLaunchGrant } = require('./LaunchGrantStore');
 
 /**
  * Persistencia de sesiones de partida en Redis (`session:<id>`, TTL 6 h) para reconectar desde cualquier worker.
@@ -121,6 +122,8 @@ class SessionStore {
             const key = this._getKey(sessionId);
 
             const result = await client.del(key);
+            // Al cerrar la partida deja de valer su permiso de lanzamiento (contraseña de lanzamiento)
+            await revokeLaunchGrant(sessionId);
 
             logger.debug('Session invalidated', { sessionId });
             return result === 1;

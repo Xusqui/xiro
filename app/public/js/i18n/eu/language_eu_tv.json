@@ -27,7 +27,21 @@
     "tv.lobby.type.games": "Jokoak",
     "tv.lobby.type.banks": "Galdera-bankuak",
     "tv.lobby.type.trivial": "Trivial jokoak",
-    "tv.slides.chart_no_data": "Daturik ez"
+    "tv.slides.chart_no_data": "Daturik ez",
+    "tv.launch_password.title": "Jokoa babestua",
+    "tv.launch_password.message": "Joko honek pasahitza behar du abiarazteko.",
+    "tv.launch_password.wrong": "Pasahitz okerra.",
+    "tv.launch_password.too_many": "Saiakera gehiegi. Itxaron minutu batzuk.",
+    "tv.launch_password.failed": "Ezin izan da pasahitza egiaztatu.",
+    "tv.launch_password.confirm": "Abiarazi",
+    "tv.launch_password.cancelled": "Joko honek pasahitza behar du abiarazteko.",
+    "tv.lobby.lock_label": "Pasahitza",
+    "tv.lobby.enter_password": "Idatzi pasahitza",
+    "tv.lobby.password_hint": "Eskatu jokoaren sortzaileari.",
+    "tv.lobby.password_checking": "Egiaztatzen…",
+    "tv.lobby.password_close": "Itxi",
+    "tv.lobby.password_empty": "Idatzi pasahitza.",
+    "tv.lobby.password_too_many": "Saiakera gehiegi. Saiatu berriro {time} barru."
   },
   "literals": {
     "Error al cargar PINs": "Errorea PINak kargatzean",

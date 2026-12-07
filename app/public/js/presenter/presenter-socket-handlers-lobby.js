@@ -26,6 +26,7 @@ import { mostrarLobbyNuevo } from './presenter-lobby-init.js?v=20260922172926';
 import { handlePlayerRejoined } from './presenter-player-rejoined-handler.js?v=20260922172926';
 import { handleGameAbandoned } from './presenter-session-control.js?v=20261026120000';
 import { mostrarModalMensaje } from '../shared/modal.js?v=20260922172926';
+import { askLaunchPasswordAndRetry } from './presenter-launch-password.js?v=20261206120000';
 import { rememberAvatar } from './presenter-avatars.js?v=20261031120000';
 
 /** Alta (o vuelta) de un jugador en el lobby: tarjeta, contadores y botón de empezar. */
@@ -104,6 +105,23 @@ function onPlayerJoined(data) {
 }
 
 /**
+ * Pantalla de error del lobby con el botón «Volver a juegos».
+ * @param {string} [mensaje] - Mensaje que se muestra
+ */
+function mostrarErrorLobby(mensaje) {
+    mostrarLobbyMain(`
+        <div class="h-full w-full flex flex-col items-center justify-center p-10">
+            <i class="fas fa-exclamation-triangle text-red-500 text-8xl mb-6"></i>
+            <h1 class="text-4xl font-black text-white mb-4">${_t('presenter.session.lobby_error_title', null, 'Error al Crear Lobby')}</h1>
+            <p class="text-slate-400 mb-2 text-xl">${mensaje || _t('presenter.session.lobby_error_msg', null, 'No se pudo crear el lobby')}</p>
+            <button data-presenter-action="volver-juegos" class="bg-plum-600 hover:bg-plum-500 px-6 py-3 rounded-full text-white font-bold uppercase transition shadow-lg">
+                <i class="fas fa-list mr-2"></i>${_t('presenter.selector.actions.show_games', null, 'Volver a juegos')}
+            </button>
+        </div>
+    `);
+}
+
+/**
  * Registrar manejadores de socket para lobby y jugadores
  */
 export function registerLobbySocketHandlers() {
@@ -112,9 +130,21 @@ export function registerLobbySocketHandlers() {
     // Error al unirse al lobby
     socket.on('join-error', data => {
         console.error('❌ join-error recibido del servidor:', data);
+        const pendingLobbyData = window._xiroPendingLobbyData;
         window._xiroReconnectJoinFallbackTried = false;
         window._xiroFreshJoinPending = false;
         window._xiroPendingLobbyData = null;
+
+        // Contraseña de lanzamiento: se pide y se reintenta el alta con el token
+        if (pendingLobbyData && window.XiroLaunchUnlock?.isPasswordRequiredError(data)) {
+            askLaunchPasswordAndRetry(socket, pendingLobbyData, () =>
+                mostrarErrorLobby(
+                    _t('presenter.launch_password.cancelled', null, 'Este juego necesita contraseña para lanzarlo.')
+                )
+            );
+            return;
+        }
+
         mostrarModalMensaje(
             _t('presenter.session.error_title', null, 'Error del presentador'),
             data.message || data.reason || _t('presenter.session.error_unknown', null, 'Error desconocido'),
@@ -122,16 +152,7 @@ export function registerLobbySocketHandlers() {
         );
 
         if (data.reason === 'invalid-pin' || data.reason === 'server-error') {
-            mostrarLobbyMain(`
-                <div class="h-full w-full flex flex-col items-center justify-center p-10">
-                    <i class="fas fa-exclamation-triangle text-red-500 text-8xl mb-6"></i>
-                    <h1 class="text-4xl font-black text-white mb-4">${_t('presenter.session.lobby_error_title', null, 'Error al Crear Lobby')}</h1>
-                    <p class="text-slate-400 mb-2 text-xl">${data.message || _t('presenter.session.lobby_error_msg', null, 'No se pudo crear el lobby')}</p>
-                    <button data-presenter-action="volver-juegos" class="bg-plum-600 hover:bg-plum-500 px-6 py-3 rounded-full text-white font-bold uppercase transition shadow-lg">
-                        <i class="fas fa-list mr-2"></i>${_t('presenter.selector.actions.show_games', null, 'Volver a juegos')}
-                    </button>
-                </div>
-            `);
+            mostrarErrorLobby(data.message);
         }
     });
 

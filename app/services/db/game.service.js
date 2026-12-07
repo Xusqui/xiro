@@ -4,6 +4,7 @@
  */
 
 const { pool } = require('../../config/database');
+const { hideLaunchPasswordHash, hideLaunchPasswordHashInRows } = require('./launch-protection-fields');
 const metrics = require('../../state/metrics');
 const logger = require('../../config/logger');
 const { questionBankCache } = require('../cache.service');
@@ -26,7 +27,7 @@ async function getAllGames() {
         GROUP BY g.id, au.username
         ORDER BY g.created_at DESC
     `);
-    return result.rows;
+    return hideLaunchPasswordHashInRows(result.rows);
 }
 
 /**
@@ -63,7 +64,7 @@ async function getAllGamesPaginated({ page = 1, limit = 50 } = {}) {
         total,
         duration: `${Date.now() - startTime}ms`
     });
-    return { games: result.rows, total, page, limit };
+    return { games: hideLaunchPasswordHashInRows(result.rows), total, page, limit };
 }
 
 /**
@@ -98,7 +99,7 @@ async function getGameWithBanks(gameId) {
         duration: `${Date.now() - startTime}ms`
     });
     if (gameRows.length === 0) return null;
-    return { game: gameRows[0], banks: bankRows };
+    return { game: hideLaunchPasswordHash(gameRows[0]), banks: bankRows };
 }
 
 /**
@@ -214,7 +215,7 @@ async function createGame(data) {
         await insertGameBanks(client, gameRes.rows[0].id, banks);
 
         await client.query('COMMIT');
-        return gameRes.rows[0];
+        return hideLaunchPasswordHash(gameRes.rows[0]);
     } catch (err) {
         await client.query('ROLLBACK');
         throw err;

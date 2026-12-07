@@ -30,7 +30,8 @@ window.TVApp.Actions = (function () {
             filter: el.getAttribute('data-filter') || '',
             nickname: el.getAttribute('data-nickname') || '',
             points: parseInt(el.getAttribute('data-points') || '0', 10),
-            numTeams: parseInt(el.getAttribute('data-num-teams') || '0', 10)
+            numTeams: parseInt(el.getAttribute('data-num-teams') || '0', 10),
+            element: el
         };
     }
 
@@ -54,7 +55,12 @@ window.TVApp.Actions = (function () {
             if (lobby() && c.filter) lobby().cambiarFiltro(c.filter);
         },
         'select-pin': function (c) {
-            if (lobby() && c.pin) lobby().seleccionarPIN(c.pin);
+            if (!lobby() || !c.pin) return;
+            if (window.TVApp.PinCard) {
+                window.TVApp.PinCard.select(c.element, lobby().seleccionarPIN);
+                return;
+            }
+            lobby().seleccionarPIN(c.pin);
         },
         'start-game': function () {
             main().empezar();
@@ -125,6 +131,8 @@ window.TVApp.Actions = (function () {
         document.addEventListener('click', handleClick);
         document.addEventListener('input', handleSearchInput);
         document.addEventListener('keyup', handleSearchInput);
+        // Tarjetas de juego: OK del mando las elige y el foco se marca
+        if (window.TVApp.PinCard) window.TVApp.PinCard.setup(document);
     }
 
     return {

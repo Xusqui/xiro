@@ -101,6 +101,11 @@ async function _runXirogameExport(gameId, saveBlob) {
         );
         return;
     }
+    // Contraseña de lanzamiento sin liberar: se pide y se exporta cifrado con ella (launch-protection-files.js)
+    if (res.status === 409 && typeof requestProtectedXirogameExport === 'function') {
+        res = await requestProtectedXirogameExport(gameId, res);
+        if (!res) return;
+    }
     if (!res.ok) {
         mostrarModalError(errorTitle, await _xirogameErrorMessage(res), 'error');
         return;

@@ -10,6 +10,9 @@ function buildInputModal({
     type,
     placeholder,
     initialValue,
+    inputType,
+    maxLength,
+    trimValue,
     confirmText,
     cancelText,
     onConfirm,
@@ -40,7 +43,12 @@ function buildInputModal({
     const input = modal.querySelector('.xiro-modal-input');
     input.placeholder = tr(placeholder || '');
     input.value = initialValue || '';
-    input.maxLength = 20;
+    input.maxLength = maxLength || 20;
+    // Contraseña de lanzamiento: campo oculto y sin autocompletar
+    if (inputType === 'password') {
+        input.type = 'password';
+        input.setAttribute('autocomplete', 'off');
+    }
 
     const actions = modal.querySelector('.xiro-modal-actions');
 
@@ -57,8 +65,9 @@ function buildInputModal({
     actions.appendChild(confirmBtn);
 
     function attemptConfirm() {
-        const value = input.value.trim();
-        if (!value) {
+        // Las contraseñas se envían tal cual (trimValue: false); el resto, sin espacios sobrantes
+        const value = trimValue === false ? input.value : input.value.trim();
+        if (!value.trim()) {
             input.classList.add('is-invalid');
             input.focus();
             return;
@@ -107,6 +116,9 @@ export function mostrarModalInput(titulo, mensaje, opciones = {}) {
         type: opciones.tipo || 'info',
         placeholder: opciones.placeholder,
         initialValue: opciones.valorInicial,
+        inputType: opciones.inputType,
+        maxLength: opciones.maxLength,
+        trimValue: opciones.trimValue,
         confirmText: opciones.textoConfirm,
         cancelText: opciones.textoCancelar,
         onConfirm: opciones.onConfirm,

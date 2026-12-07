@@ -2,6 +2,15 @@
   "keys": {
     "presenter.lobby.presenter_error": "Erreur du présentateur",
     "presenter.lobby.unknown_error": "Erreur inconnue",
-    "presenter.lobby.create_error": "Impossible de créer le lobby"
+    "presenter.lobby.create_error": "Impossible de créer le lobby",
+    "presenter.launch_password.title": "Jeu protégé",
+    "presenter.launch_password.message": "Ce jeu nécessite un mot de passe pour être lancé.",
+    "presenter.launch_password.wrong": "Mot de passe incorrect.",
+    "presenter.launch_password.too_many": "Trop de tentatives. Veuillez patienter quelques minutes.",
+    "presenter.launch_password.failed": "Impossible de vérifier le mot de passe.",
+    "presenter.launch_password.placeholder": "Mot de passe",
+    "presenter.launch_password.confirm": "Lancer",
+    "presenter.launch_password.cancel": "Annuler",
+    "presenter.launch_password.cancelled": "Ce jeu nécessite un mot de passe pour être lancé."
   }
 }

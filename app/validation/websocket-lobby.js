@@ -44,6 +44,8 @@ const joinPresenterLobbySchema = Joi.object({
     sessionId: sessionIdSchema.optional(),
     playerId: uuidSchema.required(),
     token: Joi.string().allow('').optional(),
+    // Token de POST /api/launch-unlock (contraseña de lanzamiento)
+    launchToken: Joi.string().max(2048).optional(),
     sessionSecret: Joi.string().allow('').optional(),
     isTeamMode: Joi.boolean().optional(),
     teamConfig: Joi.object({

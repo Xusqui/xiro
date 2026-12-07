@@ -2,6 +2,15 @@
   "keys": {
     "presenter.lobby.presenter_error": "Aurkezlearen errorea",
     "presenter.lobby.unknown_error": "Ezezaguna errorea",
-    "presenter.lobby.create_error": "Ezin da lobby-a sortu"
+    "presenter.lobby.create_error": "Ezin da lobby-a sortu",
+    "presenter.launch_password.title": "Jokoa babestua",
+    "presenter.launch_password.message": "Joko honek pasahitza behar du abiarazteko.",
+    "presenter.launch_password.wrong": "Pasahitz okerra.",
+    "presenter.launch_password.too_many": "Saiakera gehiegi. Itxaron minutu batzuk.",
+    "presenter.launch_password.failed": "Ezin izan da pasahitza egiaztatu.",
+    "presenter.launch_password.placeholder": "Pasahitza",
+    "presenter.launch_password.confirm": "Abiarazi",
+    "presenter.launch_password.cancel": "Utzi",
+    "presenter.launch_password.cancelled": "Joko honek pasahitza behar du abiarazteko."
   }
 }

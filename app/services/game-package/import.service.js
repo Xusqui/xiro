@@ -19,6 +19,7 @@ const { storeHashedBuffer } = require('../image-store');
 const { createBankWithQuestions, bankSettings } = require('../db/bank.service');
 const { insertCustomGame } = require('../db/custom-game.service');
 const { normalizeCreatorRole } = require('../db/resource-ownership.service');
+const { applyLaunchProtection } = require('../db/launch-protection.service');
 const pinCache = require('../pin-cache.service');
 const { pool } = require('../../config/database');
 const logger = require('../../config/logger');
@@ -136,6 +137,13 @@ async function createGame(client, pkg, { owner, pin, questionIds }) {
     return { gameId: row.id, gameName: name };
 }
 
+/** Archivo cifrado: el juego y su banco quedan con la contraseña de lanzamiento y la fecha del original. */
+async function protectImported(client, { gameId, bankId }, launchProtection) {
+    const changes = { password: launchProtection.password, releasedAt: launchProtection.releasedAt || null };
+    await applyLaunchProtection('custom_game', gameId, changes, client);
+    if (bankId) await applyLaunchProtection('bank', bankId, changes, client);
+}
+
 /** Paso 3: banco y juego en una sola transacción. */
 async function writeInTransaction(pkg, deps) {
     const pinOptions = { pinExists: deps.pinExists, random: deps.random };
@@ -146,6 +154,9 @@ async function writeInTransaction(pkg, deps) {
         await client.query('BEGIN');
         const bank = await createBank(client, pkg, { owner: deps.owner, pin: bankPin });
         const game = await createGame(client, pkg, { owner: deps.owner, pin, questionIds: bank.questionIds });
+        if (deps.launchProtection) {
+            await protectImported(client, { gameId: game.gameId, bankId: bank.bankId }, deps.launchProtection);
+        }
         await client.query('COMMIT');
         return { ...game, pin, bankId: bank.bankId, bankName: bank.bankName, bankPin };
     } catch (err) {

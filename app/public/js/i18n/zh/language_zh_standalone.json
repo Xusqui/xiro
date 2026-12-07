@@ -86,6 +86,22 @@
     "standalone.game.chart_no_data": "无数据",
     "standalone.game.hotspot_instructions": "点击图片中答案所在的位置",
     "standalone.game.hotspot_inside": "命中！",
-    "standalone.game.hotspot_distance": "与区域的距离"
+    "standalone.game.hotspot_distance": "与区域的距离",
+    "standalone.launch_password.title": "受保护的游戏",
+    "standalone.launch_password.message": "该游戏需要密码才能开始游戏。",
+    "standalone.launch_password.wrong": "密码错误。",
+    "standalone.launch_password.too_many": "尝试次数过多。请等待几分钟。",
+    "standalone.launch_password.failed": "无法验证密码。",
+    "standalone.launch_password.placeholder": "密码",
+    "standalone.launch_password.confirm": "开始游戏",
+    "standalone.launch_password.cancel": "取消",
+    "standalone.launch_password.cancelled": "该游戏需要密码才能开始游戏。",
+    "standalone.lobby.lock_label": "密码",
+    "standalone.lobby.enter_password": "请输入密码",
+    "standalone.lobby.password_hint": "请向游戏创建者索取。",
+    "standalone.lobby.password_checking": "验证中…",
+    "standalone.lobby.password_close": "关闭",
+    "standalone.lobby.password_empty": "请输入密码。",
+    "standalone.lobby.password_too_many": "尝试次数过多。{time}后重试。"
   }
 }
