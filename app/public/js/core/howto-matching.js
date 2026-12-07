@@ -9,18 +9,18 @@
 (function (root) {
     'use strict';
 
-    const Kit = root.XiroHowToKit;
-    const PAD_MS = Kit.PAD_MS;
-    const INTRO_MS = Kit.INTRO_MS;
-    const DRAG_MS = 1900; // un arrastre cada DRAG_MS
+    var Kit = root.XiroHowToKit;
+    var PAD_MS = Kit.PAD_MS;
+    var INTRO_MS = Kit.INTRO_MS;
+    var DRAG_MS = 1900; // un arrastre cada DRAG_MS
     // Índices de T.right (= su pareja en T.left): Madrid 0, París 1, Roma 2, Berlín 3
-    const MADRID = 0;
-    const PARIS = 1;
+    var MADRID = 0;
+    var PARIS = 1;
 
     function timeline(ui, T, base) {
-        const s0 = Kit.script(base, ui);
-        const h = s0.h;
-        const frac = s0.frac;
+        var s0 = Kit.script(base, ui);
+        var h = s0.h;
+        var frac = s0.frac;
 
         /** Arrastra un elemento de la derecha hasta un hueco: el dedo lo coge, lo lleva y lo suelta */
         function drag(t, partner, slot) {
@@ -47,7 +47,7 @@
         // 0 · hay que emparejar los elementos de dos columnas
         h.scene(0, ui, 0, 0);
         h.sfx(200, 'pop');
-        let s = h.dur(0) + PAD_MS;
+        var s = h.dur(0) + PAD_MS;
 
         // 1 · la izquierda es fija; la derecha se mueve
         h.scene(s, ui, 0, 1);
@@ -61,10 +61,10 @@
 
         // 2 · arrastrar Madrid frente a España y París frente a Francia (Italia y Alemania quedan cruzadas)
         h.scene(s, ui, 1, 2);
-        const first = s + Math.min(frac(2, 0.12), 600);
+        var first = s + Math.min(frac(2, 0.12), 600);
         drag(first, MADRID, 0);
         drag(first + DRAG_MS, PARIS, 1);
-        const dragEnd = first + DRAG_MS + 1700;
+        var dragEnd = first + DRAG_MS + 1700;
         h.at(dragEnd, function () {
             ui.fingerOn(false);
         });
@@ -72,7 +72,7 @@
 
         // 3 · enviar: cuenta lo que haya en ese momento
         h.scene(s, ui, 2, 3);
-        const send = s + Math.min(frac(3, 0.3), 700);
+        var send = s + Math.min(frac(3, 0.3), 700);
         h.at(send, function () {
             ui.fingerToSend();
             ui.fingerOn(true);

@@ -18,7 +18,7 @@
     'use strict';
 
     // Reglas acordadas: 1-3 huecos, palabras de 4-14 letras, solo letras A-Z más Ñ y Ç
-    let LIMITS = {
+    var LIMITS = {
         MIN_BLANKS: 1,
         MAX_BLANKS: 3,
         MIN_WORD_LENGTH: 4,
@@ -28,14 +28,14 @@
         HINT_FACTORS: [1, 0.7, 0.4, 0.25]
     };
 
-    let BRACKET_GROUP = /\[([^[\]]*)\]/g;
-    let MARKER = /\{\{(\d+)\}\}/g;
-    let VALID_WORD = /^[A-ZÑÇ]+$/;
+    var BRACKET_GROUP = /\[([^[\]]*)\]/g;
+    var MARKER = /\{\{(\d+)\}\}/g;
+    var VALID_WORD = /^[A-ZÑÇ]+$/;
     // Marcas diacríticas combinantes tras NFD (tildes, diéresis, cedilla…). Con
     // fromCharCode para que se vean en el código: como literales serían invisibles.
-    let COMBINING_MARKS = new RegExp('[' + String.fromCharCode(0x300) + '-' + String.fromCharCode(0x36f) + ']', 'g');
-    let TILDE = String.fromCharCode(0x303);
-    let CEDILLA = String.fromCharCode(0x327);
+    var COMBINING_MARKS = new RegExp('[' + String.fromCharCode(0x300) + '-' + String.fromCharCode(0x36f) + ']', 'g');
+    var TILDE = String.fromCharCode(0x303);
+    var CEDILLA = String.fromCharCode(0x327);
 
     function escapeText(text) {
         return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -54,7 +54,7 @@
      */
     function normalizeWord(word) {
         if (word === null || word === undefined) return '';
-        let text = String(word).trim();
+        var text = String(word).trim();
         if (typeof text.normalize === 'function') {
             // NFD separa la tilde de la Ñ y la cedilla de la Ç: se recomponen antes
             // de quitar el resto de marcas
@@ -88,13 +88,13 @@
      *   Códigos: no_blanks, too_many_blanks, unbalanced, marker_literal, word_chars, word_short, word_long
      */
     function parseEditorText(editorText) {
-        let source = String(editorText === null || editorText === undefined ? '' : editorText);
-        let words = [];
-        let errors = [];
-        let index = 0;
-        let text = source.replace(BRACKET_GROUP, function (_match, inner) {
-            let normalized = normalizeWord(inner);
-            let code = wordError(normalized);
+        var source = String(editorText === null || editorText === undefined ? '' : editorText);
+        var words = [];
+        var errors = [];
+        var index = 0;
+        var text = source.replace(BRACKET_GROUP, function (_match, inner) {
+            var normalized = normalizeWord(inner);
+            var code = wordError(normalized);
             if (code) errors.push({ code: code, index: index, word: inner.trim() });
             words.push(normalized);
             index++;
@@ -119,9 +119,9 @@
 
     /** Frase con marcadores + palabras → frase del editor con corchetes */
     function toEditorText(markerText, words) {
-        let list = words || [];
+        var list = words || [];
         return String(markerText || '').replace(MARKER, function (match, n) {
-            let word = list[Number(n) - 1];
+            var word = list[Number(n) - 1];
             return word === undefined || word === null ? match : '[' + word + ']';
         });
     }
@@ -132,11 +132,11 @@
      * @returns {Array<{type: 'text', value: string}|{type: 'blank', index: number}>} index desde 0
      */
     function splitSegments(markerText) {
-        let segments = [];
-        let text = String(markerText || '');
-        let re = new RegExp(MARKER.source, 'g');
-        let last = 0;
-        let match = re.exec(text);
+        var segments = [];
+        var text = String(markerText || '');
+        var re = new RegExp(MARKER.source, 'g');
+        var last = 0;
+        var match = re.exec(text);
         while (match) {
             if (match.index > last) segments.push({ type: 'text', value: text.slice(last, match.index) });
             segments.push({ type: 'blank', index: Number(match[1]) - 1 });
@@ -148,7 +148,7 @@
     }
 
     function countBlanks(markerText) {
-        let found = String(markerText || '').match(MARKER);
+        var found = String(markerText || '').match(MARKER);
         return found ? found.length : 0;
     }
 
@@ -163,32 +163,32 @@
      * @returns {number[]}
      */
     function hintPositions(length) {
-        let len = Number(length) || 0;
+        var len = Number(length) || 0;
         if (len < 3) return len === 2 ? [0, 1] : len === 1 ? [0] : [];
         return [0, len - 1, Math.floor(len / 2)];
     }
 
     /** Fracción del valor de la palabra tras `count` pistas (0 → 1, 3 → 0.25) */
     function hintFactor(count) {
-        let n = Math.max(0, Math.min(LIMITS.MAX_HINTS_PER_BLANK, Number(count) || 0));
+        var n = Math.max(0, Math.min(LIMITS.MAX_HINTS_PER_BLANK, Number(count) || 0));
         return LIMITS.HINT_FACTORS[n];
     }
 
     function orderIndex(opt) {
         if (!opt) return 0;
-        let value = opt.order_index !== undefined && opt.order_index !== null ? opt.order_index : opt.orderIndex;
+        var value = opt.order_index !== undefined && opt.order_index !== null ? opt.order_index : opt.orderIndex;
         return Number(value) || 0;
     }
 
     /** Palabras normalizadas de las opciones de una pregunta, por order_index */
     function wordsFromOptions(options) {
-        let list = (options || []).slice().sort(function (a, b) {
+        var list = (options || []).slice().sort(function (a, b) {
             return orderIndex(a) - orderIndex(b);
         });
-        let words = [];
-        for (let i = 0; i < list.length; i++) {
-            let opt = list[i] || {};
-            let text =
+        var words = [];
+        for (var i = 0; i < list.length; i++) {
+            var opt = list[i] || {};
+            var text =
                 opt.option_text !== undefined
                     ? opt.option_text
                     : opt.optionText !== undefined
@@ -208,10 +208,10 @@
      * @returns {string[]} una entrada por posición
      */
     function mergeLetters(length, fixed, typed) {
-        let map = fixed || {};
-        let queue = String(typed || '').split('');
-        let letters = [];
-        for (let pos = 0; pos < (Number(length) || 0); pos++) {
+        var map = fixed || {};
+        var queue = String(typed || '').split('');
+        var letters = [];
+        for (var pos = 0; pos < (Number(length) || 0); pos++) {
             letters.push(map[pos] ? map[pos] : queue.length ? queue.shift() : '');
         }
         return letters;
@@ -228,10 +228,10 @@
      * @returns {string}
      */
     function dropTypedAt(length, fixed, typed, position) {
-        let map = fixed || {};
-        let chars = String(typed || '').split('');
-        let k = 0;
-        for (let pos = 0; pos < (Number(length) || 0) && k < chars.length; pos++) {
+        var map = fixed || {};
+        var chars = String(typed || '').split('');
+        var k = 0;
+        for (var pos = 0; pos < (Number(length) || 0) && k < chars.length; pos++) {
             if (map[pos]) continue;
             if (pos === position) {
                 chars.splice(k, 1);
@@ -253,18 +253,18 @@
      * @returns {string}
      */
     function sanitizeSentenceHtml(markerText, lengths, opts) {
-        let options = opts || {};
-        let segments = splitSegments(markerText);
-        let html = '<span class="fb-sentence' + (options.sizeClass ? ' ' + options.sizeClass : '') + '">';
-        for (let s = 0; s < segments.length; s++) {
-            let seg = segments[s];
+        var options = opts || {};
+        var segments = splitSegments(markerText);
+        var html = '<span class="fb-sentence' + (options.sizeClass ? ' ' + options.sizeClass : '') + '">';
+        for (var s = 0; s < segments.length; s++) {
+            var seg = segments[s];
             if (seg.type === 'text') {
                 html += '<span class="fb-text">' + escapeText(seg.value) + '</span>';
                 continue;
             }
-            let len = Number((lengths || [])[seg.index]) || 0;
-            let letters = (options.letters || [])[seg.index] || '';
-            let state = (options.states || [])[seg.index] || '';
+            var len = Number((lengths || [])[seg.index]) || 0;
+            var letters = (options.letters || [])[seg.index] || '';
+            var state = (options.states || [])[seg.index] || '';
             html +=
                 '<span class="fb-blank' +
                 (state ? ' ' + state : '') +
@@ -275,8 +275,8 @@
                 '" role="group" aria-label="' +
                 (seg.index + 1) +
                 '">';
-            for (let j = 0; j < len; j++) {
-                let letter = letters.charAt(j);
+            for (var j = 0; j < len; j++) {
+                var letter = letters.charAt(j);
                 html +=
                     '<span class="fb-cell' +
                     (letter ? ' fb-cell--filled' : '') +
@@ -291,7 +291,7 @@
         return html + '</span>';
     }
 
-    let api = {
+    var api = {
         LIMITS: LIMITS,
         escapeText: escapeText,
         normalizeWord: normalizeWord,

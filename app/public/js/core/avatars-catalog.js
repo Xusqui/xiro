@@ -18,7 +18,7 @@
 })(typeof self !== 'undefined' ? self : this, function () {
     'use strict';
 
-    const CATALOG = [
+    var CATALOG = [
         'fox',
         'frog',
         'octopus',
@@ -68,8 +68,8 @@
         'avocado',
         'soccer'
     ];
-    const DEFAULT_SET = CATALOG.slice(0, 16);
-    const MIN_SET = 4;
+    var DEFAULT_SET = CATALOG.slice(0, 16);
+    var MIN_SET = 4;
 
     function isKnown(id) {
         return typeof id === 'string' && CATALOG.indexOf(id) !== -1;
@@ -80,7 +80,7 @@
         if (!Array.isArray(set)) return 'avatarSet debe ser una lista';
         if (set.length < MIN_SET) return 'avatarSet debe tener al menos ' + MIN_SET + ' avatares';
         if (set.length > CATALOG.length) return 'avatarSet tiene más avatares que el catálogo';
-        for (let i = 0; i < set.length; i++) {
+        for (var i = 0; i < set.length; i++) {
             if (!isKnown(set[i])) return 'Avatar desconocido en la posición ' + (i + 1);
             if (set.indexOf(set[i]) !== i) return 'Avatar repetido en la posición ' + (i + 1);
         }

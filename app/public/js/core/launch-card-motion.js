@@ -9,10 +9,10 @@
 (function (root) {
     'use strict';
 
-    const ENTERING_CLASS = 'is-entering';
-    const LEAVING_CLASS = 'is-leaving';
+    var ENTERING_CLASS = 'is-entering';
+    var LEAVING_CLASS = 'is-leaving';
     // Margen tras la transición más larga antes de dar el paso por terminado
-    const END_MARGIN_MS = 50;
+    var END_MARGIN_MS = 50;
 
     /**
      * @param {string} list - Valor calculado como «.28s, 60ms»
@@ -22,7 +22,7 @@
         return String(list || '')
             .split(',')
             .map(function (part) {
-                const value = parseFloat(part);
+                var value = parseFloat(part);
                 if (isNaN(value)) return 0;
                 return part.indexOf('ms') !== -1 ? value : value * 1000;
             });
@@ -33,11 +33,11 @@
      * @returns {number} Lo que tarda su transición más larga (duración + retraso), en ms
      */
     function transitionTimeMs(element) {
-        const style = root.getComputedStyle(element);
-        const durations = parseTimesMs(style.transitionDuration);
-        const delays = parseTimesMs(style.transitionDelay);
-        let longest = 0;
-        for (let i = 0; i < durations.length; i++) {
+        var style = root.getComputedStyle(element);
+        var durations = parseTimesMs(style.transitionDuration);
+        var delays = parseTimesMs(style.transitionDelay);
+        var longest = 0;
+        for (var i = 0; i < durations.length; i++) {
             if (durations[i] > 0) longest = Math.max(longest, durations[i] + delays[i % delays.length]);
         }
         return longest;
@@ -45,7 +45,7 @@
 
     /** @returns {number} Lo que tarda el paso entero: el cajón o su contenido, lo que acabe más tarde */
     function stepTimeMs(drawer) {
-        const content = drawer.firstChild;
+        var content = drawer.firstChild;
         return Math.max(transitionTimeMs(drawer), content ? transitionTimeMs(content) : 0);
     }
 
@@ -60,7 +60,7 @@
      * @param {HTMLElement} drawer
      */
     function finish(drawer) {
-        const done = drawer.launchCardMotionDone;
+        var done = drawer.launchCardMotionDone;
         stopPending(drawer);
         if (done) done();
     }
@@ -80,7 +80,7 @@
      * nunca encoge antes de crecer ni salta al volver el pie.
      */
     function rememberRestHeight(drawer, cardHeightBefore) {
-        const lostHeight = (cardHeightBefore || 0) - drawer.parentNode.offsetHeight;
+        var lostHeight = (cardHeightBefore || 0) - drawer.parentNode.offsetHeight;
         drawer.launchCardRestHeight = lostHeight > 0 ? lostHeight : 0;
         return drawer.launchCardRestHeight;
     }
@@ -101,8 +101,8 @@
      */
     function expand(drawer, cardHeightBefore) {
         // Los tiempos se leen antes: el punto de partida (is-entering) va sin transición
-        const waitMs = stepTimeMs(drawer);
-        const animatesHeight = transitionTimeMs(drawer) > 0;
+        var waitMs = stepTimeMs(drawer);
+        var animatesHeight = transitionTimeMs(drawer) > 0;
         listenForHeightEnd(drawer);
         drawer.classList.add(ENTERING_CLASS);
         if (animatesHeight) {
@@ -128,10 +128,10 @@
     function collapse(drawer, done) {
         stopPending(drawer);
         listenForHeightEnd(drawer);
-        const startHeight = drawer.offsetHeight;
+        var startHeight = drawer.offsetHeight;
         drawer.classList.remove(ENTERING_CLASS);
         drawer.classList.add(LEAVING_CLASS);
-        const waitMs = stepTimeMs(drawer);
+        var waitMs = stepTimeMs(drawer);
         if (waitMs <= 0) {
             done();
             return;
@@ -144,7 +144,7 @@
         finishAfter(drawer, waitMs, done);
     }
 
-    const api = Object.freeze({
+    var api = Object.freeze({
         expand: expand,
         collapse: collapse,
         finish: finish

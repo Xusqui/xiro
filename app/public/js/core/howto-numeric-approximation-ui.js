@@ -9,7 +9,7 @@
 (function (root) {
     'use strict';
 
-    const Kit = root.XiroHowToKit;
+    var Kit = root.XiroHowToKit;
 
     /**
      * Construye el escenario dentro de `host` y devuelve la API de primitivas.
@@ -18,7 +18,7 @@
      * @returns {Object}
      */
     function createStage(host, T) {
-        const inner =
+        var inner =
             '<div class="howto-nm-hint"><small>' +
             Kit.esc(T.hintLabel) +
             '</small><span>' +
@@ -34,11 +34,11 @@
             '<div class="howto-footer"><div class="howto-finish howto-nm-send">' +
             Kit.esc(T.btn) +
             '</div></div>';
-        const api = Kit.createStage(host, T, inner);
-        const hint = api.q('.howto-nm-hint');
-        const input = api.q('.howto-nm-input');
-        const typed = api.q('.howto-nm-typed');
-        const send = api.q('.howto-nm-send');
+        var api = Kit.createStage(host, T, inner);
+        var hint = api.q('.howto-nm-hint');
+        var input = api.q('.howto-nm-input');
+        var typed = api.q('.howto-nm-typed');
+        var send = api.q('.howto-nm-send');
 
         api.fingerToInput = function () {
             api.fingerSlow(false);

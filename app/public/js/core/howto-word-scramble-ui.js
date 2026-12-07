@@ -8,7 +8,7 @@
 (function (root) {
     'use strict';
 
-    const Kit = root.XiroHowToKit;
+    var Kit = root.XiroHowToKit;
 
     /**
      * Construye el escenario dentro de `host` y devuelve la API de primitivas.
@@ -17,17 +17,17 @@
      * @returns {Object}
      */
     function createStage(host, T) {
-        const boxesHtml = T.word
+        var boxesHtml = T.word
             .map(function () {
                 return '<div class="howto-ws-box"></div>';
             })
             .join('');
-        const tilesHtml = T.tiles
+        var tilesHtml = T.tiles
             .map(function (letter) {
                 return '<div class="howto-ws-tile">' + Kit.esc(letter) + '</div>';
             })
             .join('');
-        const inner =
+        var inner =
             '<p class="howto-ws-len">' +
             Kit.esc(T.wl.replace('{n}', String(T.word.length))) +
             '</p>' +
@@ -43,12 +43,12 @@
             '<div class="howto-finish howto-ws-send">' +
             Kit.esc(T.btn) +
             '</div></div>';
-        const api = Kit.createStage(host, T, inner);
-        const boxes = api.qa('.howto-ws-box');
-        const tiles = api.qa('.howto-ws-tile');
-        const reset = api.q('.howto-ws-reset');
-        const send = api.q('.howto-ws-send');
-        let filled = [];
+        var api = Kit.createStage(host, T, inner);
+        var boxes = api.qa('.howto-ws-box');
+        var tiles = api.qa('.howto-ws-tile');
+        var reset = api.q('.howto-ws-reset');
+        var send = api.q('.howto-ws-send');
+        var filled = [];
 
         api.fingerToTile = function (i) {
             api.fingerSlow(false);

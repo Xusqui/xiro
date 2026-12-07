@@ -9,23 +9,23 @@ window.TVApp = window.TVApp || {};
 window.TVApp.PinCard = (function () {
     'use strict';
 
-    const CARD_BUTTON_SELECTOR = '[data-tv-action="select-pin"][role="button"]';
-    const ENTER_KEY_CODE = 13;
-    const SPACE_KEY_CODE = 32;
-    const preparedRoots = [];
+    var CARD_BUTTON_SELECTOR = '[data-tv-action="select-pin"][role="button"]';
+    var ENTER_KEY_CODE = 13;
+    var SPACE_KEY_CODE = 32;
+    var preparedRoots = [];
 
     function escapeHtml(text) {
         return window.TVApp.Utils.escapeHtml(text);
     }
 
     function lockPillHtml(isProtected) {
-        const cardForm = window.XiroLaunchCardForm;
+        var cardForm = window.XiroLaunchCardForm;
         if (!isProtected || !cardForm) return '';
         return cardForm.lockPillHtml(_t('tv.lobby.lock_label', null, 'Contraseña'));
     }
 
     function footerHtml(isProtected) {
-        const cardForm = window.XiroLaunchCardForm;
+        var cardForm = window.XiroLaunchCardForm;
         if (!isProtected || !cardForm) return '';
         return (
             cardForm.lockIconHtml() + ' ' + escapeHtml(_t('tv.lobby.enter_password', null, 'Introduce la contraseña'))
@@ -38,7 +38,7 @@ window.TVApp.PinCard = (function () {
      * @returns {string} HTML de la tarjeta; el pie está siempre, vacío si no hay contraseña (mismo alto)
      */
     function html(pin, typeLabel) {
-        const isProtected = Boolean(pin.isLaunchProtected);
+        var isProtected = Boolean(pin.isLaunchProtected);
         return (
             '<div class="pin-card launch-card-focusable" data-tv-action="select-pin" role="button" tabindex="0"' +
             ' data-pin="' +
@@ -79,9 +79,9 @@ window.TVApp.PinCard = (function () {
      * @param {function(string)} selectPin - Siguiente paso con el PIN (elegir el modo)
      */
     function select(card, selectPin) {
-        const pin = card.getAttribute('data-pin');
+        var pin = card.getAttribute('data-pin');
         if (!pin) return;
-        const cardForm = window.XiroLaunchCardForm;
+        var cardForm = window.XiroLaunchCardForm;
         // Sin el formulario de tarjeta, el servidor la pedirá al crear la sala (ventana de respaldo)
         if (card.getAttribute('data-launch-protected') !== 'true' || !cardForm) {
             selectPin(pin);
@@ -103,7 +103,7 @@ window.TVApp.PinCard = (function () {
 
     function isCardButton(element) {
         if (!element || element.nodeType !== 1) return false;
-        const matches = element.matches || element.webkitMatchesSelector;
+        var matches = element.matches || element.webkitMatchesSelector;
         return Boolean(matches) && matches.call(element, CARD_BUTTON_SELECTOR);
     }
 
@@ -120,7 +120,7 @@ window.TVApp.PinCard = (function () {
     }
 
     function clearFocus(event) {
-        const target = event.target;
+        var target = event.target;
         if (target && target.classList) target.classList.remove('is-focused');
     }
 

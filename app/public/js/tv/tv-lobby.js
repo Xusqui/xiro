@@ -2,15 +2,15 @@ window.TVApp = window.TVApp || {};
 window.TVApp.Lobby = (function () {
     'use strict';
 
-    const getEl = window.TVApp.Utils.getEl;
-    const clearCache = window.TVApp.Utils.clearCache;
-    const escapeHtml = window.TVApp.Utils.escapeHtml;
-    const getURLParameter = window.TVApp.Utils.getURLParameter;
-    const xhr = window.TVApp.Utils.xhr;
+    var getEl = window.TVApp.Utils.getEl;
+    var clearCache = window.TVApp.Utils.clearCache;
+    var escapeHtml = window.TVApp.Utils.escapeHtml;
+    var getURLParameter = window.TVApp.Utils.getURLParameter;
+    var xhr = window.TVApp.Utils.xhr;
 
     function generarNumerosAleatorios(length) {
-        let str = '';
-        for (let i = 0; i < length; i++) {
+        var str = '';
+        for (var i = 0; i < length; i++) {
             str += Math.floor(Math.random() * 10).toString();
         }
         return str;
@@ -22,16 +22,16 @@ window.TVApp.Lobby = (function () {
     }
 
     // Búsqueda AJAX por PIN o título (sin fetch/AbortController: navegadores de TV antiguos)
-    const MIN_CARACTERES_BUSQUEDA = 3;
-    const RETARDO_BUSQUEDA_MS = 300;
-    let terminoBusqueda = '';
-    let resultadosBusqueda = null; // null = sin búsqueda activa
-    let buscandoPins = false;
-    let temporizadorBusqueda = null;
-    let peticionBusqueda = null;
+    var MIN_CARACTERES_BUSQUEDA = 3;
+    var RETARDO_BUSQUEDA_MS = 300;
+    var terminoBusqueda = '';
+    var resultadosBusqueda = null; // null = sin búsqueda activa
+    var buscandoPins = false;
+    var temporizadorBusqueda = null;
+    var peticionBusqueda = null;
 
     function fetchPresenterPins(adminToken, callback, query) {
-        const x = new XMLHttpRequest();
+        var x = new XMLHttpRequest();
         x.open('GET', '/api/presenter-pins' + (query ? '?q=' + encodeURIComponent(query) : ''), true);
         if (adminToken) x.setRequestHeader('Authorization', 'Bearer ' + adminToken);
         x.onreadystatechange = function () {
@@ -55,8 +55,8 @@ window.TVApp.Lobby = (function () {
     }
 
     function mostrarSelectorPIN() {
-        const state = window.TVApp.State;
-        const adminToken = '';
+        var state = window.TVApp.State;
+        var adminToken = '';
 
         fetchPresenterPins(adminToken, function (err, data) {
             if (err || !Array.isArray(data)) {
@@ -85,7 +85,7 @@ window.TVApp.Lobby = (function () {
             temporizadorBusqueda = null;
         }
         if (peticionBusqueda) {
-            const peticion = peticionBusqueda;
+            var peticion = peticionBusqueda;
             peticionBusqueda = null;
             try {
                 peticion.abort();
@@ -104,7 +104,7 @@ window.TVApp.Lobby = (function () {
         valor = String(valor || '');
         if (valor === terminoBusqueda) return; // input y keyup llegan juntos
         terminoBusqueda = valor;
-        const termino = valor.replace(/^\s+|\s+$/g, '');
+        var termino = valor.replace(/^\s+|\s+$/g, '');
 
         cancelarBusqueda();
 
@@ -118,7 +118,7 @@ window.TVApp.Lobby = (function () {
         renderizarRejillaPINs();
         temporizadorBusqueda = setTimeout(function () {
             temporizadorBusqueda = null;
-            const peticion = fetchPresenterPins(
+            var peticion = fetchPresenterPins(
                 '',
                 function (err, data) {
                     if (peticionBusqueda !== peticion) return; // respuesta de una búsqueda anterior
@@ -135,9 +135,9 @@ window.TVApp.Lobby = (function () {
     }
 
     function renderizarPINs() {
-        const state = window.TVApp.State;
+        var state = window.TVApp.State;
 
-        const tabsHTML =
+        var tabsHTML =
             '<div class="pin-tabs">' +
             '<button data-tv-action="change-filter" data-filter="Juego Personalizado" class="pin-tab ' +
             (state.filtroActivo === 'Juego Personalizado' ? 'pin-tab-active' : '') +
@@ -166,7 +166,7 @@ window.TVApp.Lobby = (function () {
             '</button>' +
             '</div>';
 
-        const searchHTML =
+        var searchHTML =
             '<div class="pin-search">' +
             '<input type="text" class="pin-search-input" data-tv-input="search-pins" maxlength="100" autocomplete="off"' +
             ' value="' +
@@ -194,7 +194,7 @@ window.TVApp.Lobby = (function () {
 
     /** Repinta solo la rejilla, para no perder el foco de la caja de búsqueda. */
     function renderizarRejillaPINs() {
-        const grid = document.getElementById('tv-pin-grid');
+        var grid = document.getElementById('tv-pin-grid');
         if (grid) grid.innerHTML = htmlRejillaPINs();
     }
 
@@ -203,8 +203,8 @@ window.TVApp.Lobby = (function () {
     }
 
     function htmlRejillaPINs() {
-        const state = window.TVApp.State;
-        const pinsTextos = {
+        var state = window.TVApp.State;
+        var pinsTextos = {
             'Juego Personalizado': _t('tv.lobby.type.custom', null, 'Juegos Personalizados'),
             Juego: _t('tv.lobby.type.games', null, 'Juegos'),
             Banco: _t('tv.lobby.type.banks', null, 'Bancos de Preguntas'),
@@ -215,19 +215,19 @@ window.TVApp.Lobby = (function () {
             return htmlMensajeRejilla(_t('tv.lobby.search.loading', null, 'Buscando...'));
         }
 
-        const origen = resultadosBusqueda || state.todosLosPins || [];
-        const pinsFiltrados =
+        var origen = resultadosBusqueda || state.todosLosPins || [];
+        var pinsFiltrados =
             state.filtroActivo === 'todos'
                 ? origen
                 : origen.filter(function (p) {
                       return p.type === state.filtroActivo;
                   });
 
-        let cardsHTML = '';
+        var cardsHTML = '';
         if (pinsFiltrados.length === 0) {
-            let emptyMsg;
+            var emptyMsg;
             if (resultadosBusqueda) {
-                const termino = escapeHtml(terminoBusqueda.replace(/^\s+|\s+$/g, ''));
+                var termino = escapeHtml(terminoBusqueda.replace(/^\s+|\s+$/g, ''));
                 emptyMsg = _t(
                     'tv.lobby.search.no_results',
                     { term: termino },
@@ -246,8 +246,8 @@ window.TVApp.Lobby = (function () {
             cardsHTML = htmlMensajeRejilla(emptyMsg);
         } else {
             cardsHTML = '<div class="pins-grid">';
-            for (let i = 0; i < pinsFiltrados.length; i++) {
-                const p = pinsFiltrados[i];
+            for (var i = 0; i < pinsFiltrados.length; i++) {
+                var p = pinsFiltrados[i];
                 cardsHTML += window.TVApp.PinCard.html(p, pinsTextos[p.type] || p.type);
             }
             cardsHTML += '</div>';
@@ -267,15 +267,15 @@ window.TVApp.Lobby = (function () {
     }
 
     function iniciarLobby() {
-        const state = window.TVApp.State;
+        var state = window.TVApp.State;
         console.log('=== INICIANDO LOBBY ===');
         console.log('PIN:', state.pin);
         console.log('presenterPlayerId:', state.playerId);
 
         state.pin = state.pin.toUpperCase();
 
-        const mode = getURLParameter('mode');
-        const teamsParam = getURLParameter('teams');
+        var mode = getURLParameter('mode');
+        var teamsParam = getURLParameter('teams');
 
         if (mode === 'teams' && teamsParam) {
             try {
@@ -292,9 +292,9 @@ window.TVApp.Lobby = (function () {
         state.sessionId = generateSessionId(state.pin);
         console.log('SessionId generado:', state.sessionId);
 
-        const baseUrl = window.location.protocol + '//' + window.location.host;
-        const url = baseUrl + '/jugador.html?session=' + encodeURIComponent(state.sessionId);
-        const qrUrl = baseUrl + '/api/qr?url=' + encodeURIComponent(url);
+        var baseUrl = window.location.protocol + '//' + window.location.host;
+        var url = baseUrl + '/jugador.html?session=' + encodeURIComponent(state.sessionId);
+        var qrUrl = baseUrl + '/api/qr?url=' + encodeURIComponent(url);
 
         getEl('main-container').innerHTML =
             '<div class="header"><table style="width:100%"><tr><td class="header-cell"><img src="/images/logo.svg" class="logo" alt="XiRo!"></td><td class="header-cell header-center"><div class="pin-box"><div class="pin-label">' +
@@ -334,9 +334,9 @@ window.TVApp.Lobby = (function () {
             state.gameType = data.gameType || 'standard';
             console.log('✅ PIN validado en TV, gameType:', state.gameType);
 
-            const adminToken = localStorage.getItem('adminToken') || '';
+            var adminToken = localStorage.getItem('adminToken') || '';
 
-            const lobbyData = {
+            var lobbyData = {
                 pin: state.pin,
                 sessionId: state.sessionId,
                 playerId: state.playerId,
@@ -353,11 +353,11 @@ window.TVApp.Lobby = (function () {
 
             // Contraseña de lanzamiento: token guardado para este PIN; el alta queda pendiente por si el
             // servidor pide la contraseña (tv-launch-password.js reintenta con el token)
-            const launchToken = window.XiroLaunchUnlock ? window.XiroLaunchUnlock.getStoredToken(lobbyData.pin) : null;
+            var launchToken = window.XiroLaunchUnlock ? window.XiroLaunchUnlock.getStoredToken(lobbyData.pin) : null;
             if (launchToken) lobbyData.launchToken = launchToken;
             state.pendingLobbyData = lobbyData;
 
-            const safeLobbyData = {
+            var safeLobbyData = {
                 pin: lobbyData.pin,
                 sessionId: lobbyData.sessionId,
                 playerId: lobbyData.playerId,

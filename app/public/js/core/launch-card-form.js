@@ -11,21 +11,21 @@
 (function (root) {
     'use strict';
 
-    const MAX_PASSWORD_LENGTH = 128;
-    const DEFAULT_WAIT_SECONDS = 15 * 60;
-    const TOO_MANY_ATTEMPTS_STATUS = 429;
-    const PASSWORD_INVALID_CODE = 'LAUNCH_PASSWORD_INVALID';
-    const ENTER_KEY_CODE = 13;
+    var MAX_PASSWORD_LENGTH = 128;
+    var DEFAULT_WAIT_SECONDS = 15 * 60;
+    var TOO_MANY_ATTEMPTS_STATUS = 429;
+    var PASSWORD_INVALID_CODE = 'LAUNCH_PASSWORD_INVALID';
+    var ENTER_KEY_CODE = 13;
     // Escape y el botón Atrás del mando de webOS
-    const CLOSE_KEY_CODES = [27, 461];
-    const LOCK_ICON =
+    var CLOSE_KEY_CODES = [27, 461];
+    var LOCK_ICON =
         '<svg class="launch-lock-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"' +
         ' stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" focusable="false">' +
         '<rect x="4" y="10" width="16" height="11" rx="3"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg>';
 
-    let current = null;
+    var current = null;
     // Tarjetas cerradas cuyo cajón aún se está plegando
-    const closingViews = [];
+    var closingViews = [];
 
     function unlock() {
         return root.XiroLaunchUnlock;
@@ -53,14 +53,14 @@
     }
 
     function createElement(tag, className, text) {
-        const element = document.createElement(tag);
+        var element = document.createElement(tag);
         element.className = className;
         if (text) element.textContent = text;
         return element;
     }
 
     function buildInput(placeholder) {
-        const input = createElement('input', 'launch-card-input');
+        var input = createElement('input', 'launch-card-input');
         input.type = 'password';
         input.maxLength = MAX_PASSWORD_LENGTH;
         input.placeholder = placeholder;
@@ -70,24 +70,24 @@
     }
 
     function buildForm(texts) {
-        const form = createElement('form', 'launch-card-form');
+        var form = createElement('form', 'launch-card-form');
         form.setAttribute('novalidate', 'novalidate');
         form.setAttribute('aria-busy', 'false');
-        const error = createElement('p', 'launch-card-error');
+        var error = createElement('p', 'launch-card-error');
         error.setAttribute('role', 'alert');
-        const actions = createElement('div', 'launch-card-actions');
-        const closeButton = createElement('button', 'launch-card-close', texts.close);
+        var actions = createElement('div', 'launch-card-actions');
+        var closeButton = createElement('button', 'launch-card-close', texts.close);
         closeButton.type = 'button';
-        const submitButton = createElement('button', 'launch-card-submit', texts.submit);
+        var submitButton = createElement('button', 'launch-card-submit', texts.submit);
         submitButton.type = 'submit';
         actions.appendChild(closeButton);
         actions.appendChild(submitButton);
-        const input = buildInput(texts.placeholder);
+        var input = buildInput(texts.placeholder);
         form.appendChild(createElement('p', 'launch-card-hint', texts.hint));
         form.appendChild(input);
         form.appendChild(error);
         form.appendChild(actions);
-        const drawer = createElement('div', 'launch-card-drawer');
+        var drawer = createElement('div', 'launch-card-drawer');
         drawer.appendChild(form);
         return {
             drawer: drawer,
@@ -117,7 +117,7 @@
 
     /** 429: el aviso cuenta atrás cada segundo y el botón no deja probar hasta llegar a cero. */
     function startCountdown(view, seconds) {
-        let remaining = seconds > 0 ? seconds : DEFAULT_WAIT_SECONDS;
+        var remaining = seconds > 0 ? seconds : DEFAULT_WAIT_SECONDS;
         function render() {
             showError(view, view.texts.tooManyAttempts.replace('{time}', unlock().formatCountdown(remaining)));
         }
@@ -143,13 +143,13 @@
         if (view.drawer.parentNode) view.drawer.parentNode.removeChild(view.drawer);
         view.card.classList.remove('launch-card-open');
         view.card.classList.remove('launch-card-' + view.role);
-        const index = closingViews.indexOf(view);
+        var index = closingViews.indexOf(view);
         if (index !== -1) closingViews.splice(index, 1);
     }
 
     /** Termina ya el plegado de la tarjeta, si se está cerrando, para volver a abrirla limpia. */
     function finishClosing(card) {
-        for (let i = closingViews.length - 1; i >= 0; i--) {
+        for (var i = closingViews.length - 1; i >= 0; i--) {
             if (closingViews[i].card === card) motion().finish(closingViews[i].drawer);
         }
     }
@@ -183,7 +183,7 @@
         if (current !== view) return;
         setChecking(view, false);
         if (!error) {
-            const token = response.launchToken || null;
+            var token = response.launchToken || null;
             if (token) unlock().storeToken(view.pin, token, view.storage);
             // Sin animación: el juego se lanza en cuanto se acierta
             closeView(view, false, false);
@@ -202,7 +202,7 @@
     function submit(view) {
         // Ya cerrada (plegándose), comprobando o esperando tras demasiados intentos
         if (current !== view || view.submitButton.disabled) return;
-        const password = view.input.value;
+        var password = view.input.value;
         if (!password) {
             showError(view, view.texts.emptyPassword);
             view.input.focus();
@@ -210,7 +210,7 @@
         }
         showError(view, '');
         setChecking(view, true);
-        const request = { pin: view.pin, password: password, createRequest: view.createRequest };
+        var request = { pin: view.pin, password: password, createRequest: view.createRequest };
         unlock().requestLaunchToken(request, function (error, response) {
             handleResponse(view, error, response);
         });
@@ -288,12 +288,12 @@
      */
     function open(options) {
         close();
-        const card = options.card;
+        var card = options.card;
         if (motion()) finishClosing(card);
         // Con el pie aún visible: el cajón arranca desde lo que ocupaba
-        const cardHeightBefore = card.offsetHeight;
-        const parts = buildForm(options.texts);
-        const view = createView(options, parts);
+        var cardHeightBefore = card.offsetHeight;
+        var parts = buildForm(options.texts);
+        var view = createView(options, parts);
         card.removeAttribute('role');
         card.removeAttribute('tabindex');
         card.classList.add('launch-card-open');
@@ -309,7 +309,7 @@
         if (motion()) motion().expand(parts.drawer, cardHeightBefore);
     }
 
-    const api = Object.freeze({
+    var api = Object.freeze({
         open: open,
         close: close,
         lockPillHtml: lockPillHtml,

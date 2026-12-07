@@ -10,21 +10,21 @@
 (function (root) {
     'use strict';
 
-    const Kit = root.XiroHowToKit;
-    const PAD_MS = Kit.PAD_MS;
-    const INTRO_MS = Kit.INTRO_MS;
-    const RESPONDENTS = 20;
-    const SINGLE_PERCENT = [20, 45, 25, 10]; // suman 100
-    const MULTI_PERCENT = [70, 40, 55, 20]; // pueden sumar más de 100
+    var Kit = root.XiroHowToKit;
+    var PAD_MS = Kit.PAD_MS;
+    var INTRO_MS = Kit.INTRO_MS;
+    var RESPONDENTS = 20;
+    var SINGLE_PERCENT = [20, 45, 25, 10]; // suman 100
+    var MULTI_PERCENT = [70, 40, 55, 20]; // pueden sumar más de 100
     // Opciones del ejemplo: Loro 0, Camaleón 1, Tucán 2, Mono 3
-    const PARROT = 0;
-    const CHAMELEON = 1;
-    const TOUCAN = 2;
+    var PARROT = 0;
+    var CHAMELEON = 1;
+    var TOUCAN = 2;
 
     /** Escena de resultados: la lista aparece y las barras se rellenan */
     function showResults(s0, ui, s, clip, percents) {
-        const h = s0.h;
-        const frac = s0.frac;
+        var h = s0.h;
+        var frac = s0.frac;
         h.at(s, function () {
             ui.sent(false);
             ui.fillResults([0, 0, 0, 0], RESPONDENTS);
@@ -37,7 +37,7 @@
     }
 
     function sendSteps(h, ui, s, dur) {
-        const send = s + Math.min(Math.round(dur * 0.3), 700);
+        var send = s + Math.min(Math.round(dur * 0.3), 700);
         h.at(send, function () {
             ui.fingerToSend();
             ui.fingerOn(true);
@@ -61,7 +61,7 @@
 
     /** `how`: { on: true | false | 'choose', sound: nombre del efecto al marcar o desmarcar } */
     function tapTile(h, ui, t, i, how) {
-        const on = how.on;
+        var on = how.on;
         h.at(t, function () {
             ui.fingerToTile(i);
             ui.fingerOn(true);
@@ -81,14 +81,14 @@
     }
 
     function single(ui, T, base) {
-        const s0 = Kit.script(base, ui);
-        const h = s0.h;
-        const frac = s0.frac;
+        var s0 = Kit.script(base, ui);
+        var h = s0.h;
+        var frac = s0.frac;
 
         // 0 · es una encuesta: no hay respuestas correctas
         h.scene(0, ui, 0, 0);
         h.sfx(200, 'pop');
-        let s = h.dur(0) + PAD_MS;
+        var s = h.dur(0) + PAD_MS;
 
         // 1 · una pregunta con varias opciones de colores
         h.scene(s, ui, 0, 1);
@@ -102,7 +102,7 @@
 
         // 2 · tocar una opción: solo cuenta la primera
         h.scene(s, ui, 1, 2);
-        const tap = s + Math.min(frac(2, 0.25), 800);
+        var tap = s + Math.min(frac(2, 0.25), 800);
         tapTile(h, ui, tap, CHAMELEON, { on: 'choose', sound: 'pop' });
         h.at(tap + 1300, function () {
             ui.fingerOn(false);
@@ -141,14 +141,14 @@
     }
 
     function multiple(ui, T, base) {
-        const s0 = Kit.script(base, ui);
-        const h = s0.h;
-        const frac = s0.frac;
+        var s0 = Kit.script(base, ui);
+        var h = s0.h;
+        var frac = s0.frac;
 
         // 0 · encuesta múltiple: sin respuestas correctas, varias opciones o ninguna
         h.scene(0, ui, 0, 0);
         h.sfx(200, 'pop');
-        let s = h.dur(0) + PAD_MS;
+        var s = h.dur(0) + PAD_MS;
 
         // 1 · varias opciones: marcar todas las que se quiera
         h.scene(s, ui, 0, 1);
@@ -162,12 +162,12 @@
 
         // 2 · tocar marca; tocar otra vez desmarca (Loro, Tucán y Camaleón marcado y desmarcado)
         h.scene(s, ui, 1, 2);
-        const first = s + Math.min(frac(2, 0.12), 500);
+        var first = s + Math.min(frac(2, 0.12), 500);
         tapTile(h, ui, first, PARROT, { on: true, sound: 'on' });
         tapTile(h, ui, first + 900, TOUCAN, { on: true, sound: 'on' });
         tapTile(h, ui, first + 1800, CHAMELEON, { on: true, sound: 'on' });
         tapTile(h, ui, first + 2700, CHAMELEON, { on: false, sound: 'off' });
-        const marksEnd = first + 2700 + 900;
+        var marksEnd = first + 2700 + 900;
         h.at(marksEnd, function () {
             ui.fingerOn(false);
         });
@@ -175,7 +175,7 @@
 
         // 3 · enviar: sin nada marcado el botón diría «Ninguna»
         h.scene(s, ui, 2, 3);
-        const sentAt = sendSteps(h, ui, s, h.dur(3));
+        var sentAt = sendSteps(h, ui, s, h.dur(3));
         s = Math.max(s + h.dur(3), sentAt) + PAD_MS;
 
         // 4 · una encuesta no suma ni resta puntos ni toca la racha

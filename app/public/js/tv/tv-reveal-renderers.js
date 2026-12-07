@@ -6,11 +6,11 @@ window.TVApp = window.TVApp || {};
 window.TVApp.RevealRenderers = (function () {
     'use strict';
 
-    const getEl = window.TVApp.Utils.getEl;
-    const escapeHtml = window.TVApp.Utils.escapeHtml;
-    const formatToleranceLabel = window.TVApp.Tolerance.formatToleranceLabel;
+    var getEl = window.TVApp.Utils.getEl;
+    var escapeHtml = window.TVApp.Utils.escapeHtml;
+    var formatToleranceLabel = window.TVApp.Tolerance.formatToleranceLabel;
 
-    const TOP_N = 5;
+    var TOP_N = 5;
 
     /**
      * Sustituye el placeholder de la respuesta por `html` o, si no existe,
@@ -21,7 +21,7 @@ window.TVApp.RevealRenderers = (function () {
             placeholder.outerHTML = html;
             return;
         }
-        const nextBtn = getEl('btn-next');
+        var nextBtn = getEl('btn-next');
         if (nextBtn) nextBtn.insertAdjacentHTML('beforebegin', _tHtml(html));
     }
 
@@ -31,7 +31,7 @@ window.TVApp.RevealRenderers = (function () {
 
     /** Primer valor que no sea null/undefined (equivale a `a ?? b ?? c`, sin ES2020). */
     function firstDefined() {
-        for (let i = 0; i < arguments.length; i++) {
+        for (var i = 0; i < arguments.length; i++) {
             if (arguments[i] !== null && arguments[i] !== undefined) return arguments[i];
         }
         return undefined;
@@ -39,11 +39,11 @@ window.TVApp.RevealRenderers = (function () {
 
     function numericRankingHtml(ranking) {
         if (!ranking || ranking.length === 0) return '';
-        let html = '<div style="margin-top:25px;border-top:2px solid rgba(34,197,94,0.3);padding-top:20px">';
+        var html = '<div style="margin-top:25px;border-top:2px solid rgba(34,197,94,0.3);padding-top:20px">';
         html +=
             '<div style="font-size:14px;color:rgba(255,255,255,0.7);margin-bottom:10px">📊 RESPUESTAS REGISTRADAS</div>';
         ranking.slice(0, TOP_N).forEach(function (p, i) {
-            const pts = p.pts || 0;
+            var pts = p.pts || 0;
             html +=
                 '<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(34,197,94,0.2)">';
             html +=
@@ -61,10 +61,10 @@ window.TVApp.RevealRenderers = (function () {
     }
 
     function renderNumericReveal(data, question) {
-        const correctAnswer = firstDefined(question.correct_answer, data.correctAnswer, '?');
-        const maxPoints = firstDefined(question.max_points, data.maxPoints, 0);
+        var correctAnswer = firstDefined(question.correct_answer, data.correctAnswer, '?');
+        var maxPoints = firstDefined(question.max_points, data.maxPoints, 0);
 
-        let html =
+        var html =
             '<div style="background:rgba(34,197,94,0.15);padding:30px 20px;border-radius:15px;margin:20px 0;border:3px solid #22c55e">';
         html +=
             '<div style="text-align:center"><div style="font-size:16px;color:rgba(255,255,255,0.7);margin-bottom:15px">✅ RESPUESTA CORRECTA</div>';
@@ -73,7 +73,7 @@ window.TVApp.RevealRenderers = (function () {
             escapeHtml(correctAnswer) +
             '</div>';
         if (data.stats) {
-            const toleranceLabel = formatToleranceLabel(correctAnswer, question, data);
+            var toleranceLabel = formatToleranceLabel(correctAnswer, question, data);
             html +=
                 '<div style="font-size:14px;color:rgba(255,255,255,0.6);margin-top:15px">Rango de tolerancia: ' +
                 escapeHtml(toleranceLabel) +
@@ -85,15 +85,15 @@ window.TVApp.RevealRenderers = (function () {
         }
         html += numericRankingHtml(data.ranking) + '</div></div>';
 
-        const main = getEl('main-container');
+        var main = getEl('main-container');
         if (main) insertRevealBlock(main.querySelector('#numeric-placeholder'), html);
     }
 
     function wordScrambleRankingHtml(ranking) {
         if (!ranking || ranking.length === 0) return '';
-        let html = '<div style="margin-top:20px;border-top:2px solid rgba(245,158,11,0.3);padding-top:15px">';
+        var html = '<div style="margin-top:20px;border-top:2px solid rgba(245,158,11,0.3);padding-top:15px">';
         ranking.slice(0, TOP_N).forEach(function (p, i) {
-            const pts = p.pts || 0;
+            var pts = p.pts || 0;
             html +=
                 '<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(245,158,11,0.2)">';
             html +=
@@ -111,11 +111,11 @@ window.TVApp.RevealRenderers = (function () {
     }
 
     function renderWordScrambleReveal(data, question) {
-        const main = getEl('main-container');
+        var main = getEl('main-container');
         if (!main) return;
-        const word = (data.correctWord || question.correct_word || '').toUpperCase();
+        var word = (data.correctWord || question.correct_word || '').toUpperCase();
 
-        let html =
+        var html =
             '<div style="background:rgba(245,158,11,0.15);padding:30px 20px;border-radius:15px;margin:20px 0;border:3px solid #f59e0b;text-align:center">';
         html +=
             '<div style="font-size:16px;color:rgba(255,255,255,0.7);margin-bottom:15px">✅ RESPUESTA CORRECTA</div>';
@@ -130,22 +130,22 @@ window.TVApp.RevealRenderers = (function () {
 
     /** Sopa de letras: pinta cada palabra en su sitio y añade el ranking debajo. */
     function renderWordSearchReveal(data) {
-        const WS = window.XiroWordSearch;
-        const stage = getEl('ws-stage');
-        const info = data.wordSearch;
+        var WS = window.XiroWordSearch;
+        var stage = getEl('ws-stage');
+        var info = data.wordSearch;
         if (!stage || !WS || !info) return;
 
-        const words = info.words || [];
-        const placements = info.placements || [];
-        const stats = info.foundStats || { answers: 0, counts: [] };
-        for (let i = 0; i < placements.length; i++) {
-            const index = words.indexOf(placements[i].word);
+        var words = info.words || [];
+        var placements = info.placements || [];
+        var stats = info.foundStats || { answers: 0, counts: [] };
+        for (var i = 0; i < placements.length; i++) {
+            var index = words.indexOf(placements[i].word);
             if (index === -1) continue;
             WS.paintCells(stage, WS.placementCells(placements[i]), WS.colorFor(index));
             WS.paintChip(stage, index);
-            const chip = stage.querySelector('.ws-word[data-word-index="' + index + '"]');
+            var chip = stage.querySelector('.ws-word[data-word-index="' + index + '"]');
             if (chip && stats.answers > 0) {
-                const percent = Math.round(((stats.counts[index] || 0) / stats.answers) * 100);
+                var percent = Math.round(((stats.counts[index] || 0) / stats.answers) * 100);
                 chip.insertAdjacentHTML('beforeend', '<span class="ws-word-stat">' + percent + '%</span>');
             }
         }
@@ -154,24 +154,24 @@ window.TVApp.RevealRenderers = (function () {
 
     /** Completa la frase: escribe cada palabra en sus casillas y el porcentaje que la acertó. */
     function renderFillBlanksReveal(data) {
-        const stage = getEl('fb-tv-stage');
-        const info = data.fillBlanks;
+        var stage = getEl('fb-tv-stage');
+        var info = data.fillBlanks;
         if (!stage || !info || !info.words) return;
 
-        const stats = info.stats || { answers: 0, counts: [] };
-        const sentence = stage.querySelector('.fb-sentence');
+        var stats = info.stats || { answers: 0, counts: [] };
+        var sentence = stage.querySelector('.fb-sentence');
         if (sentence && stats.answers > 0) sentence.className += ' fb-sentence--revealed';
 
-        for (let i = 0; i < info.words.length; i++) {
-            const blank = stage.querySelector('.fb-blank[data-blank="' + i + '"]');
+        for (var i = 0; i < info.words.length; i++) {
+            var blank = stage.querySelector('.fb-blank[data-blank="' + i + '"]');
             if (!blank) continue;
-            const cells = blank.querySelectorAll('.fb-cell');
-            for (let pos = 0; pos < cells.length; pos++) {
+            var cells = blank.querySelectorAll('.fb-cell');
+            for (var pos = 0; pos < cells.length; pos++) {
                 cells[pos].textContent = info.words[i].charAt(pos);
             }
             blank.className += ' fb-blank--ok';
             if (stats.answers > 0) {
-                const percent = Math.round(((stats.counts[i] || 0) / stats.answers) * 100);
+                var percent = Math.round(((stats.counts[i] || 0) / stats.answers) * 100);
                 blank.insertAdjacentHTML('beforeend', '<span class="fb-stat">' + percent + '%</span>');
             }
         }
@@ -180,7 +180,7 @@ window.TVApp.RevealRenderers = (function () {
 
     /** Marca la tarjeta de la opción `k` como correcta (con ✓) o incorrecta. */
     function markOptionCorrectness(tarjeta, k, data) {
-        let isCorrect;
+        var isCorrect;
         if (Array.isArray(data.correctIndices)) isCorrect = data.correctIndices.indexOf(k) !== -1;
         else if (data.correctIndex !== undefined) isCorrect = k === data.correctIndex;
         else return;
@@ -190,14 +190,14 @@ window.TVApp.RevealRenderers = (function () {
             return;
         }
         tarjeta.className += ' option-correct';
-        const check = document.createElement('div');
+        var check = document.createElement('div');
         check.className = 'option-check';
         check.textContent = _t('✓');
         tarjeta.appendChild(check);
     }
 
     function addOptionVotes(tarjeta, k, data) {
-        const votes = document.createElement('div');
+        var votes = document.createElement('div');
         votes.className = 'option-votes';
         if (data.percentages) {
             votes.textContent = _t('📊 ' + (data.percentages[k] ? data.percentages[k].percentage : 0) + '%');
@@ -210,7 +210,7 @@ window.TVApp.RevealRenderers = (function () {
 
     function optionsRankingHtml(data) {
         if (!data.ranking || data.ranking.length === 0 || data.percentages || data.isSurvey) return '';
-        let html = '<div class="ranking-box"><div class="ranking-title">🏆 TOP 5</div>';
+        var html = '<div class="ranking-box"><div class="ranking-title">🏆 TOP 5</div>';
         data.ranking.slice(0, TOP_N).forEach(function (p, i) {
             html +=
                 '<div class="ranking-item ' +
@@ -229,8 +229,8 @@ window.TVApp.RevealRenderers = (function () {
     /** Encuesta de selección múltiple: cuántos respondieron (los % pueden sumar más de 100). */
     function surveyMultipleCaptionHtml(survey) {
         if (!survey) return '';
-        const count = survey.respondents || 0;
-        const text =
+        var count = survey.respondents || 0;
+        var text =
             count === 1
                 ? _t('presenter.reveal.survey_multiple_caption_one', null, '1 respuesta · cada jugador podía elegir varias')
                 : _t(
@@ -242,13 +242,13 @@ window.TVApp.RevealRenderers = (function () {
     }
 
     function renderOptionsReveal(data) {
-        const optCount = document.querySelectorAll('#options-grid > div').length;
-        for (let k = 0; k < optCount; k++) {
-            const tarjeta = getEl('opt-' + k);
+        var optCount = document.querySelectorAll('#options-grid > div').length;
+        for (var k = 0; k < optCount; k++) {
+            var tarjeta = getEl('opt-' + k);
             if (tarjeta) addOptionVotes(tarjeta, k, data);
         }
 
-        let afterHtml = surveyMultipleCaptionHtml(data.surveyMultiple);
+        var afterHtml = surveyMultipleCaptionHtml(data.surveyMultiple);
         if (data.justification && data.justification.trim()) {
             afterHtml +=
                 '<div class="justification"><div class="justification-title">💡 ¿Por qué es correcta?</div><div class="justification-text">' +
@@ -257,7 +257,7 @@ window.TVApp.RevealRenderers = (function () {
         }
         afterHtml += optionsRankingHtml(data);
 
-        const optGrid = getEl('options-grid');
+        var optGrid = getEl('options-grid');
         if (optGrid) optGrid.insertAdjacentHTML('afterend', _tHtml(afterHtml));
     }
 

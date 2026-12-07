@@ -7,8 +7,8 @@
 (function () {
     'use strict';
 
-    const HOST_ID = 'xiro-personalization-badge';
-    let filename = null;
+    var HOST_ID = 'xiro-personalization-badge';
+    var filename = null;
 
     // Posición por página: el jugador la lleva en el móvil (arriba centrado, lejos
     // del área de respuesta), presentador/TV la llevan abajo a la derecha (la
@@ -17,10 +17,12 @@
     // En el jugador iba arriba al centro con 60 px de alto y tapaba el enunciado:
     // ahora va pequeña en la esquina de la barra del nombre. En presentador/TV se
     // queda por debajo de los controles (z-index bajo) para no tapar «Siguiente».
+    var REQUEST_TIMEOUT_MS = 10000;
+
     function _resolvePosition() {
-        const path = location.pathname;
+        var path = location.pathname;
         if (/\/(jugador|juego-concluido)\.html$/.test(path)) {
-            const maxHeight = _fluid('8vmin', 'clamp(24px, 8vmin, 48px)');
+            var maxHeight = _fluid('8vmin', 'clamp(24px, 8vmin, 48px)');
             return { top: '4px', right: '8px', maxHeight: maxHeight, zIndex: '40' };
         }
         if (/\/(presentador|tv|juego-finalizado-presentador)\.html$/.test(path)) {
@@ -43,21 +45,21 @@
     }
 
     function buildHost() {
-        const host = document.createElement('div');
+        var host = document.createElement('div');
         host.id = HOST_ID;
         host.style.position = 'fixed';
         _applySize(host.style, 'maxWidth', _fluid('16vmin', 'clamp(80px, 16vmin, 480px)'));
         host.style.zIndex = '2147483000';
         host.style.pointerEvents = 'none';
 
-        const pos = _resolvePosition();
-        const heightSize = pos.maxHeight || _fluid('7vmin', 'clamp(32px, 7vmin, 200px)');
+        var pos = _resolvePosition();
+        var heightSize = pos.maxHeight || _fluid('7vmin', 'clamp(32px, 7vmin, 200px)');
         Object.keys(pos).forEach(function (prop) {
             if (prop !== 'maxHeight') host.style[prop] = pos[prop];
         });
         _applySize(host.style, 'maxHeight', heightSize);
 
-        const img = document.createElement('img');
+        var img = document.createElement('img');
         img.src = '/images/personalizations/' + encodeURIComponent(filename);
         img.alt = 'Logo';
         img.style.maxWidth = '100%';
@@ -82,18 +84,27 @@
         document.body.appendChild(buildHost());
     }
 
+    function showBadge(settings) {
+        if (!settings || settings.personalizationEnabled !== true || !settings.personalizationImage) return;
+        filename = settings.personalizationImage;
+        ensureBadge();
+        new MutationObserver(ensureBadge).observe(document.body, { childList: true });
+    }
+
+    // XMLHttpRequest y no fetch: tv.html corre en webOS 3.5
     function start() {
-        fetch('/api/ui-settings')
-            .then(function (res) {
-                return res.json();
-            })
-            .then(function (s) {
-                if (s.personalizationEnabled !== true || !s.personalizationImage) return;
-                filename = s.personalizationImage;
-                ensureBadge();
-                new MutationObserver(ensureBadge).observe(document.body, { childList: true });
-            })
-            .catch(function () {});
+        var request = new XMLHttpRequest();
+        request.open('GET', '/api/ui-settings', true);
+        request.timeout = REQUEST_TIMEOUT_MS;
+        request.onload = function () {
+            if (request.status !== 200) return;
+            try {
+                showBadge(JSON.parse(request.responseText));
+            } catch (error) {
+                console.warn('Personalización no disponible:', error.message);
+            }
+        };
+        request.send();
     }
 
     if (document.readyState === 'loading') {

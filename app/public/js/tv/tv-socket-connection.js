@@ -2,18 +2,18 @@ window.TVApp = window.TVApp || {};
 window.TVApp.SocketConnection = (function () {
     'use strict';
 
-    const getEl = window.TVApp.Utils.getEl;
-    const showTvModal = window.TVApp.Utils.showTvModal;
-    const debounceUpdate = window.TVApp.Utils.debounceUpdate;
-    const initAudio = window.TVApp.Audio.initAudio;
-    const updatePlayersPanel = window.TVApp.RenderPlayers.updatePlayersPanel;
+    var getEl = window.TVApp.Utils.getEl;
+    var showTvModal = window.TVApp.Utils.showTvModal;
+    var debounceUpdate = window.TVApp.Utils.debounceUpdate;
+    var initAudio = window.TVApp.Audio.initAudio;
+    var updatePlayersPanel = window.TVApp.RenderPlayers.updatePlayersPanel;
 
     function decompressGzip(arrayBuffer) {
         if (typeof DecompressionStream === 'undefined') {
             try {
                 if (typeof process !== 'undefined' && process.release && process.release.name === 'node') {
-                    const zlib = eval("require('zlib')");
-                    const decompressed = zlib.gunzipSync(new Uint8Array(arrayBuffer));
+                    var zlib = eval("require('zlib')");
+                    var decompressed = zlib.gunzipSync(new Uint8Array(arrayBuffer));
                     return Promise.resolve(JSON.parse(decompressed.toString('utf8')));
                 }
             } catch (e) {
@@ -21,8 +21,8 @@ window.TVApp.SocketConnection = (function () {
             }
             return Promise.reject(new Error('DecompressionStream not supported'));
         }
-        const ds = new DecompressionStream('gzip');
-        const decompressedStream = new Response(arrayBuffer).body.pipeThrough(ds);
+        var ds = new DecompressionStream('gzip');
+        var decompressedStream = new Response(arrayBuffer).body.pipeThrough(ds);
         return new Response(decompressedStream).text().then(function (text) {
             return JSON.parse(text);
         });
@@ -33,19 +33,19 @@ window.TVApp.SocketConnection = (function () {
      * ya descomprimidos (gzip, en base64 o binario) a los listeners.
      */
     function installCompressedPayloadDecoder(socket) {
-        const originalOn = socket.on;
+        var originalOn = socket.on;
 
         socket.on = function (event, callback) {
             function decoderListener(payload) {
-                const self = this;
-                const args = Array.prototype.slice.call(arguments);
+                var self = this;
+                var args = Array.prototype.slice.call(arguments);
                 if (payload && payload._compressed === true) {
-                    const isBase64 = typeof payload.data === 'string';
-                    let promise;
+                    var isBase64 = typeof payload.data === 'string';
+                    var promise;
                     if (isBase64) {
-                        const binaryString = atob(payload.data);
-                        const bytes = new Uint8Array(binaryString.length);
-                        for (let i = 0; i < binaryString.length; i++) {
+                        var binaryString = atob(payload.data);
+                        var bytes = new Uint8Array(binaryString.length);
+                        for (var i = 0; i < binaryString.length; i++) {
                             bytes[i] = binaryString.charCodeAt(i);
                         }
                         promise = decompressGzip(bytes.buffer);
@@ -72,15 +72,15 @@ window.TVApp.SocketConnection = (function () {
     }
 
     function addLobbyPlayerItem(nick) {
-        const playerDiv = document.createElement('div');
+        var playerDiv = document.createElement('div');
         playerDiv.className = 'player-item';
         playerDiv.setAttribute('data-nickname', nick);
         // El avatar lo pone core/avatar-chips.js delante del nombre
-        const name = document.createElement('span');
+        var name = document.createElement('span');
         name.setAttribute('data-avatar-of', nick);
         name.textContent = _t(nick);
         playerDiv.appendChild(name);
-        const list = getEl('p-list');
+        var list = getEl('p-list');
         if (list) list.appendChild(playerDiv);
     }
 
@@ -89,12 +89,12 @@ window.TVApp.SocketConnection = (function () {
      * lista, así que se vuelve a añadir (con su puntuación si viene en el payload).
      */
     function onPlayerRejoined(state, data) {
-        const nick = typeof data === 'string' ? data : data.nickname || data;
+        var nick = typeof data === 'string' ? data : data.nickname || data;
         if (nick === 'HOST') return;
-        const info = typeof data === 'object' && data ? data : {};
+        var info = typeof data === 'object' && data ? data : {};
 
-        const els = document.querySelectorAll('[data-nickname="' + nick + '"]');
-        for (let i = 0; i < els.length; i++) {
+        var els = document.querySelectorAll('[data-nickname="' + nick + '"]');
+        for (var i = 0; i < els.length; i++) {
             els[i].style.opacity = '1';
             els[i].style.filter = 'none';
         }
@@ -108,14 +108,14 @@ window.TVApp.SocketConnection = (function () {
         if (state.connectedPlayers.indexOf(nick) === -1) {
             state.connectedPlayers.push(nick);
             state.totalPlayers++;
-            const count = getEl('p-count');
+            var count = getEl('p-count');
             if (count) count.textContent = _t(state.totalPlayers);
             if (state.isTeamMode && state.teamConfig && window.TVApp.Teams) {
                 if (getEl('p-list')) window.TVApp.Teams.renderTeamLobby();
             } else if (els.length === 0) {
                 addLobbyPlayerItem(nick);
             }
-            const btn = getEl('btn-empezar');
+            var btn = getEl('btn-empezar');
             if (btn && state.totalPlayers > 0) btn.disabled = false;
         }
 
@@ -124,12 +124,12 @@ window.TVApp.SocketConnection = (function () {
     }
 
     function initSocket() {
-        const state = window.TVApp.State;
+        var state = window.TVApp.State;
 
         console.log('Inicializando socket con playerId:', state.playerId);
 
         // Configuración del socket - solo WebSocket
-        const socket = io({
+        var socket = io({
             auth: { playerId: state.playerId },
             transports: ['websocket'],
             upgrade: false,
@@ -173,7 +173,7 @@ window.TVApp.SocketConnection = (function () {
                 if (data && data.roomId && data.roomId !== state.sessionId) {
                     console.log('Actualizando sessionId:', data.roomId);
                     state.sessionId = data.roomId;
-                    const displayPin = getEl('display-pin');
+                    var displayPin = getEl('display-pin');
                     if (displayPin) displayPin.textContent = _t(state.sessionId);
                 }
                 if (state.isTeamMode && state.teamConfig && window.TVApp.Teams) {
@@ -190,18 +190,18 @@ window.TVApp.SocketConnection = (function () {
             console.log('Error uniendo lobby:', data);
             // Contraseña de lanzamiento: tv-launch-password.js la pide y reintenta el alta
             if (window.TVApp.LaunchPassword && window.TVApp.LaunchPassword.handleJoinError(socket, data)) return;
-            const msg = data && data.message ? data.message : 'Error al crear la sala';
+            var msg = data && data.message ? data.message : 'Error al crear la sala';
             showTvModal('Error', msg, 'error');
         });
 
         socket.on('player-joined', function (data) {
-            const nick = typeof data === 'string' ? data : data.nickname || data;
+            var nick = typeof data === 'string' ? data : data.nickname || data;
             if (nick === 'HOST') return;
             if (window.TVApp.Avatars && data && typeof data === 'object') {
                 window.TVApp.Avatars.remember(nick, data.avatar);
             }
             state.totalPlayers++;
-            const el = getEl('p-count');
+            var el = getEl('p-count');
             if (el) el.textContent = _t(state.totalPlayers);
 
             if (state.connectedPlayers.indexOf(nick) === -1) {
@@ -212,7 +212,7 @@ window.TVApp.SocketConnection = (function () {
 
             if (!state.isTeamMode) addLobbyPlayerItem(nick);
 
-            const btn = getEl('btn-empezar');
+            var btn = getEl('btn-empezar');
             if (btn && state.totalPlayers > 0) btn.disabled = false;
         });
 
@@ -221,9 +221,9 @@ window.TVApp.SocketConnection = (function () {
         });
 
         socket.on('player-left', function (data) {
-            const nick = typeof data === 'string' ? data : data.nickname || data;
+            var nick = typeof data === 'string' ? data : data.nickname || data;
             if (nick === 'HOST') return;
-            const idx = state.connectedPlayers.indexOf(nick);
+            var idx = state.connectedPlayers.indexOf(nick);
             if (idx > -1) {
                 state.connectedPlayers.splice(idx, 1);
                 delete state.playersData[nick];
@@ -231,14 +231,14 @@ window.TVApp.SocketConnection = (function () {
             debounceUpdate(updatePlayersPanel);
             window.TVApp.RenderPlayers.updateAnswerCounter();
 
-            const els = document.querySelectorAll('[data-nickname="' + nick + '"]');
-            for (let i = 0; i < els.length; i++) {
+            var els = document.querySelectorAll('[data-nickname="' + nick + '"]');
+            for (var i = 0; i < els.length; i++) {
                 els[i].remove();
                 state.totalPlayers--;
-                const el = getEl('p-count');
+                var el = getEl('p-count');
                 if (el) el.textContent = _t(state.totalPlayers);
             }
-            const btn = getEl('btn-empezar');
+            var btn = getEl('btn-empezar');
             if (btn && state.totalPlayers === 0) btn.disabled = true;
         });
 

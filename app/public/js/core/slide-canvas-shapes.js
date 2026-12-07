@@ -26,12 +26,12 @@
      * borde queda dentro como en rectángulo y elipse. Sin el módulo de trazados no se pinta.
      */
     function pathSvg(p, w, h, paint) {
-        const fill = paint.fill;
-        const stroke = paint.stroke;
-        const strokeWidth = paint.strokeWidth;
-        const P = paths();
-        const inset = strokeWidth > 0 && stroke !== 'none' ? strokeWidth : 0;
-        const d =
+        var fill = paint.fill;
+        var stroke = paint.stroke;
+        var strokeWidth = paint.strokeWidth;
+        var P = paths();
+        var inset = strokeWidth > 0 && stroke !== 'none' ? strokeWidth : 0;
+        var d =
             P && p.d && p.viewBox ? P.scalePath(p.d, p.viewBox, Math.max(1, w - inset), Math.max(1, h - inset)) : '';
         if (!d) return '';
         return (
@@ -52,15 +52,15 @@
     }
 
     // API to be exported
-    const api = {
+    var api = {
         shapeSvg: function (element) {
-            let w = Math.max(0, element.w);
-            let h = Math.max(0, element.h);
-            let strokeWidth = element.props.strokeWidth || 0;
-            let s = strokeWidth;
-            let shapeType = element.props.shape || 'rect';
-            let fill = element.props.fill;
-            let stroke = element.props.stroke;
+            var w = Math.max(0, element.w);
+            var h = Math.max(0, element.h);
+            var strokeWidth = element.props.strokeWidth || 0;
+            var s = strokeWidth;
+            var shapeType = element.props.shape || 'rect';
+            var fill = element.props.fill;
+            var stroke = element.props.stroke;
 
             if (fill === null) {
                 fill = 'none';
@@ -70,7 +70,7 @@
                 stroke = 'none';
             }
 
-            let svg =
+            var svg =
                 '<svg class="xsc-shape" width="100%" height="100%" viewBox="0 0 ' +
                 w +
                 ' ' +
@@ -82,7 +82,7 @@
             if (shapeType === 'path') {
                 svg += pathSvg(element.props, w, h, { fill: fill, stroke: stroke, strokeWidth: strokeWidth });
             } else if (shapeType === 'rect') {
-                let radius = element.props.radius || 0;
+                var radius = element.props.radius || 0;
                 svg +=
                     '<rect x="' +
                     s / 2 +
@@ -132,7 +132,7 @@
                     strokeWidth +
                     '" stroke-linecap="round"/>';
             } else if (shapeType === 'arrow') {
-                let head = Math.min(w / 2, Math.max(strokeWidth * 3, 24));
+                var head = Math.min(w / 2, Math.max(strokeWidth * 3, 24));
                 svg +=
                     '<line x1="0" y1="' +
                     h / 2 +

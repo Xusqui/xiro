@@ -9,14 +9,14 @@
 (function (root) {
     'use strict';
 
-    const Kit = root.XiroHowToKit;
-    const BOXES = 3; // casillas de la demo («hasta 3 palabras»)
-    const CLOUD_W = 300; // tamaño lógico de la nube en el móvil
-    const CLOUD_H = 250;
+    var Kit = root.XiroHowToKit;
+    var BOXES = 3; // casillas de la demo («hasta 3 palabras»)
+    var CLOUD_W = 300; // tamaño lógico de la nube en el móvil
+    var CLOUD_H = 250;
 
     function boxesHtml() {
-        let html = '';
-        for (let i = 0; i < BOXES; i++) html += '<div class="howto-wc-box"></div>';
+        var html = '';
+        for (var i = 0; i < BOXES; i++) html += '<div class="howto-wc-box"></div>';
         return html;
     }
 
@@ -28,8 +28,8 @@
      */
     function createStage(host, T) {
         // El marco común reserva la pantalla «enviada» y el ejemplo de puntos, que esta pregunta no usa
-        const texts = Object.assign({ sentTitle: '', sentBody: '', sExample: '', sTotal: '' }, T);
-        const inner =
+        var texts = Kit.merge({ sentTitle: '', sentBody: '', sExample: '', sTotal: '' }, T);
+        var inner =
             '<div class="howto-wc-form">' +
             boxesHtml() +
             '<p class="howto-wc-hint">' +
@@ -40,13 +40,13 @@
             '<div class="howto-footer"><div class="howto-finish howto-wc-send">' +
             Kit.esc(T.btn) +
             '</div></div>';
-        const api = Kit.createStage(host, texts, inner);
+        var api = Kit.createStage(host, texts, inner);
         api.stage.className += ' howto-wc';
-        const boxes = api.qa('.howto-wc-box');
-        const canvas = api.q('.howto-wc-cloud .wc-cloud');
-        const notice = api.q('.howto-wc-notice');
-        const question = api.q('.howto-question');
-        const send = api.q('.howto-wc-send');
+        var boxes = api.qa('.howto-wc-box');
+        var canvas = api.q('.howto-wc-cloud .wc-cloud');
+        var notice = api.q('.howto-wc-notice');
+        var question = api.q('.howto-question');
+        var send = api.q('.howto-wc-send');
 
         api.fingerToBox = function (i) {
             api.fingerSlow(false);
@@ -76,7 +76,7 @@
         };
         /** Pinta la nube con la misma pieza que la partida; las palabras que siguen se reutilizan y crecen */
         api.cloud = function (pairs) {
-            const words = pairs.map(function (pair) {
+            var words = pairs.map(function (pair) {
                 return { key: String(pair[0]).toLowerCase(), text: pair[0], count: pair[1] };
             });
             root.XiroWordCloudRender.render(canvas, { words: words }, { width: CLOUD_W, height: CLOUD_H });

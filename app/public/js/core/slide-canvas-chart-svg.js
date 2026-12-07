@@ -11,7 +11,7 @@
 (function (root) {
     'use strict';
 
-    const CHAR_W = 0.56;
+    var CHAR_W = 0.56;
 
     function data() {
         return typeof module !== 'undefined' && module.exports
@@ -26,7 +26,7 @@
 
     /** Texto recortado con «…» para que quepa en maxW (anchura media estimada de la letra). */
     function fit(str, maxW, size) {
-        const per = size * CHAR_W;
+        var per = size * CHAR_W;
         if (str.length * per <= maxW) return str;
         return str.slice(0, Math.max(1, Math.floor(maxW / per) - 1)) + '…';
     }
@@ -58,8 +58,8 @@
 
     /** Blanco o casi negro según el relleno, para un texto dentro de un segmento de color. */
     function inkOn(hex) {
-        const c = parseInt(hex.slice(1, 7), 16);
-        const lum = (0.2126 * (c >> 16) + 0.7152 * ((c >> 8) & 255) + 0.0722 * (c & 255)) / 255;
+        var c = parseInt(hex.slice(1, 7), 16);
+        var lum = (0.2126 * (c >> 16) + 0.7152 * ((c >> 8) & 255) + 0.0722 * (c & 255)) / 255;
         return lum > 0.6 ? '#0b0b0b' : '#ffffff';
     }
 
@@ -87,16 +87,16 @@
      */
     function legend(g, items) {
         if (!items.length) return { svg: '', height: 0 };
-        const size = Math.round(g.s * 0.8);
-        const sw = Math.round(size * 0.75);
-        const lineH = size * 1.6;
-        const maxW = g.w - 2 * g.pad;
-        let x = 0;
-        let row = 0;
-        const placed = [];
+        var size = Math.round(g.s * 0.8);
+        var sw = Math.round(size * 0.75);
+        var lineH = size * 1.6;
+        var maxW = g.w - 2 * g.pad;
+        var x = 0;
+        var row = 0;
+        var placed = [];
         items.forEach(function (it) {
-            const label = fit(it.name, maxW - sw * 2, size);
-            const width = sw + size * 0.4 + label.length * size * CHAR_W;
+            var label = fit(it.name, maxW - sw * 2, size);
+            var width = sw + size * 0.4 + label.length * size * CHAR_W;
             if (x > 0 && x + width > maxW) {
                 row++;
                 x = 0;
@@ -104,10 +104,10 @@
             placed.push({ it: it, label: label, x: g.pad + x, row: row });
             x += width + size * 1.2;
         });
-        const top = g.h - g.pad - (row + 1) * lineH;
-        let out = '<g class="xsc-chart-legend">';
+        var top = g.h - g.pad - (row + 1) * lineH;
+        var out = '<g class="xsc-chart-legend">';
         placed.forEach(function (p) {
-            const y = top + p.row * lineH + lineH / 2;
+            var y = top + p.row * lineH + lineH / 2;
             out +=
                 '<rect x="' +
                 n(p.x) +
@@ -134,9 +134,9 @@
     }
 
     function arc(geo, a0, a1) {
-        const large = a1 - a0 > Math.PI ? 1 : 0;
-        const r = geo.r;
-        const d =
+        var large = a1 - a0 > Math.PI ? 1 : 0;
+        var r = geo.r;
+        var d =
             'M' +
             point(geo.cx, geo.cy, r, a0) +
             'A' +
@@ -148,7 +148,7 @@
             ' 1 ' +
             point(geo.cx, geo.cy, r, a1);
         if (!geo.ri) return d + 'L' + point(geo.cx, geo.cy, 0, 0) + 'Z';
-        const ri = geo.ri;
+        var ri = geo.ri;
         return (
             d +
             'L' +
@@ -167,10 +167,10 @@
 
     /** Valor escrito fuera del sector, en el color del texto. */
     function sliceValue(g, geo, mid, value) {
-        const cos = Math.cos(mid);
-        const anchor = cos > 0.15 ? 'start' : cos < -0.15 ? 'end' : 'middle';
-        const at = point(geo.cx, geo.cy, geo.r * 1.1, mid).split(' ');
-        const size = Math.round(g.s * 0.8);
+        var cos = Math.cos(mid);
+        var anchor = cos > 0.15 ? 'start' : cos < -0.15 ? 'end' : 'middle';
+        var at = point(geo.cx, geo.cy, geo.r * 1.1, mid).split(' ');
+        var size = Math.round(g.s * 0.8);
         return text(g, +at[0], +at[1] + size * 0.35, data().formatValue(value, false), {
             cls: 'xsc-chart-value',
             size: size,
@@ -185,21 +185,21 @@
      * @returns {string}
      */
     function pie(g, items) {
-        const leg = g.legend ? legend(g, items) : { svg: '', height: 0 };
-        const plotH = g.h - 2 * g.pad - leg.height - (leg.height ? g.s * 0.5 : 0);
-        const r = Math.max(1, Math.round((Math.min(g.w - 2 * g.pad, plotH) / 2) * (g.values ? 0.78 : 0.95)));
-        const geo = { cx: g.w / 2, cy: g.pad + plotH / 2, r: r, ri: g.kind === 'doughnut' ? Math.round(r * 0.6) : 0 };
-        let total = 0;
+        var leg = g.legend ? legend(g, items) : { svg: '', height: 0 };
+        var plotH = g.h - 2 * g.pad - leg.height - (leg.height ? g.s * 0.5 : 0);
+        var r = Math.max(1, Math.round((Math.min(g.w - 2 * g.pad, plotH) / 2) * (g.values ? 0.78 : 0.95)));
+        var geo = { cx: g.w / 2, cy: g.pad + plotH / 2, r: r, ri: g.kind === 'doughnut' ? Math.round(r * 0.6) : 0 };
+        var total = 0;
         items.forEach(function (it) {
             total += it.value;
         });
-        let a = -Math.PI / 2;
-        let out = '';
+        var a = -Math.PI / 2;
+        var out = '';
         items.forEach(function (it) {
-            const sweep = (it.value / total) * 2 * Math.PI;
+            var sweep = (it.value / total) * 2 * Math.PI;
             // Hueco transparente entre sectores: unos 0,12 × letra en el borde
-            const pad = items.length > 1 ? Math.min(Math.max(2, g.s * 0.12) / r, sweep / 4) : 0;
-            const end = items.length > 1 ? a + sweep - pad / 2 : a + 2 * Math.PI - 0.0002;
+            var pad = items.length > 1 ? Math.min(Math.max(2, g.s * 0.12) / r, sweep / 4) : 0;
+            var end = items.length > 1 ? a + sweep - pad / 2 : a + 2 * Math.PI - 0.0002;
             out +=
                 '<path class="xsc-chart-slice" d="' +
                 arc(geo, a + pad / 2, end) +
@@ -216,7 +216,7 @@
 
     /** Recuadro discontinuo, con el rótulo de la pantalla si lo hay: sin tabla o sin ningún número. */
     function empty(g, label) {
-        let out = open(g, label, ' xsc-chart--empty');
+        var out = open(g, label, ' xsc-chart--empty');
         out +=
             '<rect x="' +
             g.pad +
@@ -241,7 +241,7 @@
         return out + '</svg>';
     }
 
-    const api = {
+    var api = {
         CHAR_W: CHAR_W,
         n: n,
         fit: fit,

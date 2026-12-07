@@ -8,15 +8,15 @@
 (function (root) {
     'use strict';
 
-    const DRAG_MS = 3600;
-    const TAP_TAP_MS = 4810;
-    const PAD_MS = 500;
-    const INTRO_MS = 3200; // rótulo «Sopa de letras · Instrucciones» antes de la primera escena
+    var DRAG_MS = 3600;
+    var TAP_TAP_MS = 4810;
+    var PAD_MS = 500;
+    var INTRO_MS = 3200; // rótulo «Sopa de letras · Instrucciones» antes de la primera escena
 
 function drag(h, ui, t, i) {
-        const list = ui.cellsOf(i);
-        const first = list[0];
-        const last = list[list.length - 1];
+        var list = ui.cellsOf(i);
+        var first = list[0];
+        var last = list[list.length - 1];
         h.at(t, function () {
             ui.fingerTo(first[0], first[1], false);
             ui.fingerOn(true);
@@ -47,9 +47,9 @@ function drag(h, ui, t, i) {
         });
     }
 function tapTap(h, ui, t, i) {
-        const list = ui.cellsOf(i);
-        const first = list[0];
-        const last = list[list.length - 1];
+        var list = ui.cellsOf(i);
+        var first = list[0];
+        var last = list[list.length - 1];
         h.at(t, function () {
             ui.fingerTo(first[0], first[1], false);
             ui.fingerOn(true);
@@ -87,7 +87,7 @@ function tapTap(h, ui, t, i) {
 
     function timeline(ui, T, base) {
         // El guion se escribe desde 0; la intro lo desplaza INTRO_MS
-        const h = {
+        var h = {
             dur: base.dur,
             at: function (t, fn) {
                 base.at(t + INTRO_MS, fn);
@@ -122,10 +122,10 @@ function tapTap(h, ui, t, i) {
         h.at(Math.round(h.dur(0) * 0.75), function () {
             ui.pulseChips(false);
         });
-        let s = h.dur(0) + PAD_MS;
+        var s = h.dur(0) + PAD_MS;
 
         h.scene(s, ui, 1, 1);
-        let g = startAt(s, 1, 0.28, DRAG_MS);
+        var g = startAt(s, 1, 0.28, DRAG_MS);
         drag(h, ui, g, 0);
         s = endOf(s, 1, g, DRAG_MS);
 
@@ -140,7 +140,7 @@ function tapTap(h, ui, t, i) {
         s = endOf(s, 3, g, DRAG_MS) + PAD_MS;
 
         h.scene(s, ui, 3, 4);
-        const hint = startAt(s, 4, 0.4, 1300);
+        var hint = startAt(s, 4, 0.4, 1300);
         h.at(hint, function () {
             ui.fingerToChip(3);
             ui.fingerOn(true);
@@ -169,7 +169,7 @@ function tapTap(h, ui, t, i) {
         s = endOf(s, 5, g, DRAG_MS);
 
         h.scene(s, ui, 4, 6);
-        const send = Math.round(h.dur(6) * 0.45);
+        var send = Math.round(h.dur(6) * 0.45);
         h.at(s + send, function () {
             ui.finishGlow(true);
         });

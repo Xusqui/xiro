@@ -9,19 +9,19 @@
 (function (root) {
     'use strict';
 
-    const Kit = root.XiroHowToKit;
-    const PAD_MS = Kit.PAD_MS;
-    const INTRO_MS = Kit.INTRO_MS;
+    var Kit = root.XiroHowToKit;
+    var PAD_MS = Kit.PAD_MS;
+    var INTRO_MS = Kit.INTRO_MS;
     // Puntos de la imagen (0-1): un toque errado en el tejado, el centro de la chimenea, uno cerca y uno lejos
-    const MISS = { x: 0.42, y: 0.4 };
-    const CENTER = { x: 0.71, y: 0.27 };
-    const NEAR = { x: 0.62, y: 0.3 };
-    const FAR = { x: 0.2, y: 0.78 };
+    var MISS = { x: 0.42, y: 0.4 };
+    var CENTER = { x: 0.71, y: 0.27 };
+    var NEAR = { x: 0.62, y: 0.3 };
+    var FAR = { x: 0.2, y: 0.78 };
 
     function timeline(ui, T, base) {
-        const s0 = Kit.script(base, ui);
-        const h = s0.h;
-        const frac = s0.frac;
+        var s0 = Kit.script(base, ui);
+        var h = s0.h;
+        var frac = s0.frac;
 
         /** El dedo baja sobre un punto de la imagen y la chincheta se clava (o se mueve) allí */
         function tap(t, point) {
@@ -43,7 +43,7 @@
         // 0 · hay que tocar un sitio de una imagen
         h.scene(0, ui, 0, 0);
         h.sfx(200, 'pop');
-        let s = h.dur(0) + PAD_MS;
+        var s = h.dur(0) + PAD_MS;
 
         // 1 · la pregunta dice qué buscar
         h.scene(s, ui, 0, 1);
@@ -57,9 +57,9 @@
 
         // 2 · tocar: un primer toque errado y otro que mueve la chincheta a la chimenea
         h.scene(s, ui, 1, 2);
-        const first = s + Math.min(frac(2, 0.1), 500);
+        var first = s + Math.min(frac(2, 0.1), 500);
         tap(first, MISS);
-        const second = s + Math.max(frac(2, 0.6), first - s + 1700);
+        var second = s + Math.max(frac(2, 0.6), first - s + 1700);
         tap(second, CENTER);
         h.at(second + 1300, function () {
             ui.fingerOn(false);
@@ -68,7 +68,7 @@
 
         // 3 · enviar: cuenta la chincheta que haya en ese momento
         h.scene(s, ui, 2, 3);
-        const send = s + Math.min(frac(3, 0.3), 700);
+        var send = s + Math.min(frac(3, 0.3), 700);
         h.at(send, function () {
             ui.fingerToSend();
             ui.fingerOn(true);

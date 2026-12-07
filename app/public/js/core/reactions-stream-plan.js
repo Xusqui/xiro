@@ -18,11 +18,11 @@
 })(typeof self !== 'undefined' ? self : this, function () {
     'use strict';
 
-    const MAX_ACTIVE = 24;
-    const MAX_PER_REACTION = 3;
-    const BADGE_FROM = 4;
-    const MAX_DELAY_MS = 180;
-    const BADGE_SIZE = 1.3;
+    var MAX_ACTIVE = 24;
+    var MAX_PER_REACTION = 3;
+    var BADGE_FROM = 4;
+    var MAX_DELAY_MS = 180;
+    var BADGE_SIZE = 1.3;
 
     function validCount(value) {
         return typeof value === 'number' && value >= 1 && Math.floor(value) === value;
@@ -30,19 +30,19 @@
 
     /** Cola de lanzamientos: primero una ronda con uno por reacción, después el resto. */
     function queueFor(counts, set) {
-        const rounds = [];
-        for (let i = 0; i < set.length; i++) {
-            const id = set[i];
+        var rounds = [];
+        for (var i = 0; i < set.length; i++) {
+            var id = set[i];
             if (!Object.prototype.hasOwnProperty.call(counts, id) || !validCount(counts[id])) continue;
-            const n = counts[id];
-            const launches = Math.min(n, MAX_PER_REACTION);
-            for (let k = 0; k < launches; k++) {
+            var n = counts[id];
+            var launches = Math.min(n, MAX_PER_REACTION);
+            for (var k = 0; k < launches; k++) {
                 if (!rounds[k]) rounds[k] = [];
                 rounds[k].push({ id: id, count: k === 0 && n >= BADGE_FROM ? n : null });
             }
         }
-        const queue = [];
-        for (let r = 0; r < rounds.length; r++) queue.push.apply(queue, rounds[r]);
+        var queue = [];
+        for (var r = 0; r < rounds.length; r++) queue.push.apply(queue, rounds[r]);
         return queue;
     }
 
@@ -55,12 +55,12 @@
      * @returns {Array<{ id, count, x, delay, duration, size, drift }>}
      */
     function planBurst(params) {
-        const rng = params.rng || Math.random;
-        const room = Math.max(0, MAX_ACTIVE - (params.active || 0));
-        const queue = queueFor(params.counts || {}, params.set || []).slice(0, room);
-        const items = [];
-        for (let i = 0; i < queue.length; i++) {
-            const entry = queue[i];
+        var rng = params.rng || Math.random;
+        var room = Math.max(0, MAX_ACTIVE - (params.active || 0));
+        var queue = queueFor(params.counts || {}, params.set || []).slice(0, room);
+        var items = [];
+        for (var i = 0; i < queue.length; i++) {
+            var entry = queue[i];
             items.push({
                 id: entry.id,
                 count: entry.count,

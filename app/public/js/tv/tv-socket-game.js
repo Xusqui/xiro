@@ -2,24 +2,24 @@ window.TVApp = window.TVApp || {};
 window.TVApp.SocketGame = (function () {
     'use strict';
 
-    const getEl = window.TVApp.Utils.getEl;
-    const showTvModal = window.TVApp.Utils.showTvModal;
-    const debounceUpdate = window.TVApp.Utils.debounceUpdate;
-    const updatePlayersPanel = window.TVApp.RenderPlayers.updatePlayersPanel;
-    const renderCommentSlide = window.TVApp.RenderSlides.renderCommentSlide;
-    const renderInfoSlide = window.TVApp.RenderSlides.renderInfoSlide;
-    const renderTextSlide = window.TVApp.RenderSlides.renderTextSlide;
-    const renderImageSlide = window.TVApp.RenderSlides.renderImageSlide;
-    const renderTextImageSlide = window.TVApp.RenderSlides.renderTextImageSlide;
-    const renderVideoSlide = window.TVApp.RenderSlides.renderVideoSlide;
-    const renderCanvasSlide = window.TVApp.RenderCanvas.renderCanvasSlide;
-    const renderHowToSlide = window.TVApp.RenderHowTo.renderHowToSlide;
-    const renderPregunta = window.TVApp.RenderQuestion.renderPregunta;
-    const updateAnswerCounter = window.TVApp.RenderPlayers.updateAnswerCounter;
+    var getEl = window.TVApp.Utils.getEl;
+    var showTvModal = window.TVApp.Utils.showTvModal;
+    var debounceUpdate = window.TVApp.Utils.debounceUpdate;
+    var updatePlayersPanel = window.TVApp.RenderPlayers.updatePlayersPanel;
+    var renderCommentSlide = window.TVApp.RenderSlides.renderCommentSlide;
+    var renderInfoSlide = window.TVApp.RenderSlides.renderInfoSlide;
+    var renderTextSlide = window.TVApp.RenderSlides.renderTextSlide;
+    var renderImageSlide = window.TVApp.RenderSlides.renderImageSlide;
+    var renderTextImageSlide = window.TVApp.RenderSlides.renderTextImageSlide;
+    var renderVideoSlide = window.TVApp.RenderSlides.renderVideoSlide;
+    var renderCanvasSlide = window.TVApp.RenderCanvas.renderCanvasSlide;
+    var renderHowToSlide = window.TVApp.RenderHowTo.renderHowToSlide;
+    var renderPregunta = window.TVApp.RenderQuestion.renderPregunta;
+    var updateAnswerCounter = window.TVApp.RenderPlayers.updateAnswerCounter;
 
     function initGameSocket() {
-        const socket = window.TVApp.socket;
-        const state = window.TVApp.State;
+        var socket = window.TVApp.socket;
+        var state = window.TVApp.State;
 
         if (!socket) {
             console.error('Socket no inicializado');
@@ -28,7 +28,7 @@ window.TVApp.SocketGame = (function () {
 
         socket.on('game-start-error', function (data) {
             console.log('Error al iniciar juego:', data);
-            const msg = data.message || 'No se pudo iniciar el juego';
+            var msg = data.message || 'No se pudo iniciar el juego';
             showTvModal('Error', msg, 'error');
         });
 
@@ -39,13 +39,13 @@ window.TVApp.SocketGame = (function () {
 
         socket.on('game-started', function (data, ack) {
             if (window.XiroGameIntro) window.XiroGameIntro.release(); // abrir el iris de la intro
-            const ctrlPartida = document.getElementById('ctrl-partida');
+            var ctrlPartida = document.getElementById('ctrl-partida');
             if (ctrlPartida) ctrlPartida.style.display = 'block';
             if (!data || !data.firstQuestion) return;
             state.totalQuestions = data.totalQuestions;
             state.currentQuestionIndex = data.currentIndex;
 
-            for (const nick in state.playersData) {
+            for (var nick in state.playersData) {
                 state.playersData[nick].answered = false;
                 state.playersData[nick].correct = null;
             }
@@ -91,7 +91,7 @@ window.TVApp.SocketGame = (function () {
             // La pregunta ya está aquí: retirar la pantalla de puntuación aleatoria
             window.XiroRandomPointsOverlay && window.XiroRandomPointsOverlay.hide();
 
-            for (const nick in state.playersData) {
+            for (var nick in state.playersData) {
                 state.playersData[nick].answered = false;
                 state.playersData[nick].correct = null;
             }
@@ -137,7 +137,7 @@ window.TVApp.SocketGame = (function () {
         socket.on('timer-paused', function (data) {
             state.timerPaused = true;
             state.currentSeconds = Math.ceil(data.remainingTime);
-            const timerEl = getEl('timer');
+            var timerEl = getEl('timer');
             if (timerEl) {
                 timerEl.style.borderColor = '#eab308';
                 timerEl.style.backgroundColor = 'rgba(234,179,8,0.2)';
@@ -148,7 +148,7 @@ window.TVApp.SocketGame = (function () {
         socket.on('timer-resumed', function (data) {
             state.timerPaused = false;
             state.currentSeconds = Math.ceil(data.remainingTime);
-            const timerEl = getEl('timer');
+            var timerEl = getEl('timer');
             if (timerEl) {
                 timerEl.style.borderColor = '#0891b2';
                 timerEl.style.backgroundColor = '';
@@ -157,7 +157,7 @@ window.TVApp.SocketGame = (function () {
 
         socket.on('game-ended', function (ranking, ack) {
             if (window.XiroHowTo) window.XiroHowTo.stop();
-            const ctrlPartida = document.getElementById('ctrl-partida');
+            var ctrlPartida = document.getElementById('ctrl-partida');
             if (ctrlPartida) ctrlPartida.style.display = 'none';
             window.TVApp.RenderSlides.resetTimers(); // Detiene timer
             if (window.TVApp.Podio) {
@@ -167,7 +167,7 @@ window.TVApp.SocketGame = (function () {
         });
 
         socket.on('game-abandoned', function () {
-            const ctrlPartida = document.getElementById('ctrl-partida');
+            var ctrlPartida = document.getElementById('ctrl-partida');
             if (ctrlPartida) ctrlPartida.style.display = 'none';
             window.location.href = '/tv.html';
         });
@@ -178,7 +178,7 @@ window.TVApp.SocketGame = (function () {
                 if (!state.teamConfig) state.teamConfig = {};
                 state.teamConfig.teams = data.teams;
             }
-            const pList = getEl('p-list');
+            var pList = getEl('p-list');
             if (pList && window.TVApp.Teams) {
                 window.TVApp.Teams.renderTeamLobby();
             }

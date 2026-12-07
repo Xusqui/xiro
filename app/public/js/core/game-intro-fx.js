@@ -11,13 +11,13 @@
 (function (global) {
     'use strict';
 
-    let NS = 'http://www.w3.org/2000/svg';
-    let COLORS = { green: 'rgb(138,184,23)', yellow: 'rgb(249,181,24)', red: 'rgb(230,84,83)' };
+    var NS = 'http://www.w3.org/2000/svg';
+    var COLORS = { green: 'rgb(138,184,23)', yellow: 'rgb(249,181,24)', red: 'rgb(230,84,83)' };
 
     // Trazo central de cada dígito (caja 200x300) y su brillo blanco.
     // El 3 va en dos tramos que se tocan en (84,146): como un solo trazo, la
     // vuelta de casi 180° deja una costura por la que asoma el contorno negro.
-    let DIGITS = {
+    var DIGITS = {
         3: {
             color: COLORS.green,
             d: 'M 44 74 C 60 48 84 40 104 40 C 140 40 160 62 160 92 C 160 124 132 144 84 146 M 84 146 C 140 146 166 170 166 204 C 166 240 138 262 100 262 C 74 262 50 252 38 228',
@@ -37,8 +37,8 @@
     };
 
     function svgEl(tag, attrs) {
-        let el = document.createElementNS(NS, tag);
-        for (let k in attrs) {
+        var el = document.createElementNS(NS, tag);
+        for (var k in attrs) {
             if (Object.prototype.hasOwnProperty.call(attrs, k)) el.setAttribute(k, attrs[k]);
         }
         return el;
@@ -46,16 +46,16 @@
 
     /** Dígito en capas: borde blanco, sombra y contorno negros, color y brillo. */
     function digitSvg(n) {
-        let g = DIGITS[n];
-        let svg = svgEl('svg', { viewBox: '0 0 200 300' });
-        let layers = [
+        var g = DIGITS[n];
+        var svg = svgEl('svg', { viewBox: '0 0 200 300' });
+        var layers = [
             { stroke: '#fefefe', w: 96 },
             { stroke: '#000', w: 58, t: 'translate(-5 7)' },
             { stroke: '#000', w: 58 },
             { stroke: g.color, w: 44 }
         ];
-        for (let i = 0; i < layers.length; i++) {
-            let p = svgEl('path', {
+        for (var i = 0; i < layers.length; i++) {
+            var p = svgEl('path', {
                 d: g.d,
                 fill: 'none',
                 stroke: layers[i].stroke,
@@ -73,8 +73,8 @@
     }
 
     function buildRays(svg) {
-        for (let i = 0; i < 18; i++) {
-            let a = (i / 18) * Math.PI * 2,
+        for (var i = 0; i < 18; i++) {
+            var a = (i / 18) * Math.PI * 2,
                 b = a + Math.PI / 36;
             svg.appendChild(
                 svgEl('polygon', {
@@ -95,7 +95,7 @@
 
     /** Destello de cuatro puntas sobre el logo (posición en % del contenedor). */
     function glint(host, xPct, yPct) {
-        let el = document.createElement('div');
+        var el = document.createElement('div');
         el.className = 'gi-glint';
         el.style.left = xPct + '%';
         el.style.top = yPct + '%';
@@ -112,11 +112,11 @@
 
     /** Confeti con contorno negro que sale disparado desde el 0. */
     function confetti(host) {
-        let bits = [],
+        var bits = [],
             palette = [COLORS.green, COLORS.yellow, COLORS.red, '#fefefe'];
-        let unit = Math.min(global.innerWidth, global.innerHeight) / 100;
-        for (let i = 0; i < 34; i++) {
-            let el = document.createElement('div'),
+        var unit = Math.min(global.innerWidth, global.innerHeight) / 100;
+        for (var i = 0; i < 34; i++) {
+            var el = document.createElement('div'),
                 round = i % 3 === 0;
             el.className = 'gi-bit';
             el.style.width = (round ? 3.2 : 2) * unit + 'px';
@@ -124,7 +124,7 @@
             el.style.borderRadius = round ? '50%' : unit + 'px';
             el.style.background = palette[i % 4];
             host.appendChild(el);
-            let ang = Math.random() * Math.PI * 2,
+            var ang = Math.random() * Math.PI * 2,
                 sp = (0.9 + Math.random() * 1.4) * unit * 2.2;
             bits.push({
                 el: el,
@@ -136,12 +136,12 @@
                 vr: (Math.random() - 0.5) * 30
             });
         }
-        let t0 = null;
+        var t0 = null;
         function step(ts) {
             if (!t0) t0 = ts;
-            let k = (ts - t0) / 900;
-            for (let j = 0; j < bits.length; j++) {
-                let b = bits[j];
+            var k = (ts - t0) / 900;
+            for (var j = 0; j < bits.length; j++) {
+                var b = bits[j];
                 b.vy += unit * 0.09;
                 b.vx *= 0.985;
                 b.x += b.vx;
@@ -154,7 +154,7 @@
                 global.requestAnimationFrame(step);
                 return;
             }
-            for (let m = 0; m < bits.length; m++) {
+            for (var m = 0; m < bits.length; m++) {
                 if (bits[m].el.parentNode) host.removeChild(bits[m].el);
             }
         }
@@ -162,10 +162,10 @@
     }
 
     /* ---------- Sonido (solo presentador) ---------- */
-    let audio = null;
+    var audio = null;
 
     function audioCtx() {
-        let C = global.AudioContext || global.webkitAudioContext;
+        var C = global.AudioContext || global.webkitAudioContext;
         if (!audio && C) audio = new C();
         if (audio && audio.state !== 'running') audio.resume(); // Safari: 'suspended' o 'interrupted'
         return audio;
@@ -176,9 +176,9 @@
      * "Empezar"): Safari y Chrome solo dejan sonar un AudioContext activado así.
      */
     function unlockAudio() {
-        let a = audioCtx();
+        var a = audioCtx();
         if (!a) return;
-        let src = a.createBufferSource();
+        var src = a.createBufferSource();
         src.buffer = a.createBuffer(1, 1, 22050);
         src.connect(a.destination);
         src.start(0);
@@ -186,9 +186,9 @@
 
     /** Tono con barrido de frecuencia. o = { f, to, dur, type, vol, delay } */
     function tone(o) {
-        let a = audio;
+        var a = audio;
         if (!a) return;
-        let t = a.currentTime + (o.delay || 0),
+        var t = a.currentTime + (o.delay || 0),
             osc = a.createOscillator(),
             g = a.createGain();
         osc.type = o.type || 'sine';
@@ -203,13 +203,13 @@
     }
 
     function noise(dur, from, to, vol) {
-        let a = audio;
+        var a = audio;
         if (!a) return;
-        let len = Math.floor(a.sampleRate * dur),
+        var len = Math.floor(a.sampleRate * dur),
             buf = a.createBuffer(1, len, a.sampleRate),
             d = buf.getChannelData(0);
-        for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
-        let src = a.createBufferSource(),
+        for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+        var src = a.createBufferSource(),
             f = a.createBiquadFilter(),
             g = a.createGain(),
             t = a.currentTime;
@@ -228,7 +228,7 @@
     }
 
     // 3, 2 y 1 con el mismo "bip"; el 0, una octava más agudo y más largo
-    let SFX = {
+    var SFX = {
         whoosh: function () {
             noise(0.7, 300, 3200, 0.5);
         },

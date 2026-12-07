@@ -7,18 +7,18 @@ window.TVApp = window.TVApp || {};
 window.TVApp.LaunchPassword = (function () {
     'use strict';
 
-    const MODAL_ID = 'xiro-tv-launch-password';
-    const MAX_PASSWORD_LENGTH = 128;
-    const ENTER_KEY_CODE = 13;
-    const ESCAPE_KEY_CODE = 27;
+    var MODAL_ID = 'xiro-tv-launch-password';
+    var MAX_PASSWORD_LENGTH = 128;
+    var ENTER_KEY_CODE = 13;
+    var ESCAPE_KEY_CODE = 27;
 
     function removeModal() {
-        const existing = document.getElementById(MODAL_ID);
+        var existing = document.getElementById(MODAL_ID);
         if (existing && existing.parentNode) existing.parentNode.removeChild(existing);
     }
 
     function buildOverlay() {
-        const overlay = document.createElement('div');
+        var overlay = document.createElement('div');
         overlay.id = MODAL_ID;
         overlay.style.position = 'fixed';
         overlay.style.top = '0';
@@ -34,7 +34,7 @@ window.TVApp.LaunchPassword = (function () {
     }
 
     function buildBox() {
-        const box = document.createElement('div');
+        var box = document.createElement('div');
         box.style.background = '#ffffff';
         box.style.borderRadius = '14px';
         box.style.maxWidth = '420px';
@@ -48,7 +48,7 @@ window.TVApp.LaunchPassword = (function () {
     }
 
     function buildText(text, style) {
-        const el = document.createElement('div');
+        var el = document.createElement('div');
         el.textContent = text;
         el.style.fontSize = style.fontSize;
         el.style.fontWeight = style.fontWeight;
@@ -59,7 +59,7 @@ window.TVApp.LaunchPassword = (function () {
     }
 
     function buildInput() {
-        const input = document.createElement('input');
+        var input = document.createElement('input');
         input.type = 'password';
         input.maxLength = MAX_PASSWORD_LENGTH;
         input.setAttribute('autocomplete', 'off');
@@ -77,7 +77,7 @@ window.TVApp.LaunchPassword = (function () {
     }
 
     function buildButton(label, background, color) {
-        const button = document.createElement('button');
+        var button = document.createElement('button');
         button.textContent = label;
         button.style.padding = '9px 18px';
         button.style.background = background;
@@ -91,13 +91,13 @@ window.TVApp.LaunchPassword = (function () {
     }
 
     function buildActions(onCancel, onConfirm) {
-        const actions = document.createElement('div');
+        var actions = document.createElement('div');
         actions.style.marginTop = '20px';
         actions.style.display = 'flex';
         actions.style.justifyContent = 'flex-end';
-        const btnCancel = buildButton(_t('tv.game.cancel', null, 'Cancelar'), '#e5e7eb', '#333333');
+        var btnCancel = buildButton(_t('tv.game.cancel', null, 'Cancelar'), '#e5e7eb', '#333333');
         btnCancel.onclick = onCancel;
-        const btnConfirm = buildButton(_t('tv.launch_password.confirm', null, 'Lanzar'), '#2563eb', '#ffffff');
+        var btnConfirm = buildButton(_t('tv.launch_password.confirm', null, 'Lanzar'), '#2563eb', '#ffffff');
         btnConfirm.style.marginLeft = '10px';
         btnConfirm.onclick = onConfirm;
         actions.appendChild(btnCancel);
@@ -111,9 +111,9 @@ window.TVApp.LaunchPassword = (function () {
      */
     function showPasswordInput(request) {
         removeModal();
-        const overlay = buildOverlay();
-        const box = buildBox();
-        const input = buildInput();
+        var overlay = buildOverlay();
+        var box = buildBox();
+        var input = buildInput();
 
         function confirm() {
             if (!input.value) {
@@ -149,7 +149,7 @@ window.TVApp.LaunchPassword = (function () {
     }
 
     function retryJoin(socket, lobbyData, token) {
-        const retryData = {};
+        var retryData = {};
         Object.keys(lobbyData).forEach(function (key) {
             retryData[key] = lobbyData[key];
         });
@@ -179,8 +179,8 @@ window.TVApp.LaunchPassword = (function () {
      * @returns {boolean} true si se ha ocupado del error
      */
     function handleJoinError(socket, data) {
-        const launchUnlock = window.XiroLaunchUnlock;
-        const lobbyData = window.TVApp.State.pendingLobbyData;
+        var launchUnlock = window.XiroLaunchUnlock;
+        var lobbyData = window.TVApp.State.pendingLobbyData;
         if (!launchUnlock || !lobbyData || !launchUnlock.isPasswordRequiredError(data)) return false;
 
         // El token guardado (si lo había) ya no vale: caducado o de otra contraseña

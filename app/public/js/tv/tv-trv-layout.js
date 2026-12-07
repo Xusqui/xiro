@@ -2,12 +2,12 @@ window.TVApp = window.TVApp || {};
 window.TVApp.TrvLayout = (function () {
     'use strict';
 
-    const getEl = window.TVApp.Utils.getEl;
-    const clearCache = window.TVApp.Utils.clearCache;
-    const escapeHtml = window.TVApp.Utils.escapeHtml;
+    var getEl = window.TVApp.Utils.getEl;
+    var clearCache = window.TVApp.Utils.clearCache;
+    var escapeHtml = window.TVApp.Utils.escapeHtml;
 
     function buildTrivialLayout() {
-        let html = '<div style="display:flex;flex-direction:column;height:100%;width:100%;overflow:hidden">';
+        var html = '<div style="display:flex;flex-direction:column;height:100%;width:100%;overflow:hidden">';
 
         // Status bar
         html += '<div id="trv-status" style="flex-shrink:0;background:rgba(15,23,42,0.92);border-radius:12px;';
@@ -45,10 +45,10 @@ window.TVApp.TrvLayout = (function () {
      * con una clase (.trv-active) porque los navegadores de TV no tienen :has().
      */
     function ensureSidebarStandings() {
-        const sidebar = document.getElementById('sidebar');
+        var sidebar = document.getElementById('sidebar');
         if (!sidebar) return;
         if (!document.getElementById('trv-player-scores')) {
-            const panel = document.createElement('div');
+            var panel = document.createElement('div');
             panel.id = 'trv-player-scores';
             panel.className = 'trv-standings';
             sidebar.appendChild(panel);
@@ -60,24 +60,24 @@ window.TVApp.TrvLayout = (function () {
 
     /** Al terminar el Trivial vuelve la lista normal de jugadores. */
     function removeSidebarStandings() {
-        const panel = document.getElementById('trv-player-scores');
+        var panel = document.getElementById('trv-player-scores');
         if (panel && panel.parentNode) panel.parentNode.removeChild(panel);
-        const sidebar = document.getElementById('sidebar');
+        var sidebar = document.getElementById('sidebar');
         if (sidebar) sidebar.className = sidebar.className.replace(/\s*\btrv-active\b/g, '');
         clearCache();
     }
 
     function buildCategoryLegend(state) {
-        const el = getEl('trv-category-legend');
+        var el = getEl('trv-category-legend');
         if (!el || !state || !state.categories || !state.categories.length) return;
 
-        let html =
+        var html =
             '<div style="font-size:18px;color:#94a3b8;font-weight:700;text-transform:uppercase;letter-spacing:.6px;padding:2px 4px 4px">BANCOS</div>';
 
-        for (let i = 0; i < state.categories.length; i++) {
-            const c = state.categories[i];
-            const col = c.color || '#888';
-            const name = c.bank_name || c.category_name || 'Desconocido';
+        for (var i = 0; i < state.categories.length; i++) {
+            var c = state.categories[i];
+            var col = c.color || '#888';
+            var name = c.bank_name || c.category_name || 'Desconocido';
 
             html +=
                 '<div style="display:flex;align-items:center;padding:12px 14px;background:rgba(30,41,59,0.85);border-radius:8px;margin-bottom:14px">';
@@ -97,13 +97,13 @@ window.TVApp.TrvLayout = (function () {
 
     /** Fichas (quesitos) conseguidas: una bolita por categoría, apagada si no se tiene. */
     function wedgesHtml(tokens, categories) {
-        let html = '';
-        for (let w = 0; w < tokens.length; w++) {
-            const filled = tokens[w];
-            const col = categories[w] ? categories[w].color : '#888';
-            const op = filled ? 1 : 0.2;
-            const sh = filled ? '0 0 6px 2px ' + col : 'none';
-            const bdr = '1.5px solid rgba(255,255,255,' + (filled ? '0.9' : '0.2') + ')';
+        var html = '';
+        for (var w = 0; w < tokens.length; w++) {
+            var filled = tokens[w];
+            var col = categories[w] ? categories[w].color : '#888';
+            var op = filled ? 1 : 0.2;
+            var sh = filled ? '0 0 6px 2px ' + col : 'none';
+            var bdr = '1.5px solid rgba(255,255,255,' + (filled ? '0.9' : '0.2') + ')';
             html +=
                 '<span style="display:inline-block;width:22px;height:22px;border-radius:50%;background:' +
                 col +
@@ -120,9 +120,9 @@ window.TVApp.TrvLayout = (function () {
 
     /** Tarjeta de un jugador o equipo; resaltada si tiene el turno. */
     function scoreCardHtml(card) {
-        const bg = card.active ? 'rgba(234,179,8,0.18)' : 'rgba(51,65,85,0.5)';
-        const border = card.active ? 'rgba(234,179,8,0.5)' : 'transparent';
-        let html =
+        var bg = card.active ? 'rgba(234,179,8,0.18)' : 'rgba(51,65,85,0.5)';
+        var border = card.active ? 'rgba(234,179,8,0.5)' : 'transparent';
+        var html =
             '<div style="border-radius:10px;padding:10px 12px;background:' +
             bg +
             ';border:2px solid ' +
@@ -152,7 +152,7 @@ window.TVApp.TrvLayout = (function () {
 
     function isTeamGame(state, players) {
         if (state.teamMode) return true;
-        for (const nick in players) {
+        for (var nick in players) {
             if (players[nick].teamName) return true;
         }
         return false;
@@ -163,10 +163,10 @@ window.TVApp.TrvLayout = (function () {
         if (state.teamConfig && state.teamConfig.teams && state.teamConfig.teams.length) {
             return state.teamConfig.teams;
         }
-        const teamMap = {};
-        const teams = [];
-        for (const nick in players) {
-            const teamName = players[nick].teamName;
+        var teamMap = {};
+        var teams = [];
+        for (var nick in players) {
+            var teamName = players[nick].teamName;
             if (!teamName) continue;
             if (!teamMap[teamName]) {
                 teamMap[teamName] = { name: teamName, color: '#888', players: [] };
@@ -179,7 +179,7 @@ window.TVApp.TrvLayout = (function () {
 
     /** Fichas del equipo; si no hay, las del primer jugador (forma antigua del estado). */
     function teamTokens(state, team, players) {
-        const tokens = state.teamTokens && state.teamTokens[team.name] ? state.teamTokens[team.name] : [];
+        var tokens = state.teamTokens && state.teamTokens[team.name] ? state.teamTokens[team.name] : [];
         if (tokens.length === 0 && team.players && team.players[0] && players[team.players[0]]) {
             return players[team.players[0]].token || [];
         }
@@ -187,11 +187,11 @@ window.TVApp.TrvLayout = (function () {
     }
 
     function teamCardsHtml(state, players, categories, turnOrder) {
-        const teams = resolveTeams(state, players);
-        let html = '';
-        for (let i = 0; i < teams.length; i++) {
-            const team = teams[i];
-            let position = turnOrder.indexOf(team.name) + 1;
+        var teams = resolveTeams(state, players);
+        var html = '';
+        for (var i = 0; i < teams.length; i++) {
+            var team = teams[i];
+            var position = turnOrder.indexOf(team.name) + 1;
             if (position <= 0) position = i + 1;
             html += scoreCardHtml({
                 active: team.name === state.currentTurn,
@@ -211,10 +211,10 @@ window.TVApp.TrvLayout = (function () {
     }
 
     function playerCardsHtml(state, players, categories, turnOrder) {
-        const ordered = turnOrder.length ? turnOrder : Object.keys(players);
-        let html = '';
-        for (let j = 0; j < ordered.length; j++) {
-            const nick = ordered[j];
+        var ordered = turnOrder.length ? turnOrder : Object.keys(players);
+        var html = '';
+        for (var j = 0; j < ordered.length; j++) {
+            var nick = ordered[j];
             if (!players[nick]) continue;
             html += scoreCardHtml({
                 active: nick === state.currentTurn,
@@ -229,12 +229,12 @@ window.TVApp.TrvLayout = (function () {
     }
 
     function refreshPlayerScores(state) {
-        const panel = getEl('trv-player-scores');
+        var panel = getEl('trv-player-scores');
         if (!panel || !state) return;
 
-        const players = state.players || {};
-        const categories = state.categories || [];
-        const turnOrder = state.turnOrder || [];
+        var players = state.players || {};
+        var categories = state.categories || [];
+        var turnOrder = state.turnOrder || [];
 
         if (isTeamGame(state, players)) {
             // Sin equipos aún: se deja el panel como está (igual que antes)
@@ -246,8 +246,8 @@ window.TVApp.TrvLayout = (function () {
     }
 
     function setStatus(turn, phase) {
-        const t = getEl('trv-turn');
-        const p = getEl('trv-phase');
+        var t = getEl('trv-turn');
+        var p = getEl('trv-phase');
         if (t) t.textContent = _t(turn ? '🎲 TURNO: ' + turn : '');
         if (p) p.textContent = _t(phase || '');
     }

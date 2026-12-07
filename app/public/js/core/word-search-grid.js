@@ -11,13 +11,13 @@
     'use strict';
 
     // Mismos colores que las opciones A-F (rojo, azul, amarillo, verde, ciruela, rosa)
-    let WORD_COLORS = ['#dc2626', '#2563eb', '#eab308', '#16a34a', '#94438e', '#ec4899'];
+    var WORD_COLORS = ['#dc2626', '#2563eb', '#eab308', '#16a34a', '#94438e', '#ec4899'];
     // Fondos claros: el blanco no contrasta (amarillo ≈ 1,9:1), se escribe en tinta oscura
-    let LIGHT_BACKGROUNDS = ['#eab308'];
-    let INK_DARK = '#1e293b';
-    let INK_LIGHT = '#ffffff';
-    let MISS_FLASH_MS = 450;
-    let ARROW_STEPS = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] };
+    var LIGHT_BACKGROUNDS = ['#eab308'];
+    var INK_DARK = '#1e293b';
+    var INK_LIGHT = '#ffffff';
+    var MISS_FLASH_MS = 450;
+    var ARROW_STEPS = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] };
 
     function sign(n) {
         return n > 0 ? 1 : n < 0 ? -1 : 0;
@@ -25,12 +25,12 @@
 
     /** Celdas [r, c] de una línea recta (8 direcciones), o null si no es recta */
     function cellsBetween(r1, c1, r2, c2) {
-        let dr = r2 - r1;
-        let dc = c2 - c1;
+        var dr = r2 - r1;
+        var dc = c2 - c1;
         if (dr !== 0 && dc !== 0 && Math.abs(dr) !== Math.abs(dc)) return null;
-        let steps = Math.max(Math.abs(dr), Math.abs(dc));
-        let cells = [];
-        for (let i = 0; i <= steps; i++) {
+        var steps = Math.max(Math.abs(dr), Math.abs(dc));
+        var cells = [];
+        for (var i = 0; i <= steps; i++) {
             cells.push([r1 + sign(dr) * i, c1 + sign(dc) * i]);
         }
         return cells;
@@ -38,7 +38,7 @@
 
     /** Celdas de una palabra colocada {word,row,col,dr,dc} */
     function placementCells(p) {
-        let last = p.word.length - 1;
+        var last = p.word.length - 1;
         return cellsBetween(p.row, p.col, p.row + p.dr * last, p.col + p.dc * last);
     }
 
@@ -47,19 +47,19 @@
      * sin salirse de la rejilla. Devuelve [r, c].
      */
     function snapEnd(r1, c1, r2, c2, size) {
-        let dr = r2 - r1;
-        let dc = c2 - c1;
+        var dr = r2 - r1;
+        var dc = c2 - c1;
         if (dr === 0 && dc === 0) return [r1, c1];
-        let octant = Math.round(Math.atan2(dr, dc) / (Math.PI / 4));
-        let stepR = Math.round(Math.sin((octant * Math.PI) / 4));
-        let stepC = Math.round(Math.cos((octant * Math.PI) / 4));
-        let len =
+        var octant = Math.round(Math.atan2(dr, dc) / (Math.PI / 4));
+        var stepR = Math.round(Math.sin((octant * Math.PI) / 4));
+        var stepC = Math.round(Math.cos((octant * Math.PI) / 4));
+        var len =
             stepR !== 0 && stepC !== 0
                 ? Math.round((Math.abs(dr) + Math.abs(dc)) / 2)
                 : Math.max(Math.abs(dr), Math.abs(dc));
         while (len > 0) {
-            let er = r1 + stepR * len;
-            let ec = c1 + stepC * len;
+            var er = r1 + stepR * len;
+            var ec = c1 + stepC * len;
             if (er >= 0 && er < size && ec >= 0 && ec < size) return [er, ec];
             len--;
         }
@@ -67,8 +67,8 @@
     }
 
     function readCells(grid, cells) {
-        let letters = '';
-        for (let i = 0; i < cells.length; i++) {
+        var letters = '';
+        for (var i = 0; i < cells.length; i++) {
             letters += grid[cells[i][0]].charAt(cells[i][1]);
         }
         return letters;
@@ -80,8 +80,8 @@
 
     /** Índice de la palabra (aún no encontrada) que forman las letras en cualquier sentido, o -1 */
     function matchWord(words, foundFlags, letters) {
-        let backwards = reverse(letters);
-        for (let i = 0; i < words.length; i++) {
+        var backwards = reverse(letters);
+        for (var i = 0; i < words.length; i++) {
             if (!foundFlags[i] && (words[i] === letters || words[i] === backwards)) return i;
         }
         return -1;
@@ -98,7 +98,7 @@
 
     /** Estilo inline (fondo + texto) de la palabra `index` ya encontrada */
     function chipStyle(index) {
-        let color = colorFor(index);
+        var color = colorFor(index);
         return 'background-color:' + color + ';color:' + inkFor(color);
     }
 
@@ -111,7 +111,7 @@
      * Roles ARIA de rejilla para lectores de pantalla.
      */
     function gridHtml(grid, extraClass, label) {
-        let html =
+        var html =
             '<div class="wsg' +
             (extraClass ? ' ' + extraClass : '') +
             '" data-size="' +
@@ -119,9 +119,9 @@
             '" role="grid" aria-label="' +
             escapeText(label || 'Sopa de letras').replace(/"/g, '&quot;') +
             '">';
-        for (let r = 0; r < grid.length; r++) {
+        for (var r = 0; r < grid.length; r++) {
             html += '<div class="wsg-row" role="row">';
-            for (let c = 0; c < grid[r].length; c++) {
+            for (var c = 0; c < grid[r].length; c++) {
                 html +=
                     '<span class="wsg-cell" role="gridcell" data-r="' +
                     r +
@@ -136,7 +136,7 @@
         return html + '</div>';
     }
 
-    let BULB_SVG =
+    var BULB_SVG =
         '<svg class="ws-bulb" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"></path></svg>';
 
     /**
@@ -144,8 +144,8 @@
      * Con `hintLabel`: cada palabra es un botón que pide pista (aria-label "<hintLabel> <PALABRA>").
      */
     function chipsHtml(words, hintLabel) {
-        let html = '';
-        for (let i = 0; i < words.length; i++) {
+        var html = '';
+        for (var i = 0; i < words.length; i++) {
             if (hintLabel) {
                 // --ws-len: la hoja del jugador encoge la letra según la longitud de la palabra
                 html +=
@@ -175,9 +175,9 @@
 
     /** Pista recibida: resalta la casilla donde empieza la palabra y marca su ficha */
     function markHint(board, chipsContainer, index, cell) {
-        let el = cellAt(board, cell);
+        var el = cellAt(board, cell);
         if (el) el.className += ' wsg-hint';
-        let chip = chipsContainer.querySelector('[data-word-index="' + index + '"]');
+        var chip = chipsContainer.querySelector('[data-word-index="' + index + '"]');
         if (chip) chip.className += ' is-hinted';
     }
 
@@ -187,8 +187,8 @@
 
     /** Pinta las celdas de una palabra encontrada dentro de `container` */
     function paintCells(container, cells, color, className) {
-        for (let i = 0; i < cells.length; i++) {
-            let el = cellAt(container, cells[i]);
+        for (var i = 0; i < cells.length; i++) {
+            var el = cellAt(container, cells[i]);
             if (!el) continue;
             el.className += ' ' + (className || 'wsg-found');
             el.style.backgroundColor = color;
@@ -198,9 +198,9 @@
 
     /** Marca la ficha de la palabra `index` (dentro de `container`) como encontrada */
     function paintChip(container, index) {
-        let chip = container.querySelector('.ws-word[data-word-index="' + index + '"]');
+        var chip = container.querySelector('.ws-word[data-word-index="' + index + '"]');
         if (!chip) return;
-        let color = colorFor(index);
+        var color = colorFor(index);
         chip.className += ' is-found';
         chip.style.backgroundColor = color;
         chip.style.color = inkFor(color);
@@ -210,16 +210,16 @@
 
     /** Deja `className` solo en `cells` (o en ninguna) */
     function markCells(board, className, cells) {
-        let old = board.querySelectorAll('.' + className);
-        for (let i = 0; i < old.length; i++) old[i].classList.remove(className);
-        for (let j = 0; cells && j < cells.length; j++) {
-            let el = cellAt(board, cells[j]);
+        var old = board.querySelectorAll('.' + className);
+        for (var i = 0; i < old.length; i++) old[i].classList.remove(className);
+        for (var j = 0; cells && j < cells.length; j++) {
+            var el = cellAt(board, cells[j]);
             if (el) el.classList.add(className);
         }
     }
 
     function cellFromPoint(x, y) {
-        let el = document.elementFromPoint(x, y);
+        var el = document.elementFromPoint(x, y);
         if (!el || !el.classList || !el.classList.contains('wsg-cell')) return null;
         return [Number(el.getAttribute('data-r')), Number(el.getAttribute('data-c'))];
     }
@@ -242,7 +242,7 @@
 
     /** ¿La selección es la copia de la palabra `index` escondida dentro de otra más larga? */
     function isShadowCopy(opts, a, b, index) {
-        let rule = shadowRule();
+        var rule = shadowRule();
         return (
             Boolean(rule) && rule.isShadowed(opts.grid, opts.words, index, { r1: a[0], c1: a[1], r2: b[0], c2: b[1] })
         );
@@ -250,9 +250,9 @@
 
     /** Comprueba la selección de `a` a `b`; si forma una palabra pendiente, la marca */
     function tryPair(state, a, b) {
-        let cells = cellsBetween(a[0], a[1], b[0], b[1]);
-        let opts = state.opts;
-        let index = cells ? matchWord(opts.words, opts.getFoundFlags(), readCells(opts.grid, cells)) : -1;
+        var cells = cellsBetween(a[0], a[1], b[0], b[1]);
+        var opts = state.opts;
+        var index = cells ? matchWord(opts.words, opts.getFoundFlags(), readCells(opts.grid, cells)) : -1;
         if (index !== -1 && isShadowCopy(opts, a, b, index)) index = -1;
         if (index === -1) {
             markCells(state.board, 'wsg-miss', cells || [a, b]);
@@ -268,7 +268,7 @@
     /** Toque (o Enter): el primero fija el inicio; el segundo, el final */
     function onTap(state, cell) {
         if (state.anchor && !sameCell(state.anchor, cell)) {
-            let first = state.anchor;
+            var first = state.anchor;
             state.anchor = null;
             markCells(state.board, 'wsg-anchor', []);
             tryPair(state, first, cell);
@@ -279,7 +279,7 @@
     }
 
     function onPointerDown(state, e) {
-        let cell = cellFromPoint(e.clientX, e.clientY);
+        var cell = cellFromPoint(e.clientX, e.clientY);
         if (!cell) return;
         e.preventDefault();
         state.start = cell;
@@ -291,9 +291,9 @@
 
     function onPointerMove(state, e) {
         if (!state.start) return;
-        let cell = cellFromPoint(e.clientX, e.clientY);
+        var cell = cellFromPoint(e.clientX, e.clientY);
         if (!cell) return;
-        let snapped = snapEnd(state.start[0], state.start[1], cell[0], cell[1], state.opts.grid.length);
+        var snapped = snapEnd(state.start[0], state.start[1], cell[0], cell[1], state.opts.grid.length);
         if (sameCell(snapped, state.end)) return;
         state.end = snapped;
         state.moved = true;
@@ -302,8 +302,8 @@
 
     function onPointerUp(state) {
         if (!state.start) return;
-        let from = state.start;
-        let to = state.end;
+        var from = state.start;
+        var to = state.end;
         state.start = null;
         markCells(state.board, 'wsg-sel', []);
         if (!state.moved) {
@@ -322,12 +322,12 @@
 
     /** Teclado: flechas mueven el cursor; Enter o Espacio marcan inicio y final */
     function onKeyDown(state, e) {
-        let size = state.opts.grid.length;
-        let step = ARROW_STEPS[e.key];
+        var size = state.opts.grid.length;
+        var step = ARROW_STEPS[e.key];
         if (step) {
             e.preventDefault();
-            let r = Math.min(size - 1, Math.max(0, state.cursor[0] + step[0]));
-            let c = Math.min(size - 1, Math.max(0, state.cursor[1] + step[1]));
+            var r = Math.min(size - 1, Math.max(0, state.cursor[0] + step[0]));
+            var c = Math.min(size - 1, Math.max(0, state.cursor[1] + step[1]));
             state.cursor = [r, c];
             markCells(state.board, 'wsg-cursor', [state.cursor]);
             return;
@@ -346,7 +346,7 @@
      *   onFound(selection {r1,c1,r2,c2,index}, cells, index) al acertar una palabra pendiente
      */
     function bindSelection(board, opts) {
-        let state = { board: board, opts: opts, start: null, end: null, moved: false, anchor: null, cursor: [0, 0] };
+        var state = { board: board, opts: opts, start: null, end: null, moved: false, anchor: null, cursor: [0, 0] };
         board.setAttribute('tabindex', '0');
         board.addEventListener('pointerdown', function (e) {
             onPointerDown(state, e);
@@ -371,7 +371,7 @@
         });
     }
 
-    let api = {
+    var api = {
         WORD_COLORS: WORD_COLORS,
         cellsBetween: cellsBetween,
         placementCells: placementCells,

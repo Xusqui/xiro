@@ -9,13 +9,13 @@
     'use strict';
 
     // Colores de las fichas de respuesta del juego (rojo, azul, amarillo, verde)
-    const COLORS = ['#dc2626', '#2563eb', '#eab308', '#22c55e'];
-    const LIGHT = '#eab308'; // fondo claro: el juego pone tinta oscura encima
+    var COLORS = ['#dc2626', '#2563eb', '#eab308', '#22c55e'];
+    var LIGHT = '#eab308'; // fondo claro: el juego pone tinta oscura encima
     // Ejemplo del bonus de tiempo: base 20 y hasta 20 de bonus (valores por defecto del juego)
-    const BASE = 20;
-    const MAX_BONUS = 20;
-    const SCALE = BASE + MAX_BONUS + 10; // ancho de la barra = 50 puntos
-    const ROWS = [
+    var BASE = 20;
+    var MAX_BONUS = 20;
+    var SCALE = BASE + MAX_BONUS + 10; // ancho de la barra = 50 puntos
+    var ROWS = [
         { label: 'mFast', bonus: 18 },
         { label: 'mSlow', bonus: 4 },
         { label: 'mWrong', bonus: 0, wrong: true }
@@ -26,7 +26,7 @@
     }
 
     function el(tag, cls, parent, html) {
-        const node = document.createElement(tag);
+        var node = document.createElement(tag);
         if (cls) node.className = cls;
         if (html) node.innerHTML = html;
         if (parent) parent.appendChild(node);
@@ -36,7 +36,7 @@
     function tilesHtml(T) {
         return T.opts
             .map(function (text, i) {
-                const ink = COLORS[i] === LIGHT ? ' style="color:#1e293b"' : '';
+                var ink = COLORS[i] === LIGHT ? ' style="color:#1e293b"' : '';
                 return (
                     '<div class="howto-tile" style="background-color:' +
                     COLORS[i] +
@@ -53,7 +53,7 @@
     }
 
     function meterHtml(T) {
-        const rows = ROWS.map(function (row) {
+        var rows = ROWS.map(function (row) {
             return (
                 '<div class="howto-mrow"><b>' +
                 esc(T[row.label]) +
@@ -135,18 +135,18 @@
      * @returns {Object}
      */
     function createStage(host, T) {
-        const stage = el('div', 'howto-stage howto-intro-on', null, skeleton(T));
-        const steps = [];
-        const q = function (sel) {
+        var stage = el('div', 'howto-stage howto-intro-on', null, skeleton(T));
+        var steps = [];
+        var q = function (sel) {
             return stage.querySelector(sel);
         };
-        const qa = function (sel) {
+        var qa = function (sel) {
             return Array.prototype.slice.call(stage.querySelectorAll(sel));
         };
-        const finger = q('.howto-finger');
-        const tiles = qa('.howto-tile');
-        const rows = qa('.howto-mrow');
-        const result = q('.howto-result');
+        var finger = q('.howto-finger');
+        var tiles = qa('.howto-tile');
+        var rows = qa('.howto-mrow');
+        var result = q('.howto-result');
 
         host.innerHTML = '';
         host.appendChild(stage);
@@ -169,10 +169,10 @@
 
         // El lienzo está escalado con transform: se mide en píxeles de pantalla y se divide por la escala
         function place(target) {
-            const screen = q('.howto-screen');
-            const s = screen.getBoundingClientRect();
-            const e = target.getBoundingClientRect();
-            const k = s.width / screen.offsetWidth || 1;
+            var screen = q('.howto-screen');
+            var s = screen.getBoundingClientRect();
+            var e = target.getBoundingClientRect();
+            var k = s.width / screen.offsetWidth || 1;
             finger.style.left = (e.left - s.left + e.width / 2) / k + 'px';
             finger.style.top = (e.top - s.top + e.height / 2) / k + 'px';
         }
@@ -183,7 +183,7 @@
             return (n > 0 ? '+' : '') + n + ' ' + T.ptsUnit;
         }
 
-        const api = {
+        var api = {
             stage: stage,
             fingerToTile: function (i) {
                 toggle(finger, 'howto-slow', false);
@@ -222,8 +222,8 @@
                 toggle(q('.howto-meter'), 'howto-on', on);
             },
             meterRow: function (i) {
-                const row = rows[i];
-                const spec = ROWS[i];
+                var row = rows[i];
+                var spec = ROWS[i];
                 row.classList.add('howto-show');
                 row.querySelector('.howto-mbase').style.width = (spec.wrong ? 0 : (BASE / SCALE) * 100) + '%';
                 row.querySelector('.howto-mbonus').style.width = (spec.bonus / SCALE) * 100 + '%';

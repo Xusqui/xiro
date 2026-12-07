@@ -15,15 +15,15 @@
 (function (global) {
     'use strict';
 
-    let TOTAL_MS = 6400;
-    let RELEASE_TIMEOUT_MS = 3000; // si el arranque no llega (partida cancelada), abrir igual
-    let T = { bg: 460, logo: 800, up: 2150, count: 2400, step: 750, boom: 5030, iris: 5130, reveal: 5710 };
+    var TOTAL_MS = 6400;
+    var RELEASE_TIMEOUT_MS = 3000; // si el arranque no llega (partida cancelada), abrir igual
+    var T = { bg: 460, logo: 800, up: 2150, count: 2400, step: 750, boom: 5030, iris: 5130, reveal: 5710 };
     // Margen del viewBox: el rebote del borde blanco y la caída de la i y el !
     // no deben recortarse aunque el navegador ignore overflow:visible.
-    let PAD = { x: 160, top: 480 };
-    let LETTERS = ['x', 'i', 'r', 'o', 'excl'];
+    var PAD = { x: 160, top: 480 };
+    var LETTERS = ['x', 'i', 'r', 'o', 'excl'];
 
-    let root = null,
+    var root = null,
         timers = [],
         soundOn = false,
         released = false,
@@ -48,7 +48,7 @@
     }
 
     function isLegacy() {
-        let css = global.CSS;
+        var css = global.CSS;
         return (
             !('animation' in document.body.style) || !(css && css.supports && css.supports('transform-box', 'fill-box'))
         );
@@ -79,7 +79,7 @@
     }
 
     function loadLogo() {
-        let xhr = new XMLHttpRequest();
+        var xhr = new XMLHttpRequest();
         xhr.open('GET', '/images/logo.svg');
         xhr.onload = function () {
             if (xhr.status !== 200) return;
@@ -92,12 +92,12 @@
     /** Agrupa el borde blanco y marca cada letra para animarla por separado. */
     function prepareLogo(svg) {
         if (!svg) return;
-        let NS = 'http://www.w3.org/2000/svg';
-        let vb = svg
+        var NS = 'http://www.w3.org/2000/svg';
+        var vb = svg
             .getAttribute('viewBox')
             .split(/[\s,]+/)
             .map(Number);
-        let shift = document.createElementNS(NS, 'g');
+        var shift = document.createElementNS(NS, 'g');
         shift.setAttribute('transform', 'translate(' + (PAD.x - vb[0]) + ' ' + (PAD.top - vb[1]) + ')');
         while (svg.firstChild) shift.appendChild(svg.firstChild);
         svg.appendChild(shift);
@@ -105,38 +105,38 @@
         svg.removeAttribute('width');
         svg.removeAttribute('height');
 
-        let sticker = document.createElementNS(NS, 'g'),
+        var sticker = document.createElementNS(NS, 'g'),
             node = shift.firstElementChild;
         sticker.setAttribute('class', 'gi-sticker');
         shift.insertBefore(sticker, node);
         while (node && node.id !== 'x') {
-            let next = node.nextElementSibling;
+            var next = node.nextElementSibling;
             sticker.appendChild(node);
             node = next;
         }
 
-        for (let i = 0; i < LETTERS.length; i++) {
-            let g = svg.querySelector('#' + LETTERS[i]);
+        for (var i = 0; i < LETTERS.length; i++) {
+            var g = svg.querySelector('#' + LETTERS[i]);
             if (!g) continue;
-            let drop = LETTERS[i] === 'i' || LETTERS[i] === 'excl';
+            var drop = LETTERS[i] === 'i' || LETTERS[i] === 'excl';
             g.setAttribute('class', drop ? 'gi-l drop' : 'gi-l');
             g.removeAttribute('id'); // no ensuciar los ids de la página
         }
     }
 
     function reset() {
-        for (let i = 0; i < timers.length; i++) clearTimeout(timers[i]);
+        for (var i = 0; i < timers.length; i++) clearTimeout(timers[i]);
         timers = [];
         if (!root) return;
         root.className = 'gi' + (isLegacy() ? ' gi-legacy' : '');
-        let parts = root.querySelectorAll('.gi-l,.gi-sticker');
-        for (let j = 0; j < parts.length; j++) parts[j].classList.remove('is-in');
+        var parts = root.querySelectorAll('.gi-l,.gi-sticker');
+        for (var j = 0; j < parts.length; j++) parts[j].classList.remove('is-in');
         $('gi-digit').className = 'gi-digit';
         $('gi-digit').innerHTML = '';
     }
 
     function showDigit(n) {
-        let d = $('gi-digit'),
+        var d = $('gi-digit'),
             color = fx().DIGITS[n].color,
             prog = root.querySelector('.gi-ring .prog');
         d.className = 'gi-digit';
@@ -163,7 +163,7 @@
     }
 
     function explode() {
-        let d = $('gi-digit');
+        var d = $('gi-digit');
         d.classList.remove('is-in');
         d.classList.add('is-boom');
         restart($('gi-flash'), 'is-in');
@@ -181,7 +181,7 @@
         function at(t, fn) {
             if (t >= offset) later(t - offset, fn);
         }
-        let letters = root.querySelectorAll('.gi-l'),
+        var letters = root.querySelectorAll('.gi-l'),
             sticker = $('gi-sticker');
 
         root.classList.add('is-on');
@@ -192,7 +192,7 @@
         }
         if (offset >= T.bg) root.classList.add('s-bg');
         if (offset >= T.logo + 620) {
-            for (let i = 0; i < letters.length; i++) letters[i].classList.add('is-in');
+            for (var i = 0; i < letters.length; i++) letters[i].classList.add('is-in');
             if (sticker) sticker.classList.add('is-in');
         }
         if (offset >= T.up) root.classList.add('s-logo-up');
@@ -200,7 +200,7 @@
         at(T.bg, function () {
             root.classList.add('s-bg');
         });
-        for (let k = 0; k < letters.length; k++) {
+        for (var k = 0; k < letters.length; k++) {
             (function (el, idx) {
                 at(T.logo + idx * 110, function () {
                     el.classList.add('is-in');
@@ -269,8 +269,8 @@
         soundOn = !!(opts && opts.sound);
         if (soundOn) fx().ensureAudio();
         // Reconexión a mitad de intro: empezar por lo que ya ha transcurrido
-        let remaining = payload && payload.remainingMs;
-        let offset = remaining ? Math.max(0, (payload.durationMs || T.reveal) - remaining) : 0;
+        var remaining = payload && payload.remainingMs;
+        var offset = remaining ? Math.max(0, (payload.durationMs || T.reveal) - remaining) : 0;
         if (offset >= T.reveal) return;
         run(offset);
     }

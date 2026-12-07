@@ -11,8 +11,8 @@
     'use strict';
 
     // En el navegador, el global de hotspot-area.js; en Node (tests), el módulo
-    let Hotspot = root.XiroHotspot || (typeof module !== 'undefined' && module.require ? module.require('./hotspot-area') : null);
-    let BANDS = { in: true, near: true, out: true, own: true };
+    var Hotspot = root.XiroHotspot || (typeof module !== 'undefined' && module.require ? module.require('./hotspot-area') : null);
+    var BANDS = { in: true, near: true, out: true, own: true };
 
     function escapeAttr(text) {
         return String(text)
@@ -40,9 +40,9 @@
      * @returns {string}
      */
     function areaSvg(rawArea) {
-        let area = Hotspot.parseArea(rawArea);
+        var area = Hotspot.parseArea(rawArea);
         if (!area) return '';
-        let points = area.points.map(function (p) {
+        var points = area.points.map(function (p) {
             return p.x + ',' + p.y;
         }).join(' ');
         return '<svg class="hs-svg" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true">' +
@@ -54,9 +54,9 @@
     }
 
     function markerHtml(tap, band) {
-        let point = Hotspot.normalizeTap(tap);
+        var point = Hotspot.normalizeTap(tap);
         if (!point || !BANDS[band]) return '';
-        let count = Number(tap.count) > 1 ? '<span class="hs-pin__count">' + Number(tap.count) + '</span>' : '';
+        var count = Number(tap.count) > 1 ? '<span class="hs-pin__count">' + Number(tap.count) + '</span>' : '';
         return '<span class="hs-pin hs-pin--' + band + '" style="left:' + percent(point.x) + ';top:' + percent(point.y) + '">' +
             count + '</span>';
     }
@@ -72,17 +72,17 @@
      * @returns {string}
      */
     function stageHtml(options) {
-        let taps = (options.taps || []).map(function (tap) {
+        var taps = (options.taps || []).map(function (tap) {
             return markerHtml(tap, tap.band);
         }).join('');
-        let own = options.ownTap ? markerHtml(options.ownTap, 'own') : '';
-        let id = options.id ? ' id="' + escapeAttr(options.id) + '"' : '';
+        var own = options.ownTap ? markerHtml(options.ownTap, 'own') : '';
+        var id = options.id ? ' id="' + escapeAttr(options.id) + '"' : '';
         return '<div class="hs-stage"' + id + '>' +
             '<img class="hs-stage__img" src="' + escapeAttr(options.imageUrl || '') + '" alt="" draggable="false">' +
             areaSvg(options.area) + taps + own + '</div>';
     }
 
-    let api = {
+    var api = {
         pointFromClick: pointFromClick,
         areaSvg: areaSvg,
         pinHtml: markerHtml,

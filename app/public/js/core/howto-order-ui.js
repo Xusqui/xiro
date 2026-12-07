@@ -8,19 +8,19 @@
 (function (root) {
     'use strict';
 
-    const Kit = root.XiroHowToKit;
+    var Kit = root.XiroHowToKit;
     // Colores de las fichas del juego: rojo, azul, amarillo, verde
-    const COLORS = ['#dc2626', '#2563eb', '#eab308', '#22c55e'];
-    const LIGHT = '#eab308'; // fondo claro: el juego pone tinta oscura encima
-    const SLOT = 74; // alto de cada hueco de la lista (px del lienzo)
+    var COLORS = ['#dc2626', '#2563eb', '#eab308', '#22c55e'];
+    var LIGHT = '#eab308'; // fondo claro: el juego pone tinta oscura encima
+    var SLOT = 74; // alto de cada hueco de la lista (px del lienzo)
     // Orden en que aparecen al principio (índices de T.opts, que va en el orden correcto)
     // Tras colocar Mercurio y Venus quedan Marte y Tierra al revés: es el «2 de 4» que se explica al puntuar
-    const START = [3, 2, 0, 1];
+    var START = [3, 2, 0, 1];
 
     function itemsHtml(T) {
         return T.opts
             .map(function (text, i) {
-                const ink =
+                var ink =
                     COLORS[i] === LIGHT
                         ? ' style="background-color:' + COLORS[i] + ';color:#1e293b"'
                         : ' style="background-color:' + COLORS[i] + '"';
@@ -42,7 +42,7 @@
      * @returns {Object}
      */
     function createStage(host, T) {
-        const inner =
+        var inner =
             '<p class="howto-or-hint">' +
             Kit.esc(T.hint) +
             '</p>' +
@@ -52,11 +52,11 @@
             '<div class="howto-footer"><div class="howto-finish howto-or-send">' +
             Kit.esc(T.btn) +
             '</div></div>';
-        const api = Kit.createStage(host, T, inner);
-        const list = api.q('.howto-or-list');
-        const items = api.qa('.howto-or-item');
-        const send = api.q('.howto-or-send');
-        let order = START.slice();
+        var api = Kit.createStage(host, T, inner);
+        var list = api.q('.howto-or-list');
+        var items = api.qa('.howto-or-item');
+        var send = api.q('.howto-or-send');
+        var order = START.slice();
 
         function layout() {
             order.forEach(function (opt, slot) {

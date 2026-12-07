@@ -14,7 +14,7 @@
 (function (root) {
     'use strict';
 
-    let LIMITS = {
+    var LIMITS = {
         MIN_POINTS: 3,
         MAX_POINTS: 30,
         MAX_ASPECT: 10,
@@ -26,7 +26,7 @@
     };
 
     // Distancias por debajo de esto son el propio borde (errores de coma flotante)
-    let EDGE_EPSILON = 1e-9;
+    var EDGE_EPSILON = 1e-9;
 
     function round4(value) {
         return Math.round(value * 10000) / 10000;
@@ -60,7 +60,7 @@
         if (!raw || !Array.isArray(raw.points)) return 'missing';
         if (raw.points.length < LIMITS.MIN_POINTS) return 'too_few_points';
         if (raw.points.length > LIMITS.MAX_POINTS) return 'too_many_points';
-        for (let i = 0; i < raw.points.length; i++) {
+        for (var i = 0; i < raw.points.length; i++) {
             if (!normalizeTap(raw.points[i])) return 'bad_point';
         }
         return isValidAspect(raw.aspect) ? null : 'bad_aspect';
@@ -73,8 +73,8 @@
      */
     function normalizeArea(raw) {
         if (areaError(raw)) return null;
-        let points = [];
-        for (let i = 0; i < raw.points.length; i++) points.push(normalizeTap(raw.points[i]));
+        var points = [];
+        for (var i = 0; i < raw.points.length; i++) points.push(normalizeTap(raw.points[i]));
         return { points: points, aspect: round4(raw.aspect) };
     }
 
@@ -98,23 +98,23 @@
     }
 
     function distanceToSegment(p, a, b) {
-        let dx = b.x - a.x;
-        let dy = b.y - a.y;
-        let lengthSq = dx * dx + dy * dy;
-        let t = lengthSq === 0 ? 0 : ((p.x - a.x) * dx + (p.y - a.y) * dy) / lengthSq;
+        var dx = b.x - a.x;
+        var dy = b.y - a.y;
+        var lengthSq = dx * dx + dy * dy;
+        var t = lengthSq === 0 ? 0 : ((p.x - a.x) * dx + (p.y - a.y) * dy) / lengthSq;
         t = Math.max(0, Math.min(1, t));
-        let cx = a.x + t * dx - p.x;
-        let cy = a.y + t * dy - p.y;
+        var cx = a.x + t * dx - p.x;
+        var cy = a.y + t * dy - p.y;
         return Math.sqrt(cx * cx + cy * cy);
     }
 
     function distanceToEdges(tap, area) {
-        let p = toWidthUnits(tap, area.aspect);
-        let points = area.points;
-        let best = Infinity;
-        for (let i = 0; i < points.length; i++) {
-            let a = toWidthUnits(points[i], area.aspect);
-            let b = toWidthUnits(points[(i + 1) % points.length], area.aspect);
+        var p = toWidthUnits(tap, area.aspect);
+        var points = area.points;
+        var best = Infinity;
+        for (var i = 0; i < points.length; i++) {
+            var a = toWidthUnits(points[i], area.aspect);
+            var b = toWidthUnits(points[(i + 1) % points.length], area.aspect);
             best = Math.min(best, distanceToSegment(p, a, b));
         }
         return best;
@@ -122,11 +122,11 @@
 
     // Ray casting: cuántas aristas cruza una semirrecta horizontal desde el toque
     function crossesOddTimes(tap, points) {
-        let inside = false;
-        for (let i = 0, j = points.length - 1; i < points.length; j = i++) {
-            let a = points[i];
-            let b = points[j];
-            let straddles = a.y > tap.y !== b.y > tap.y;
+        var inside = false;
+        for (var i = 0, j = points.length - 1; i < points.length; j = i++) {
+            var a = points[i];
+            var b = points[j];
+            var straddles = a.y > tap.y !== b.y > tap.y;
             if (straddles && tap.x < ((b.x - a.x) * (tap.y - a.y)) / (b.y - a.y) + a.x) inside = !inside;
         }
         return inside;
@@ -160,12 +160,12 @@
      * @returns {number} Entre MIN_TOLERANCE y MAX_TOLERANCE; DEFAULT_TOLERANCE si falta o no es positivo
      */
     function normalizeTolerance(raw) {
-        let value = typeof raw === 'string' && raw.trim() !== '' ? Number(raw) : raw;
+        var value = typeof raw === 'string' && raw.trim() !== '' ? Number(raw) : raw;
         if (typeof value !== 'number' || !isFinite(value) || value <= 0) return LIMITS.DEFAULT_TOLERANCE;
         return Math.min(LIMITS.MAX_TOLERANCE, Math.max(LIMITS.MIN_TOLERANCE, value));
     }
 
-    let api = {
+    var api = {
         LIMITS: LIMITS,
         areaError: areaError,
         normalizeArea: normalizeArea,

@@ -8,11 +8,11 @@
     'use strict';
 
     // Colores de las fichas de respuesta del juego (rojo, azul, amarillo, verde)
-    const COLORS = ['#dc2626', '#2563eb', '#eab308', '#22c55e', '#94438e', '#ec4899'];
-    const LIGHT = '#eab308'; // fondo claro: el juego pone tinta oscura encima
-    const N = 10;
+    var COLORS = ['#dc2626', '#2563eb', '#eab308', '#22c55e', '#94438e', '#ec4899'];
+    var LIGHT = '#eab308'; // fondo claro: el juego pone tinta oscura encima
+    var N = 10;
     // Posición fija de las 4 palabras (la longitud la da cada idioma: 2-7, la 3.ª hasta 5, XIRO son 4)
-    const PLACES = [
+    var PLACES = [
         { r: 2, c: 1, dr: 0, dc: 1 },
         { r: 4, c: 0, dr: 1, dc: 1 },
         { r: 8, c: 9, dr: 0, dc: -1 },
@@ -20,25 +20,25 @@
     ];
 
     function wordCells(place, length) {
-        const out = [];
-        for (let i = 0; i < length; i++) out.push([place.r + place.dr * i, place.c + place.dc * i]);
+        var out = [];
+        for (var i = 0; i < length; i++) out.push([place.r + place.dr * i, place.c + place.dc * i]);
         return out;
     }
 
     function buildGrid(T) {
-        const grid = [];
-        let seed = 7;
-        for (let r = 0; r < N; r++) {
+        var grid = [];
+        var seed = 7;
+        for (var r = 0; r < N; r++) {
             grid.push([]);
-            for (let c = 0; c < N; c++) grid[r].push('');
+            for (var c = 0; c < N; c++) grid[r].push('');
         }
         T.words.forEach(function (word, w) {
-            const chars = word.split('');
+            var chars = word.split('');
             wordCells(PLACES[w], chars.length).forEach(function (p, i) { grid[p[0]][p[1]] = chars[i]; });
         });
-        const alphabet = T.alphabet.split('');
-        for (let r = 0; r < N; r++) {
-            for (let c = 0; c < N; c++) {
+        var alphabet = T.alphabet.split('');
+        for (r = 0; r < N; r++) {
+            for (c = 0; c < N; c++) {
                 if (grid[r][c]) continue;
                 seed = (seed * 1103515245 + 12345) & 0x7fffffff;
                 grid[r][c] = alphabet[Math.floor((seed / 0x7fffffff) * alphabet.length)];
@@ -52,7 +52,7 @@
     }
 
     function el(tag, cls, parent, html) {
-        const node = document.createElement(tag);
+        var node = document.createElement(tag);
         if (cls) node.className = cls;
         if (html) node.innerHTML = html;
         if (parent) parent.appendChild(node);
@@ -85,19 +85,19 @@
      * @returns {Object}
      */
     function createStage(host, T) {
-        const grid = buildGrid(T);
-        const stage = el('div', 'howto-stage howto-intro-on', null, skeleton(T));
-        const cells = [];
-        const chips = [];
-        const steps = [];
-        let found = 0;
-        const q = function (sel) { return stage.querySelector(sel); };
-        const finger = q('.howto-finger');
+        var grid = buildGrid(T);
+        var stage = el('div', 'howto-stage howto-intro-on', null, skeleton(T));
+        var cells = [];
+        var chips = [];
+        var steps = [];
+        var found = 0;
+        var q = function (sel) { return stage.querySelector(sel); };
+        var finger = q('.howto-finger');
 
         host.innerHTML = '';
         host.appendChild(stage);
         grid.forEach(function (row, r) {
-            const rowEl = el('div', 'howto-row', q('.howto-grid'));
+            var rowEl = el('div', 'howto-row', q('.howto-grid'));
             cells.push([]);
             row.forEach(function (ch) { cells[r].push(el('div', 'howto-cell', rowEl, esc(ch))); });
         });
@@ -111,10 +111,10 @@
 
         // El lienzo está escalado con transform: se mide en píxeles de pantalla y se divide por la escala
         function place(target) {
-            const screen = q('.howto-screen');
-            const s = screen.getBoundingClientRect();
-            const e = target.getBoundingClientRect();
-            const k = s.width / screen.offsetWidth || 1;
+            var screen = q('.howto-screen');
+            var s = screen.getBoundingClientRect();
+            var e = target.getBoundingClientRect();
+            var k = s.width / screen.offsetWidth || 1;
             finger.style.left = (e.left - s.left + e.width / 2) / k + 'px';
             finger.style.top = (e.top - s.top + e.height / 2) / k + 'px';
         }
@@ -122,7 +122,7 @@
         function eachCell(fn) { cells.forEach(function (row) { row.forEach(fn); }); }
         function cellsOf(i) { return wordCells(PLACES[i], T.words[i].split('').length); }
 
-        const api = {
+        var api = {
             stage: stage,
             cellsOf: cellsOf,
             fingerTo: function (r, c, slow) { toggle(finger, 'howto-slow', slow); place(cells[r][c]); },
@@ -134,9 +134,9 @@
             unmark: function (list, cls) { list.forEach(function (p) { cells[p[0]][p[1]].classList.remove(cls); }); },
             clearSel: function () { eachCell(function (n) { n.classList.remove('howto-sel', 'howto-anchor'); }); },
             setFound: function (i) {
-                const color = COLORS[i];
+                var color = COLORS[i];
                 cellsOf(i).forEach(function (p, k) {
-                    const n = cells[p[0]][p[1]];
+                    var n = cells[p[0]][p[1]];
                     n.classList.remove('howto-sel', 'howto-anchor', 'howto-hint');
                     n.classList.add('howto-found');
                     n.style.backgroundColor = color;

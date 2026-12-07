@@ -10,21 +10,21 @@
 (function (root) {
     'use strict';
 
-    const PAD_MS = 500;
-    const INTRO_MS = 3200; // rótulo «Respuesta múltiple · Instrucciones» antes de la primera escena
-    const TAP_GAP_MS = 900; // un toque de marcar cada TAP_GAP_MS
-    const POINTS = 10;
-    const PENALTY = 10;
-    const PERFECT = 20;
+    var PAD_MS = 500;
+    var INTRO_MS = 3200; // rótulo «Respuesta múltiple · Instrucciones» antes de la primera escena
+    var TAP_GAP_MS = 900; // un toque de marcar cada TAP_GAP_MS
+    var POINTS = 10;
+    var PENALTY = 10;
+    var PERFECT = 20;
     // Casillas del ejemplo: aves = Loro (0), Tucán (2) y Águila (4); Delfín (3) es la trampa
-    const PARROT = 0;
-    const TOUCAN = 2;
-    const DOLPHIN = 3;
-    const EAGLE = 4;
+    var PARROT = 0;
+    var TOUCAN = 2;
+    var DOLPHIN = 3;
+    var EAGLE = 4;
 
     function timeline(ui, T, base) {
         // El guion se escribe desde 0; la intro lo desplaza INTRO_MS
-        const h = {
+        var h = {
             dur: base.dur,
             at: function (t, fn) {
                 base.at(t + INTRO_MS, fn);
@@ -68,7 +68,7 @@
         // 0 · puede haber más de una respuesta correcta
         h.scene(0, ui, 0, 0);
         h.sfx(200, 'pop');
-        let s = h.dur(0) + PAD_MS;
+        var s = h.dur(0) + PAD_MS;
 
         // 1 · varias opciones: se marcan todas las que se crean correctas
         h.scene(s, ui, 0, 1);
@@ -82,12 +82,12 @@
 
         // 2 · tocar marca una opción; tocarla otra vez la desmarca
         h.scene(s, ui, 1, 2);
-        const first = s + Math.min(frac(2, 0.15), 800);
+        var first = s + Math.min(frac(2, 0.15), 800);
         tapMark(first, PARROT, true);
         tapMark(first + TAP_GAP_MS, TOUCAN, true);
         tapMark(first + TAP_GAP_MS * 2, DOLPHIN, true);
         tapMark(first + TAP_GAP_MS * 3, DOLPHIN, false);
-        const marksEnd = first + TAP_GAP_MS * 3 + 900;
+        var marksEnd = first + TAP_GAP_MS * 3 + 900;
         h.at(marksEnd, function () {
             ui.fingerOn(false);
         });
@@ -95,7 +95,7 @@
 
         // 3 · enviar: cuenta lo que haya marcado en ese momento
         h.scene(s, ui, 2, 3);
-        const send = s + Math.min(frac(3, 0.25), 600);
+        var send = s + Math.min(frac(3, 0.25), 600);
         h.at(send, function () {
             ui.fingerToSend();
             ui.fingerOn(true);

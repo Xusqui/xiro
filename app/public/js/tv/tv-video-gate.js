@@ -7,14 +7,14 @@ window.TVApp = window.TVApp || {};
 window.TVApp.VideoGate = (function () {
     'use strict';
 
-    let PROVIDERS = { youtube: 'YouTube', vimeo: 'Vimeo', dailymotion: 'Dailymotion' };
-    let GATE_STYLE = 'width:100%;height:100%;background:#000;color:#fff;border:0;cursor:pointer;text-align:center;';
-    let TITLE_STYLE = 'display:block;font-size:2rem;font-weight:700;';
-    let NOTICE_STYLE = 'display:block;font-size:1rem;margin-top:.75rem;';
-    let MEDIA_STYLE = 'width:100%;height:100%;border:0;background:#000;display:block;';
+    var PROVIDERS = { youtube: 'YouTube', vimeo: 'Vimeo', dailymotion: 'Dailymotion' };
+    var GATE_STYLE = 'width:100%;height:100%;background:#000;color:#fff;border:0;cursor:pointer;text-align:center;';
+    var TITLE_STYLE = 'display:block;font-size:2rem;font-weight:700;';
+    var NOTICE_STYLE = 'display:block;font-size:1rem;margin-top:.75rem;';
+    var MEDIA_STYLE = 'width:100%;height:100%;border:0;background:#000;display:block;';
 
     function html(source) {
-        let provider = PROVIDERS[source.kind] || 'vídeo';
+        var provider = PROVIDERS[source.kind] || 'vídeo';
         return (
             '<button type="button" data-tv-video-gate="' +
             window.TVApp.Utils.escapeHtml(source.embedUrl) +
@@ -33,7 +33,7 @@ window.TVApp.VideoGate = (function () {
     }
 
     function createFrame(embedUrl) {
-        let iframe = document.createElement('iframe');
+        var iframe = document.createElement('iframe');
         iframe.setAttribute('src', embedUrl + '&autoplay=1');
         iframe.setAttribute('allow', 'autoplay; fullscreen; encrypted-media; picture-in-picture');
         iframe.setAttribute('allowfullscreen', '');
@@ -53,7 +53,7 @@ window.TVApp.VideoGate = (function () {
     }
 
     document.addEventListener('click', function (event) {
-        let gate = findGate(event.target);
+        var gate = findGate(event.target);
         if (gate && gate.parentNode) gate.parentNode.replaceChild(createFrame(gate.getAttribute('data-tv-video-gate')), gate);
     });
 

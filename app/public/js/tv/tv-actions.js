@@ -7,7 +7,7 @@ window.TVApp = window.TVApp || {};
 window.TVApp.Actions = (function () {
     'use strict';
 
-    let initialized = false;
+    var initialized = false;
 
     function main() {
         return window.TVApp.Main;
@@ -35,7 +35,7 @@ window.TVApp.Actions = (function () {
         };
     }
 
-    const TV_ACTIONS = {
+    var TV_ACTIONS = {
         'next-question': function () {
             main().nextQuestion();
         },
@@ -101,7 +101,7 @@ window.TVApp.Actions = (function () {
     };
 
     function findActionElement(target) {
-        let el = target;
+        var el = target;
         while (el && el !== document) {
             if (el.getAttribute && el.getAttribute('data-tv-action')) return el;
             el = el.parentNode;
@@ -110,9 +110,9 @@ window.TVApp.Actions = (function () {
     }
 
     function handleClick(event) {
-        const actionEl = findActionElement(event.target);
+        var actionEl = findActionElement(event.target);
         if (!actionEl) return;
-        const action = actionEl.getAttribute('data-tv-action') || '';
+        var action = actionEl.getAttribute('data-tv-action') || '';
         if (Object.prototype.hasOwnProperty.call(TV_ACTIONS, action)) {
             TV_ACTIONS[action](readActionContext(actionEl));
         }
@@ -120,7 +120,7 @@ window.TVApp.Actions = (function () {
 
     // keyup cubre navegadores de TV antiguos sin evento input; buscarPINs ignora valores repetidos
     function handleSearchInput(event) {
-        const el = event.target;
+        var el = event.target;
         if (!el || !el.getAttribute || el.getAttribute('data-tv-input') !== 'search-pins') return;
         if (lobby() && lobby().buscarPINs) lobby().buscarPINs(el.value);
     }

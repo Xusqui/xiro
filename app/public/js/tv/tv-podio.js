@@ -2,10 +2,10 @@ window.TVApp = window.TVApp || {};
 window.TVApp.Podio = (function () {
     'use strict';
 
-    const getEl = window.TVApp.Utils.getEl;
-    const clearCache = window.TVApp.Utils.clearCache;
-    const escapeHtml = window.TVApp.Utils.escapeHtml;
-    let languageRefreshBound = false;
+    var getEl = window.TVApp.Utils.getEl;
+    var clearCache = window.TVApp.Utils.clearCache;
+    var escapeHtml = window.TVApp.Utils.escapeHtml;
+    var languageRefreshBound = false;
 
     function tr(text) {
         if (typeof window.__ === 'function') return window.__(text);
@@ -13,7 +13,7 @@ window.TVApp.Podio = (function () {
     }
 
     function buildFlickerWordHtml(word) {
-        const chars = String(word || '').split('');
+        var chars = String(word || '').split('');
         if (chars.length === 0) return '';
         if (chars.length === 1) return '<span style="opacity:0.8">' + escapeHtml(chars[0]) + '</span>';
         if (chars.length === 2) {
@@ -32,22 +32,22 @@ window.TVApp.Podio = (function () {
     }
 
     function buildPodiumTitleHtml(title) {
-        const clean = String(title || '').trim();
+        var clean = String(title || '').trim();
         if (!clean) return '';
 
-        const words = clean.split(/\s+/);
+        var words = clean.split(/\s+/);
         if (words.length === 1) return buildFlickerWordHtml(words[0]);
 
-        const lastWord = words.pop();
+        var lastWord = words.pop();
         return escapeHtml(words.join(' ')) + ' ' + buildFlickerWordHtml(lastWord);
     }
 
     function refreshActivePodiumTitle() {
-        const titleEl = document.querySelector('#main-container [data-xiro-tv-podium-title="1"]');
+        var titleEl = document.querySelector('#main-container [data-xiro-tv-podium-title="1"]');
         if (!titleEl) return;
 
-        const isTeamMode = titleEl.getAttribute('data-podium-team-mode') === 'true';
-        const titleKey = isTeamMode ? 'Podio Equipos' : 'Podio Final';
+        var isTeamMode = titleEl.getAttribute('data-podium-team-mode') === 'true';
+        var titleKey = isTeamMode ? 'Podio Equipos' : 'Podio Final';
         titleEl.innerHTML = _tHtml(buildPodiumTitleHtml(tr(titleKey)));
     }
 
@@ -63,13 +63,13 @@ window.TVApp.Podio = (function () {
 
         bindLanguageRefresh();
 
-        const isTeamMode = ranking[0].isTeam || ranking[0].teamName;
+        var isTeamMode = ranking[0].isTeam || ranking[0].teamName;
 
-        const titleHtml = isTeamMode
+        var titleHtml = isTeamMode
             ? buildPodiumTitleHtml(tr('Podio Equipos'))
             : buildPodiumTitleHtml(tr('Podio Final'));
 
-        const teamColors = {
+        var teamColors = {
             red: '#dc2626',
             blue: '#2563eb',
             green: '#16a34a',
@@ -82,19 +82,19 @@ window.TVApp.Podio = (function () {
             brown: '#8b5e34'
         };
 
-        let rowsHtml = '';
-        const maxRows = Math.min(10, ranking.length);
+        var rowsHtml = '';
+        var maxRows = Math.min(10, ranking.length);
 
-        for (let i = 0; i < maxRows; i++) {
-            const p = ranking[i];
-            const isFirst = i === 0 && !isTeamMode;
+        for (var i = 0; i < maxRows; i++) {
+            var p = ranking[i];
+            var isFirst = i === 0 && !isTeamMode;
 
-            let bg = 'rgba(255,255,255,0.1)';
-            let color = '#fff';
-            let transform = '';
+            var bg = 'rgba(255,255,255,0.1)';
+            var color = '#fff';
+            var transform = '';
 
             if (isTeamMode) {
-                const cKey = p.color || 'blue';
+                var cKey = p.color || 'blue';
                 bg = teamColors[cKey] || 'rgba(255,255,255,0.1)';
             } else if (isFirst) {
                 bg = '#fbbf24';
@@ -102,8 +102,8 @@ window.TVApp.Podio = (function () {
                 transform = 'scale(1.05)';
             }
 
-            const scoreText = p.scoreLabel || p.pts + ' PTS';
-            const nameText = p.name || p.nickname || 'Jugador';
+            var scoreText = p.scoreLabel || p.pts + ' PTS';
+            var nameText = p.name || p.nickname || 'Jugador';
 
             rowsHtml +=
                 '<div style="display:flex;justify-content:space-between;align-items:center;padding:18px 24px;border-radius:24px;background:' +
@@ -125,7 +125,7 @@ window.TVApp.Podio = (function () {
             rowsHtml += '</div>';
         }
 
-        let mainHtml =
+        var mainHtml =
             '<div style="position:absolute;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;items-center;justify-content:start;text-align:center;padding:40px 80px;background:#0f172a;overflow-y:auto;z-index:10000">';
         mainHtml +=
             '<h1 data-xiro-tv-podium-title="1" data-podium-team-mode="' +
@@ -138,7 +138,7 @@ window.TVApp.Podio = (function () {
             '<button class="btn-next" data-tv-action="concluir-y-volver" style="margin-top:40px;padding:16px 40px;background:#0891b2;color:#fff;border:none;border-radius:999px;font-size:20px;font-weight:bold;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 20px rgba(8,145,178,0.4)">Volver a Selección</button>';
         mainHtml += '</div>';
 
-        const container = getEl('main-container');
+        var container = getEl('main-container');
         if (container) {
             container.innerHTML = _tHtml(mainHtml);
             clearCache();

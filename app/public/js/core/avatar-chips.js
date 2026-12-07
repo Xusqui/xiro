@@ -19,8 +19,8 @@
 })(typeof self !== 'undefined' ? self : this, function () {
     'use strict';
 
-    const ATTR = 'data-avatar-of';
-    const CHIP_ATTR = 'data-avatar-chip';
+    var ATTR = 'data-avatar-of';
+    var CHIP_ATTR = 'data-avatar-chip';
 
     /**
      * @param {Object} options
@@ -32,17 +32,17 @@
      * @param {number} [options.size=32]
      */
     function attach(options) {
-        const root = options.root;
-        const catalog = options.catalog;
-        const size = options.size || 32;
+        var root = options.root;
+        var catalog = options.catalog;
+        var size = options.size || 32;
 
         function chipBefore(el) {
-            const prev = el.previousSibling;
+            var prev = el.previousSibling;
             return prev && prev.nodeType === 1 && prev.getAttribute(CHIP_ATTR) === '1' ? prev : null;
         }
 
         function createChip() {
-            const img = document.createElement('img');
+            var img = document.createElement('img');
             img.setAttribute(CHIP_ATTR, '1');
             img.setAttribute('alt', '');
             img.setAttribute('width', String(size));
@@ -53,8 +53,8 @@
         }
 
         function paint(el) {
-            const id = options.lookup(el.getAttribute(ATTR));
-            let chip = chipBefore(el);
+            var id = options.lookup(el.getAttribute(ATTR));
+            var chip = chipBefore(el);
             if (!catalog.isKnown(id)) {
                 if (chip) chip.parentNode.removeChild(chip);
                 return;
@@ -64,23 +64,23 @@
                 chip = createChip();
                 el.parentNode.insertBefore(chip, el);
             }
-            const src = catalog.iconUrl(id);
+            var src = catalog.iconUrl(id);
             if (chip.getAttribute('src') !== src) chip.setAttribute('src', src);
         }
 
         function paintWithin(node) {
             if (!node || node.nodeType !== 1) return;
             if (node.hasAttribute(ATTR)) paint(node);
-            const marked = node.querySelectorAll('[' + ATTR + ']');
-            for (let i = 0; i < marked.length; i++) paint(marked[i]);
+            var marked = node.querySelectorAll('[' + ATTR + ']');
+            for (var i = 0; i < marked.length; i++) paint(marked[i]);
         }
 
-        let observer = null;
+        var observer = null;
         if (typeof MutationObserver !== 'undefined') {
             observer = new MutationObserver(function (records) {
-                for (let r = 0; r < records.length; r++) {
-                    const added = records[r].addedNodes;
-                    for (let n = 0; n < added.length; n++) paintWithin(added[n]);
+                for (var r = 0; r < records.length; r++) {
+                    var added = records[r].addedNodes;
+                    for (var n = 0; n < added.length; n++) paintWithin(added[n]);
                 }
             });
             observer.observe(root, { childList: true, subtree: true });

@@ -10,15 +10,15 @@
     'use strict';
 
     // Colores de las casillas del juego: rojo, azul, amarillo, verde, morado y rosa
-    const COLORS = ['#dc2626', '#2563eb', '#eab308', '#22c55e', '#9333ea', '#ec4899'];
-    const LIGHT = '#eab308'; // fondo claro: el juego pone tinta oscura encima
+    var COLORS = ['#dc2626', '#2563eb', '#eab308', '#22c55e', '#9333ea', '#ec4899'];
+    var LIGHT = '#eab308'; // fondo claro: el juego pone tinta oscura encima
 
     function esc(text) {
         return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
 
     function el(tag, cls, parent, html) {
-        const node = document.createElement(tag);
+        var node = document.createElement(tag);
         if (cls) node.className = cls;
         if (html) node.innerHTML = html;
         if (parent) parent.appendChild(node);
@@ -28,7 +28,7 @@
     function tilesHtml(T) {
         return T.opts
             .map(function (text, i) {
-                const ink = COLORS[i] === LIGHT ? ' style="color:#1e293b"' : '';
+                var ink = COLORS[i] === LIGHT ? ' style="color:#1e293b"' : '';
                 return (
                     '<div class="howto-tile howto-mc-tile" style="background-color:' +
                     COLORS[i] +
@@ -95,20 +95,20 @@
      * @returns {Object}
      */
     function createStage(host, T) {
-        const stage = el('div', 'howto-stage howto-intro-on', null, skeleton(T));
-        const steps = [];
-        const q = function (sel) {
+        var stage = el('div', 'howto-stage howto-intro-on', null, skeleton(T));
+        var steps = [];
+        var q = function (sel) {
             return stage.querySelector(sel);
         };
-        const qa = function (sel) {
+        var qa = function (sel) {
             return Array.prototype.slice.call(stage.querySelectorAll(sel));
         };
-        const finger = q('.howto-finger');
-        const tiles = qa('.howto-mc-tile');
-        const send = q('.howto-mc-send');
-        const score = q('.howto-score');
-        const scoreRows = q('.howto-score-rows');
-        const scoreTotal = q('.howto-score-total em');
+        var finger = q('.howto-finger');
+        var tiles = qa('.howto-mc-tile');
+        var send = q('.howto-mc-send');
+        var score = q('.howto-score');
+        var scoreRows = q('.howto-score-rows');
+        var scoreTotal = q('.howto-score-total em');
 
         host.innerHTML = '';
         host.appendChild(stage);
@@ -131,10 +131,10 @@
 
         // El lienzo está escalado con transform: se mide en píxeles de pantalla y se divide por la escala
         function place(target) {
-            const screen = q('.howto-screen');
-            const s = screen.getBoundingClientRect();
-            const e = target.getBoundingClientRect();
-            const k = s.width / screen.offsetWidth || 1;
+            var screen = q('.howto-screen');
+            var s = screen.getBoundingClientRect();
+            var e = target.getBoundingClientRect();
+            var k = s.width / screen.offsetWidth || 1;
             finger.style.left = (e.left - s.left + e.width / 2) / k + 'px';
             finger.style.top = (e.top - s.top + e.height / 2) / k + 'px';
         }
@@ -145,7 +145,7 @@
             return (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n);
         }
 
-        const api = {
+        var api = {
             stage: stage,
             fingerToTile: function (i) {
                 toggle(finger, 'howto-slow', false);
@@ -191,11 +191,11 @@
             },
             /** Fila del ejemplo: kind = ok (correcta marcada), bad (incorrecta marcada), miss (correcta sin marcar), perfect */
             scoreRow: function (kind, name, value) {
-                const label =
+                var label =
                     kind === 'perfect'
                         ? T.sPerfect
                         : name + ' · ' + T[kind === 'ok' ? 'sCorrect' : kind === 'bad' ? 'sWrong' : 'sMissed'];
-                const row = el(
+                var row = el(
                     'div',
                     'howto-score-row howto-score-' + kind,
                     scoreRows,

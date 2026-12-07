@@ -3,28 +3,28 @@ window.TVApp.Tolerance = (function () {
     'use strict';
 
     function toPositiveNumber(value) {
-        const parsed = Number(value);
+        var parsed = Number(value);
         return Number.isFinite(parsed) && parsed > 0 ? parsed : null;
     }
 
-    const TOLERANCE_MODES = ['absolute', 'percentage', 'hybrid', 'relative'];
+    var TOLERANCE_MODES = ['absolute', 'percentage', 'hybrid', 'relative'];
 
     /** Campo de tolerancia: primero de la pregunta (snake, camel) y si no, del reveal (camel, snake). */
     function toleranceField(question, revealData, snakeKey, camelKey) {
-        const fromQuestion = question ? question[snakeKey] || question[camelKey] : undefined;
+        var fromQuestion = question ? question[snakeKey] || question[camelKey] : undefined;
         if (fromQuestion) return fromQuestion;
         return revealData ? revealData[camelKey] || revealData[snakeKey] : undefined;
     }
 
     function getNumericToleranceConfig(question, revealData) {
-        const modeRaw = String(
+        var modeRaw = String(
             toleranceField(question, revealData, 'tolerance_mode', 'toleranceMode') || ''
         ).toLowerCase();
-        const mode = TOLERANCE_MODES.indexOf(modeRaw) !== -1 ? modeRaw : 'hybrid';
+        var mode = TOLERANCE_MODES.indexOf(modeRaw) !== -1 ? modeRaw : 'hybrid';
 
-        const value = toPositiveNumber(toleranceField(question, revealData, 'tolerance_value', 'toleranceValue')) || 25;
+        var value = toPositiveNumber(toleranceField(question, revealData, 'tolerance_value', 'toleranceValue')) || 25;
 
-        let cap = toPositiveNumber(toleranceField(question, revealData, 'tolerance_cap', 'toleranceCap'));
+        var cap = toPositiveNumber(toleranceField(question, revealData, 'tolerance_cap', 'toleranceCap'));
 
         if (mode === 'hybrid' && cap === null) {
             cap = 1000;
@@ -38,8 +38,8 @@ window.TVApp.Tolerance = (function () {
     }
 
     function resolveToleranceWindowForDisplay(correctAnswer, toleranceConfig) {
-        const absCorrect = Math.abs(Number(correctAnswer) || 0);
-        const percentageTolerance = absCorrect * (toleranceConfig.value / 100);
+        var absCorrect = Math.abs(Number(correctAnswer) || 0);
+        var percentageTolerance = absCorrect * (toleranceConfig.value / 100);
 
         if (toleranceConfig.mode === 'absolute') {
             return toleranceConfig.value;
@@ -57,8 +57,8 @@ window.TVApp.Tolerance = (function () {
     }
 
     function formatToleranceLabel(correctAnswer, question, revealData) {
-        const config = getNumericToleranceConfig(question, revealData);
-        const effectiveTolerance = resolveToleranceWindowForDisplay(correctAnswer, config);
+        var config = getNumericToleranceConfig(question, revealData);
+        var effectiveTolerance = resolveToleranceWindowForDisplay(correctAnswer, config);
 
         if (config.mode === 'absolute') {
             return '±' + effectiveTolerance;

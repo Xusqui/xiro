@@ -19,21 +19,21 @@ window.TVApp.WordCloud = (function () {
     }
 
     function paint(cloud, options) {
-        const canvas = document.getElementById('wc-cloud');
+        var canvas = document.getElementById('wc-cloud');
         if (!canvas || !window.XiroWordCloudRender) return 0;
         return window.XiroWordCloudRender.render(canvas, cloud, options);
     }
 
     /** Nube en directo (`word-cloud-update`); ignorada si no hay escenario o ya se reveló. */
     function update(cloud, options) {
-        const el = stage();
+        var el = stage();
         if (!el || el.getAttribute('data-wc-closed')) return 0;
         return paint(cloud, options);
     }
 
     /** Nube final del `reveal-answer`; cierra el escenario a nuevas actualizaciones. */
     function reveal(cloud, options) {
-        const el = stage();
+        var el = stage();
         if (!el) return;
         el.setAttribute('data-wc-closed', '1');
         paint(cloud, options);

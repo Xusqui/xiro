@@ -17,15 +17,15 @@
 })(typeof self !== 'undefined' ? self : this, function () {
     'use strict';
 
-    const CATALOG = [
+    var CATALOG = [
         'clap', 'laugh', 'wow', 'love', 'fire', 'party',
         'thumbsup', 'raise', 'hundred', 'starstruck', 'hearteyes', 'rofl',
         'cool', 'sweat', 'thinking', 'mindblown', 'scream', 'cry',
         'muscle', 'rocket', 'trophy', 'star', 'sparkles', 'eyes',
         'brain', 'lizard'
     ];
-    const DEFAULT_SET = ['clap', 'laugh', 'wow', 'love', 'fire', 'party'];
-    const SET_SIZE = 6;
+    var DEFAULT_SET = ['clap', 'laugh', 'wow', 'love', 'fire', 'party'];
+    var SET_SIZE = 6;
 
     function isKnown(id) {
         return typeof id === 'string' && CATALOG.indexOf(id) !== -1;
@@ -35,7 +35,7 @@
     function firstError(set) {
         if (!Array.isArray(set)) return 'reactionSet debe ser una lista';
         if (set.length !== SET_SIZE) return 'reactionSet debe tener ' + SET_SIZE + ' reacciones';
-        for (let i = 0; i < set.length; i++) {
+        for (var i = 0; i < set.length; i++) {
             if (!isKnown(set[i])) return 'Reacción desconocida en la posición ' + (i + 1);
             if (set.indexOf(set[i]) !== i) return 'Reacción repetida en la posición ' + (i + 1);
         }

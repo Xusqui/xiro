@@ -21,7 +21,7 @@ window.TrivialShared = window.TrivialShared || {};
 
     function animateBounce(inner) {
         if (!inner) return;
-        const cls = inner.className.baseVal || '';
+        var cls = inner.className.baseVal || '';
         inner.className.baseVal = cls.replace(' trivial-bounce', '');
         void inner.getBoundingClientRect();
         inner.className.baseVal += ' trivial-bounce';
@@ -31,7 +31,7 @@ window.TrivialShared = window.TrivialShared || {};
         if (!colorStr) {
             return { bg: '#ffffff', stroke: '#1e293b', text: '#1e293b' };
         }
-        const colorMap = {
+        var colorMap = {
             red: '#ef4444',
             blue: '#3b82f6',
             green: '#22c55e',
@@ -43,40 +43,40 @@ window.TrivialShared = window.TrivialShared || {};
             lime: '#84cc16',
             brown: '#a0703f'
         };
-        let hex = colorMap[colorStr.toLowerCase()] || colorStr;
+        var hex = colorMap[colorStr.toLowerCase()] || colorStr;
         hex = hex.replace('#', '');
         if (hex.length === 3) {
             hex = hex.charAt(0) + hex.charAt(0) + hex.charAt(1) + hex.charAt(1) + hex.charAt(2) + hex.charAt(2);
         }
-        const r = parseInt(hex.substr(0, 2), 16);
-        const g = parseInt(hex.substr(2, 2), 16);
-        const b = parseInt(hex.substr(4, 2), 16);
+        var r = parseInt(hex.substr(0, 2), 16);
+        var g = parseInt(hex.substr(2, 2), 16);
+        var b = parseInt(hex.substr(4, 2), 16);
         if (isNaN(r) || isNaN(g) || isNaN(b)) {
             return { bg: '#ffffff', stroke: '#1e293b', text: '#1e293b' };
         }
 
         // Blend 97% white and 3% base color to get a very pale tint background (almost white)
-        const bgR = Math.round(255 * 0.97 + r * 0.03);
-        const bgG = Math.round(255 * 0.97 + g * 0.03);
-        const bgB = Math.round(255 * 0.97 + b * 0.03);
+        var bgR = Math.round(255 * 0.97 + r * 0.03);
+        var bgG = Math.round(255 * 0.97 + g * 0.03);
+        var bgB = Math.round(255 * 0.97 + b * 0.03);
 
-        const bgHex =
+        var bgHex =
             '#' +
             ('0' + bgR.toString(16)).slice(-2) +
             ('0' + bgG.toString(16)).slice(-2) +
             ('0' + bgB.toString(16)).slice(-2);
 
         // Use the base color for stroke and text, but darken it if it's too light/bright (like yellow or lime)
-        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
-        let strokeColor = '#' + hex;
-        let textColor = '#' + hex;
+        var brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        var strokeColor = '#' + hex;
+        var textColor = '#' + hex;
 
         if (brightness > 165) {
             // Darken by 35% to make sure it is clearly visible on a pale background
-            const darkR = Math.max(0, Math.round(r * 0.65));
-            const darkG = Math.max(0, Math.round(g * 0.65));
-            const darkB = Math.max(0, Math.round(b * 0.65));
-            const darkHex =
+            var darkR = Math.max(0, Math.round(r * 0.65));
+            var darkG = Math.max(0, Math.round(g * 0.65));
+            var darkB = Math.max(0, Math.round(b * 0.65));
+            var darkHex =
                 '#' +
                 ('0' + darkR.toString(16)).slice(-2) +
                 ('0' + darkG.toString(16)).slice(-2) +
@@ -92,17 +92,24 @@ window.TrivialShared = window.TrivialShared || {};
         };
     }
 
-    function createTokenEl({ safeId, x, y, isActive, color, label, fontSize }) {
-        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    function createTokenEl(token) {
+        var safeId = token.safeId;
+        var x = token.x;
+        var y = token.y;
+        var isActive = token.isActive;
+        var color = token.color;
+        var label = token.label;
+        var fontSize = token.fontSize;
+        var g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
         g.id = safeId;
         g.style.setProperty('transform-box', 'view-box');
         g.style.transform = 'translate(' + toVBPct(x) + ', ' + toVBPct(y) + ')';
 
-        const style = getTokenColorStyle(color);
+        var style = getTokenColorStyle(color);
         console.log('createTokenEl:', { safeId: safeId, color: color, label: label, fontSize: fontSize, style: style });
 
         // Build SVG elements programmatically rather than innerHTML to ensure full compatibility with older Smart TV browser engines
-        const ring = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        var ring = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
         ring.setAttribute('class', 'trivial-active-ring');
         ring.setAttribute('r', '15');
         ring.setAttribute('fill', 'none');
@@ -110,7 +117,7 @@ window.TrivialShared = window.TrivialShared || {};
         ring.setAttribute('stroke-width', '2.5');
         ring.setAttribute('visibility', isActive ? 'visible' : 'hidden');
 
-        const anim1 = document.createElementNS('http://www.w3.org/2000/svg', 'animate');
+        var anim1 = document.createElementNS('http://www.w3.org/2000/svg', 'animate');
         anim1.setAttribute('attributeName', 'r');
         anim1.setAttribute('values', '15;19;15');
         anim1.setAttribute('dur', '1.6s');
@@ -119,7 +126,7 @@ window.TrivialShared = window.TrivialShared || {};
         anim1.setAttribute('keySplines', '0.4 0 0.6 1;0.4 0 0.6 1');
         ring.appendChild(anim1);
 
-        const anim2 = document.createElementNS('http://www.w3.org/2000/svg', 'animate');
+        var anim2 = document.createElementNS('http://www.w3.org/2000/svg', 'animate');
         anim2.setAttribute('attributeName', 'stroke-opacity');
         anim2.setAttribute('values', '0.9;0.1;0.9');
         anim2.setAttribute('dur', '1.6s');
@@ -130,10 +137,10 @@ window.TrivialShared = window.TrivialShared || {};
 
         g.appendChild(ring);
 
-        const inner = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        var inner = document.createElementNS('http://www.w3.org/2000/svg', 'g');
         inner.setAttribute('class', 'trivial-inner');
 
-        const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        var circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
         circle.setAttribute('class', 'team-color-circle');
         circle.setAttribute('r', '11');
         circle.setAttribute('fill', style.bg);
@@ -141,7 +148,7 @@ window.TrivialShared = window.TrivialShared || {};
         circle.setAttribute('stroke-width', '2.5');
         inner.appendChild(circle);
 
-        const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        var text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
         text.setAttribute('x', '0');
         text.setAttribute('y', '3.5');
         text.setAttribute('text-anchor', 'middle');
@@ -157,19 +164,19 @@ window.TrivialShared = window.TrivialShared || {};
     }
 
     function removeStale(layer, seen) {
-        const tokens = layer.querySelectorAll('[id^="token-"]');
-        for (let i = 0; i < tokens.length; i++) {
+        var tokens = layer.querySelectorAll('[id^="token-"]');
+        for (var i = 0; i < tokens.length; i++) {
             if (!seen[tokens[i].id]) tokens[i].parentNode.removeChild(tokens[i]);
         }
     }
 
     // Paleta de colores para fichas individuales (por índice en turnOrder)
-    const PLAYER_COLORS = ['#ef4444', '#3b82f6', '#22c55e', '#eab308', '#a855f7', '#f97316', '#06b6d4', '#ec4899'];
+    var PLAYER_COLORS = ['#ef4444', '#3b82f6', '#22c55e', '#eab308', '#a855f7', '#f97316', '#06b6d4', '#ec4899'];
 
     /** Dos iniciales (de las dos primeras palabras, o las dos primeras letras); '?' si no hay. */
     function tokenInitials(name) {
-        const parts = name.trim().split(/[\s\-_.]+/);
-        let initials;
+        var parts = name.trim().split(/[\s\-_.]+/);
+        var initials;
         if (parts.length >= 2 && parts[0].length > 0 && parts[1].length > 0) {
             initials = (parts[0].charAt(0) + parts[1].charAt(0)).toUpperCase();
         } else {
@@ -179,12 +186,12 @@ window.TrivialShared = window.TrivialShared || {};
     }
 
     function refreshTokenAppearance(g, token) {
-        const ring = g.querySelector('.trivial-active-ring');
+        var ring = g.querySelector('.trivial-active-ring');
         if (ring) ring.setAttribute('visibility', token.isActive ? 'visible' : 'hidden');
 
-        const circle = g.querySelector('.team-color-circle');
-        const text = g.querySelector('text');
-        const style = getTokenColorStyle(token.color);
+        var circle = g.querySelector('.team-color-circle');
+        var text = g.querySelector('text');
+        var style = getTokenColorStyle(token.color);
 
         if (circle) {
             circle.setAttribute('fill', style.bg);
@@ -202,10 +209,10 @@ window.TrivialShared = window.TrivialShared || {};
     }
 
     function moveToken(g, x, y) {
-        const newT = 'translate(' + toVBPct(x) + ', ' + toVBPct(y) + ')';
+        var newT = 'translate(' + toVBPct(x) + ', ' + toVBPct(y) + ')';
         if (g.style.transform === newT) return;
         g.style.transform = newT;
-        const inner = g.querySelector('.trivial-inner');
+        var inner = g.querySelector('.trivial-inner');
         if (inner) {
             setTimeout(
                 (function (inn) {
@@ -220,7 +227,7 @@ window.TrivialShared = window.TrivialShared || {};
 
     /** Crea la ficha si no existe; si existe, actualiza aspecto y posición (con rebote). */
     function upsertToken(layer, token) {
-        let g = layer.querySelector('#' + token.safeId);
+        var g = layer.querySelector('#' + token.safeId);
         if (!g) {
             g = createTokenEl(token);
             layer.appendChild(g);
@@ -237,34 +244,34 @@ window.TrivialShared = window.TrivialShared || {};
 
     /** Capa de fichas y tamaño del tablero, o null si el tablero no está pintado. */
     function boardTokenLayer() {
-        const container = document.getElementById('trivial-board-svg');
+        var container = document.getElementById('trivial-board-svg');
         if (!container || !container._boardN) return null;
-        const layer = document.getElementById('board-tokens');
+        var layer = document.getElementById('board-tokens');
         return layer ? { N: container._boardN, layer: layer } : null;
     }
 
     ns.updateBoardTokens = function (players, categories, M, currentTurnNick, turnOrder) {
-        const board = boardTokenLayer();
+        var board = boardTokenLayer();
         if (!board) return;
 
-        const seen = {};
+        var seen = {};
         turnOrder = turnOrder || [];
-        const nickList = Object.keys(players);
+        var nickList = Object.keys(players);
 
-        for (const nick in players) {
-            const p = players[nick];
+        for (var nick in players) {
+            var p = players[nick];
             if (!p) continue;
-            const xy = ns.posToXY(p.position || 'center', board.N, M);
-            const safeId = 'token-' + nick.replace(/[^a-zA-Z0-9]/g, '_');
+            var xy = ns.posToXY(p.position || 'center', board.N, M);
+            var safeId = 'token-' + nick.replace(/[^a-zA-Z0-9]/g, '_');
             seen[safeId] = true;
-            const isActive = nick === currentTurnNick;
+            var isActive = nick === currentTurnNick;
 
-            const orderIdx = turnOrder.indexOf(nick);
-            const colorIdx = orderIdx >= 0 ? orderIdx : nickList.indexOf(nick);
-            const color = PLAYER_COLORS[colorIdx % PLAYER_COLORS.length];
+            var orderIdx = turnOrder.indexOf(nick);
+            var colorIdx = orderIdx >= 0 ? orderIdx : nickList.indexOf(nick);
+            var color = PLAYER_COLORS[colorIdx % PLAYER_COLORS.length];
 
-            const initials = tokenInitials(nick);
-            const fontSize = initials.length > 1 ? '7.5' : '9.5';
+            var initials = tokenInitials(nick);
+            var fontSize = initials.length > 1 ? '7.5' : '9.5';
 
             console.log('Token Render (player):', {
                 nick: nick,
@@ -273,7 +280,15 @@ window.TrivialShared = window.TrivialShared || {};
                 safeId: safeId,
                 isActive: isActive
             });
-            upsertToken(board.layer, { safeId, x: xy.x, y: xy.y, isActive, color, label: initials, fontSize });
+            upsertToken(board.layer, {
+                safeId: safeId,
+                x: xy.x,
+                y: xy.y,
+                isActive: isActive,
+                color: color,
+                label: initials,
+                fontSize: fontSize
+            });
         }
         removeStale(board.layer, seen);
     };
@@ -281,8 +296,8 @@ window.TrivialShared = window.TrivialShared || {};
     /** Casilla del equipo: la del primer miembro presente en players, o el centro. */
     function teamPosition(team, players) {
         if (team.players && players) {
-            for (let j = 0; j < team.players.length; j++) {
-                const member = players[team.players[j]];
+            for (var j = 0; j < team.players.length; j++) {
+                var member = players[team.players[j]];
                 if (member) return member.position || 'center';
             }
         }
@@ -290,25 +305,25 @@ window.TrivialShared = window.TrivialShared || {};
     }
 
     ns.updateBoardTokensTeam = function (players, teamConfig, M, currentTurn, _turnOrder) {
-        const board = boardTokenLayer();
+        var board = boardTokenLayer();
         if (!board) return;
 
-        const teams = teamConfig && teamConfig.teams ? teamConfig.teams : [];
-        const seen = {};
+        var teams = teamConfig && teamConfig.teams ? teamConfig.teams : [];
+        var seen = {};
 
-        for (let i = 0; i < teams.length; i++) {
-            const team = teams[i];
-            const teamName = team.name;
-            const color = team.color || '#888';
-            const safeId = 'token-' + teamName.replace(/[^a-zA-Z0-9]/g, '_');
+        for (var i = 0; i < teams.length; i++) {
+            var team = teams[i];
+            var teamName = team.name;
+            var color = team.color || '#888';
+            var safeId = 'token-' + teamName.replace(/[^a-zA-Z0-9]/g, '_');
             seen[safeId] = true;
 
-            const xy = ns.posToXY(teamPosition(team, players), board.N, M);
-            const isActive = teamName === currentTurn;
+            var xy = ns.posToXY(teamPosition(team, players), board.N, M);
+            var isActive = teamName === currentTurn;
 
-            const teamInitials = tokenInitials(teamName);
-            const label = teamInitials;
-            const fontSize = label.length > 1 ? '7.5' : '9.5';
+            var teamInitials = tokenInitials(teamName);
+            var label = teamInitials;
+            var fontSize = label.length > 1 ? '7.5' : '9.5';
             console.log('Token Render (team):', {
                 teamName: teamName,
                 initials: teamInitials,
@@ -318,7 +333,15 @@ window.TrivialShared = window.TrivialShared || {};
                 isActive: isActive
             });
 
-            upsertToken(board.layer, { safeId, x: xy.x, y: xy.y, isActive, color, label, fontSize });
+            upsertToken(board.layer, {
+                safeId: safeId,
+                x: xy.x,
+                y: xy.y,
+                isActive: isActive,
+                color: color,
+                label: label,
+                fontSize: fontSize
+            });
         }
         removeStale(board.layer, seen);
     };

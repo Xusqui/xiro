@@ -8,8 +8,8 @@ window.TVApp = window.TVApp || {};
 window.TVApp.RenderCanvas = (function () {
     'use strict';
 
-    const MEDIA_STYLE = 'width:100%;height:100%;object-fit:contain;border:0;background:#000;display:block;';
-    let mounted = null;
+    var MEDIA_STYLE = 'width:100%;height:100%;object-fit:contain;border:0;background:#000;display:block;';
+    var mounted = null;
 
     function unsupportedHtml() {
         return (
@@ -20,9 +20,9 @@ window.TVApp.RenderCanvas = (function () {
 
     /** Reproductor de un elemento de vídeo, igual que renderVideoSlide pero sin autoplay forzado. */
     function mediaHtml(element) {
-        const escapeHtml = window.TVApp.Utils.escapeHtml;
-        const source = element && element.video_source ? element.video_source : null;
-        const autoplay = !!(element && element.props && element.props.autoplay === true);
+        var escapeHtml = window.TVApp.Utils.escapeHtml;
+        var source = element && element.video_source ? element.video_source : null;
+        var autoplay = !!(element && element.props && element.props.autoplay === true);
         if (source && source.kind === 'file' && source.url) {
             return (
                 '<video src="' +
@@ -41,13 +41,13 @@ window.TVApp.RenderCanvas = (function () {
     }
 
     function renderCanvasSlide(slide) {
-        const getEl = window.TVApp.Utils.getEl;
+        var getEl = window.TVApp.Utils.getEl;
         window.TVApp.RenderSlides.resetTimers();
         window.TVApp.Audio.stopQuestionAudio();
 
-        const state = window.TVApp.State;
-        const isLast = state.totalQuestions > 0 && state.currentQuestionIndex >= state.totalQuestions - 1;
-        const nextBtnText = isLast && !window.isTrivialGame ? 'Ver Ránking ★' : 'Siguiente →';
+        var state = window.TVApp.State;
+        var isLast = state.totalQuestions > 0 && state.currentQuestionIndex >= state.totalQuestions - 1;
+        var nextBtnText = isLast && !window.isTrivialGame ? 'Ver Ránking ★' : 'Siguiente →';
 
         if (mounted) mounted.destroy();
         mounted = null;
@@ -59,14 +59,14 @@ window.TVApp.RenderCanvas = (function () {
                 '</button>'
         );
 
-        const host = document.getElementById('tv-canvas-host');
-        const canvas = slide && slide.slide_canvas;
+        var host = document.getElementById('tv-canvas-host');
+        var canvas = slide && slide.slide_canvas;
         if (host && canvas) {
             mounted = window.XiroSlideCanvasRender.mount(host, canvas, {
                 mode: 'tv',
                 labels: { chartNoData: _t('tv.slides.chart_no_data', null, 'Sin datos') }
             });
-            const elements = canvas.elements || [];
+            var elements = canvas.elements || [];
             Array.prototype.forEach.call(host.querySelectorAll('[data-xsc-video]'), function (box) {
                 box.innerHTML = mediaHtml(elements[Number(box.getAttribute('data-xsc-video'))]);
             });

@@ -71,19 +71,35 @@
 .gi-rays svg {
   width: 100%;
   height: 100%;
+  -webkit-animation: gi-spin 24s linear infinite;
   animation: gi-spin 24s linear infinite
 }
 
 .gi-rays-pulse {
+  -webkit-animation: gi-rays-pulse .5s cubic-bezier(.2, .8, .2, 1);
   animation: gi-rays-pulse .5s cubic-bezier(.2, .8, .2, 1)
 }
 
+@-webkit-keyframes gi-spin {
+  to {
+    transform: rotate(360deg)
+  }
+}
 @keyframes gi-spin {
   to {
     transform: rotate(360deg)
   }
 }
 
+@-webkit-keyframes gi-rays-pulse {
+  0% {
+    transform: scale(1.12)
+  }
+
+  100% {
+    transform: scale(1)
+  }
+}
 @keyframes gi-rays-pulse {
   0% {
     transform: scale(1.12)
@@ -142,9 +158,19 @@
 }
 
 .gi.s-wipe .gi-wipes {
+  -webkit-animation: gi-wipes .9s linear both;
   animation: gi-wipes .9s linear both
 }
 
+@-webkit-keyframes gi-wipes {
+  from {
+    transform: translateX(-230vw)
+  }
+
+  to {
+    transform: translateX(140vw)
+  }
+}
 @keyframes gi-wipes {
   from {
     transform: translateX(-230vw)
@@ -192,10 +218,12 @@
 
 .gi-l.is-in {
   opacity: 1;
+  -webkit-animation: gi-pop .62s cubic-bezier(.2, .9, .3, 1) both;
   animation: gi-pop .62s cubic-bezier(.2, .9, .3, 1) both
 }
 
 .gi-l.drop.is-in {
+  -webkit-animation-name: gi-drop;
   animation-name: gi-drop
 }
 
@@ -205,9 +233,27 @@
 
 .gi-sticker.is-in {
   opacity: 1;
+  -webkit-animation: gi-sticker .5s cubic-bezier(.2, .9, .3, 1.4) both;
   animation: gi-sticker .5s cubic-bezier(.2, .9, .3, 1.4) both
 }
 
+@-webkit-keyframes gi-pop {
+  0% {
+    transform: scale(0) rotate(-28deg)
+  }
+
+  55% {
+    transform: scale(1.2) rotate(7deg)
+  }
+
+  78% {
+    transform: scale(.93) rotate(-2deg)
+  }
+
+  100% {
+    transform: scale(1) rotate(0)
+  }
+}
 @keyframes gi-pop {
   0% {
     transform: scale(0) rotate(-28deg)
@@ -226,6 +272,23 @@
   }
 }
 
+@-webkit-keyframes gi-drop {
+  0% {
+    transform: translateY(-460px) scale(.8, 1.25)
+  }
+
+  55% {
+    transform: translateY(0) scale(1.18, .82)
+  }
+
+  75% {
+    transform: translateY(-40px) scale(.96, 1.05)
+  }
+
+  100% {
+    transform: translateY(0) scale(1)
+  }
+}
 @keyframes gi-drop {
   0% {
     transform: translateY(-460px) scale(.8, 1.25)
@@ -244,6 +307,21 @@
   }
 }
 
+@-webkit-keyframes gi-sticker {
+  0% {
+    transform: scale(.7);
+    opacity: 0
+  }
+
+  60% {
+    transform: scale(1.06);
+    opacity: 1
+  }
+
+  100% {
+    transform: scale(1)
+  }
+}
 @keyframes gi-sticker {
   0% {
     transform: scale(.7);
@@ -270,9 +348,26 @@
 }
 
 .gi-glint.is-in {
+  -webkit-animation: gi-glint .7s ease-out both;
   animation: gi-glint .7s ease-out both
 }
 
+@-webkit-keyframes gi-glint {
+  0% {
+    transform: scale(0) rotate(0);
+    opacity: 0
+  }
+
+  35% {
+    transform: scale(1.1) rotate(70deg);
+    opacity: 1
+  }
+
+  100% {
+    transform: scale(0) rotate(160deg);
+    opacity: 0
+  }
+}
 @keyframes gi-glint {
   0% {
     transform: scale(0) rotate(0);
@@ -346,17 +441,39 @@
 
 .gi-digit.is-in {
   opacity: 1;
+  -webkit-animation: gi-slam .75s cubic-bezier(.2, .9, .3, 1) both;
   animation: gi-slam .75s cubic-bezier(.2, .9, .3, 1) both
 }
 
 .gi-digit.is-out {
+  -webkit-animation: gi-out .22s cubic-bezier(.6, 0, .9, .4) both;
   animation: gi-out .22s cubic-bezier(.6, 0, .9, .4) both
 }
 
 .gi-digit.is-boom {
+  -webkit-animation: gi-boom .28s cubic-bezier(.2, .8, .4, 1) both;
   animation: gi-boom .28s cubic-bezier(.2, .8, .4, 1) both
 }
 
+@-webkit-keyframes gi-slam {
+  0% {
+    transform: scale(3.2) rotate(-12deg);
+    opacity: 0
+  }
+
+  28% {
+    transform: scale(.9) rotate(3deg);
+    opacity: 1
+  }
+
+  42% {
+    transform: scale(1.05) rotate(-1deg)
+  }
+
+  100% {
+    transform: scale(1.1) rotate(0)
+  }
+}
 @keyframes gi-slam {
   0% {
     transform: scale(3.2) rotate(-12deg);
@@ -377,6 +494,17 @@
   }
 }
 
+@-webkit-keyframes gi-out {
+  0% {
+    transform: scale(1.1);
+    opacity: 1
+  }
+
+  100% {
+    transform: scale(.3) rotate(25deg);
+    opacity: 0
+  }
+}
 @keyframes gi-out {
   0% {
     transform: scale(1.1);
@@ -389,6 +517,17 @@
   }
 }
 
+@-webkit-keyframes gi-boom {
+  0% {
+    transform: scale(1.1);
+    opacity: 1
+  }
+
+  100% {
+    transform: scale(2.4);
+    opacity: 0
+  }
+}
 @keyframes gi-boom {
   0% {
     transform: scale(1.1);
@@ -414,9 +553,22 @@
 }
 
 .gi-wave.is-in {
+  -webkit-animation: gi-wave .65s cubic-bezier(.1, .7, .3, 1) both;
   animation: gi-wave .65s cubic-bezier(.1, .7, .3, 1) both
 }
 
+@-webkit-keyframes gi-wave {
+  0% {
+    transform: scale(.35);
+    opacity: .9
+  }
+
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+    border-width: .2vmin
+  }
+}
 @keyframes gi-wave {
   0% {
     transform: scale(.35);
@@ -441,9 +593,23 @@
 }
 
 .gi-flash.is-in {
+  -webkit-animation: gi-flash .35s ease-out both;
   animation: gi-flash .35s ease-out both
 }
 
+@-webkit-keyframes gi-flash {
+  0% {
+    opacity: 0
+  }
+
+  20% {
+    opacity: .9
+  }
+
+  100% {
+    opacity: 0
+  }
+}
 @keyframes gi-flash {
   0% {
     opacity: 0
@@ -467,9 +633,33 @@
 }
 
 .gi.s-shake .gi-stage {
+  -webkit-animation: gi-shake .3s linear;
   animation: gi-shake .3s linear
 }
 
+@-webkit-keyframes gi-shake {
+
+  0%,
+  100% {
+    transform: translate(0, 0)
+  }
+
+  20% {
+    transform: translate(-1.2vmin, .8vmin)
+  }
+
+  40% {
+    transform: translate(1vmin, -.9vmin)
+  }
+
+  60% {
+    transform: translate(-.7vmin, -.4vmin)
+  }
+
+  80% {
+    transform: translate(.5vmin, .6vmin)
+  }
+}
 @keyframes gi-shake {
 
   0%,
@@ -528,30 +718,45 @@
 }
 
 .gi.s-iris .gi-iris {
+  -webkit-animation: gi-iris-in .42s cubic-bezier(.6, 0, .2, 1) both;
   animation: gi-iris-in .42s cubic-bezier(.6, 0, .2, 1) both
 }
 
 .gi.s-iris .i2 {
+  -webkit-animation-delay: .07s;
   animation-delay: .07s
 }
 
 .gi.s-iris .i3 {
+  -webkit-animation-delay: .14s;
   animation-delay: .14s
 }
 
 .gi.s-iris-out .gi-iris {
   transform: scale(1);
+  -webkit-animation: gi-iris-out .5s cubic-bezier(.5, 0, .2, 1) both;
   animation: gi-iris-out .5s cubic-bezier(.5, 0, .2, 1) both
 }
 
 .gi.s-iris-out .i2 {
+  -webkit-animation-delay: .07s;
   animation-delay: .07s
 }
 
 .gi.s-iris-out .i1 {
+  -webkit-animation-delay: .14s;
   animation-delay: .14s
 }
 
+@-webkit-keyframes gi-iris-in {
+  0% {
+    transform: scale(0)
+  }
+
+  100% {
+    transform: scale(1)
+  }
+}
 @keyframes gi-iris-in {
   0% {
     transform: scale(0)
@@ -562,6 +767,17 @@
   }
 }
 
+@-webkit-keyframes gi-iris-out {
+  0% {
+    border-width: 150vmax;
+    box-shadow: 0 0 0 1.2vmin #000, inset 0 0 0 1.2vmin #000
+  }
+
+  100% {
+    border-width: 0;
+    box-shadow: 0 0 0 1.2vmin #000, inset 0 0 0 1.2vmin #000
+  }
+}
 @keyframes gi-iris-out {
   0% {
     border-width: 150vmax;
@@ -576,6 +792,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .gi * {
+    -webkit-animation-duration: .01s !important;
     animation-duration: .01s !important;
     transition: none !important
   }

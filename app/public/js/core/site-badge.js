@@ -1,16 +1,16 @@
 (function initLicenseIndicator() {
     'use strict';
 
-    const ENDPOINT = '/api/license/public-status';
-    const STORAGE_KEY = 'xiro-license-status-v1';
-    const BADGE_ID = 'xiro-unlicensed-badge';
-    const BADGE_ICON_SRC = String.fromCharCode(47, 105, 109, 97, 103, 101, 115, 47, 109, 49, 46, 115, 118, 103);
+    var ENDPOINT = '/api/license/public-status';
+    var STORAGE_KEY = 'xiro-license-status-v1';
+    var BADGE_ID = 'xiro-unlicensed-badge';
+    var BADGE_ICON_SRC = String.fromCharCode(47, 105, 109, 97, 103, 101, 115, 47, 109, 49, 46, 115, 118, 103);
 
     function _readCache() {
         try {
-            const raw = localStorage.getItem(STORAGE_KEY);
+            var raw = localStorage.getItem(STORAGE_KEY);
             if (!raw) return null;
-            const parsed = JSON.parse(raw);
+            var parsed = JSON.parse(raw);
             if (!parsed || typeof parsed.licensed !== 'boolean') return null;
             if (typeof parsed.checkedAt !== 'number' || !isFinite(parsed.checkedAt)) return null;
             return parsed;
@@ -30,7 +30,7 @@
     function _showUnlicensedBadge() {
         if (document.getElementById(BADGE_ID)) return;
 
-        const host = document.createElement('div');
+        var host = document.createElement('div');
         host.id = BADGE_ID;
         host.style.position = 'fixed';
         host.style.top = '10px';
@@ -39,7 +39,7 @@
         host.style.zIndex = '2147483647';
         host.style.pointerEvents = 'none';
 
-        const img = document.createElement('img');
+        var img = document.createElement('img');
         img.src = BADGE_ICON_SRC;
         img.alt = 'Xiro sin licencia válida';
         img.style.width = '100%';
@@ -52,7 +52,7 @@
     }
 
     function _hideUnlicensedBadge() {
-        const badge = document.getElementById(BADGE_ID);
+        var badge = document.getElementById(BADGE_ID);
         if (badge && badge.parentNode) {
             badge.parentNode.removeChild(badge);
         }
@@ -77,14 +77,14 @@
     }
 
     function _fetchStatusFallback() {
-        const xhr = new XMLHttpRequest();
+        var xhr = new XMLHttpRequest();
         xhr.open('GET', ENDPOINT + '?_=' + new Date().getTime(), true);
         xhr.onreadystatechange = function () {
             if (xhr.readyState === 4) {
                 if (xhr.status >= 200 && xhr.status < 300) {
                     try {
-                        const data = JSON.parse(xhr.responseText);
-                        const state = _normalizeStatusResponse(data);
+                        var data = JSON.parse(xhr.responseText);
+                        var state = _normalizeStatusResponse(data);
                         if (state) {
                             _writeCache(state);
                             _applyStatus(state.licensed);
@@ -123,12 +123,12 @@
         }
     }
 
-    const cachedState = _readCache();
+    var cachedState = _readCache();
     if (cachedState) {
         _applyStatus(cachedState.licensed);
     }
 
-    const fetchPromise = _fetchStatus();
+    var fetchPromise = _fetchStatus();
     if (fetchPromise && typeof fetchPromise.then === 'function') {
         fetchPromise.then(function (freshState) {
             if (!freshState && cachedState && cachedState.licensed === false) {

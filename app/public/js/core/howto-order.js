@@ -9,18 +9,18 @@
 (function (root) {
     'use strict';
 
-    const Kit = root.XiroHowToKit;
-    const PAD_MS = Kit.PAD_MS;
-    const INTRO_MS = Kit.INTRO_MS;
-    const DRAG_MS = 1900; // un arrastre cada DRAG_MS
+    var Kit = root.XiroHowToKit;
+    var PAD_MS = Kit.PAD_MS;
+    var INTRO_MS = Kit.INTRO_MS;
+    var DRAG_MS = 1900; // un arrastre cada DRAG_MS
     // Índices de T.opts (orden correcto): Mercurio 0, Venus 1, Tierra 2, Marte 3
-    const MERCURY = 0;
-    const VENUS = 1;
+    var MERCURY = 0;
+    var VENUS = 1;
 
     function timeline(ui, T, base) {
-        const s0 = Kit.script(base, ui);
-        const h = s0.h;
-        const frac = s0.frac;
+        var s0 = Kit.script(base, ui);
+        var h = s0.h;
+        var frac = s0.frac;
 
         /** Arrastra un elemento hasta un hueco: el dedo lo coge, lo lleva y lo suelta */
         function drag(t, opt, slot) {
@@ -47,7 +47,7 @@
         // 0 · hay que poner varios elementos en orden
         h.scene(0, ui, 0, 0);
         h.sfx(200, 'pop');
-        let s = h.dur(0) + PAD_MS;
+        var s = h.dur(0) + PAD_MS;
 
         // 1 · la pregunta dice qué criterio seguir
         h.scene(s, ui, 0, 1);
@@ -61,10 +61,10 @@
 
         // 2 · arrastrar: Mercurio al primer hueco y Venus al segundo
         h.scene(s, ui, 1, 2);
-        const first = s + Math.min(frac(2, 0.12), 600);
+        var first = s + Math.min(frac(2, 0.12), 600);
         drag(first, MERCURY, 0);
         drag(first + DRAG_MS, VENUS, 1);
-        const dragEnd = first + DRAG_MS + 1700;
+        var dragEnd = first + DRAG_MS + 1700;
         h.at(dragEnd, function () {
             ui.fingerOn(false);
         });
@@ -72,7 +72,7 @@
 
         // 3 · enviar: cuenta el orden que haya en ese momento
         h.scene(s, ui, 2, 3);
-        const send = s + Math.min(frac(3, 0.3), 700);
+        var send = s + Math.min(frac(3, 0.3), 700);
         h.at(send, function () {
             ui.fingerToSend();
             ui.fingerOn(true);
@@ -101,7 +101,7 @@
             ui.totalOn(true);
             ui.scoreOn(true);
         });
-        const attempt = [
+        var attempt = [
             ['ok', 0, 0.15],
             ['ok', 1, 0.33],
             ['bad', 3, 0.51],

@@ -9,27 +9,32 @@
 (function (root) {
     'use strict';
 
-    const Kit = root.XiroHowToKit;
-    const PAD_MS = Kit.PAD_MS;
-    const INTRO_MS = Kit.INTRO_MS;
-    const KEY_MS = 330; // una letra cada KEY_MS
-    const WORD1 = 20; // palabra sin pistas
-    const WORD2 = 14; // 20 × 0,7: una pista
-    const BONUS = 8; // bonus de tiempo único
+    var Kit = root.XiroHowToKit;
+    var PAD_MS = Kit.PAD_MS;
+    var INTRO_MS = Kit.INTRO_MS;
+    var KEY_MS = 330; // una letra cada KEY_MS
+    var WORD1 = 20; // palabra sin pistas
+    var WORD2 = 14; // 20 × 0,7: una pista
+    var BONUS = 8; // bonus de tiempo único
 
     function timeline(ui, T, base) {
-        const s0 = Kit.script(base, ui);
-        const h = s0.h;
-        const frac = s0.frac;
-        const len1 = Array.from ? Array.from(T.words[0]).length : T.words[0].length;
-        const len2 = Array.from ? Array.from(T.words[1]).length : T.words[1].length;
+        var s0 = Kit.script(base, ui);
+        var h = s0.h;
+        var frac = s0.frac;
+        var len1 = Array.from ? Array.from(T.words[0]).length : T.words[0].length;
+        var len2 = Array.from ? Array.from(T.words[1]).length : T.words[1].length;
+
+        // Función aparte: cada llamada diferida conserva su propio `count` (sin `let` por webOS 3.5)
+        function typeLetterAt(time, blank, count) {
+            h.at(time, function () {
+                ui.fill(blank, count);
+            });
+        }
 
         /** Teclea las letras de un hueco de la `from`+1 a la última, una cada KEY_MS, desde el instante t */
         function typeWord(t, blank, from, len) {
-            for (let k = from; k < len; k++) {
-                h.at(t + (k - from) * KEY_MS, function () {
-                    ui.fill(blank, k + 1);
-                });
+            for (var k = from; k < len; k++) {
+                typeLetterAt(t + (k - from) * KEY_MS, blank, k + 1);
                 h.sfx(t + (k - from) * KEY_MS, 'tap');
             }
             return t + (len - from) * KEY_MS;
@@ -38,7 +43,7 @@
         // 0 · completar la frase
         h.scene(0, ui, 0, 0);
         h.sfx(200, 'pop');
-        let s = h.dur(0) + PAD_MS;
+        var s = h.dur(0) + PAD_MS;
 
         // 1 · una casilla por letra
         h.scene(s, ui, 0, 1);
@@ -53,7 +58,7 @@
 
         // 2 · tocar el primer hueco y escribir
         h.scene(s, ui, 1, 2);
-        const tap = s + Math.min(frac(2, 0.1), 500);
+        var tap = s + Math.min(frac(2, 0.1), 500);
         h.at(tap, function () {
             ui.fingerToBlank(0);
             ui.fingerOn(true);
@@ -67,7 +72,7 @@
             ui.focusBlank(0, true);
             ui.fingerOn(false);
         });
-        const typedEnd = typeWord(tap + 900, 0, 0, len1);
+        var typedEnd = typeWord(tap + 900, 0, 0, len1);
         h.at(typedEnd, function () {
             ui.focusBlank(0, false);
         });
@@ -75,7 +80,7 @@
 
         // 3 · pedir una pista en el segundo hueco y acabarlo
         h.scene(s, ui, 2, 3);
-        const hint = s + Math.min(frac(3, 0.15), 500);
+        var hint = s + Math.min(frac(3, 0.15), 500);
         h.at(hint, function () {
             ui.fingerToHint(1);
             ui.fingerOn(true);
@@ -93,7 +98,7 @@
             ui.focusBlank(1, true);
         });
         h.sfx(hint + 600, 'pop');
-        const typed2 = typeWord(hint + 1000, 1, 1, len2);
+        var typed2 = typeWord(hint + 1000, 1, 1, len2);
         h.at(typed2, function () {
             ui.focusBlank(1, false);
         });
@@ -101,7 +106,7 @@
 
         // 4 · enviar
         h.scene(s, ui, 3, 4);
-        const send = s + Math.min(frac(4, 0.2), 500);
+        var send = s + Math.min(frac(4, 0.2), 500);
         h.at(send, function () {
             ui.fingerToSend();
             ui.fingerOn(true);

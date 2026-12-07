@@ -7,10 +7,10 @@ window.TVApp.ConfirmModal = (function () {
     'use strict';
 
     function showConfirmModal(title, message, onConfirm) {
-        const existing = document.getElementById('xiro-tv-confirm-modal');
+        var existing = document.getElementById('xiro-tv-confirm-modal');
         if (existing) existing.parentNode.removeChild(existing);
 
-        const overlay = document.createElement('div');
+        var overlay = document.createElement('div');
         overlay.id = 'xiro-tv-confirm-modal';
         overlay.style.position = 'fixed';
         overlay.style.top = '0';
@@ -23,7 +23,7 @@ window.TVApp.ConfirmModal = (function () {
         overlay.style.justifyContent = 'center';
         overlay.style.zIndex = '10000';
 
-        const modal = document.createElement('div');
+        var modal = document.createElement('div');
         modal.style.background = '#ffffff';
         modal.style.borderRadius = '14px';
         modal.style.maxWidth = '380px';
@@ -34,24 +34,24 @@ window.TVApp.ConfirmModal = (function () {
         modal.style.color = '#1e293b';
         modal.style.boxShadow = '0 16px 40px rgba(0,0,0,0.4)';
 
-        const titleEl = document.createElement('div');
+        var titleEl = document.createElement('div');
         titleEl.textContent = _t(title);
         titleEl.style.fontSize = '18px';
         titleEl.style.fontWeight = '800';
         titleEl.style.marginBottom = '10px';
 
-        const msgEl = document.createElement('div');
+        var msgEl = document.createElement('div');
         msgEl.textContent = _t(message);
         msgEl.style.fontSize = '14px';
         msgEl.style.lineHeight = '1.5';
         msgEl.style.color = '#444';
 
-        const actions = document.createElement('div');
+        var actions = document.createElement('div');
         actions.style.marginTop = '20px';
         actions.style.display = 'flex';
         actions.style.justifyContent = 'flex-end';
 
-        const btnCancel = document.createElement('button');
+        var btnCancel = document.createElement('button');
         btnCancel.textContent = _t('tv.game.cancel', null, 'Cancelar');
         btnCancel.style.padding = '9px 18px';
         btnCancel.style.background = '#e5e7eb';
@@ -65,7 +65,7 @@ window.TVApp.ConfirmModal = (function () {
             overlay.parentNode.removeChild(overlay);
         };
 
-        const btnConfirm = document.createElement('button');
+        var btnConfirm = document.createElement('button');
         btnConfirm.textContent = _t('tv.game.confirm', null, 'Confirmar');
         btnConfirm.style.marginLeft = '10px';
         btnConfirm.style.padding = '9px 18px';

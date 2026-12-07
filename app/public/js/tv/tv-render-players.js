@@ -2,8 +2,8 @@ window.TVApp = window.TVApp || {};
 window.TVApp.RenderPlayers = (function () {
     'use strict';
 
-    const getEl = window.TVApp.Utils.getEl;
-    const escapeHtml = window.TVApp.Utils.escapeHtml;
+    var getEl = window.TVApp.Utils.getEl;
+    var escapeHtml = window.TVApp.Utils.escapeHtml;
 
     function tText(value) {
         if (typeof window._t === 'function') {
@@ -11,7 +11,7 @@ window.TVApp.RenderPlayers = (function () {
         }
 
         if (window.XiroI18n && typeof window.XiroI18n.tSmart === 'function') {
-            const raw = value == null ? '' : String(value);
+            var raw = value == null ? '' : String(value);
             return window.XiroI18n.tSmart(raw, null, raw);
         }
 
@@ -31,10 +31,10 @@ window.TVApp.RenderPlayers = (function () {
     }
 
     function updatePlayersPanel() {
-        const state = window.TVApp.State;
-        const panel = getEl('sidebar-list');
+        var state = window.TVApp.State;
+        var panel = getEl('sidebar-list');
         if (!panel) return;
-        const count = getEl('sidebar-count');
+        var count = getEl('sidebar-count');
         if (count) count.textContent = tText(state.connectedPlayers.length);
 
         if (state.connectedPlayers.length === 0) {
@@ -42,17 +42,17 @@ window.TVApp.RenderPlayers = (function () {
                 '<div style="color:#999;font-style:italic;text-align:center;padding:20px 10px;font-size:11px">Esperando jugadores...</div>'
             );
         } else {
-            const sorted = state.connectedPlayers.slice().sort(function (a, b) {
-                const scoreA = state.playersData[a] ? state.playersData[a].score : 0;
-                const scoreB = state.playersData[b] ? state.playersData[b].score : 0;
+            var sorted = state.connectedPlayers.slice().sort(function (a, b) {
+                var scoreA = state.playersData[a] ? state.playersData[a].score : 0;
+                var scoreB = state.playersData[b] ? state.playersData[b].score : 0;
                 return scoreB - scoreA;
             });
-            let html = '';
-            for (let i = 0; i < sorted.length; i++) {
-                const nick = sorted[i];
-                const data = state.playersData[nick] || { score: 0, answered: false, correct: null };
-                let statusIcon = '⏱';
-                let statusClass = '';
+            var html = '';
+            for (var i = 0; i < sorted.length; i++) {
+                var nick = sorted[i];
+                var data = state.playersData[nick] || { score: 0, answered: false, correct: null };
+                var statusIcon = '⏱';
+                var statusClass = '';
                 if (data.correct === true) {
                     statusIcon = '✅';
                     statusClass = ' style="background-color:rgba(22,163,74,0.3)"';
@@ -60,7 +60,7 @@ window.TVApp.RenderPlayers = (function () {
                     statusIcon = '❌';
                     statusClass = ' style="background-color:rgba(220,38,38,0.3)"';
                 }
-                let medal = '';
+                var medal = '';
                 if (i === 0 && data.score > 0) medal = '👑 ';
                 else if (i === 1 && data.score > 0) medal = '🥈 ';
                 else if (i === 2 && data.score > 0) medal = '🥉 ';
@@ -81,12 +81,12 @@ window.TVApp.RenderPlayers = (function () {
     }
 
     function updateAnswerCounter() {
-        const state = window.TVApp.State;
-        const ansCountEl = getEl('ans-count');
+        var state = window.TVApp.State;
+        var ansCountEl = getEl('ans-count');
         if (!ansCountEl) return;
 
-        let answeredCount = 0;
-        for (const nick in state.playersData) {
+        var answeredCount = 0;
+        for (var nick in state.playersData) {
             if (state.playersData[nick].answered === true) {
                 answeredCount++;
             }
@@ -94,7 +94,7 @@ window.TVApp.RenderPlayers = (function () {
 
         ansCountEl.textContent = tText(answeredCount);
 
-        const ansTotalEl = getEl('ans-total');
+        var ansTotalEl = getEl('ans-total');
         if (ansTotalEl) ansTotalEl.textContent = tText(Object.keys(state.playersData).length);
     }
 

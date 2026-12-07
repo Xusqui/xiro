@@ -8,19 +8,19 @@
 (function (root) {
     'use strict';
 
-    const Kit = root.XiroHowToKit;
+    var Kit = root.XiroHowToKit;
     // Colores de las fichas de la izquierda: rojo, azul, amarillo, verde
-    const COLORS = ['#dc2626', '#2563eb', '#eab308', '#22c55e'];
-    const LIGHT = '#eab308'; // fondo claro: el juego pone tinta oscura encima
-    const SLOT = 74; // alto de cada hueco (px del lienzo)
+    var COLORS = ['#dc2626', '#2563eb', '#eab308', '#22c55e'];
+    var LIGHT = '#eab308'; // fondo claro: el juego pone tinta oscura encima
+    var SLOT = 74; // alto de cada hueco (px del lienzo)
     // Orden de la columna derecha al principio (índice = pareja correcta en la izquierda): Berlín, Roma, París, Madrid.
     // Tras colocar Madrid y París, Italia y Alemania quedan cruzadas: es el «2 de 4» que se explica al puntuar
-    const START = [3, 2, 1, 0];
+    var START = [3, 2, 1, 0];
 
     function leftHtml(T) {
         return T.left
             .map(function (text, i) {
-                const ink = COLORS[i] === LIGHT ? ';color:#1e293b' : '';
+                var ink = COLORS[i] === LIGHT ? ';color:#1e293b' : '';
                 return (
                     '<div class="howto-mt-left" style="top:' +
                     i * SLOT +
@@ -58,7 +58,7 @@
      * @returns {Object}
      */
     function createStage(host, T) {
-        const inner =
+        var inner =
             '<p class="howto-or-hint">' +
             Kit.esc(T.hint) +
             '</p>' +
@@ -70,18 +70,18 @@
             '<div class="howto-footer"><div class="howto-finish howto-mt-send">' +
             Kit.esc(T.btn) +
             '</div></div>';
-        const api = Kit.createStage(host, T, inner);
-        const board = api.q('.howto-mt-board');
-        const rights = api.qa('.howto-mt-right');
-        const lefts = api.qa('.howto-mt-left');
-        const arrows = api.qa('.howto-mt-arrow');
-        const send = api.q('.howto-mt-send');
-        let order = START.slice();
+        var api = Kit.createStage(host, T, inner);
+        var board = api.q('.howto-mt-board');
+        var rights = api.qa('.howto-mt-right');
+        var lefts = api.qa('.howto-mt-left');
+        var arrows = api.qa('.howto-mt-arrow');
+        var send = api.q('.howto-mt-send');
+        var order = START.slice();
 
         function layout() {
             order.forEach(function (partner, slot) {
                 rights[partner].style.top = slot * SLOT + 'px';
-                const ok = partner === slot;
+                var ok = partner === slot;
                 Kit.toggle(rights[partner], 'howto-mt-ok', ok);
                 Kit.toggle(arrows[slot], 'howto-mt-ok', ok);
                 // la ficha de la derecha toma el color de su pareja al quedar bien puesta
@@ -98,7 +98,7 @@
         /** Dedo sobre un hueco de la columna derecha (0 = arriba) */
         api.fingerToRightSlot = function (slot) {
             api.fingerSlow(false);
-            const dx = rights[0].offsetLeft + rights[0].offsetWidth / 2 - board.offsetWidth / 2;
+            var dx = rights[0].offsetLeft + rights[0].offsetWidth / 2 - board.offsetWidth / 2;
             api.fingerTo(board, dx, slot * SLOT + SLOT / 2 - board.offsetHeight / 2);
         };
         api.fingerToSend = function () {

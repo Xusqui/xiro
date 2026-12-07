@@ -8,15 +8,15 @@
 (function (root) {
     'use strict';
 
-    const PAD_MS = 500;
-    const INTRO_MS = 3200; // rótulo «<tipo de pregunta> · Instrucciones» antes de la primera escena
+    var PAD_MS = 500;
+    var INTRO_MS = 3200; // rótulo «<tipo de pregunta> · Instrucciones» antes de la primera escena
 
     function esc(text) {
         return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
 
     function el(tag, cls, parent, html) {
-        const node = document.createElement(tag);
+        var node = document.createElement(tag);
         if (cls) node.className = cls;
         if (html) node.innerHTML = html;
         if (parent) parent.appendChild(node);
@@ -38,7 +38,7 @@
      * @returns {Object}
      */
     function createStage(host, T, inner, questionClass) {
-        const html =
+        var html =
             '<div class="howto-phone"><div class="howto-screen">' +
             '<div class="howto-nick">' +
             esc(T.nick) +
@@ -73,18 +73,18 @@
             '</h2><p>' +
             esc(T.introLabel) +
             '</p></div>';
-        const stage = el('div', 'howto-stage howto-intro-on', null, html);
-        const steps = [];
-        const q = function (sel) {
+        var stage = el('div', 'howto-stage howto-intro-on', null, html);
+        var steps = [];
+        var q = function (sel) {
             return stage.querySelector(sel);
         };
-        const qa = function (sel) {
+        var qa = function (sel) {
             return Array.prototype.slice.call(stage.querySelectorAll(sel));
         };
-        const finger = q('.howto-finger');
-        const score = q('.howto-score');
-        const scoreRows = q('.howto-score-rows');
-        const scoreTotal = q('.howto-score-total em');
+        var finger = q('.howto-finger');
+        var score = q('.howto-score');
+        var scoreRows = q('.howto-score-rows');
+        var scoreTotal = q('.howto-score-total em');
 
         host.innerHTML = '';
         host.appendChild(stage);
@@ -107,19 +107,19 @@
 
         // El lienzo está escalado con transform: se mide en píxeles de pantalla y se divide por la escala
         function metrics() {
-            const screen = q('.howto-screen');
-            const s = screen.getBoundingClientRect();
+            var screen = q('.howto-screen');
+            var s = screen.getBoundingClientRect();
             return { s: s, k: s.width / screen.offsetWidth || 1 };
         }
-        const api = {
+        var api = {
             stage: stage,
             q: q,
             qa: qa,
             finger: finger,
             /** Pone el dedo en el centro de un elemento de la pantalla, con un desplazamiento opcional (dx, dy) */
             fingerTo: function (target, dx, dy) {
-                const m = metrics();
-                const e = target.getBoundingClientRect();
+                var m = metrics();
+                var e = target.getBoundingClientRect();
                 finger.style.left = (e.left - m.s.left + e.width / 2) / m.k + (dx || 0) + 'px';
                 finger.style.top = (e.top - m.s.top + e.height / 2) / m.k + (dy || 0) + 'px';
             },
@@ -144,7 +144,7 @@
             },
             /** Fila del ejemplo: kind = ok | bad | miss | perfect | info; `value` ya va con su signo o unidad */
             scoreRow: function (kind, label, value) {
-                const row = el(
+                var row = el(
                     'div',
                     'howto-score-row howto-score-' + kind + (String(value).length > 4 ? ' howto-score-long' : ''),
                     scoreRows,
@@ -193,7 +193,7 @@
      * @returns {{h: Object, frac: function(number, number): number}}
      */
     function script(base, ui) {
-        const h = {
+        var h = {
             dur: base.dur,
             at: function (t, fn) {
                 base.at(t + INTRO_MS, fn);
@@ -219,7 +219,19 @@
         };
     }
 
+    /** Objeto nuevo con las claves de `base` sobrescritas por `overrides` (webOS 3.5 no tiene Object.assign) */
+    function merge(base, overrides) {
+        var result = {};
+        [base, overrides].forEach(function (source) {
+            Object.keys(source || {}).forEach(function (key) {
+                result[key] = source[key];
+            });
+        });
+        return result;
+    }
+
     root.XiroHowToKit = {
+        merge: merge,
         PAD_MS: PAD_MS,
         INTRO_MS: INTRO_MS,
         esc: esc,

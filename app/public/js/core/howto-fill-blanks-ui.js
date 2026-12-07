@@ -9,7 +9,7 @@
 (function (root) {
     'use strict';
 
-    const Kit = root.XiroHowToKit;
+    var Kit = root.XiroHowToKit;
 
     function chars(word) {
         return Array.from ? Array.from(word) : word.split('');
@@ -22,10 +22,10 @@
      * @returns {Object}
      */
     function createStage(host, T) {
-        const words = T.words.map(chars);
-        const sentence = T.parts
+        var words = T.words.map(chars);
+        var sentence = T.parts
             .map(function (part, i) {
-                const blank =
+                var blank =
                     i < words.length
                         ? '<span class="howto-fb-blank">' +
                           words[i]
@@ -38,12 +38,12 @@
                 return Kit.esc(part) + blank;
             })
             .join('');
-        const hints = words
+        var hints = words
             .map(function (_, i) {
                 return '<div class="howto-fb-hint"><b>' + (i + 1) + '</b><span>' + Kit.esc(T.hintBtn) + '</span></div>';
             })
             .join('');
-        const inner =
+        var inner =
             '<div class="howto-fb-card"><div class="howto-fb-sentence">' +
             sentence +
             '</div></div>' +
@@ -53,25 +53,25 @@
             '<div class="howto-footer"><div class="howto-finish howto-fb-send">' +
             Kit.esc(T.btn) +
             '</div></div>';
-        const api = Kit.createStage(host, Object.assign({}, T, { q: '' }), inner);
+        var api = Kit.createStage(host, Kit.merge(T, { q: '' }), inner);
         // En este tipo de pregunta la frase es el enunciado: se oculta la barra de pregunta del marco
         api.q('.howto-question').style.display = 'none';
-        const blanks = api.qa('.howto-fb-blank');
-        const hintBtns = api.qa('.howto-fb-hint');
-        const send = api.q('.howto-fb-send');
-        const cells = blanks.map(function (b) {
+        var blanks = api.qa('.howto-fb-blank');
+        var hintBtns = api.qa('.howto-fb-hint');
+        var send = api.q('.howto-fb-send');
+        var cells = blanks.map(function (b) {
             return Array.prototype.slice.call(b.querySelectorAll('.howto-fb-cell'));
         });
-        let typed = words.map(function () {
+        var typed = words.map(function () {
             return 0;
         });
-        let hinted = words.map(function () {
+        var hinted = words.map(function () {
             return [];
         });
 
         function paint(i) {
             cells[i].forEach(function (cell, pos) {
-                const shown = pos < typed[i] || hinted[i].indexOf(pos) >= 0;
+                var shown = pos < typed[i] || hinted[i].indexOf(pos) >= 0;
                 cell.textContent = shown ? words[i][pos] : '';
                 Kit.toggle(cell, 'howto-fb-hintcell', hinted[i].indexOf(pos) >= 0);
             });

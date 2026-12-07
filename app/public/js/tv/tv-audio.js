@@ -2,8 +2,8 @@ window.TVApp = window.TVApp || {};
 window.TVApp.Audio = (function () {
     'use strict';
 
-    let tickSound = null;
-    let questionAudio = null;
+    var tickSound = null;
+    var questionAudio = null;
 
     function initAudio() {
         if (!tickSound) {
@@ -22,7 +22,7 @@ window.TVApp.Audio = (function () {
         if (!tickSound) return;
         try {
             tickSound.currentTime = 0;
-            const p = tickSound.play();
+            var p = tickSound.play();
             if (p && p.catch) p.catch(function () {});
         } catch (e) {}
     }
@@ -49,7 +49,7 @@ window.TVApp.Audio = (function () {
                 questionAudio = document.getElementById('question-audio-player');
                 if (questionAudio) {
                     questionAudio.load();
-                    const playPromise = questionAudio.play();
+                    var playPromise = questionAudio.play();
 
                     if (playPromise && playPromise.then) {
                         playPromise
@@ -80,7 +80,7 @@ window.TVApp.Audio = (function () {
     // Helper method added here instead of app code
     function unlockAudioContext() {
         try {
-            const unlockAudio = new Audio();
+            var unlockAudio = new Audio();
             unlockAudio.src = '/audio/bip.wav';
             unlockAudio.volume = 0.01;
             unlockAudio

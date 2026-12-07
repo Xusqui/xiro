@@ -3,12 +3,12 @@ window.TVApp = window.TVApp || {};
 window.TVApp.Main = (function () {
     'use strict';
 
-    const state = window.TVApp.State;
-    const initAudio = window.TVApp.Audio.initAudio;
-    const playTick = window.TVApp.Audio.playTick;
-    const unlockAudioContext = window.TVApp.Audio.unlockAudioContext;
-    const showTvModal = window.TVApp.Utils.showTvModal;
-    const renderCommentSlide = window.TVApp.RenderSlides.renderCommentSlide;
+    var state = window.TVApp.State;
+    var initAudio = window.TVApp.Audio.initAudio;
+    var playTick = window.TVApp.Audio.playTick;
+    var unlockAudioContext = window.TVApp.Audio.unlockAudioContext;
+    var showTvModal = window.TVApp.Utils.showTvModal;
+    var renderCommentSlide = window.TVApp.RenderSlides.renderCommentSlide;
 
     function finalizarJuego() {
         if (!state.sessionId || !window.TVApp.socket) return;
@@ -45,9 +45,9 @@ window.TVApp.Main = (function () {
     // nada de esto puede impedir que la partida empiece.
     function entrarPantallaCompleta() {
         try {
-            const root = document.documentElement;
-            const request = root.requestFullscreen || root.webkitRequestFullscreen;
-            const result = request ? request.call(root) : null;
+            var root = document.documentElement;
+            var request = root.requestFullscreen || root.webkitRequestFullscreen;
+            var result = request ? request.call(root) : null;
             if (result && typeof result.catch === 'function') result.catch(function () {});
         } catch (e) {
             /* sin pantalla completa */
@@ -88,8 +88,8 @@ window.TVApp.Main = (function () {
         window.TVApp.socket.emit('manual-points', { sessionId: state.sessionId, nickname: nickname, points: points });
         if (state.playersData[nickname]) {
             state.playersData[nickname].score = (state.playersData[nickname].score || 0) + points;
-            const commentText = document.querySelector('.comment-text');
-            const footerText = document.querySelector('.slide-footer-text');
+            var commentText = document.querySelector('.comment-text');
+            var footerText = document.querySelector('.slide-footer-text');
             if (commentText)
                 renderCommentSlide({
                     comment_text: commentText.textContent,

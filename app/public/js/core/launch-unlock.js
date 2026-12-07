@@ -8,13 +8,13 @@
 (function (root) {
     'use strict';
 
-    const TOKEN_KEY_PREFIX = 'xiro_launch_token_';
-    const PASSWORD_REQUIRED_CODE = 'LAUNCH_PASSWORD_REQUIRED';
-    const PASSWORD_INVALID_CODE = 'LAUNCH_PASSWORD_INVALID';
-    const TOO_MANY_ATTEMPTS_STATUS = 429;
-    const UNLOCK_URL = '/api/launch-unlock';
-    const MAX_PASSWORD_LENGTH = 128;
-    const DEFAULT_TEXTS = Object.freeze({
+    var TOKEN_KEY_PREFIX = 'xiro_launch_token_';
+    var PASSWORD_REQUIRED_CODE = 'LAUNCH_PASSWORD_REQUIRED';
+    var PASSWORD_INVALID_CODE = 'LAUNCH_PASSWORD_INVALID';
+    var TOO_MANY_ATTEMPTS_STATUS = 429;
+    var UNLOCK_URL = '/api/launch-unlock';
+    var MAX_PASSWORD_LENGTH = 128;
+    var DEFAULT_TEXTS = Object.freeze({
         title: 'Juego protegido',
         message: 'Este juego necesita contraseña para lanzarlo.',
         wrongPassword: 'Contraseña incorrecta.',
@@ -45,7 +45,7 @@
      * @returns {string|null} Token guardado para el PIN
      */
     function getStoredToken(pin, storage) {
-        const target = storage || defaultStorage();
+        var target = storage || defaultStorage();
         if (!target) return null;
         try {
             return target.getItem(tokenStorageKey(pin)) || null;
@@ -60,7 +60,7 @@
      * @param {Storage} [storage] - Por defecto, sessionStorage
      */
     function storeToken(pin, token, storage) {
-        const target = storage || defaultStorage();
+        var target = storage || defaultStorage();
         if (!target) return;
         try {
             target.setItem(tokenStorageKey(pin), token);
@@ -74,7 +74,7 @@
      * @param {Storage} [storage] - Por defecto, sessionStorage
      */
     function clearToken(pin, storage) {
-        const target = storage || defaultStorage();
+        var target = storage || defaultStorage();
         if (!target) return;
         try {
             target.removeItem(tokenStorageKey(pin));
@@ -98,9 +98,9 @@
      * @returns {?number} null si el servidor no lo dice
      */
     function retryAfterSeconds(xhr, body) {
-        const header = typeof xhr.getResponseHeader === 'function' ? xhr.getResponseHeader('Retry-After') : null;
+        var header = typeof xhr.getResponseHeader === 'function' ? xhr.getResponseHeader('Retry-After') : null;
         if (header && /^\d+$/.test(header)) return parseInt(header, 10);
-        const minutes = body && body.params ? Number(body.params.minutes) : NaN;
+        var minutes = body && body.params ? Number(body.params.minutes) : NaN;
         return minutes > 0 ? minutes * 60 : null;
     }
 
@@ -109,8 +109,8 @@
      * @returns {string} Cuenta atrás m:ss, nunca negativa
      */
     function formatCountdown(seconds) {
-        const total = Math.max(0, Math.floor(seconds));
-        const rest = total % 60;
+        var total = Math.max(0, Math.floor(seconds));
+        var rest = total % 60;
         return Math.floor(total / 60) + ':' + (rest < 10 ? '0' : '') + rest;
     }
 
@@ -129,12 +129,12 @@
      * @param {function(?{status: number, code: ?string, retryAfterSeconds: ?number}, ?Object)} done - (error, respuesta)
      */
     function requestLaunchToken(options, done) {
-        const xhr = options.createRequest ? options.createRequest() : new XMLHttpRequest();
+        var xhr = options.createRequest ? options.createRequest() : new XMLHttpRequest();
         xhr.open('POST', UNLOCK_URL, true);
         xhr.setRequestHeader('Content-Type', 'application/json');
         xhr.onreadystatechange = function () {
             if (xhr.readyState !== 4) return;
-            const body = parseJson(xhr.responseText);
+            var body = parseJson(xhr.responseText);
             if (xhr.status >= 200 && xhr.status < 300) {
                 done(null, body || {});
                 return;
@@ -186,13 +186,13 @@
         }
 
         function submit(password) {
-            const request = { pin: options.pin, password: password, createRequest: options.createRequest };
+            var request = { pin: options.pin, password: password, createRequest: options.createRequest };
             requestLaunchToken(request, function (error, response) {
                 if (error) {
                     ask(errorTextFor(error, options.texts));
                     return;
                 }
-                const token = response.launchToken || null;
+                var token = response.launchToken || null;
                 if (token) storeToken(options.pin, token, options.storage);
                 options.onToken(token);
             });
@@ -212,9 +212,9 @@
      * @returns {function(Object)} showPasswordInput
      */
     function modalInputAdapter(modalInput, labels) {
-        const safeLabels = labels || {};
+        var safeLabels = labels || {};
         return function (request) {
-            const message = request.errorText ? joinSentences(request.errorText, request.message) : request.message;
+            var message = request.errorText ? joinSentences(request.errorText, request.message) : request.message;
             modalInput(request.title, message, {
                 tipo: request.errorText ? 'error' : 'info',
                 inputType: 'password',
@@ -229,7 +229,7 @@
         };
     }
 
-    const api = Object.freeze({
+    var api = Object.freeze({
         DEFAULT_TEXTS: DEFAULT_TEXTS,
         PASSWORD_REQUIRED_CODE: PASSWORD_REQUIRED_CODE,
         tokenStorageKey: tokenStorageKey,

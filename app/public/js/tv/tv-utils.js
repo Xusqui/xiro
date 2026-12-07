@@ -34,7 +34,7 @@ window.TVApp.Utils = (function () {
     }
 
     // Cache de elementos DOM
-    let cache = {};
+    var cache = {};
     function getEl(id) {
         if (!cache[id]) cache[id] = document.getElementById(id);
         return cache[id];
@@ -44,7 +44,7 @@ window.TVApp.Utils = (function () {
     }
 
     // Debouncing
-    let updateTimeout = null;
+    var updateTimeout = null;
     function debounceUpdate(fn, delay) {
         clearTimeout(updateTimeout);
         updateTimeout = setTimeout(fn, delay || 50);
@@ -52,10 +52,10 @@ window.TVApp.Utils = (function () {
 
     // URL params
     function getURLParameter(name) {
-        const url = window.location.search.substring(1);
-        const params = url.split('&');
-        for (let i = 0; i < params.length; i++) {
-            const param = params[i].split('=');
+        var url = window.location.search.substring(1);
+        var params = url.split('&');
+        for (var i = 0; i < params.length; i++) {
+            var param = params[i].split('=');
             if (param[0] === name) return decodeURIComponent(param[1]);
         }
         return null;
@@ -63,7 +63,7 @@ window.TVApp.Utils = (function () {
 
     // XHR simple wrapper (ES5 compatible, no fetch)
     function xhr(method, url, callback) {
-        const x = new XMLHttpRequest();
+        var x = new XMLHttpRequest();
         x.open(method, url, true);
         x.onreadystatechange = function () {
             if (x.readyState === 4) {
@@ -86,10 +86,10 @@ window.TVApp.Utils = (function () {
 
     // Modal UI
     function showTvModal(title, message, type) {
-        const existing = document.getElementById('xiro-tv-modal');
+        var existing = document.getElementById('xiro-tv-modal');
         if (existing) existing.remove();
 
-        const overlay = document.createElement('div');
+        var overlay = document.createElement('div');
         overlay.id = 'xiro-tv-modal';
         overlay.style.position = 'fixed';
         overlay.style.top = '0';
@@ -103,7 +103,7 @@ window.TVApp.Utils = (function () {
         overlay.style.zIndex = '9999';
         overlay.style.padding = '20px';
 
-        const modal = document.createElement('div');
+        var modal = document.createElement('div');
         modal.style.background = '#ffffff';
         modal.style.borderRadius = '18px';
         modal.style.maxWidth = '420px';
@@ -115,22 +115,22 @@ window.TVApp.Utils = (function () {
         // La página de la TV hereda texto blanco (fondo oscuro); sin esto el modal se ve vacío
         modal.style.color = '#1e293b';
 
-        const titleEl = document.createElement('div');
+        var titleEl = document.createElement('div');
         titleEl.textContent = _t(tr(title || 'Aviso'));
         titleEl.style.fontSize = '20px';
         titleEl.style.fontWeight = '800';
 
-        const msgEl = document.createElement('div');
+        var msgEl = document.createElement('div');
         msgEl.textContent = _t(tr(message || ''));
         msgEl.style.marginTop = '10px';
         msgEl.style.fontSize = '16px';
         msgEl.style.lineHeight = '1.4';
 
-        const actions = document.createElement('div');
+        var actions = document.createElement('div');
         actions.style.marginTop = '16px';
         actions.style.textAlign = 'center';
 
-        const btn = document.createElement('button');
+        var btn = document.createElement('button');
         btn.textContent = _t(tr('OK'));
         btn.style.background = '#2563eb';
         btn.style.color = '#ffffff';
@@ -154,7 +154,7 @@ window.TVApp.Utils = (function () {
         };
 
         document.addEventListener('keydown', function onKey(event) {
-            if (event.key === 'Escape') {
+            if (event.key === 'Escape' || event.keyCode === 27) {
                 overlay.remove();
                 document.removeEventListener('keydown', onKey);
             }

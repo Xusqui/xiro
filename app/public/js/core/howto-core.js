@@ -9,26 +9,26 @@
 (function (root) {
     'use strict';
 
-    const DESIGN_W = 1280;
-    const DESIGN_H = 720;
-    const AUDIO_BASE = '/audio/howto/';
+    var DESIGN_W = 1280;
+    var DESIGN_H = 720;
+    var AUDIO_BASE = '/audio/howto/';
     // Sube al regenerar clips: los mp3 mantienen su URL y el navegador los guardaría con la voz anterior
-    const AUDIO_VERSION = '20261118100000';
+    var AUDIO_VERSION = '20261118100000';
     // Efectos compartidos por todos los temas (generados con earshot, voz siempre por encima)
-    const SFX_BASE = '/audio/howto/sfx/';
-    const SFX_NAMES = ['tap', 'on', 'off', 'pop', 'send', 'ding', 'flourish', 'fall', 'fanfare'];
-    const SFX_VOLUME = 0.55;
+    var SFX_BASE = '/audio/howto/sfx/';
+    var SFX_NAMES = ['tap', 'on', 'off', 'pop', 'send', 'ding', 'flourish', 'fall', 'fanfare'];
+    var SFX_VOLUME = 0.55;
     // La animación no arranca hasta que la voz y los efectos están cargados (NAS o red lenta desincronizaban todo)
-    const READY_TIMEOUT_MS = 6000;
+    var READY_TIMEOUT_MS = 6000;
     // Un clip o efecto que llega más tarde que esto (hilo bloqueado, pestaña en segundo plano) se omite
     // en vez de sonar de golpe junto con los siguientes
-    const LATE_AUDIO_MS = 1500;
-    const MAX_LIVE_SFX = 4;
+    var LATE_AUDIO_MS = 1500;
+    var MAX_LIVE_SFX = 4;
     // Máximo que se espera a que el audio del navegador pase de «suspendido» a «en marcha»
-    const WAKE_TIMEOUT_MS = 1500;
-    const FALLBACK_LANGUAGE = 'es';
-    const topics = {};
-    let active = null;
+    var WAKE_TIMEOUT_MS = 1500;
+    var FALLBACK_LANGUAGE = 'es';
+    var topics = {};
+    var active = null;
 
     function register(topic, definition) {
         topics[topic] = definition;
@@ -36,16 +36,16 @@
 
     /** Idioma de la interfaz si hay textos para él; si no, español. */
     function resolveLanguage(topic, requested) {
-        const texts = (root.XiroHowToTexts || {})[topic] || {};
-        const i18n = root.XiroI18n;
-        const wanted = requested || (i18n && i18n.getLanguage ? i18n.getLanguage() : FALLBACK_LANGUAGE);
+        var texts = (root.XiroHowToTexts || {})[topic] || {};
+        var i18n = root.XiroI18n;
+        var wanted = requested || (i18n && i18n.getLanguage ? i18n.getLanguage() : FALLBACK_LANGUAGE);
         return Object.prototype.hasOwnProperty.call(texts, wanted) ? wanted : FALLBACK_LANGUAGE;
     }
 
     /** Constructor de la línea de tiempo: eventos a un instante (ms) y locución. */
     function createBuilder(texts, playClip, playSfx) {
-        const events = [];
-        const builder = {
+        var events = [];
+        var builder = {
             events: events,
             dur: function (n) {
                 return texts.dur[n];
@@ -85,23 +85,23 @@
     }
 
     function fitStage(host, stage) {
-        const k = Math.min(host.clientWidth / DESIGN_W, host.clientHeight / DESIGN_H) || 1;
+        var k = Math.min(host.clientWidth / DESIGN_W, host.clientHeight / DESIGN_H) || 1;
         stage.style.transform = 'translate(-50%, -50%) scale(' + k + ')';
     }
 
     /** Decodifica un mp3 con Web Audio (promesa en navegadores nuevos, callbacks en Safari antiguo). */
     function decode(ctx, data) {
         return new Promise(function (resolve, reject) {
-            const maybe = ctx.decodeAudioData(data, resolve, reject);
+            var maybe = ctx.decodeAudioData(data, resolve, reject);
             if (maybe && typeof maybe.then === 'function') maybe.then(resolve, reject);
         });
     }
 
-    let sharedContext = null;
+    var sharedContext = null;
     /** Un único AudioContext para toda la página (los navegadores limitan cuántos se pueden abrir). */
     function audioContext() {
         if (sharedContext) return sharedContext;
-        const Ctor = root.AudioContext || root.webkitAudioContext;
+        var Ctor = root.AudioContext || root.webkitAudioContext;
         if (!Ctor || typeof root.fetch !== 'function') return null;
         try {
             sharedContext = new Ctor();
@@ -117,10 +117,10 @@
      * acotados. Los clips suenan enteros: no hay elementos <audio> que recorten la cola ni acumulen decodificadores.
      */
     function createWebAudio(ctx, voiceUrls) {
-        const buffers = {};
-        const live = [];
-        let voiceNode = null;
-        let destroyed = false;
+        var buffers = {};
+        var live = [];
+        var voiceNode = null;
+        var destroyed = false;
 
         function load(key, url) {
             return root
@@ -158,13 +158,13 @@
         function start(key, volume, isVoice) {
             if (destroyed || !buffers[key]) return;
             if (ctx.state === 'suspended' && ctx.resume) ctx.resume().catch(function () {});
-            const source = ctx.createBufferSource();
-            const gain = ctx.createGain();
+            var source = ctx.createBufferSource();
+            var gain = ctx.createGain();
             gain.gain.value = volume;
             source.buffer = buffers[key];
             source.connect(gain);
             gain.connect(ctx.destination);
-            const node = { source: source, gain: gain, voice: isVoice, done: false };
+            var node = { source: source, gain: gain, voice: isVoice, done: false };
             source.onended = function () {
                 node.done = true;
                 try {
@@ -192,7 +192,7 @@
 
         return {
             load: function () {
-                const jobs = voiceUrls.map(function (url, i) {
+                var jobs = voiceUrls.map(function (url, i) {
                     return load('v' + i, url);
                 });
                 SFX_NAMES.forEach(function (name) {
@@ -207,7 +207,7 @@
                 voiceNode = live[live.length - 1];
             },
             sfx: function (name) {
-                const sounding = live.filter(function (node) {
+                var sounding = live.filter(function (node) {
                     return !node.voice && !node.done;
                 });
                 if (sounding.length >= MAX_LIVE_SFX) return;
@@ -226,16 +226,16 @@
 
     /** Respaldo sin Web Audio (navegadores antiguos): elementos <audio> precargados. */
     function createElementAudio(voiceUrls) {
-        const clips = voiceUrls.map(function (url) {
-            const clip = new Audio(url);
+        var clips = voiceUrls.map(function (url) {
+            var clip = new Audio(url);
             clip.preload = 'auto';
             return clip;
         });
-        const playing = [];
-        let voice = null;
+        var playing = [];
+        var voice = null;
         return {
             load: function () {
-                const pending = clips.filter(function (a) {
+                var pending = clips.filter(function (a) {
                     return (
                         typeof a.addEventListener === 'function' && typeof a.readyState === 'number' && a.readyState < 3
                     );
@@ -254,19 +254,19 @@
                 if (!clips[n]) return;
                 if (voice && voice !== clips[n]) voice.pause();
                 voice = clips[n];
-                const played = clips[n].play();
+                var played = clips[n].play();
                 if (played && played.catch) played.catch(function () {});
                 playing.push(clips[n]);
             },
             sfx: function (name) {
-                const sounding = playing.filter(function (a) {
+                var sounding = playing.filter(function (a) {
                     return a.isSfx && a.paused === false && a.ended === false;
                 });
                 if (sounding.length >= MAX_LIVE_SFX) return;
-                const effect = new Audio(SFX_BASE + name + '.mp3?v=' + AUDIO_VERSION);
+                var effect = new Audio(SFX_BASE + name + '.mp3?v=' + AUDIO_VERSION);
                 effect.isSfx = true;
                 effect.volume = SFX_VOLUME;
-                const played = effect.play();
+                var played = effect.play();
                 if (played && played.catch) played.catch(function () {});
                 playing.push(effect);
                 if (playing.length > 40) playing.splice(0, playing.length - 40);
@@ -294,19 +294,19 @@
     function mount(host, topic, options) {
         if (!Object.prototype.hasOwnProperty.call(topics, topic)) return null;
         stop();
-        const language = resolveLanguage(topic, options && options.language);
-        const texts = root.XiroHowToTexts[topic][language];
-        let destroyed = false;
-        let audio = null;
+        var language = resolveLanguage(topic, options && options.language);
+        var texts = root.XiroHowToTexts[topic][language];
+        var destroyed = false;
+        var audio = null;
         if (options && options.audio) {
-            const urls = texts.dur.map(function (d, i) {
+            var urls = texts.dur.map(function (d, i) {
                 return AUDIO_BASE + topic + '/' + language + '/c' + i + '.mp3?v=' + AUDIO_VERSION;
             });
-            const ctx = audioContext();
+            var ctx = audioContext();
             audio = ctx ? createWebAudio(ctx, urls) : createElementAudio(urls);
         }
-        const ui = topics[topic].createStage(host, texts);
-        const builder = createBuilder(
+        var ui = topics[topic].createStage(host, texts);
+        var builder = createBuilder(
             texts,
             function (n) {
                 if (!destroyed && audio) audio.voice(n);
@@ -315,23 +315,23 @@
                 if (!destroyed && audio && SFX_NAMES.indexOf(name) >= 0) audio.sfx(name);
             }
         );
-        const end = topics[topic].timeline(ui, texts, builder);
+        var end = topics[topic].timeline(ui, texts, builder);
         // Fanfarria (2,9 s) sobre el rótulo «<tipo> · Instrucciones», en todos los temas: acaba antes de la voz
         builder.sfx(0, 'fanfare');
-        const queue = builder.events.slice().sort(function (a, b) {
+        var queue = builder.events.slice().sort(function (a, b) {
             return a.t - b.t;
         });
-        let timer = null;
-        let readyTimer = null;
-        const begin = function () {
+        var timer = null;
+        var readyTimer = null;
+        var begin = function () {
             if (destroyed || timer !== null) return;
             clearTimeout(readyTimer);
-            const start = Date.now();
-            let next = 0;
+            var start = Date.now();
+            var next = 0;
             timer = setInterval(function () {
-                const elapsed = Date.now() - start;
+                var elapsed = Date.now() - start;
                 while (next < queue.length && queue[next].t <= elapsed) {
-                    const event = queue[next++];
+                    var event = queue[next++];
                     // El estado visual se pone al día siempre; la voz y los efectos tardíos se descartan
                     if (event.audio && elapsed - event.t > LATE_AUDIO_MS) continue;
                     event.fn();
@@ -341,7 +341,7 @@
         };
         // La animación arranca cuando la voz y los efectos están en memoria (con un tope por si alguno no llega)
         if (audio) {
-            const loading = audio.load();
+            var loading = audio.load();
             if (loading === null) {
                 begin();
             } else {
@@ -351,13 +351,13 @@
         } else {
             begin();
         }
-        const onResize = function () {
+        var onResize = function () {
             fitStage(host, ui.stage);
         };
         fitStage(host, ui.stage);
         root.addEventListener('resize', onResize);
 
-        const handle = {
+        var handle = {
             language: language,
             destroy: function () {
                 destroyed = true;

@@ -9,8 +9,8 @@
 (function (root) {
     'use strict';
 
-    const Kit = root.XiroHowToKit;
-    const PAD_MS = Kit.PAD_MS;
+    var Kit = root.XiroHowToKit;
+    var PAD_MS = Kit.PAD_MS;
 
     /** Los recuentos de la demo a una fracción del final (mínimo 1), para que la nube vaya creciendo */
     function partial(cloud, share) {
@@ -20,10 +20,10 @@
     }
 
     function timeline(ui, T, base) {
-        const s0 = Kit.script(base, ui);
-        const h = s0.h;
-        const frac = s0.frac;
-        const own = T.words.length;
+        var s0 = Kit.script(base, ui);
+        var h = s0.h;
+        var frac = s0.frac;
+        var own = T.words.length;
 
         /** El dedo baja sobre una casilla y la palabra aparece escrita */
         function type(t, box) {
@@ -45,7 +45,7 @@
         // 0 · no hay respuestas correctas ni puntos
         h.scene(0, ui, 0, 0);
         h.sfx(200, 'pop');
-        let s = h.dur(0) + PAD_MS;
+        var s = h.dur(0) + PAD_MS;
 
         // 1 · la pregunta pide palabras sobre un tema
         h.scene(s, ui, 0, 1);
@@ -59,9 +59,9 @@
 
         // 2 · escribir en dos casillas: no hace falta rellenarlas todas
         h.scene(s, ui, 1, 2);
-        const first = s + Math.min(frac(2, 0.1), 500);
+        var first = s + Math.min(frac(2, 0.1), 500);
         type(first, 0);
-        const second = s + Math.max(frac(2, 0.5), first - s + 1700);
+        var second = s + Math.max(frac(2, 0.5), first - s + 1700);
         type(second, 1);
         h.at(second + 1300, function () {
             ui.fingerOn(false);
@@ -70,7 +70,7 @@
 
         // 3 · enviar: la nube sustituye al formulario con las palabras propias
         h.scene(s, ui, 2, 3);
-        const send = s + Math.min(frac(3, 0.3), 700);
+        var send = s + Math.min(frac(3, 0.3), 700);
         h.at(send, function () {
             ui.fingerToSend();
             ui.fingerOn(true);
@@ -98,18 +98,22 @@
 
         // 4 · la nube crece con las palabras de los demás
         h.scene(s, ui, 3, 4);
-        const others = T.cloud.length - own;
-        for (let k = 0; k < others; k++) {
-            const at = s + frac(4, 0.2 + (0.6 * k) / Math.max(others - 1, 1));
-            h.at(at, function () {
+        var others = T.cloud.length - own;
+        // Función aparte: cada llamada diferida conserva su propio `end` (sin `let` por webOS 3.5)
+        function showCloudAt(time, end) {
+            h.at(time, function () {
                 ui.cloud(
                     T.words
                         .map(function (word) {
                             return [word, 1];
                         })
-                        .concat(partial(T.cloud, 0.4).slice(own, own + k + 1))
+                        .concat(partial(T.cloud, 0.4).slice(own, end))
                 );
             });
+        }
+        for (var k = 0; k < others; k++) {
+            var at = s + frac(4, 0.2 + (0.6 * k) / Math.max(others - 1, 1));
+            showCloudAt(at, own + k + 1);
             h.sfx(at, 'pop');
         }
         s += h.dur(4) + PAD_MS;

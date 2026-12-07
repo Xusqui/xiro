@@ -14,7 +14,7 @@ window.TVApp.Hotspot = (function () {
 
     /** Imagen de la pregunta (sin el área: se dibuja al revelar) y su crédito. */
     function questionImageHtml(q) {
-        let credit = q.image_credit
+        var credit = q.image_credit
             ? '<p class="hs-credit" style="color:rgba(255,255,255,0.8);text-align:center">' + utils().escapeHtml(q.image_credit) + '</p>'
             : '';
         return '<div style="text-align:center;margin:20px 0">' +
@@ -27,7 +27,7 @@ window.TVApp.Hotspot = (function () {
     }
 
     function captionHtml(hotspot) {
-        let text = hotspot.respondents > 0
+        var text = hotspot.respondents > 0
             ? hotspot.insideCount + ' de ' + hotspot.respondents + ' dentro del área'
             : 'Nadie ha respondido';
         return '<div class="hs-tv-caption" style="position:absolute;left:0;right:0;bottom:0;line-height:1.4;padding:6px;background:rgba(0,0,0,0.6);color:#ffffff;font-size:20px;font-weight:bold;text-align:center">' +
@@ -36,12 +36,12 @@ window.TVApp.Hotspot = (function () {
 
     /** Revelado: área, toques y recuento sobre la imagen de la pregunta. */
     function renderReveal(data) {
-        let stage = utils().getEl('hs-tv');
-        let hotspot = data && data.hotspot;
+        var stage = utils().getEl('hs-tv');
+        var hotspot = data && data.hotspot;
         if (!stage || !hotspot) return;
         stage.querySelector('.hs-stage__img').insertAdjacentHTML('afterend', window.XiroHotspotView.areaSvg(hotspot.area));
-        let taps = hotspot.taps || [];
-        for (let i = 0; i < taps.length; i++) {
+        var taps = hotspot.taps || [];
+        for (var i = 0; i < taps.length; i++) {
             stage.insertAdjacentHTML('beforeend', window.XiroHotspotView.pinHtml(taps[i], taps[i].band));
         }
         stage.insertAdjacentHTML('beforeend', window._tHtml(captionHtml(hotspot)));

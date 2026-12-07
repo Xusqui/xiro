@@ -16,19 +16,19 @@
 (function (global) {
     'use strict';
 
-    const OVERLAY_ID = 'random-points-overlay';
-    let _timeout = null;
+    var OVERLAY_ID = 'random-points-overlay';
+    var _timeout = null;
 
     // Panel split-flap de dígitos (ver buildPointsMarkup/_animateFlipBoard).
     // Cada ficha parte en blanco y avanza carácter a carácter por FLIP_CHARS
     // hasta su dígito: en cada paso cae la pestaña superior (@keyframes
     // rpo-flip). Un 9 tarda 10 pasos, ~1 s, dentro de la pantalla de 3,5 s.
-    const FLIP_CHARS = ' 0123456789';
+    var FLIP_CHARS = ' 0123456789';
     // Duración de cada paso. Manda el JS: fija también la de la animación CSS,
     // así el dígito final llega aunque el CSS no anime.
-    const FLIP_STEP_MS = 100;
+    var FLIP_STEP_MS = 100;
     // Pausa con el panel en blanco antes de empezar a girar
-    const FLIP_START_DELAY_MS = 300;
+    var FLIP_START_DELAY_MS = 300;
 
     function _t(key, vars, fallback) {
         return typeof global._t === 'function' ? global._t(key, vars, fallback) : fallback;
@@ -48,11 +48,11 @@
      * @returns {string} HTML seguro para insertar via innerHTML
      */
     function buildPointsMarkup(points, animate) {
-        const text = String(points);
+        var text = String(points);
         if (!animate || !/^\d+$/.test(text)) return text;
 
         // Mitades fijas (top/bottom) y pestaña que cae (leaf) con sus dos caras
-        const tiles = text
+        var tiles = text
             .split('')
             .map(function (digit) {
                 return (
@@ -87,12 +87,12 @@
      * @param {string} current - Carácter que muestra ahora
      */
     function _flipTile(tile, current) {
-        const target = tile.dataset.digit;
+        var target = tile.dataset.digit;
         if (current === target) return;
 
-        const next = FLIP_CHARS[(FLIP_CHARS.indexOf(current) + 1) % FLIP_CHARS.length];
-        const bottom = tile.querySelector('.rpo-bottom');
-        const leaf = tile.querySelector('.rpo-leaf');
+        var next = FLIP_CHARS[(FLIP_CHARS.indexOf(current) + 1) % FLIP_CHARS.length];
+        var bottom = tile.querySelector('.rpo-bottom');
+        var leaf = tile.querySelector('.rpo-leaf');
 
         tile.querySelector('.rpo-top').textContent = next; // mitad de arriba de la nueva
         bottom.textContent = current; // mitad de abajo de la anterior
@@ -117,13 +117,13 @@
     function _animateFlipBoard(container) {
         // Array.prototype.forEach.call: NodeList.forEach no existe en los
         // navegadores de TV antiguos (tv.html, webOS)
-        const tiles = container.querySelectorAll('.rpo-digit');
-        const forEachTile = function (fn) {
+        var tiles = container.querySelectorAll('.rpo-digit');
+        var forEachTile = function (fn) {
             Array.prototype.forEach.call(tiles, fn);
         };
 
         forEachTile(function (tile) {
-            const leaf = tile.querySelector('.rpo-leaf');
+            var leaf = tile.querySelector('.rpo-leaf');
             leaf.style.animationDuration = FLIP_STEP_MS + 'ms';
             leaf.style.webkitAnimationDuration = FLIP_STEP_MS + 'ms';
         });
@@ -158,13 +158,13 @@
 
     function formatMultiplier(bonusPercentage) {
         // El idioma lo fija i18n-dom en <html lang>; decide el separador decimal
-        const locale =
+        var locale =
             (document.documentElement && document.documentElement.lang) ||
             (global.navigator && global.navigator.language) ||
             'es';
         // Number() defensivo: si bonusPercentage llegara como string (p.ej. un DECIMAL
         // de BD sin parsear), "1 + '0.5'" concatenaría ("10.5") en vez de sumar.
-        const multiplier = 1 + Number(bonusPercentage);
+        var multiplier = 1 + Number(bonusPercentage);
         return multiplier.toLocaleString(locale, {
             minimumFractionDigits: 0,
             maximumFractionDigits: 2
@@ -172,10 +172,10 @@
     }
 
     function buildStreakLine(payload, currentStreak) {
-        const bonus = streakBonusFor(payload.streak, currentStreak);
+        var bonus = streakBonusFor(payload.streak, currentStreak);
         if (bonus === null) return '';
 
-        const text = _t(
+        var text = _t(
             'game.random_points.streak_multiplier',
             { multiplier: formatMultiplier(bonus) },
             'x{multiplier} por racha'
@@ -194,7 +194,7 @@
             clearTimeout(_timeout);
             _timeout = null;
         }
-        const existing = document.getElementById(OVERLAY_ID);
+        var existing = document.getElementById(OVERLAY_ID);
         if (existing) existing.remove();
     }
 
@@ -212,24 +212,24 @@
     function show(payload, options) {
         hide();
 
-        const opts = options || {};
+        var opts = options || {};
         // Sin ?? (ES2020): tv.html lo carga en navegadores de TV antiguos
-        const duration =
+        var duration =
             opts.durationMs != null ? opts.durationMs : payload.durationMs != null ? payload.durationMs : 3500;
-        const animateDigits = opts.animate !== false && !_prefersReducedMotion();
-        const pointsMarkup = buildPointsMarkup(payload.points, animateDigits);
+        var animateDigits = opts.animate !== false && !_prefersReducedMotion();
+        var pointsMarkup = buildPointsMarkup(payload.points, animateDigits);
         // Completa la frase: el valor sorteado es por palabra acertada
-        const headline = payload.perWord
+        var headline = payload.perWord
             ? _t(
                 'game.random_points.headline_per_word',
                 { points: pointsMarkup },
                 'JUGÁIS POR {points} PUNTOS POR PALABRA'
             )
             : _t('game.random_points.headline', { points: pointsMarkup }, 'JUGÁIS POR {points} PUNTOS');
-        const subtitle = _t('game.random_points.time_bonus', null, '+ BONUS DE TIEMPO');
-        const streakLine = opts.currentStreak ? buildStreakLine(payload, opts.currentStreak) : '';
+        var subtitle = _t('game.random_points.time_bonus', null, '+ BONUS DE TIEMPO');
+        var streakLine = opts.currentStreak ? buildStreakLine(payload, opts.currentStreak) : '';
 
-        const el = document.createElement('div');
+        var el = document.createElement('div');
         el.id = OVERLAY_ID;
         el.setAttribute('role', 'status');
         el.setAttribute('aria-live', 'polite');
@@ -262,7 +262,7 @@
         });
     }
 
-    global.XiroRandomPointsOverlay = { show, hide, streakBonusFor, OVERLAY_ID };
+    global.XiroRandomPointsOverlay = { show: show, hide: hide, streakBonusFor: streakBonusFor, OVERLAY_ID: OVERLAY_ID };
 
     if (typeof module !== 'undefined' && module.exports) {
         module.exports = global.XiroRandomPointsOverlay;

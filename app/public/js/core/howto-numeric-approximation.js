@@ -10,21 +10,21 @@
 (function (root) {
     'use strict';
 
-    const Kit = root.XiroHowToKit;
-    const PAD_MS = Kit.PAD_MS;
-    const INTRO_MS = Kit.INTRO_MS;
-    const ANSWER = '285'; // lo que se teclea en la demo
-    const KEY_MS = 380; // una cifra cada KEY_MS
+    var Kit = root.XiroHowToKit;
+    var PAD_MS = Kit.PAD_MS;
+    var INTRO_MS = Kit.INTRO_MS;
+    var ANSWER = '285'; // lo que se teclea en la demo
+    var KEY_MS = 380; // una cifra cada KEY_MS
 
     function timeline(ui, T, base) {
-        const s0 = Kit.script(base, ui);
-        const h = s0.h;
-        const frac = s0.frac;
+        var s0 = Kit.script(base, ui);
+        var h = s0.h;
+        var frac = s0.frac;
 
         // 0 · hay que acertar un número o acercarse
         h.scene(0, ui, 0, 0);
         h.sfx(200, 'pop');
-        let s = h.dur(0) + PAD_MS;
+        var s = h.dur(0) + PAD_MS;
 
         // 1 · la pregunta y la pista
         h.scene(s, ui, 0, 1);
@@ -39,7 +39,7 @@
 
         // 2 · teclear un número entero: el dedo toca la caja y aparecen las cifras una a una
         h.scene(s, ui, 1, 2);
-        const tap = s + Math.min(frac(2, 0.15), 600);
+        var tap = s + Math.min(frac(2, 0.15), 600);
         h.at(tap, function () {
             ui.fingerToInput();
             ui.fingerOn(true);
@@ -61,12 +61,12 @@
             });
             h.sfx(tap + 1000 + k * KEY_MS, 'tap');
         });
-        const typedEnd = tap + 1000 + ANSWER.length * KEY_MS + 300;
+        var typedEnd = tap + 1000 + ANSWER.length * KEY_MS + 300;
         s = Math.max(s + h.dur(2), typedEnd) + PAD_MS;
 
         // 3 · enviar
         h.scene(s, ui, 2, 3);
-        const send = s + Math.min(frac(3, 0.3), 700);
+        var send = s + Math.min(frac(3, 0.3), 700);
         h.at(send, function () {
             ui.fingerToSend();
             ui.fingerOn(true);

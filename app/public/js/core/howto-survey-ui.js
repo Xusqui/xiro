@@ -9,15 +9,15 @@
 (function (root) {
     'use strict';
 
-    const Kit = root.XiroHowToKit;
+    var Kit = root.XiroHowToKit;
     // Colores de las opciones del juego: rojo, azul, amarillo, verde
-    const COLORS = ['#dc2626', '#2563eb', '#eab308', '#22c55e'];
-    const LIGHT = '#eab308'; // fondo claro: el juego pone tinta oscura encima
+    var COLORS = ['#dc2626', '#2563eb', '#eab308', '#22c55e'];
+    var LIGHT = '#eab308'; // fondo claro: el juego pone tinta oscura encima
 
     function build(host, T, multi) {
-        const tiles = T.opts
+        var tiles = T.opts
             .map(function (text, i) {
-                const ink = COLORS[i] === LIGHT ? ';color:#1e293b' : '';
+                var ink = COLORS[i] === LIGHT ? ';color:#1e293b' : '';
                 return (
                     '<div class="howto-tile howto-sv-tile' +
                     (multi ? ' howto-mc-tile' : '') +
@@ -32,7 +32,7 @@
                 );
             })
             .join('');
-        const rows = T.opts
+        var rows = T.opts
             .map(function (text) {
                 return (
                     '<div class="howto-sv-row"><span>' +
@@ -41,7 +41,7 @@
                 );
             })
             .join('');
-        const inner =
+        var inner =
             (multi ? '<p class="howto-mc-hint">' + Kit.esc(T.hint) + '</p>' : '') +
             '<div class="howto-tiles howto-sv-tiles' +
             (multi ? ' howto-sv-multi' : '') +
@@ -56,11 +56,11 @@
             '<div class="howto-sv-results"><p class="howto-mtag"></p>' +
             rows +
             '</div>';
-        const api = Kit.createStage(host, Object.assign({ sExample: '', sTotal: '' }, T), inner);
-        const tileEls = api.qa('.howto-sv-tile');
-        const rowEls = api.qa('.howto-sv-row');
-        const results = api.q('.howto-sv-results');
-        const send = api.q('.howto-sv-send');
+        var api = Kit.createStage(host, Kit.merge({ sExample: '', sTotal: '' }, T), inner);
+        var tileEls = api.qa('.howto-sv-tile');
+        var rowEls = api.qa('.howto-sv-row');
+        var results = api.q('.howto-sv-results');
+        var send = api.q('.howto-sv-send');
 
         api.fingerToTile = function (i) {
             api.fingerSlow(false);
@@ -88,7 +88,7 @@
         api.mark = function (i, on) {
             Kit.toggle(tileEls[i], 'howto-mc-on', on);
             if (send) {
-                const any = tileEls.some(function (n) {
+                var any = tileEls.some(function (n) {
                     return n.classList.contains('howto-mc-on');
                 });
                 send.textContent = any ? T.btn : T.btnNone;

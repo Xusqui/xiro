@@ -9,17 +9,17 @@
 (function (root) {
     'use strict';
 
-    const Kit = root.XiroHowToKit;
-    const PAD_MS = Kit.PAD_MS;
-    const INTRO_MS = Kit.INTRO_MS;
-    const BASE = 20;
-    const BONUS = 18;
+    var Kit = root.XiroHowToKit;
+    var PAD_MS = Kit.PAD_MS;
+    var INTRO_MS = Kit.INTRO_MS;
+    var BASE = 20;
+    var BONUS = 18;
 
     function timeline(ui, T, base) {
-        const s0 = Kit.script(base, ui);
-        const h = s0.h;
-        const frac = s0.frac;
-        const sol = T.solution;
+        var s0 = Kit.script(base, ui);
+        var h = s0.h;
+        var frac = s0.frac;
+        var sol = T.solution;
 
         /** Un toque en una ficha: el dedo llega, pulsa y la letra pasa a la casilla */
         function tapLetter(t, tile) {
@@ -42,7 +42,7 @@
         // 0 · descubrir una palabra con las letras desordenadas
         h.scene(0, ui, 0, 0);
         h.sfx(200, 'pop');
-        let s = h.dur(0) + PAD_MS;
+        var s = h.dur(0) + PAD_MS;
 
         // 1 · cuántas letras tiene y que sobran letras
         h.scene(s, ui, 0, 1);
@@ -57,11 +57,11 @@
 
         // 2 · tocar letras en orden: dos bien y una de más por error
         h.scene(s, ui, 1, 2);
-        const first = s + Math.min(frac(2, 0.12), 500);
+        var first = s + Math.min(frac(2, 0.12), 500);
         tapLetter(first, sol[0]);
         tapLetter(first + 800, sol[1]);
         tapLetter(first + 1600, T.wrong);
-        const tapsEnd = first + 1600 + 900;
+        var tapsEnd = first + 1600 + 900;
         h.at(tapsEnd, function () {
             ui.fingerOn(false);
         });
@@ -69,7 +69,7 @@
 
         // 3 · Borrar vacía las casillas
         h.scene(s, ui, 2, 3);
-        const clear = s + Math.min(frac(3, 0.25), 600);
+        var clear = s + Math.min(frac(3, 0.25), 600);
         h.at(clear, function () {
             ui.fingerToReset();
             ui.fingerOn(true);
@@ -90,11 +90,11 @@
 
         // 4 · completar la palabra y enviar
         h.scene(s, ui, 3, 4);
-        const again = s + 300;
+        var again = s + 300;
         sol.forEach(function (tile, k) {
             tapLetter(again + k * 750, tile);
         });
-        const send = again + sol.length * 750 + 200;
+        var send = again + sol.length * 750 + 200;
         h.at(send, function () {
             ui.fingerToSend();
             ui.fingerOn(true);

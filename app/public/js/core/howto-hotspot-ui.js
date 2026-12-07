@@ -9,11 +9,11 @@
 (function (root) {
     'use strict';
 
-    const Kit = root.XiroHowToKit;
-    const IMG_W = 300; // tamaño lógico de la imagen en el móvil (4:3); sirve para colocar el dedo
-    const IMG_H = 225;
+    var Kit = root.XiroHowToKit;
+    var IMG_W = 300; // tamaño lógico de la imagen en el móvil (4:3); sirve para colocar el dedo
+    var IMG_H = 225;
     // Área de la chimenea en coordenadas 0-1 (como la que dibuja el editor)
-    const AREA = '0.655,0.18 0.76,0.18 0.76,0.37 0.655,0.37';
+    var AREA = '0.655,0.18 0.76,0.18 0.76,0.37 0.655,0.37';
 
     function houseSvg() {
         return (
@@ -40,7 +40,7 @@
      * @returns {Object}
      */
     function createStage(host, T) {
-        const inner =
+        var inner =
             '<div class="howto-hs-frame"><div class="howto-hs-stage">' +
             houseSvg() +
             '<svg class="hs-svg howto-hs-area" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true">' +
@@ -54,13 +54,13 @@
             '<div class="howto-footer"><div class="howto-finish howto-hs-send">' +
             Kit.esc(T.btn) +
             '</div></div>';
-        const api = Kit.createStage(host, T, inner);
+        var api = Kit.createStage(host, T, inner);
         api.stage.className += ' howto-hs';
-        const image = api.q('.howto-hs-stage');
-        const area = api.q('.howto-hs-area');
-        const pin = api.q('.howto-hs-pin');
-        const question = api.q('.howto-question');
-        const send = api.q('.howto-hs-send');
+        var image = api.q('.howto-hs-stage');
+        var area = api.q('.howto-hs-area');
+        var pin = api.q('.howto-hs-pin');
+        var question = api.q('.howto-question');
+        var send = api.q('.howto-hs-send');
 
         /** Dedo sobre un punto de la imagen (x, y en 0-1) */
         api.fingerToPoint = function (x, y) {

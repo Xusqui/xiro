@@ -13,14 +13,14 @@
 (function (root) {
     'use strict';
 
-    const KINDS = ['column', 'bar', 'line', 'area', 'pie', 'doughnut'];
-    const STACKABLE = ['column', 'bar', 'area'];
-    const SERIES_IN = ['columns', 'rows'];
-    const MAX_CATEGORIES = 24;
-    const MAX_SERIES = 8;
-    const MAX_ALT = 300;
-    const ID_RE = /^el_[a-z0-9]{4,16}$/;
-    const PALETTE = {
+    var KINDS = ['column', 'bar', 'line', 'area', 'pie', 'doughnut'];
+    var STACKABLE = ['column', 'bar', 'area'];
+    var SERIES_IN = ['columns', 'rows'];
+    var MAX_CATEGORIES = 24;
+    var MAX_SERIES = 8;
+    var MAX_ALT = 300;
+    var ID_RE = /^el_[a-z0-9]{4,16}$/;
+    var PALETTE = {
         dark: ['#3987e5', '#d95926', '#199e70', '#c98500', '#d55181', '#0ca30c', '#9085e9', '#e66767'],
         light: ['#2a78d6', '#eb6834', '#1baf7a', '#eda100', '#e87ba4', '#008300', '#6250d6', '#e34948']
     };
@@ -65,11 +65,11 @@
      *   grid, font, size, color, alt }
      */
     function normalizeChartProps(p) {
-        const raw = p && typeof p === 'object' ? p : {};
-        const src = raw.source && typeof raw.source === 'object' ? raw.source : {};
-        const m = model();
-        const kind = KINDS.indexOf(raw.kind) >= 0 ? raw.kind : 'column';
-        const colors = Array.isArray(raw.seriesColors) ? raw.seriesColors.slice(0, MAX_SERIES) : [];
+        var raw = p && typeof p === 'object' ? p : {};
+        var src = raw.source && typeof raw.source === 'object' ? raw.source : {};
+        var m = model();
+        var kind = KINDS.indexOf(raw.kind) >= 0 ? raw.kind : 'column';
+        var colors = Array.isArray(raw.seriesColors) ? raw.seriesColors.slice(0, MAX_SERIES) : [];
         return {
             source: {
                 tableId: typeof src.tableId === 'string' && ID_RE.test(src.tableId) ? src.tableId : '',
@@ -92,11 +92,11 @@
 
     /** Vacía los vínculos que no apuntan a una tabla del mismo lienzo. Devuelve el lienzo. */
     function linkCharts(canvas) {
-        const list = canvas && Array.isArray(canvas.elements) ? canvas.elements : [];
-        const tables = {};
-        for (let i = 0; i < list.length; i++) if (list[i].type === 'table') tables[list[i].id] = true;
-        for (let j = 0; j < list.length; j++) {
-            const src = list[j].type === 'chart' && list[j].props ? list[j].props.source : null;
+        var list = canvas && Array.isArray(canvas.elements) ? canvas.elements : [];
+        var tables = {};
+        for (var i = 0; i < list.length; i++) if (list[i].type === 'table') tables[list[i].id] = true;
+        for (var j = 0; j < list.length; j++) {
+            var src = list[j].type === 'chart' && list[j].props ? list[j].props.source : null;
             if (src && src.tableId && !tables[src.tableId]) src.tableId = '';
         }
         return canvas;
@@ -112,7 +112,7 @@
     }
 
     function lightText(hex) {
-        const c = parseInt(hex.slice(1, 7), 16);
+        var c = parseInt(hex.slice(1, 7), 16);
         return (0.2126 * (c >> 16) + 0.7152 * ((c >> 8) & 255) + 0.0722 * (c & 255)) / 255 > 0.5;
     }
 
@@ -122,15 +122,15 @@
      * @returns {Array<string>} Los 8 colores con los que se pintan las series.
      */
     function colorsFor(p) {
-        const palette = PALETTE[lightText(p.color) ? 'dark' : 'light'];
+        var palette = PALETTE[lightText(p.color) ? 'dark' : 'light'];
         return palette.map(function (c, i) {
             return p.seriesColors[i] || c;
         });
     }
 
     function context(el, escape) {
-        const p = el.props;
-        const m = model();
+        var p = el.props;
+        var m = model();
         return {
             w: el.w,
             h: el.h,
@@ -157,16 +157,16 @@
      * @returns {string}
      */
     function chartSvg(el, tableProps, escape, labels) {
-        const g = context(el, escape);
-        const d = readData(el.props, tableProps);
-        const round = g.kind === 'pie' || g.kind === 'doughnut';
-        const items = round ? data().pieSlices(d, g.colors, g.color, MAX_SERIES) : null;
+        var g = context(el, escape);
+        var d = readData(el.props, tableProps);
+        var round = g.kind === 'pie' || g.kind === 'doughnut';
+        var items = round ? data().pieSlices(d, g.colors, g.color, MAX_SERIES) : null;
         if (round ? !items.length : !data().hasValues(d)) return svg().empty(g, (labels && labels.chartNoData) || '');
-        const body = round ? svg().pie(g, items) : axes().cartesian(g, d);
+        var body = round ? svg().pie(g, items) : axes().cartesian(g, d);
         return svg().open(g, el.props.alt || data().describe(d)) + body + '</svg>';
     }
 
-    const api = {
+    var api = {
         KINDS: KINDS,
         STACKABLE: STACKABLE,
         SERIES_IN: SERIES_IN,

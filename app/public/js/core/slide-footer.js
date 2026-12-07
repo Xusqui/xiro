@@ -13,9 +13,9 @@
 (function (root) {
     'use strict';
 
-    const MAX_LENGTH = 300;
-    const VARIANTS = ['presenter', 'player', 'tv', 'standalone'];
-    const HTML_ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', '\'': '&#39;', '`': '&#96;' };
+    var MAX_LENGTH = 300;
+    var VARIANTS = ['presenter', 'player', 'tv', 'standalone'];
+    var HTML_ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', '\'': '&#39;', '`': '&#96;' };
 
     function escapeText(value) {
         return String(value).replace(/[&<>"'`]/g, function (ch) {
@@ -25,8 +25,8 @@
 
     /** Texto del pie recortado, o '' si no hay (null, no texto o solo espacios). */
     function footerText(slide) {
-        const raw = slide && typeof slide.slide_footer === 'string' ? slide.slide_footer : '';
-        const trimmed = raw.replace(/\r\n?/g, '\n').trim();
+        var raw = slide && typeof slide.slide_footer === 'string' ? slide.slide_footer : '';
+        var trimmed = raw.replace(/\r\n?/g, '\n').trim();
         return trimmed.length > MAX_LENGTH ? trimmed.slice(0, MAX_LENGTH) : trimmed;
     }
 
@@ -37,9 +37,9 @@
      * @returns {string}
      */
     function footerHtml(slide, variant) {
-        const text = footerText(slide);
+        var text = footerText(slide);
         if (!text) return '';
-        const safeVariant = VARIANTS.indexOf(variant) >= 0 ? variant : 'presenter';
+        var safeVariant = VARIANTS.indexOf(variant) >= 0 ? variant : 'presenter';
         return (
             '<div class="slide-footer slide-footer--' +
             safeVariant +
@@ -50,7 +50,7 @@
         );
     }
 
-    const api = {
+    var api = {
         MAX_LENGTH: MAX_LENGTH,
         escapeText: escapeText,
         footerText: footerText,
