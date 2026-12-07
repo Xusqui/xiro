@@ -19,6 +19,7 @@ import { enviarRespuestaFillBlanks } from './player-answer-fillblanks.js?v=20260
 import { hasActiveFillBlanks } from './player-fillblanks-state.js?v=20260922172926';
 import { isTeamFillBlanks } from './player-fillblanks-team.js?v=20260922172926';
 import { enviarRespuestaHotspot } from './player-answer-hotspot.js?v=20261121150000';
+import { enviarRespuestaTriangle } from './player-answer-triangle.js?v=20261207120000';
 import { buildAnswerResultHTML } from './player-answer-result.js?v=20261119180000';
 import {
     appendCorrectAnswerToResult,
@@ -75,6 +76,16 @@ function onTimerResumed(data) {
     }
 }
 
+// Tipos con una respuesta «puesta» en pantalla (chincheta, reparto): se envía aunque no se pulsara
+// «Enviar»; sin nada puesto su función no envía.
+const PLACED_ANSWER_SENDERS = Object.freeze({ hotspot: enviarRespuestaHotspot, triangle: enviarRespuestaTriangle });
+
+function sendPlacedAnswer() {
+    const type = getCurrentSlideType();
+    if (getHaRespondido() || !Object.prototype.hasOwnProperty.call(PLACED_ANSWER_SENDERS, type)) return;
+    PLACED_ANSWER_SENDERS[type](true);
+}
+
 /** Tiempo agotado (o todos respondieron): se bloquean las respuestas. */
 function onBlockedAnswer(data) {
     console.log('⏱️ Respuestas bloqueadas:', data);
@@ -102,10 +113,7 @@ function onBlockedAnswer(data) {
         enviarRespuestaFillBlanks(true);
     }
 
-    // Toca la imagen: enviar la chincheta puesta aunque no se pulsara «Enviar» (sin toque no envía)
-    if (!getHaRespondido() && getCurrentSlideType() === 'hotspot') {
-        enviarRespuestaHotspot(true);
-    }
+    sendPlacedAnswer();
 
     setCanAnswer(false);
 

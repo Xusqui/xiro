@@ -7,6 +7,7 @@ import { escapeHtml } from '../core/sanitize.js?v=20260922172926';
 import { surveyResultsHtml, applySurveyReveal } from './player-survey-results.js?v=20261021120000';
 import { applyHotspotReveal } from './player-hotspot-result.js?v=20261119180000';
 import { getHotspotImage } from './player-hotspot-state.js?v=20261119180000';
+import { applyTriangleReveal } from './player-triangle-result.js?v=20261207120000';
 
 function hasValue(value) {
     return value !== null && value !== undefined && String(value).trim() !== '';
@@ -30,6 +31,11 @@ function correctContentHtml(data) {
     // Toca la imagen: la imagen de la pregunta con el área correcta
     if (data.hotspot && getHotspotImage()) {
         return window.XiroHotspotView.stageHtml({ imageUrl: getHotspotImage(), area: data.hotspot.area });
+    }
+    // El Triángulo: los porcentajes de la receta
+    if (data.triangle) {
+        const { labels, parts } = data.triangle;
+        return window.XiroTriangleView.tableHtml({ labels, parts, realText: _t('player.triangle.real', null, 'Real') });
     }
     const fillBlanks = fillBlanksSentenceHtml(data.fillBlanks);
     if (fillBlanks) return fillBlanks;
@@ -127,6 +133,7 @@ export function appendCorrectAnswerToResult(data) {
     const survey = data && (data.surveyMultiple || data.surveySingle);
     if (survey && applySurveyReveal(survey, !data.surveyMultiple)) return;
     if (data && data.hotspot && applyHotspotReveal(data.hotspot.area)) return;
+    if (data && data.triangle && applyTriangleReveal(data.triangle)) return;
     const result = document.querySelector('[data-result-screen]');
     if (!result || result.hasAttribute('data-correct-shown')) return;
     const block = correctAnswerBlockHtml(data);

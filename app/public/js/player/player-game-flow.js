@@ -25,6 +25,7 @@ import { injectStreakBadge, cancelStreakAnimation } from './player-streak-ui.js?
 import { getStreakInfo } from './player-state.js?v=20260922172926';
 import { preloadGameImages } from './player-image-preloader.js?v=20260922172926';
 import { forgetReveal } from './player-reveal-correct.js?v=20261119180000';
+import { reconnectScreenHtml } from './player-reconnect-view.js?v=20261207120000';
 
 /**
  * Salir del lobby y liberar credenciales
@@ -143,19 +144,14 @@ function onNewQuestion(data, ack) {
 function onServerRestarting(data) {
     console.log('🔄 Servidor reiniciando:', data);
 
-    document.body.innerHTML = _tHtml(`
-        <div class="server-restarting-screen">
-            <div class="mb-6">
-                <div class="server-restart-spinner"></div>
-                <i class="fas fa-server text-6xl mb-4 animate-pulse"></i>
-            </div>
-            <h2 class="text-3xl font-black uppercase italic mb-4">Servidor Reiniciando</h2>
-            <p class="text-xl font-semibold text-white/90 mb-6">${data.message || 'Reconectando automáticamente...'}</p>
-            <div class="server-restart-info">
-                <p class="text-sm text-white/80">No cierres esta ventana. La partida continuará automáticamente.</p>
-            </div>
-        </div>
-    `);
+    document.body.innerHTML = _tHtml(
+        reconnectScreenHtml({
+            state: 'server',
+            title: 'Servidor Reiniciando',
+            status: data?.message || 'Reconectando automáticamente...',
+            note: 'No cierres esta ventana. La partida continuará automáticamente.'
+        })
+    );
 
     // Socket.io intentará reconectar automáticamente
     // El listener 'reconnect' se encargará de restaurar la sesión

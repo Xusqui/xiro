@@ -5,6 +5,7 @@
 
 import { socket, playerId } from './player-socket-config.js?v=20260922172926';
 import { mostrarModalMensaje } from '../shared/modal.js?v=20260922172926';
+import { reconnectScreenHtml } from './player-reconnect-view.js?v=20261207120000';
 import {
     activarWakeLock,
     setupWakeLockVisibilityHandlers,
@@ -130,14 +131,14 @@ export function registerConnectionEvents(enviarPendiente) {
             // Mostrar pantalla de desconexión
             const mainContainer = document.getElementById('main-container');
             if (mainContainer) {
-                mainContainer.innerHTML = _tHtml(`
-                    <div class="text-center">
-                        <div class="w-20 h-20 border-8 border-orange-500 border-t-transparent rounded-full animate-spin mb-6 mx-auto"></div>
-                        <h2 class="text-3xl font-black italic mb-4"><i class="fas fa-triangle-exclamation mr-2" aria-hidden="true"></i>DESCONECTADO</h2>
-                        <p class="text-xl font-semibold text-white/90 mb-2">${getNickname().toUpperCase()}</p>
-                        <p class="text-base text-white/70">Reconectando automáticamente...</p>
-                    </div>
-                `);
+                mainContainer.innerHTML = _tHtml(
+                    reconnectScreenHtml({
+                        state: 'offline',
+                        title: 'DESCONECTADO',
+                        nickname: getNickname().toUpperCase(),
+                        status: 'Reconectando automáticamente...'
+                    })
+                );
             }
 
             // Si el servidor nos desconectó, forzar reconexión manual

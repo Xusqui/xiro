@@ -5,6 +5,7 @@
 
 import { escapeHtml } from '../core/sanitize.js?v=20260922172926';
 import { avatarImgHtml } from './player-avatar-picker.js?v=20261031120000';
+import { reconnectScreenHtml } from './player-reconnect-view.js?v=20261207120000';
 
 export function mostrarErrorSesionNoEncontrada() {
     return `
@@ -32,14 +33,12 @@ export function mostrarErrorSesionNoEncontrada() {
 }
 
 export function mostrarPantallaReconectando(nickname) {
-    return `
-        <div class="reconnecting-container">
-            <div class="spinner"></div>
-            <h2>${escapeHtml(_t('player.session_ui.reconnecting_title', { nickname: nickname.toUpperCase() }, '¡TODO LISTO, {nickname}!'))}</h2>
-            <p class="status-text">${_t('player.session_ui.reconnecting_status', null, 'RECONECTANDO A TU PARTIDA...')}</p>
-            <p class="status-subtext">${_t('player.session_ui.reconnecting_subtext', null, 'Esperando que el presentador avance a la siguiente pregunta')}</p>
-        </div>
-    `;
+    return reconnectScreenHtml({
+        state: 'resuming',
+        title: _t('player.session_ui.reconnecting_title', { nickname: nickname.toUpperCase() }, '¡TODO LISTO, {nickname}!'),
+        status: _t('player.session_ui.reconnecting_status', null, 'RECONECTANDO A TU PARTIDA...'),
+        note: _t('player.session_ui.reconnecting_subtext', null, 'Esperando que el presentador avance a la siguiente pregunta')
+    });
 }
 
 export function mostrarPantallaConectando() {

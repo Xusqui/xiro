@@ -187,7 +187,6 @@
     padding: 1.5rem;
 }
 
-.reconnecting-container,
 .disconnected-container,
 .loading-container {
     min-height: 100vh;
@@ -246,18 +245,6 @@
     margin-bottom: 0.5rem;
 }
 
-.status-text {
-    font-size: 1.125rem;
-    font-weight: 600;
-    color: rgba(255, 255, 255, 0.7);
-    margin-bottom: 1.5rem;
-}
-
-.status-subtext {
-    font-size: 0.875rem;
-    color: rgba(255, 255, 255, 0.6);
-}
-
 .subtitle {
     font-size: 1.25rem;
     font-weight: 600;
@@ -297,16 +284,6 @@
 .spinner-warning {
     border-color: rgba(251, 191, 36, 0.3);
     border-top-color: #fbbf24;
-}
-
-.server-restart-spinner {
-    width: 5rem;
-    height: 5rem;
-    border: 8px solid white;
-    border-top-color: transparent;
-    border-radius: 50%;
-    animation: spin 1s linear infinite;
-    margin: 0 auto 1rem auto;
 }
 
 /* ===== ICONS ===== */

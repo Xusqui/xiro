@@ -15,6 +15,7 @@ import {
     renderizarPreguntaMultipleChoice,
     renderizarPreguntaSurveyMultiple,
     renderizarPreguntaHotspot,
+    renderizarPreguntaTriangle,
     renderizarPreguntaWordCloud,
     renderizarSlideComentario,
     renderizarSlideInfo,
@@ -49,6 +50,7 @@ const QUESTION_RENDERERS = Object.freeze({
     matching: renderizarPreguntaMatching,
     numeric_approximation: renderizarPreguntaNumerica,
     hotspot: renderizarPreguntaHotspot,
+    triangle: renderizarPreguntaTriangle,
     word_scramble: renderizarPreguntaWordScramble,
     word_search: renderizarPreguntaWordSearch,
     fill_blanks: renderizarPreguntaFillBlanks

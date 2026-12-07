@@ -22,3 +22,4 @@ export { renderizarPreguntaWordCloud } from './player-wordcloud-ui.js?v=20261128
 export { renderizarPreguntaMultipleChoice } from './player-multiplechoice-ui.js?v=20260922172926';
 export { renderizarPreguntaSurveyMultiple } from './player-survey-multiple.js?v=20261021120000';
 export { renderizarPreguntaHotspot } from './player-hotspot-ui.js?v=20261119180000';
+export { renderizarPreguntaTriangle } from './player-triangle-ui.js?v=20261207120000';

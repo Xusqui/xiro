@@ -13,6 +13,8 @@ import { surveyMultipleResultHtml, surveySingleResultHtml } from './player-surve
 import { getRememberedReveal } from './player-reveal-correct.js?v=20261119180000';
 import { hotspotResultHtml, hotspotResultColor } from './player-hotspot-result.js?v=20261119180000';
 import { getHotspotImage } from './player-hotspot-state.js?v=20261119180000';
+import { triangleResultHtml, triangleResultColor } from './player-triangle-result.js?v=20261207120000';
+import { getTriangleLabels } from './player-triangle-state.js?v=20261207120000';
 import { getCurrentOrder, getCurrentOrderOptions, getCurrentSlideType } from './player-state.js?v=20260922172926';
 import { escapeHtml } from '../core/sanitize.js?v=20260922172926';
 
@@ -195,6 +197,8 @@ function showsCorrectAnswer(data, isApproximate) {
         return true;
     // Toca la imagen: el área se dibuja sobre la propia imagen del resultado al revelar
     if (data.hotspotDetails) return true;
+    // El Triángulo: la receta se añade a la propia tabla del resultado al revelar
+    if (data.triangleDetails) return true;
     if (data.orderDetails || isApproximate) return false;
     return hasCorrectAnswer(data);
 }
@@ -209,6 +213,10 @@ function resultMessageHtml(data, isApproximate) {
     if (data.hotspotDetails) {
         const area = getRememberedReveal()?.data?.hotspot?.area || null;
         return hotspotResultHtml(data, rankingHTML, { imageUrl: getHotspotImage(), area });
+    }
+    if (data.triangleDetails) {
+        const parts = getRememberedReveal()?.data?.triangle?.parts || null;
+        return triangleResultHtml(data, rankingHTML, { labels: getTriangleLabels(), parts });
     }
     if (data.multipleChoiceDetails && data.multipleChoiceDetails.options)
         return multipleChoiceResultHtml(data, rankingHTML);
@@ -249,6 +257,7 @@ export function buildAnswerResultHTML(data) {
     const color =
         fillBlanksColor(data) ||
         hotspotResultColor(data) ||
+        triangleResultColor(data) ||
         visualLogic.resolveResultColor({
             isOrder,
             isFullyCorrect,

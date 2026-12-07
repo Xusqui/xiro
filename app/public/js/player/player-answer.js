@@ -16,6 +16,7 @@ import {
 import { getRememberedReveal, timeUpScreenHtml } from './player-reveal-correct.js?v=20261119180000';
 import { renderLastRankingSince } from './player-results.js?v=20260922172926';
 import { noteSurveyVote } from './player-survey-results.js?v=20261021120000';
+import { reconnectScreenHtml } from './player-reconnect-view.js?v=20261207120000';
 import {
     getPin,
     getSessionId,
@@ -428,14 +429,14 @@ function showAckTimeoutWaiting() {
 function showRetryScreen(err, resp) {
     setHaRespondido(false);
     console.warn('⚠️ Respuesta no confirmada, reintentando...', { err, resp });
-    document.body.innerHTML = _tHtml(`
-                <div class="answer-retry-container">
-                    <i class="fas fa-wifi"></i>
-                    <h2>Reconectando...</h2>
-                    <p>No pudimos enviar tu respuesta. Revisa tu conexión y toca para reintentar.</p>
-                    <button data-player-action="retry-pending" class="btn-primary">Reintentar</button>
-                </div>
-            `);
+    document.body.innerHTML = _tHtml(
+        reconnectScreenHtml({
+            state: 'retry',
+            title: 'Reconectando...',
+            note: 'No pudimos enviar tu respuesta. Revisa tu conexión y toca para reintentar.',
+            action: { id: 'retry-pending', label: 'Reintentar' }
+        })
+    );
 }
 
 /** Resultado del ack de submit-answer. */

@@ -1,0 +1,40 @@
+/*
+ * Botón de las pantallas de reconexión del jugador (p. ej. «Reintentar» cuando la respuesta no llegó).
+ * Es la tecla del jugador (Pressable Key de DESIGN.md) adaptada a la tarjeta blanca de player-reconnect.css.
+ * jugador.html no carga tokens.css: plum-500 #b05baa, plum-600 #94438e, plum-700 #793475, plum-800 #5f285b.
+ */
+
+/* Tecla del jugador (Pressable Key) sobre blanco: brillo arriba, canto plum-800 abajo */
+.rc-action {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    width: 100%;
+    margin-top: 1.5rem;
+    padding: 1rem;
+    border: 0;
+    border-top: 3px solid rgba(255, 255, 255, 0.35);
+    border-bottom: 6px solid #5f285b;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #b05baa, #94438e 45%, #793475);
+    color: #fff;
+    font-size: 1.25rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    text-shadow: 0 2px 4px rgba(36, 10, 34, 0.35);
+    box-shadow: 0 10px 20px -8px rgba(36, 10, 34, 0.55);
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: transform 0.12s cubic-bezier(0.16, 1, 0.3, 1), border-bottom-width 0.12s;
+}
+
+.rc-action:active {
+    transform: translateY(3px);
+    border-bottom-width: 3px;
+}
+
+.rc-action:focus-visible {
+    outline: 3px solid #b05baa;
+    outline-offset: 3px;
+}
