@@ -1,5 +1,38 @@
 # Historial de versiones de XiRo!
 
+## 3.20.x
+
+### 3.20.0 — 2026-12-07 · `v3.20.0`
+- **feat(player):** rediseña las pantallas de reconexión del móvil
+  - Las cuatro pantallas de reconexión del jugador comparten una tarjeta
+  - blanca sobre el plum de juego, con borde verde del rol Jugador y el
+  - camaleón de cada estado asomando por arriba:
+  - Recarga en mitad de la partida: camaleón corriendo.
+  - Conexión perdida: camaleón con lupa y apodo en pastilla.
+  - Servidor reiniciando: camaleón obrero (antes se salía de la pantalla).
+  - Respuesta sin enviar: camaleón mareado y tecla «Reintentar» (antes no tenía estilos).
+  - Vista única en player-reconnect-view.js: escapa todos los textos,
+  - solo acepta identificadores de acción de la lista y se anuncia con
+  - role="alert". Con prefers-reduced-motion se paran los gestos y el
+  - carril solo cambia de opacidad.
+  - Se borran las reglas que ya no se usaban de jugador-base.css y
+  - jugador-effects.css.
+- **feat(triangle):** nuevo tipo de pregunta «El Triángulo»
+  - Se reparte el 100 % entre tres ingredientes colocando un punto dentro
+  - de un triángulo; se puntúa por cercanía a la receta.
+  - Móvil, presentador, TV y modo individual, incluido el Trivial.
+  - Al revelar: repartos anónimos, media de la sala y receta real.
+  - Editor, importación y exportación, PDF y generador de IA.
+  - Diapositiva de instrucciones con locuciones en 10 idiomas y tarjeta en el manual del jugador.
+  - Migración 20261207000001_add_triangle_question.sql.
+  - Corrige además que en modo equipos el detalle de la respuesta no
+  - incluía el toque de «Toca la imagen».
+- **fix(tv):** recupera la compatibilidad de tv.html con webOS 3.5
+  - Chromium 38 no admite let/const en modo estricto y la TV no llegaba a cargar el listado de juegos. Los scripts que carga tv.html vuelven a ES5, se sustituyen Object.assign y fetch, y game-intro.css gana los prefijos -webkit-.
+- **fix(portada):** muestra las tarjetas y el fondo en webOS 3.5
+
+---
+
 ## 3.19.x
 
 ### 3.19.0 — 2026-12-07 · `v3.19.0`
