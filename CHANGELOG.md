@@ -1,5 +1,26 @@
 # Historial de versiones de XiRo!
 
+## 3.19.x
+
+### 3.19.0 — 2026-12-07 · `v3.19.0`
+- **chore(brand):** escribe la marca como «XiRo!» en textos, correos y documentación
+  - Sustituye «XIRO!» y «Xiro!» por «XiRo!» en páginas, i18n (10 idiomas), textos howto, correos de cuenta y contacto, aviso de telemetría, título del export de logs, complemento de PowerPoint, páginas legales, scripts y documentación.
+  - La cabecera del CSV de resultados sigue siendo «XIRO! - Resultados de partida»: el visor la usa para reconocer el fichero y los CSV ya exportados deben seguir abriéndose.
+  - Actualiza el hash CSP del script inline de xiro-results-viewer.html.
+- **style:** aplica el formato del editor a HTML, JS e i18n
+  - Solo espacios y saltos de línea: atributos y etiquetas reflujados, llaves con espacios, salto de línea final en los JSON de i18n.
+  - Comprobado sin cambios de contenido: JS idénticos token a token, JSON idénticos como objetos, HTML sin cambios en atributos ni pre; en <style> solo se reparten selectores.
+  - Sube el xiro-results-viewer.html reformateado que corresponde al hash CSP que ya está en security.js (a55ff80b); sin él, el navegador bloqueaba el script del visor.
+- **feat(launch):** contraseña de lanzamiento opcional en bancos, mezclas, juegos personalizados y Trivial
+  - Contraseña (hash scrypt) y fecha de caducidad opcionales por recurso, con migración 20261206000001_add_launch_protection.sql. Solo se pide al lanzar desde presentador, TV y standalone; nunca a los jugadores ni en el admin.
+  - POST /api/launch-unlock con limitador propio: canjea la contraseña por un token de lanzamiento. join-presenter-lobby exige ese token o un permiso por sesión en Redis.
+  - La lista de juegos muestra un candado. La contraseña se pide dentro de la propia  tarjeta, que se despliega y se pliega con animación (core/launch-card-form.js y launch-card-motion.js; ES5 para la TV y movimiento reducido respetado).
+  - Admin: bloque «Contraseña de lanzamiento» en «Ajustes» de los cuatro editores. La contraseña y la «Fecha de caducidad de la contraseña» se guardan con «Guardar cambios» del editor; quitarla es inmediato.
+  - Las exportaciones de recursos protegidos van cifradas con la contraseña.
+  - Textos en los 10 idiomas y documentación en docs/LAUNCH_PASSWORD.md.
+
+---
+
 ## 3.18.x
 
 ### 3.18.5 — 2026-12-05 · `v3.18.5`
