@@ -55,6 +55,8 @@ const StandaloneGame = (() => {
             // Toca la imagen: la revelación tras el resultado dibuja el área sobre su imagen
             if (kind === 'reveal-answer' && data && data.hotspot)
                 StandaloneQuestionHotspot.applyReveal(_mainContainer(), data.hotspot);
+            if (kind === 'reveal-answer' && data && data.triangle)
+                StandaloneQuestionTriangle.applyReveal(_mainContainer(), data.triangle);
             return;
         }
         revealedForCurrentQuestion = true;

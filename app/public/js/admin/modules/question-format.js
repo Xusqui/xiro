@@ -143,6 +143,16 @@
         };
     }
 
+    /** El Triángulo: receta, tolerancia y puntos (triangle-fields.js). */
+    function mapTriangleForExport(question) {
+        return {
+            question_text: questionText(question),
+            type: 'triangle',
+            ...mediaFields(question),
+            ...triangleFieldsForExport(question)
+        };
+    }
+
     /** Nube de palabras: sin opciones; solo cuántas palabras escribe cada jugador. */
     function mapWordCloudForExport(question) {
         return {
@@ -159,7 +169,8 @@
         word_scramble: mapWordScrambleForExport,
         multiple_choice: mapMultipleChoiceForExport,
         fill_blanks: mapFillBlanksForExport,
-        hotspot: mapHotspotForExport
+        hotspot: mapHotspotForExport,
+        triangle: mapTriangleForExport
     };
 
     function mapQuestionForExport(question) {
@@ -261,6 +272,11 @@
             ...importBase(question, 'hotspot'),
             ...EMPTY_NUMERIC_FIELDS,
             ...hotspotFieldsForImport(question)
+        }),
+        triangle: question => ({
+            ...importBase(question, 'triangle'),
+            ...EMPTY_NUMERIC_FIELDS,
+            ...triangleFieldsForImport(question)
         })
     };
 

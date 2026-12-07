@@ -15,6 +15,7 @@ import { rankingCardHtml, justificationCardHtml } from './presenter-reveal-cards
 import { numericRevealCardHtml, markNumericAnswerRevealed } from './presenter-reveal-numeric.js?v=20260922172926';
 import { revealOptionCards } from './presenter-reveal-options.js?v=20260922172926';
 import { revealHotspotOnStage, hotspotRevealCardHtml } from './presenter-hotspot.js?v=20261119180000';
+import { revealTriangleOnStage, showTriangleCount } from './presenter-triangle.js?v=20261207120000';
 
 /**
  * Limpiar elementos de reveal (ranking y justificación)
@@ -176,6 +177,14 @@ function revealHotspot(data, showTopAnswers) {
     if (showTopAnswers) insertTopAnswersCard(data);
 }
 
+function revealTriangle(data, showTopAnswers) {
+    if (data.triangle) {
+        revealTriangleOnStage(data.triangle);
+        showTriangleCount(data.triangle);
+    }
+    if (showTopAnswers) insertTopAnswersCard(data);
+}
+
 function revealMultipleChoice(data, showTopAnswers) {
     const correctIndices = data.correctIndices || [];
     // Marca correctas e incorrectas en la rejilla (estilo quiz)
@@ -282,6 +291,7 @@ export function handleRevealAnswer(data) {
     else if (questionType === 'word_cloud') revealWordCloud(data);
     else if (questionType === 'multiple_choice') revealMultipleChoice(data, showTopAnswers);
     else if (questionType === 'hotspot') revealHotspot(data, showTopAnswers);
+    else if (questionType === 'triangle') revealTriangle(data, showTopAnswers);
     else revealOptions(data, isInfoSlide);
 
     showNextButton();

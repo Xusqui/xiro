@@ -14,6 +14,10 @@
     "presenter.reveal.survey_multiple_caption_one": "1 resposta · cada jugador en podia triar diverses",
     "presenter.reveal.survey_multiple_caption_other": "{count} respostes · cada jugador en podia triar diverses",
     "presenter.reveal.hotspot_inside": "{n} de {total} dins de l’àrea",
-    "presenter.reveal.hotspot_nobody": "Ningú no ha respost"
+    "presenter.reveal.hotspot_nobody": "Ningú no ha respost",
+    "presenter.reveal.triangle_exact": "{n} de {total} l’han clavada",
+    "presenter.reveal.triangle_nobody": "Ningú no ha respost",
+    "presenter.reveal.triangle_room": "Sala",
+    "presenter.reveal.triangle_real": "Real"
   }
 }

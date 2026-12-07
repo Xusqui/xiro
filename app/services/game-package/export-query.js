@@ -22,6 +22,7 @@ const ITEMS_SQL = `
            q.question_text, q.question_type, q.tipo_contenido, q.url_recurso, q.question_image_url, q.time_limit,
            q.correct_answer, q.max_points, q.hint_text, q.tolerance_mode, q.tolerance_value, q.tolerance_cap,
            q.correct_word, q.hotspot_area, q.hotspot_tolerance, q.image_credit, q.max_words,
+           q.triangle_recipe, q.triangle_tolerance,
            q.mc_points_per_correct, q.mc_penalty_per_incorrect, q.mc_perfect_bonus,
            (SELECT json_agg(json_build_object(
                        'option_text', o.option_text, 'is_correct', o.is_correct, 'justification', o.justification,

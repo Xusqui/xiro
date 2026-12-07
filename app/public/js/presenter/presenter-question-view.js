@@ -11,6 +11,7 @@ import { renderWordCloudPresenter } from './presenter-wordcloud-layout.js?v=2026
 import { nextButtonLabel } from './presenter-reveal.js?v=20260922172926';
 import { numericHintOf } from './presenter-numeric-layout.js?v=20260922172926';
 import { hotspotMediaHtml, hotspotDevicesNoteHtml } from './presenter-hotspot.js?v=20261119180000';
+import { triangleMediaHtml, triangleDevicesNoteHtml } from './presenter-triangle.js?v=20261207120000';
 import { escapeHtml, sanitizeResourceUrl } from '../core/sanitize.js?v=20260922172926';
 
 const OPTION_COLORS = ['bg-red-500', 'bg-blue-500', 'bg-yellow-500', 'bg-green-500', 'bg-plum-500', 'bg-pink-500'];
@@ -41,6 +42,7 @@ export function describeQuestion(q) {
         esMultipleChoice: q.question_type === 'multiple_choice',
         esSurveyMultiple: q.question_type === 'survey_multiple',
         esHotspot: q.question_type === 'hotspot',
+        esTriangle: q.question_type === 'triangle',
         esMatching,
         mostrarOpciones:
             !tieneImagen &&
@@ -49,7 +51,8 @@ export function describeQuestion(q) {
             !esWordSearch &&
             !esFillBlanks &&
             !esWordCloud &&
-            !esMatching
+            !esMatching &&
+            q.question_type !== 'triangle'
     };
 }
 
@@ -92,12 +95,22 @@ function surveyMultipleBadgeHtml() {
 function mediaHtml(view, q) {
     // Toca la imagen: la imagen en su escenario, donde se dibujan el área y los toques al revelar
     if (view.esHotspot && view.tieneImagen) return hotspotMediaHtml(q);
+    // El Triángulo: su hueco siempre está; la imagen lo ocupa mientras se responde y el audio va debajo
+    if (view.esTriangle) {
+        const image = view.tieneImagen ? sanitizeResourceUrl(view.urlRecurso) : null;
+        return triangleMediaHtml(q, image) + audioHtml(view);
+    }
     if (view.tieneImagen && !view.esWordScramble) {
         return `
                 <div class="stage-question-media flex-1 flex items-center justify-center mb-6 px-6">
                     <img src="${sanitizeResourceUrl(view.urlRecurso)}" alt="Pregunta" class="stage-question-image max-w-full max-h-full object-contain rounded-3xl shadow-2xl">
                 </div>`;
     }
+    return audioHtml(view);
+}
+
+/** Reproductor de audio de la pregunta, o '' si no tiene. */
+function audioHtml(view) {
     if (!view.tieneAudio) return '';
     return `
                 <div class="flex justify-center mb-6">
@@ -191,6 +204,7 @@ function answerAreaHtml(q, view) {
     if (view.esWordCloud) return renderWordCloudPresenter(q);
     if (view.esMatching) return renderMatchingPresenter(q);
     if (view.esHotspot) return hotspotDevicesNoteHtml();
+    if (view.esTriangle) return triangleDevicesNoteHtml();
     if (view.mostrarOpciones) return '';
     return `
                 <div class="stage-devices-note pb-14 text-center">

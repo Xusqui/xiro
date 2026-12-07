@@ -73,7 +73,7 @@ function _bankQuestionTextFromApi(q, questionType) {
 /** Pregunta de la API (/api/banks/:id) → objeto del editor (preguntasData). */
 function mapBankQuestionFromApi(q) {
     const questionType = q.question_type || 'quiz';
-    const noOptions = questionType === 'fill_blanks' || questionType === 'hotspot' || questionType === 'word_cloud';
+    const noOptions = questionType === 'fill_blanks' || questionType === 'hotspot' || questionType === 'word_cloud' || questionType === 'triangle';
     const options = noOptions ? [] : _bankOptionsFromApi(q, questionType);
     return {
         id: q.id,
@@ -90,6 +90,7 @@ function mapBankQuestionFromApi(q) {
         hint: q.hint_text || '',
         ..._multipleChoiceFieldsFromApi(q, questionType),
         ...hotspotFieldsFromApi(q, questionType),
+        ...triangleFieldsFromApi(q, questionType),
         ...(questionType === 'word_cloud' ? { maxWords: wordCloudMaxWords(q.max_words) } : {})
     };
 }
@@ -148,7 +149,7 @@ function _bankOptionForSave(q, opt, index) {
 }
 
 function _bankOptionsForSave(q) {
-    if (q.type === 'numeric_approximation' || q.type === 'word_scramble' || q.type === 'hotspot' || q.type === 'word_cloud') return [];
+    if (['numeric_approximation', 'word_scramble', 'hotspot', 'word_cloud', 'triangle'].includes(q.type)) return [];
     return q.options.map((opt, index) => _bankOptionForSave(q, opt, index));
 }
 
@@ -190,6 +191,7 @@ function mapBankQuestionForSave(q) {
         correctWord: q.type === 'word_scramble' ? q.correctWord || null : null,
         ..._multipleChoiceFieldsForSave(q),
         ...hotspotFieldsForSave(q),
+        ...triangleFieldsForSave(q),
         maxWords: q.type === 'word_cloud' ? wordCloudMaxWords(q.maxWords) : null,
         options: fillBlanks ? fillBlanks.options : _bankOptionsForSave(q)
     };

@@ -136,7 +136,7 @@ async function getQuestionsToMerge(client, bankIds) {
             q.hotspot_area,
             q.hotspot_tolerance,
             q.image_credit,
-            q.max_words,
+            q.max_words, q.triangle_recipe, q.triangle_tolerance,
             q.mc_points_per_correct,
             q.mc_penalty_per_incorrect,
             q.mc_perfect_bonus
@@ -156,8 +156,8 @@ async function cloneQuestion(client, question, newBankId) {
           url_recurso, time_limit, correct_answer, max_points,
           hint_text, tolerance_mode, tolerance_value, tolerance_cap, correct_word, question_image_url,
           hotspot_area, hotspot_tolerance, image_credit, max_words,
-          mc_points_per_correct, mc_penalty_per_incorrect, mc_perfect_bonus)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21)
+          mc_points_per_correct, mc_penalty_per_incorrect, mc_perfect_bonus, triangle_recipe, triangle_tolerance)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23)
          RETURNING id`,
         [
             newBankId,
@@ -184,7 +184,9 @@ async function cloneQuestion(client, question, newBankId) {
             // Sin valor (fila antigua) se deja el de la columna, como antes
             question.mc_points_per_correct ?? 10,
             question.mc_penalty_per_incorrect ?? 10,
-            question.mc_perfect_bonus ?? 20
+            question.mc_perfect_bonus ?? 20,
+            question.triangle_recipe ? JSON.stringify(question.triangle_recipe) : null,
+            question.triangle_tolerance ?? null
         ]
     );
 

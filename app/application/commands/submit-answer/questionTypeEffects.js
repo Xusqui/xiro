@@ -13,6 +13,7 @@ const { recordFillBlanksStats } = require('../../../sockets/utils/FillBlanksReve
 const { getFillBlanksScoringContext, emitToTeammates } = require('../../../sockets/utils/FillBlanksTeam');
 const { recordSurveyMultipleStats } = require('../../../sockets/utils/SurveyMultipleRevealStats');
 const { recordHotspotTap } = require('../../../sockets/utils/HotspotRevealStats');
+const { recordTriangleMix } = require('../../../sockets/utils/TriangleRevealStats');
 const { questionSlot } = require('../../../sockets/utils/QuestionSlot');
 
 /**
@@ -62,7 +63,9 @@ const QUESTION_TYPE_STATS = Object.freeze({
         recordSurveyMultipleStats(sPin, questionSlot(game), answerResult.selectedIndices),
     // Toca la imagen: cada toque, para pintarlos todos al revelar
     hotspot: ({ game, sPin, answerResult }) =>
-        recordHotspotTap(sPin, questionSlot(game), answerResult.details, answerResult.pointsEarned)
+        recordHotspotTap(sPin, questionSlot(game), answerResult.details, answerResult.pointsEarned),
+    // El Triángulo: cada reparto, para pintarlos todos y su media al revelar
+    triangle: ({ game, sPin, answerResult }) => recordTriangleMix(sPin, questionSlot(game), answerResult.details)
 });
 
 const ownEntry = (table, key) => (Object.prototype.hasOwnProperty.call(table, key) ? table[key] : null);

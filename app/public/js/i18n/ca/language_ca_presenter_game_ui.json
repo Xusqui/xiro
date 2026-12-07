@@ -19,6 +19,7 @@
     "presenter.game.multiple_choice_label": "✓ Selecció múltiple",
     "presenter.game.survey_multiple_label": "Enquesta de selecció múltiple",
     "presenter.game.previous_slide": "Anterior",
-    "presenter.game.hotspot_devices": "Toqueu la imatge als vostres mòbils"
+    "presenter.game.hotspot_devices": "Toqueu la imatge als vostres mòbils",
+    "presenter.game.triangle_devices": "Repartiu el 100 als vostres mòbils"
   }
 }

@@ -45,28 +45,36 @@
     transition: background-color .15s ease-out, color .15s ease-out;
 }
 .howto-cell.howto-sel { background: #fde047; color: #1e293b; }
-.howto-cell.howto-anchor { background: #fde047; box-shadow: inset 0 0 0 3px #f9b518; animation: howto-pulse .8s ease-in-out infinite; }
-.howto-cell.howto-found { color: #fff; animation: howto-pop .35s ease-out both; }
-.howto-cell.howto-hint { background: #fff0c2; box-shadow: inset 0 0 0 3px #f9b518; animation: howto-pulse .8s ease-in-out infinite; }
+.howto-cell.howto-anchor { background: #fde047; box-shadow: inset 0 0 0 3px #f9b518; -webkit-animation: howto-pulse .8s ease-in-out infinite; animation: howto-pulse .8s ease-in-out infinite; }
+.howto-cell.howto-found { color: #fff; -webkit-animation: howto-pop .35s ease-out both; animation: howto-pop .35s ease-out both; }
+.howto-cell.howto-hint { background: #fff0c2; box-shadow: inset 0 0 0 3px #f9b518; -webkit-animation: howto-pulse .8s ease-in-out infinite; animation: howto-pulse .8s ease-in-out infinite; }
+@-webkit-keyframes howto-pulse { 50% { transform: scale(1.12); } }
 @keyframes howto-pulse { 50% { transform: scale(1.12); } }
+@-webkit-keyframes howto-pop { 0% { transform: scale(.7); } 60% { transform: scale(1.18); } 100% { transform: scale(1); } }
 @keyframes howto-pop { 0% { transform: scale(.7); } 60% { transform: scale(1.18); } 100% { transform: scale(1); } }
 .howto-help { margin: 0 0 6px; font-size: 12px; font-weight: 700; color: rgba(255,255,255,.7); text-align: center; }
-.howto-words { display: grid; grid-template-columns: 1fr 1fr; grid-gap: 4px; width: 100%; }
+.howto-words { display: flex; flex-wrap: wrap; justify-content: space-between; width: 100%; }
 .howto-word {
     height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 999px;
     border: 2px solid rgba(255,255,255,.5); color: #fff; font-weight: 800; font-size: 14px; letter-spacing: .04em;
     transition: background-color .3s, transform .2s;
 }
+/* webOS 3.5 no tiene grid: arriba dos columnas con flex, aquí la rejilla donde existe */
+.howto-words > .howto-word { width: 49%; margin-bottom: 4px; }
+@supports (display: grid) {
+    .howto-words { display: grid; grid-template-columns: 1fr 1fr; grid-gap: 4px; }
+    .howto-words > .howto-word { width: auto; margin-bottom: 0; }
+}
 .howto-word.howto-is-found { border-color: transparent; text-decoration: line-through; text-decoration-thickness: 2px; }
 .howto-word.howto-tap { transform: scale(.94); background: rgba(255,255,255,.18); }
-.howto-word.howto-pulse { animation: howto-pulse .7s ease-in-out 3; border-color: #fde047; }
+.howto-word.howto-pulse { -webkit-animation: howto-pulse .7s ease-in-out 3; animation: howto-pulse .7s ease-in-out 3; border-color: #fde047; }
 .howto-half { display: none; margin-left: 4px; font-size: 12px; font-weight: 900; color: #f9b518; }
 .howto-word.howto-hinted .howto-half { display: inline; }
 .howto-footer { display: flex; align-items: center; padding: 8px 12px; background: rgba(15,23,42,.6); border-top: 1px solid rgba(255,255,255,.1); }
 .howto-progress { margin: 0 12px 0 0; color: #fff; font-weight: 900; font-size: 18px; }
 .howto-finish { flex: 1; text-align: center; background: #557400; color: #fff; border-radius: 12px; padding: 12px; font-weight: 900; font-size: 16px; transition: transform .15s; }
 .howto-finish.howto-tap { transform: scale(.94); }
-.howto-finish.howto-glow { animation: howto-pulse .8s ease-in-out infinite; }
+.howto-finish.howto-glow { -webkit-animation: howto-pulse .8s ease-in-out infinite; animation: howto-pulse .8s ease-in-out infinite; }
 .howto-sent {
     position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: rgba(104,67,116,.96);
     display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
@@ -122,7 +130,7 @@
 
 /* ---------- Quiz: respuestas de colores y pantallas de puntos ---------- */
 .howto-tiles {
-    flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; grid-gap: 6px;
+    flex: 1; display: flex; flex-wrap: wrap; justify-content: space-between;
     padding: 6px; background: #e2e8f0; min-height: 0;
 }
 .howto-tile {
@@ -130,8 +138,13 @@
     color: #fff; font-weight: 800; font-size: 20px; text-transform: uppercase; text-align: center;
     transition: transform .15s ease-out, opacity .3s, box-shadow .3s;
 }
+.howto-tiles > .howto-tile { width: 49%; margin: 2px 0; }
+@supports (display: grid) {
+    .howto-tiles { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; grid-gap: 6px; }
+    .howto-tiles > .howto-tile { width: auto; margin: 0; }
+}
 .howto-tile i { position: absolute; top: 6px; left: 10px; font-size: 18px; font-weight: 900; font-style: italic; opacity: .55; }
-.howto-tile.howto-pulse { animation: howto-pulse .7s ease-in-out 3; }
+.howto-tile.howto-pulse { -webkit-animation: howto-pulse .7s ease-in-out 3; animation: howto-pulse .7s ease-in-out 3; }
 .howto-tile.howto-tap { transform: scale(.94); }
 .howto-tile.howto-picked { transform: scale(1.03); box-shadow: 0 0 0 4px #fff; }
 .howto-tile.howto-dim { opacity: .4; }
@@ -236,7 +249,7 @@
 .howto-or-item span { flex: 1; }
 .howto-or-item b { margin-left: 10px; font-size: 22px; opacity: .7; }
 .howto-or-item.howto-or-grab { z-index: 2; transform: scale(1.05); box-shadow: 0 12px 24px rgba(15,23,42,.4); }
-.howto-or-item.howto-pulse { animation: howto-pulse .7s ease-in-out 3; }
+.howto-or-item.howto-pulse { -webkit-animation: howto-pulse .7s ease-in-out 3; animation: howto-pulse .7s ease-in-out 3; }
 .howto-score-info em { color: #684374; }
 .howto-score-long em { font-size: 15px; white-space: nowrap; }
 
@@ -244,7 +257,7 @@
 .howto-nm-hint { margin: 10px 10px 0; padding: 8px 12px; border-radius: 14px; border: 1px solid rgba(255,255,255,.3); background: rgba(15,23,42,.35); color: #fff; transition: transform .2s; }
 .howto-nm-hint small { display: block; margin-bottom: 2px; color: #67e8f9; font-size: 10px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
 .howto-nm-hint span { font-size: 13px; font-weight: 700; line-height: 1.3; }
-.howto-nm-hint.howto-pulse { animation: howto-pulse .7s ease-in-out 3; }
+.howto-nm-hint.howto-pulse { -webkit-animation: howto-pulse .7s ease-in-out 3; animation: howto-pulse .7s ease-in-out 3; }
 .howto-nm-card { margin: 12px 10px 0; padding: 12px; border: 2px solid #34d399; border-radius: 16px; background: #f8fafc; color: #475569; text-align: center; }
 .howto-nm-card label { display: block; font-size: 11px; font-weight: 800; text-transform: uppercase; }
 .howto-nm-card p { margin: 0; font-size: 11px; font-style: italic; }
@@ -255,7 +268,8 @@
 .howto-nm-input.howto-tap { transform: scale(.97); }
 .howto-nm-input.howto-nm-focus { border-color: #10b981; box-shadow: 0 0 0 3px rgba(16,185,129,.25); }
 .howto-nm-caret { display: none; width: 3px; height: 36px; margin-left: 2px; background: #684374; }
-.howto-nm-focus .howto-nm-caret { display: inline-block; animation: howto-blink 1s steps(1) infinite; }
+.howto-nm-focus .howto-nm-caret { display: inline-block; -webkit-animation: howto-blink 1s steps(1) infinite; animation: howto-blink 1s steps(1) infinite; }
+@-webkit-keyframes howto-blink { 50% { opacity: 0; } }
 @keyframes howto-blink { 50% { opacity: 0; } }
 .howto-nm-card + .howto-footer { margin-top: auto; }
 
@@ -297,7 +311,7 @@
     background: rgba(15,23,42,.55); color: #fff; font-size: 28px; font-weight: 900; transition: background-color .2s, color .2s;
 }
 .howto-ws-box.howto-ws-on { border-color: #fff; background: #fff; color: #684374; }
-.howto-ws-box.howto-pulse { animation: howto-pulse .7s ease-in-out 3; }
+.howto-ws-box.howto-pulse { -webkit-animation: howto-pulse .7s ease-in-out 3; animation: howto-pulse .7s ease-in-out 3; }
 .howto-ws-tiles { display: flex; flex-wrap: wrap; flex: 1; align-content: flex-start; justify-content: center; margin: 14px 10px 0; }
 .howto-ws-tile {
     display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; margin: 5px; border-radius: 12px; border-bottom: 4px solid #684374;
@@ -314,7 +328,7 @@
 .howto-fb-card { margin: 12px 10px 0; padding: 16px 12px; border-radius: 16px; border-bottom: 5px solid #94438e; background: #fff; color: #1e293b; font-size: 15px; font-weight: 700; line-height: 2.6; text-align: center; }
 .howto-fb-blank { display: inline-block; margin: 0 2px; padding: 2px 3px; border: 2px dashed transparent; border-radius: 8px; vertical-align: middle; white-space: nowrap; transition: border-color .2s, transform .2s; }
 .howto-fb-blank.howto-fb-focus { border-color: #10b981; }
-.howto-fb-blank.howto-pulse { animation: howto-pulse .7s ease-in-out 3; }
+.howto-fb-blank.howto-pulse { -webkit-animation: howto-pulse .7s ease-in-out 3; animation: howto-pulse .7s ease-in-out 3; }
 .howto-fb-cell {
     display: inline-block; width: 22px; height: 30px; margin: 0 1px; border-bottom: 3px solid #684374; border-radius: 4px 4px 0 0; background: #f1f5f9;
     color: #684374; font-size: 17px; font-style: normal; font-weight: 900; line-height: 30px; text-align: center; vertical-align: middle;
@@ -358,7 +372,7 @@
 .howto-mt-right b { margin-left: 6px; font-size: 18px; opacity: .6; }
 .howto-mt-right.howto-mt-grab { z-index: 2; transform: scale(1.05); box-shadow: 0 12px 24px rgba(15,23,42,.4); }
 .howto-mt-right.howto-mt-ok { border-bottom-color: rgba(15,23,42,.35); }
-.howto-mt-right.howto-pulse { animation: howto-pulse .7s ease-in-out 3; }
+.howto-mt-right.howto-pulse { -webkit-animation: howto-pulse .7s ease-in-out 3; animation: howto-pulse .7s ease-in-out 3; }
 .howto-mt-arrow {
     position: absolute; left: 50%; width: 32px; height: 62px; margin-left: -16px; display: flex; align-items: center;
     justify-content: center; color: #94a3b8; font-size: 22px; font-weight: 900; transition: color .3s;
@@ -366,5 +380,10 @@
 .howto-mt-arrow.howto-mt-ok { color: #557400; }
 
 @media (prefers-reduced-motion: reduce) {
-    .howto-cell.howto-anchor, .howto-cell.howto-hint, .howto-word.howto-pulse, .howto-finish.howto-glow, .howto-tile.howto-pulse { animation: none; }
+    .howto-cell.howto-anchor, .howto-cell.howto-hint, .howto-word.howto-pulse, .howto-finish.howto-glow, .howto-tile.howto-pulse { -webkit-animation: none; animation: none; }
 }
+
+/* «El Triángulo»: el mando es el mismo SVG del juego (triangle-view.js, estilos en triangle.css) */
+.howto-tri-pad { width: 300px; height: 334px; margin: 8px auto 0; }
+.howto-tri-hint { margin: 8px 10px 0; color: #fff; font-size: 12px; font-weight: 800; text-align: center; opacity: .85; }
+.howto-tri-hint + .howto-footer { margin-top: auto; }

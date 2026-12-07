@@ -19,6 +19,7 @@
     "presenter.game.multiple_choice_label": "✓ Choix multiple",
     "presenter.game.survey_multiple_label": "Sondage à choix multiples",
     "presenter.game.previous_slide": "Précédent",
-    "presenter.game.hotspot_devices": "Touchez l'image sur vos téléphones"
+    "presenter.game.hotspot_devices": "Touchez l'image sur vos téléphones",
+    "presenter.game.triangle_devices": "Répartissez les 100 sur vos téléphones"
   }
 }

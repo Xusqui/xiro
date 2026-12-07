@@ -10,15 +10,23 @@
 'use strict';
 
 const QuestionTypes = require('../../public/js/core/question-types');
+const { parseRecipe } = require('../../public/js/core/triangle-recipe');
 
 const joinWords = (words) => (words || []).join(', ');
+
+/** «Clara 60 % · Yema 30 % · Cáscara 10 %»; cadena vacía si la receta no vale. */
+function recipeText(question) {
+    const recipe = parseRecipe(question.triangle_recipe);
+    return recipe ? recipe.labels.map((label, i) => `${label} ${recipe.parts[i]} %`).join(' · ') : '';
+}
 
 // Soluciones que no son una opción: número, palabra o lista de palabras
 const SOLUTION_TEXT = Object.freeze({
     value: (question) => question.correct_answer ?? null,
     word: (question) => question.correct_word ?? null,
     words: (question) => joinWords(question.ws_words),
-    blanks: (question) => joinWords(question.fb_words)
+    blanks: (question) => joinWords(question.fb_words),
+    recipe: recipeText
 });
 
 function optionText(correctOption) {

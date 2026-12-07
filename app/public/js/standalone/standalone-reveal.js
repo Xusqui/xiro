@@ -196,6 +196,7 @@ const StandaloneReveal = (() => {
         const color =
             StandaloneQuestionFillBlanks.resultColor(data) ||
             StandaloneQuestionHotspot.resultColor(data) ||
+            StandaloneQuestionTriangle.resultColor(data) ||
             visualLogic.resolveResultColor({ isOrder, isFullyCorrect, isApproximate, isCorrect: data.correct });
 
         let message;
@@ -209,6 +210,8 @@ const StandaloneReveal = (() => {
             message = StandaloneQuestionFillBlanks.resultMessage(data, _pointsPill);
         } else if (data.hotspotDetails) {
             message = StandaloneQuestionHotspot.resultMessage(data, _pointsPill);
+        } else if (data.triangleDetails) {
+            message = StandaloneQuestionTriangle.resultMessage(data, _pointsPill);
         } else if (data.surveyMultipleDetails) {
             message = StandaloneQuestionMultipleChoice.surveyResultMessage(data);
         } else {
@@ -240,6 +243,7 @@ const StandaloneReveal = (() => {
                 ${_correctWordBox(escapeHtml(data.correctWord))}
                 ${StandaloneQuestionFillBlanks.revealSentence(data.fillBlanks)}
                 ${StandaloneQuestionHotspot.revealStage(data.hotspot)}
+                ${StandaloneQuestionTriangle.revealStage(data.triangle)}
                 ${orderList}
                 ${_correctIndicesList(data.correctIndices)}
                 ${_correctMatchesList(data.correctMatches)}

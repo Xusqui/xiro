@@ -19,6 +19,7 @@
 
 const { SCORING, TIMING } = require('../../config/game-constants');
 const { LIMITS: HOTSPOT_LIMITS } = require('../../public/js/core/hotspot-area');
+const { LIMITS: TRIANGLE_LIMITS } = require('../../public/js/core/triangle-recipe');
 const { roundScore } = require('./ScoringService');
 const { applyStreakBonus } = require('./GameStreakApplicator');
 const { isScorable, usesRandomPoints } = require('./QuestionScoringPolicy');
@@ -28,7 +29,9 @@ const PER_QUESTION_MAX = Object.freeze({
     // NumericApproximationScoring: acierto exacto = maxPoints + exactBonus (fijo, 20)
     numeric_approximation: question => (question.max_points || 0) + 20,
     // HotspotAnswerService: dentro del área = máximo (100 si falta) + bonus
-    hotspot: question => Number(question.max_points ?? HOTSPOT_LIMITS.DEFAULT_MAX_POINTS) + HOTSPOT_LIMITS.INSIDE_BONUS
+    hotspot: question => Number(question.max_points ?? HOTSPOT_LIMITS.DEFAULT_MAX_POINTS) + HOTSPOT_LIMITS.INSIDE_BONUS,
+    // TriangleAnswerService: clavada = máximo (100 si falta) + bonus
+    triangle: question => Number(question.max_points ?? TRIANGLE_LIMITS.DEFAULT_MAX_POINTS) + TRIANGLE_LIMITS.EXACT_BONUS
 });
 
 // Respuesta instantánea simulada: 0 segundos (cota superior estricta, ver nota arriba)

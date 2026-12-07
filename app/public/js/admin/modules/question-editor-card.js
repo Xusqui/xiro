@@ -24,6 +24,7 @@ function normalizeQuestionDefaults(q) {
         if (q.maxPoints == null) q.maxPoints = window.XiroHotspot.LIMITS.DEFAULT_MAX_POINTS;
         if (q.hotspotTolerance == null) q.hotspotTolerance = window.XiroHotspot.LIMITS.DEFAULT_TOLERANCE;
     }
+    if (q.type === 'triangle') applyTriangleDefaults(q);
     if (q.type === 'order' || q.type === 'matching' || q.type === 'word_search') {
         ensureOrderIndexes(q);
     }

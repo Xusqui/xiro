@@ -130,6 +130,15 @@ export function getTabResponderHTML() {
             // Sin captura todavía: el componente pinta el hueco con este id
             placeholderId: 'img-hotspot',
             mascotImg: 'pointing.svg'
+        },
+        {
+            color: '#0d9488',
+            icon: 'fas fa-chart-pie',
+            title: _t('manual_player.answer.triangle.title'),
+            text: _t('manual_player.answer.triangle.text'),
+            // Sin captura todavía, como la de «Toca la imagen»
+            placeholderId: 'img-triangle',
+            mascotImg: 'detective.svg'
         }
     ];
 

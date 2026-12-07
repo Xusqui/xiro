@@ -14,6 +14,7 @@ const { buildMatchingPrompt } = require('./prompt-matching');
 const { buildSurveyMultiplePrompt } = require('./prompt-survey-multiple');
 const { buildHotspotPrompt } = require('./prompt-hotspot');
 const { buildWordCloudPrompt } = require('./prompt-word-cloud');
+const { buildTrianglePrompt } = require('./prompt-triangle');
 
 const PROMPT_BUILDERS = Object.freeze({
     quiz: prompts.buildQuizPrompt,
@@ -27,7 +28,8 @@ const PROMPT_BUILDERS = Object.freeze({
     matching: buildMatchingPrompt,
     survey_multiple: buildSurveyMultiplePrompt,
     word_cloud: buildWordCloudPrompt,
-    hotspot: buildHotspotPrompt
+    hotspot: buildHotspotPrompt,
+    triangle: buildTrianglePrompt
 });
 
 /**

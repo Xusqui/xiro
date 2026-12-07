@@ -2,12 +2,12 @@ window.TVApp = window.TVApp || {};
 window.TVApp.SocketAnswers = (function () {
     'use strict';
 
-    const getEl = window.TVApp.Utils.getEl;
-    const debounceUpdate = window.TVApp.Utils.debounceUpdate;
-    const updatePlayersPanel = window.TVApp.RenderPlayers.updatePlayersPanel;
-    const updateAnswerCounter = window.TVApp.RenderPlayers.updateAnswerCounter;
-    const stopQuestionAudio = window.TVApp.Audio.stopQuestionAudio;
-    const Reveal = window.TVApp.RevealRenderers;
+    var getEl = window.TVApp.Utils.getEl;
+    var debounceUpdate = window.TVApp.Utils.debounceUpdate;
+    var updatePlayersPanel = window.TVApp.RenderPlayers.updatePlayersPanel;
+    var updateAnswerCounter = window.TVApp.RenderPlayers.updateAnswerCounter;
+    var stopQuestionAudio = window.TVApp.Audio.stopQuestionAudio;
+    var Reveal = window.TVApp.RevealRenderers;
 
     /** Actualiza las puntuaciones con el ranking del reveal y marca como fallo a quien no respondió. */
     function applyRevealScores(state, data) {
@@ -16,14 +16,14 @@ window.TVApp.SocketAnswers = (function () {
         });
         // En revisión (juegos personalizados) no se sabe aquí quién acertó entonces
         if (data.review) return;
-        for (const nick in state.playersData) {
+        for (var nick in state.playersData) {
             if (!state.playersData[nick].answered) state.playersData[nick].correct = false;
         }
     }
 
     function initAnswersSocket() {
-        const socket = window.TVApp.socket;
-        const state = window.TVApp.State;
+        var socket = window.TVApp.socket;
+        var state = window.TVApp.State;
 
         if (!socket) {
             console.error('Socket no inicializado');
@@ -32,7 +32,7 @@ window.TVApp.SocketAnswers = (function () {
 
         socket.on('answer-result', function (data) {
             if (!data || !data.nickname) return;
-            const nick = data.nickname;
+            var nick = data.nickname;
             if (state.playersData[nick]) {
                 state.playersData[nick].answered = true;
                 state.playersData[nick].correct = data.isCorrect;
@@ -46,8 +46,8 @@ window.TVApp.SocketAnswers = (function () {
 
         socket.on('answer-result-batch', function (data) {
             if (!data || !data.answers || !Array.isArray(data.answers)) return;
-            for (let i = 0; i < data.answers.length; i++) {
-                const answer = data.answers[i];
+            for (var i = 0; i < data.answers.length; i++) {
+                var answer = data.answers[i];
                 if (answer.nickname && state.playersData[answer.nickname]) {
                     state.playersData[answer.nickname].answered = true;
                     state.playersData[answer.nickname].correct = answer.isCorrect;
@@ -67,8 +67,8 @@ window.TVApp.SocketAnswers = (function () {
 
         socket.on('ranking-update', function (data) {
             if (data.ranking) {
-                for (let i = 0; i < data.ranking.length; i++) {
-                    const player = data.ranking[i];
+                for (var i = 0; i < data.ranking.length; i++) {
+                    var player = data.ranking[i];
                     if (state.playersData[player.nickname]) {
                         state.playersData[player.nickname].score = player.score;
                     }
@@ -84,17 +84,18 @@ window.TVApp.SocketAnswers = (function () {
             applyRevealScores(state, data);
             debounceUpdate(updatePlayersPanel);
 
-            const question = state.currentQuestion;
-            const type = question && question.question_type;
+            var question = state.currentQuestion;
+            var type = question && question.question_type;
             if (type === 'numeric_approximation') Reveal.renderNumericReveal(data, question);
             else if (type === 'word_scramble') Reveal.renderWordScrambleReveal(data, question);
             else if (type === 'word_search') Reveal.renderWordSearchReveal(data);
             else if (type === 'fill_blanks') Reveal.renderFillBlanksReveal(data);
             else if (type === 'word_cloud') window.TVApp.WordCloud.reveal(data.wordCloud);
             else if (type === 'hotspot') window.TVApp.Hotspot.renderReveal(data);
+            else if (type === 'triangle') window.TVApp.Triangle.renderReveal(data);
             else Reveal.renderOptionsReveal(data);
 
-            const nextBtn = getEl('btn-next');
+            var nextBtn = getEl('btn-next');
             if (nextBtn) nextBtn.classList.remove('hidden');
             window.TVApp.SlideNav.syncPrevButton(data.canGoBack);
         });

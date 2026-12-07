@@ -1,0 +1,182 @@
+/* «El Triángulo» (js/core/triangle-view.js). La comparten jugador, presentador, modo individual
+   y TV: sin grid, gap, variables, inset ni aspect-ratio, para los navegadores de TV antiguos. */
+
+/* Mando del móvil: el contenedor es quien recibe el dedo y el foco */
+.tri-pad-box {
+    width: 100%;
+    max-width: 420px;
+    height: 100%;
+    min-height: 260px;
+    touch-action: none;
+    cursor: pointer;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.tri-pad-box:focus-visible {
+    outline: 3px solid #fbbf24;
+    outline-offset: 2px;
+}
+
+.tri-pad {
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Escenario 16:9 de la pantalla grande; el relleno en % hace de aspect-ratio */
+.tri-stage-box {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Presentador: el hueco se queda con el alto que dejan la pregunta y el cartel, y el escenario
+   16:9 se mide contra ese hueco (la primera max-width es para navegadores sin cqh) */
+.tri-presenter {
+    container-type: size;
+    flex: 1 1 0;
+    min-height: 0;
+}
+
+.tri-presenter .tri-stage-box {
+    max-width: calc((100vh - 300px - 5rem) * 1.7778);
+    max-width: 177.78cqh;
+}
+
+/* El cartel baja a la franja inferior, entre «Anterior» y «Siguiente» */
+.stage-devices-note.tri-note-row {
+    padding-bottom: 0.25rem !important;
+}
+
+.tri-note-row p {
+    max-width: 56%;
+}
+
+.tri-tv {
+    max-width: 800px;
+}
+
+@media (min-width: 1700px) {
+    .tri-tv {
+        max-width: 1200px;
+    }
+}
+
+.tri-stage-ratio {
+    position: relative;
+    height: 0;
+    padding-top: 56.25%;
+    background: #1c0c22;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.tri-stage-ratio > svg,
+.tri-stage-ratio > img {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    margin: auto;
+}
+
+.tri-stage-ratio > svg {
+    width: 100%;
+    height: 100%;
+    font-weight: 900;
+}
+
+.tri-stage-ratio > img {
+    max-width: 100%;
+    max-height: 100%;
+}
+
+/* Revelado en tres tiempos: repartos, media y receta. Solo opacidad: es lo que las TV animan bien */
+.tri-dot,
+.tri-average,
+.tri-truth {
+    -webkit-animation: tri-appear 0.5s ease-out both;
+    animation: tri-appear 0.5s ease-out both;
+}
+
+.tri-average {
+    -webkit-animation-delay: 1.2s;
+    animation-delay: 1.2s;
+}
+
+.tri-truth {
+    -webkit-animation-delay: 2.4s;
+    animation-delay: 2.4s;
+}
+
+@-webkit-keyframes tri-appear {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes tri-appear {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tri-dot,
+    .tri-average,
+    .tri-truth {
+        animation: none;
+    }
+}
+
+/* Tabla «tú / real» del jugador, sobre el color del resultado */
+.tri-table {
+    width: 100%;
+    margin: 12px 0;
+    border-collapse: collapse;
+    background: rgba(0, 0, 0, 0.35);
+    border-radius: 12px;
+    color: #ffffff;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.tri-table th,
+.tri-table td {
+    padding: 8px 12px;
+    text-align: right;
+    /* «76 %» no se parte: quien cede es la columna de los nombres */
+    white-space: nowrap;
+}
+
+.tri-table th:first-child,
+.tri-table td:first-child {
+    text-align: left;
+}
+
+.tri-table td:first-child {
+    white-space: normal;
+    word-break: break-word;
+}
+
+.tri-real {
+    color: #fde68a;
+}
+
+.tri-dot-key {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    margin-right: 8px;
+    border-radius: 50%;
+    border: 2px solid #ffffff;
+}
+
+.tri-standalone .tri-pad-box {
+    height: 340px;
+    margin: 0 auto;
+}

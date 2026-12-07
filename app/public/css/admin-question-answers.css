@@ -204,3 +204,6 @@
 @media (prefers-reduced-motion: reduce) {
     .xq-option, .xq-correct, .xq-help summary::before { transition: none; }
 }
+
+/* El Triángulo: aviso de receta casi a partes iguales */
+.xq-hint.xq-card__missing { color: #b45309; font-weight: 600; }

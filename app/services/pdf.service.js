@@ -10,6 +10,7 @@ const { withPdfChrome } = require('./pdf-chrome-lease');
 const { generateWordSearchQuestionHTML } = require('./pdf-word-search');
 const { generateFillBlanksQuestionHTML } = require('./pdf-fill-blanks');
 const { generateWordCloudQuestionHTML } = require('./pdf-word-cloud');
+const { generateTriangleQuestionHTML } = require('./pdf-triangle');
 const { prepareWordSearchQuestion } = require('../domain/services/WordSearchService');
 const { generateVideoSlideHTML } = require('./pdf-video-slide');
 const { generateCanvasSlideHTML } = require('./pdf-canvas-slide');
@@ -200,6 +201,10 @@ function generateQuestionHTML(question, index, total) {
 
     if (question.question_type === 'word_cloud') {
         return generateWordCloudQuestionHTML(question, index, total, escapeHtml);
+    }
+
+    if (question.question_type === 'triangle') {
+        return generateTriangleQuestionHTML(question, index, total, escapeHtml);
     }
 
     return generateStandardQuestionHTML(question, index, total);

@@ -14,12 +14,13 @@
  *  - answerShape:  qué envía el jugador: option (un índice), selection (varios),
  *                  order, matching, number, text, found (selecciones de la sopa) o
  *                  words (una palabra por hueco), tap (un punto { x, y } de la imagen) o
- *                  cloud (hasta max_words palabras cortas libres de la nube de palabras).
+ *                  cloud (hasta max_words palabras cortas libres de la nube de palabras) o
+ *                  mix (tres porcentajes que suman 100, en el triángulo).
  *  - detailsField: campo de la respuesta guardada con el detalle del tipo (null si no hay).
  *  - solution:     qué es la solución que se revela: option (una opción), options (varias),
  *                  none (encuestas), order, pairs, value (número), word (palabra),
- *                  words (las de la sopa), blanks (las de los huecos) o area (el polígono
- *                  de la imagen).
+ *                  words (las de la sopa), blanks (las de los huecos), area (el polígono
+ *                  de la imagen) o recipe (los porcentajes del triángulo).
  *
  * El orden es el del selector del editor (question-type-picker.js).
  * Para webOS 3.5 (tv.html): nada de =>, plantillas, ?., ?? ni spread (lo vigila ESLint).
@@ -54,6 +55,7 @@
         entry('matching', { answerShape: 'matching', detailsField: 'matchingDetails', solution: 'pairs' }),
         entry('numeric_approximation', { answerShape: 'number', detailsField: 'numericDetails', solution: 'value' }),
         entry('hotspot', { answerShape: 'tap', detailsField: 'hotspotDetails', solution: 'area' }),
+        entry('triangle', { answerShape: 'mix', detailsField: 'triangleDetails', solution: 'recipe' }),
         entry('word_scramble', {
             randomPoints: true,
             answerShape: 'text',

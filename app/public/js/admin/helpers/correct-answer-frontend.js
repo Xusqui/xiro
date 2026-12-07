@@ -76,7 +76,16 @@ function _extractFillBlanksAnswer(question) {
     return items.length > 0 ? { type: 'fill_blanks', items } : null;
 }
 
+/** El Triángulo: los tres ingredientes con su porcentaje. */
+function _extractTriangleAnswer(question) {
+    const raw = question.triangle_recipe || question.triangleRecipe;
+    const recipe = window.XiroTriangle ? window.XiroTriangle.parseRecipe(raw) : null;
+    if (!recipe) return null;
+    return { type: 'triangle', items: recipe.labels.map((label, i) => `${label} ${recipe.parts[i]} %`) };
+}
+
 const _CORRECT_ANSWER_EXTRACTORS = {
+    triangle: _extractTriangleAnswer,
     survey: () => null,
     survey_multiple: () => null,
     order: _extractOrderAnswer,
@@ -161,6 +170,10 @@ function formatCorrectAnswerDisplayFrontend(answer) {
 
     if (answer.type === 'hotspot') {
         return _t('admin.custom.hotspot_answer', null, 'Zona marcada en la imagen');
+    }
+
+    if (answer.type === 'triangle') {
+        return answer.items.join(' · ');
     }
 
     return 'Sin respuesta correcta';

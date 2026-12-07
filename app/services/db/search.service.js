@@ -36,7 +36,7 @@ async function searchQuestions(query) {
             q.hotspot_area,
             q.hotspot_tolerance,
             q.image_credit,
-            q.max_words,
+            q.max_words, q.triangle_recipe, q.triangle_tolerance,
             q.tipo_contenido,
             q.url_recurso,
             qb.id   AS bank_id,

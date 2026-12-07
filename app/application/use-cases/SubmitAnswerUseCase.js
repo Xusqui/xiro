@@ -23,6 +23,7 @@ const { validateSocket, schemas } = require('../../validation');
 const { isValidFoundPayload } = require('../validators/WordSearchQuestionValidator');
 const { isValidWordsPayload } = require('../validators/FillBlanksQuestionValidator');
 const { isValidTapPayload } = require('../validators/HotspotQuestionValidator');
+const { isValidMixPayload } = require('../validators/TriangleQuestionValidator');
 const { createRedisRateLimiter } = require('../helpers/SocketRateLimiterFactory');
 const { getRedisClient } = require('../../config/redis');
 const { getIdempotencyService } = require('../services/idempotency');
@@ -110,6 +111,13 @@ function validateHotspotPayload(data) {
     return { valid: true, value: { ...data } };
 }
 
+function validateTrianglePayload(data) {
+    if (!hasRoom(data) || !hasNickname(data) || !isValidMixPayload(data.mix)) {
+        return { valid: false, errors: ['invalid triangle payload'] };
+    }
+    return { valid: true, value: { ...data } };
+}
+
 // Tope de la palabra cruda: el límite real (20) lo aplica el dominio tras limpiarla; esto frena abusos
 const MAX_RAW_WORD_LENGTH = 100;
 
@@ -133,6 +141,7 @@ const ANSWER_VALIDATORS = {
     word_search: validateWordSearchPayload,
     fill_blanks: validateFillBlanksPayload,
     hotspot: validateHotspotPayload,
+    triangle: validateTrianglePayload,
     word_cloud: validateWordCloudPayload
 };
 
@@ -158,6 +167,7 @@ function mapSubmitAnswerCommandContext(context) {
         found: context.validatedData.found,
         words: context.validatedData.words,
         tap: context.validatedData.tap,
+        mix: context.validatedData.mix,
         questionIndex: context.validatedData.questionIndex,
         questionEpoch: context.validatedData.questionEpoch,
         playerId: context.playerId,
@@ -305,3 +315,5 @@ class SubmitAnswerUseCase {
 }
 
 module.exports = SubmitAnswerUseCase;
+// Expuesto para el contrato que vigila que ningún campo de respuesta se quede por el camino
+module.exports.mapCommandContext = mapSubmitAnswerCommandContext;

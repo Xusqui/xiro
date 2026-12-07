@@ -10,6 +10,7 @@ const { buildWordSearchReveal } = require('./WordSearchRevealStats');
 const { buildFillBlanksReveal } = require('./FillBlanksRevealStats');
 const { buildSurveyMultipleReveal } = require('./SurveyMultipleRevealStats');
 const { buildHotspotReveal } = require('./HotspotRevealStats');
+const { buildTriangleReveal } = require('./TriangleRevealStats');
 const { buildWordCloudReveal } = require('./WordCloudRevealStats');
 const { questionSlot } = require('./QuestionSlot');
 
@@ -35,6 +36,7 @@ function buildPlayerRevealPayload(presenterPayload) {
     const surveySingle = presenterPayload.surveySingle;
     const hotspot = presenterPayload.hotspot;
     const wordCloud = presenterPayload.wordCloud;
+    const triangle = presenterPayload.triangle;
     return {
         correctAnswer: presenterPayload.correctAnswer ?? null,
         justification: presenterPayload.justification ?? null,
@@ -53,6 +55,8 @@ function buildPlayerRevealPayload(presenterPayload) {
         ...(surveySingle ? { surveySingle } : {}),
         // Toca la imagen: el área correcta; su propio toque ya lo tiene cada jugador
         ...(hotspot ? { hotspot: { area: hotspot.area } } : {}),
+        // El Triángulo: la receta; su propio reparto ya lo tiene cada jugador
+        ...(triangle ? { triangle: { labels: triangle.labels, parts: triangle.parts, source: triangle.source } } : {}),
         // Nube de palabras: tras cerrar, el jugador ve la nube final (palabras visibles y total)
         ...(wordCloud ? { wordCloud } : {})
     };
@@ -125,6 +129,14 @@ async function applyHotspotReveal({ presenterPayload, question, roomId, slot }) 
     clearOptionFields(presenterPayload);
 }
 
+// El Triángulo: receta, media de la sala y repartos de todos (anónimos) para el presentador y la TV
+async function applyTriangleReveal({ presenterPayload, question, roomId, slot }) {
+    presenterPayload.triangle = await buildTriangleReveal(roomId, slot, question);
+    presenterPayload.maxPoints = question.max_points;
+    presenterPayload.correctAnswer = null;
+    clearOptionFields(presenterPayload);
+}
+
 // Nube de palabras: no hay correcta; la nube final (sin las palabras ocultas) va a todos
 async function applyWordCloudReveal({ presenterPayload, roomId, slot }) {
     presenterPayload.wordCloud = await buildWordCloudReveal(roomId, slot);
@@ -143,6 +155,7 @@ const TYPE_OVERRIDES = Object.freeze({
     },
     survey_multiple: applySurveyMultipleReveal,
     hotspot: applyHotspotReveal,
+    triangle: applyTriangleReveal,
     word_cloud: applyWordCloudReveal,
     multiple_choice: ({ presenterPayload, question, correctIndicesMultiple }) =>
         applyMultipleChoiceReveal(presenterPayload, question, correctIndicesMultiple)
@@ -150,7 +163,7 @@ const TYPE_OVERRIDES = Object.freeze({
 
 /**
  * Ajusta el payload del presentador según el tipo de pregunta.
- * Async por la sopa de letras, Completa la frase, la encuesta múltiple y Toca la imagen (leen recuentos de Redis).
+ * Async por la sopa de letras, Completa la frase, la encuesta múltiple, Toca la imagen y El Triángulo (leen recuentos de Redis).
  * @param {Object} input
  * @param {Object} input.presenterPayload - Payload que se modifica
  * @param {Object} input.question - Pregunta revelada

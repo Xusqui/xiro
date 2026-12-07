@@ -52,6 +52,7 @@
     "admin.ai.wait.patience": "Still working. Long documents or many questions can take several minutes; do not close this tab.",
     "admin.ai.regenerating": "Regenerating…",
     "admin.ai.type_hotspot": "Tap the image",
+    "admin.ai.type_triangle": "The Triangle",
     "admin.ai.type_word_cloud": "Word cloud"
   }
 }

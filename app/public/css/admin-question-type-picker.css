@@ -47,6 +47,7 @@
 :is(.xq-type__tile, .xq-card)[data-type="order"] { --xq-accent: #16a34a; --xq-tint: #f0fdf4; --xq-edge: #bbf7d0; --xq-ink: #166534; }
 :is(.xq-type__tile, .xq-card)[data-type="matching"] { --xq-accent: #ea580c; --xq-tint: #fff7ed; --xq-edge: #fed7aa; --xq-ink: #9a3412; }
 /* Numérica y Completa la frase no usan cian ni esmeralda: son los colores de los roles TV y Standalone */
+:is(.xq-type__tile, .xq-card)[data-type="triangle"] { --xq-accent: #be185d; --xq-tint: #fdf2f8; --xq-edge: #fbcfe8; --xq-ink: #831843; }
 :is(.xq-type__tile, .xq-card)[data-type="numeric_approximation"] { --xq-accent: #0f766e; --xq-tint: #f0fdfa; --xq-edge: #99f6e4; --xq-ink: #134e4a; }
 :is(.xq-type__tile, .xq-card)[data-type="word_scramble"] { --xq-accent: #db2777; --xq-tint: #fdf2f8; --xq-edge: #fbcfe8; --xq-ink: #9d174d; }
 :is(.xq-type__tile, .xq-card)[data-type="word_search"] { --xq-accent: #ca8a04; --xq-tint: #fefce8; --xq-edge: #fde68a; --xq-ink: #854d0e; }

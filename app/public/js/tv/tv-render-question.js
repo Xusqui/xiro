@@ -2,21 +2,21 @@ window.TVApp = window.TVApp || {};
 window.TVApp.RenderQuestion = (function () {
     'use strict';
 
-    const getEl = window.TVApp.Utils.getEl;
-    const clearCache = window.TVApp.Utils.clearCache;
-    const escapeHtml = window.TVApp.Utils.escapeHtml;
-    const playQuestionAudio = window.TVApp.Audio.playQuestionAudio;
-    const playTick = window.TVApp.Audio.playTick;
+    var getEl = window.TVApp.Utils.getEl;
+    var clearCache = window.TVApp.Utils.clearCache;
+    var escapeHtml = window.TVApp.Utils.escapeHtml;
+    var playQuestionAudio = window.TVApp.Audio.playQuestionAudio;
+    var playTick = window.TVApp.Audio.playTick;
 
     function countdownLoop() {
-        const state = window.TVApp.State;
+        var state = window.TVApp.State;
         if (state.timerPaused) {
             state.rafHandle = requestAnimationFrame(countdownLoop);
             return;
         }
 
-        const now = Date.now();
-        const elapsed = now - state.lastTimerUpdate;
+        var now = Date.now();
+        var elapsed = now - state.lastTimerUpdate;
 
         // Solo actualizar cada 1000ms
         if (elapsed >= 1000) {
@@ -24,11 +24,11 @@ window.TVApp.RenderQuestion = (function () {
             state.lastTimerUpdate = now;
             state.isDirty = true;
 
-            const timerEl = getEl('timer');
+            var timerEl = getEl('timer');
             if (timerEl) timerEl.textContent = _t(state.currentSeconds);
 
-            const overlay = getEl('countdown-overlay');
-            const bigNumber = getEl('countdown-number');
+            var overlay = getEl('countdown-overlay');
+            var bigNumber = getEl('countdown-number');
 
             if (state.currentSeconds <= 5 && state.currentSeconds > 0 && overlay && bigNumber) {
                 overlay.classList.remove('hidden');
@@ -47,7 +47,7 @@ window.TVApp.RenderQuestion = (function () {
         state.rafHandle = requestAnimationFrame(countdownLoop);
     }
 
-    const OPTION_COLORS = [
+    var OPTION_COLORS = [
         'option-red',
         'option-blue',
         'option-yellow',
@@ -57,9 +57,9 @@ window.TVApp.RenderQuestion = (function () {
     ];
 
     function optionsHtml(q) {
-        let html = '';
-        for (let i = 0; i < q.options.length; i++) {
-            const opt = q.options[i];
+        var html = '';
+        for (var i = 0; i < q.options.length; i++) {
+            var opt = q.options[i];
             html +=
                 '<div id="opt-' +
                 i +
@@ -95,8 +95,8 @@ window.TVApp.RenderQuestion = (function () {
     }
 
     function numericAreaHtml(q) {
-        const hintText = q.hint_text || q.hint || q.hintText || '';
-        let hintHTML = '';
+        var hintText = q.hint_text || q.hint || q.hintText || '';
+        var hintHTML = '';
         if (hintText && String(hintText).trim() !== '') {
             hintHTML =
                 '<div style="margin-top:14px;padding:12px 14px;background:rgba(15,23,42,0.45);border:1px solid rgba(16,185,129,0.35);border-radius:10px;text-align:left;max-width:800px;margin-left:auto;margin-right:auto"><div style="font-size:12px;color:#a7f3d0;font-weight:bold;margin-bottom:6px">💡 Pista</div><div style="font-size:14px;color:#e2e8f0;line-height:1.35">' +
@@ -113,21 +113,21 @@ window.TVApp.RenderQuestion = (function () {
     }
 
     function wordScrambleAreaHtml(q) {
-        const wordLength = Number(q.word_length) || (q.correct_word ? String(q.correct_word).length : 7);
-        let emptyBoxes = '';
-        for (let b = 0; b < wordLength; b++) {
+        var wordLength = Number(q.word_length) || (q.correct_word ? String(q.correct_word).length : 7);
+        var emptyBoxes = '';
+        for (var b = 0; b < wordLength; b++) {
             emptyBoxes +=
                 '<div style="display:inline-flex;align-items:center;justify-content:center;width:2.5rem;height:2.5rem;border:2px solid #fbbf24;border-radius:0.5rem;font-size:1.2rem;font-weight:900;color:#fde68a;background:rgba(30,41,59,0.7);margin:2px"></div>';
         }
-        const letters = Array.isArray(q.scrambled_letters) ? q.scrambled_letters : [];
-        let letterTiles = '';
-        for (let l = 0; l < letters.length; l++) {
+        var letters = Array.isArray(q.scrambled_letters) ? q.scrambled_letters : [];
+        var letterTiles = '';
+        for (var l = 0; l < letters.length; l++) {
             letterTiles +=
                 '<div style="display:inline-flex;align-items:center;justify-content:center;width:2.5rem;height:2.5rem;border:2px solid #cd81c6;border-radius:0.5rem;font-size:1.2rem;font-weight:900;color:#f2ceed;background:rgba(121,52,117,0.4);margin:2px">' +
                 escapeHtml(letters[l]) +
                 '</div>';
         }
-        const lettersHTML = letterTiles
+        var lettersHTML = letterTiles
             ? '<div style="border-top:1px solid rgba(251,191,36,0.3);padding-top:12px;margin-top:5px"><div style="font-size:12px;color:rgba(255,255,255,0.5);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.1em">' +
             _t('presenter.wordscramble.available_letters', null, 'Letras disponibles') +
             '</div><div style="display:flex;flex-wrap:wrap;justify-content:center">' +
@@ -147,9 +147,9 @@ window.TVApp.RenderQuestion = (function () {
 
     /** Sopa de letras: la misma rejilla que los móviles y la lista de palabras (ES5). */
     function wordSearchAreaHtml(q) {
-        const grid = Array.isArray(q.ws_grid) ? q.ws_grid : [];
-        const words = Array.isArray(q.ws_words) ? q.ws_words : [];
-        const WS = window.XiroWordSearch;
+        var grid = Array.isArray(q.ws_grid) ? q.ws_grid : [];
+        var words = Array.isArray(q.ws_words) ? q.ws_words : [];
+        var WS = window.XiroWordSearch;
         if (grid.length === 0 || !WS) return '';
         return (
             '<div id="ws-stage" style="display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;margin:20px 0">' +
@@ -162,7 +162,7 @@ window.TVApp.RenderQuestion = (function () {
 
     /** Enunciado: en Completa la frase, la frase con una casilla por letra (core/fill-blanks-text.js). */
     function questionTextHtml(q) {
-        const FB = window.XiroFillBlanks;
+        var FB = window.XiroFillBlanks;
         if (q.question_type === 'fill_blanks' && FB) {
             return (
                 '<div class="question-text" id="fb-tv-stage">' +
@@ -183,41 +183,46 @@ window.TVApp.RenderQuestion = (function () {
         if (q.question_type === 'word_search') return wordSearchAreaHtml(q);
         if (q.question_type === 'word_cloud') return window.TVApp.WordCloud.stageHtml();
         if (q.question_type === 'hotspot') return window.TVApp.Hotspot.devicesNoteHtml();
+        if (q.question_type === 'triangle') return window.TVApp.Triangle.devicesNoteHtml();
         if (tieneImagen)
             return '<div style="text-align:center;padding:20px;color:rgba(255,255,255,0.6);font-style:italic;font-size:18px">📱 Los jugadores ven las opciones en sus dispositivos</div>';
         return '<div class="options-grid" id="options-grid">' + optionsHtml(q) + '</div>';
     }
 
     function nextButtonText(state) {
-        const isLast = state.totalQuestions > 0 && state.currentQuestionIndex >= state.totalQuestions - 1;
+        var isLast = state.totalQuestions > 0 && state.currentQuestionIndex >= state.totalQuestions - 1;
         return isLast && !window.isTrivialGame ? 'Ver Ránking ★' : 'Siguiente →';
     }
 
     function renderPregunta(q) {
-        const state = window.TVApp.State;
+        var state = window.TVApp.State;
         state.currentQuestion = q;
-        const tipoContenido = q.tipo_contenido || 'texto';
-        const urlRecurso = q.url_recurso || null;
-        const tieneImagen = tipoContenido === 'imagen' && urlRecurso;
-        const tieneAudio = tipoContenido === 'audio' && urlRecurso;
+        var tipoContenido = q.tipo_contenido || 'texto';
+        var urlRecurso = q.url_recurso || null;
+        var tieneImagen = tipoContenido === 'imagen' && urlRecurso;
+        var tieneAudio = tipoContenido === 'audio' && urlRecurso;
 
-        let multimediaHTML = '';
+        var multimediaHTML = '';
         if (tieneImagen && q.question_type === 'hotspot') {
             // Toca la imagen: escenario donde se dibujan el área y los toques al revelar
             multimediaHTML = window.TVApp.Hotspot.questionImageHtml(q);
+        } else if (q.question_type === 'triangle') {
+            // El Triángulo: su hueco siempre está; la imagen lo ocupa mientras se responde
+            multimediaHTML = window.TVApp.Triangle.questionHtml(q, tieneImagen ? urlRecurso : null);
         } else if (tieneImagen) {
             multimediaHTML = imageHtml(urlRecurso);
-        } else if (tieneAudio) {
-            multimediaHTML = audioHtml(urlRecurso);
+        }
+        if (tieneAudio) {
+            multimediaHTML += audioHtml(urlRecurso);
             setTimeout(function () {
                 playQuestionAudio(urlRecurso);
             }, 200);
         }
 
-        const questionTimeLimit = q.time_limit || 30;
-        const answerAreaHTML = answerAreaHtml(q, tieneImagen);
-        const nxtText = nextButtonText(state);
-        const mainHtml =
+        var questionTimeLimit = q.time_limit || 30;
+        var answerAreaHTML = answerAreaHtml(q, tieneImagen);
+        var nxtText = nextButtonText(state);
+        var mainHtml =
             '<div class="question-container"><div class="question-header"><table><tr><td style="width:150px"><img src="/images/logo.svg" alt="XiRo!" style="max-width:100px"></td><td style="text-align:center"><div class="timer" id="timer" data-tv-action="toggle-pause-timer" style="cursor:pointer" title="Clic para pausar/reanudar">' +
             questionTimeLimit +
             '</div></td><td style="text-align:right;font-size:18px;font-weight:bold">RESPUESTAS: <span id="ans-count">0</span> / <span id="ans-total">' +

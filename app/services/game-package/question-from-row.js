@@ -9,7 +9,7 @@
 const FB = require('../../public/js/core/fill-blanks-text');
 
 // Tipos que no guardan opciones propias (fill_blanks las deriva de los corchetes del enunciado)
-const NO_OPTION_TYPES = ['fill_blanks', 'hotspot', 'word_cloud', 'numeric_approximation', 'word_scramble'];
+const NO_OPTION_TYPES = ['fill_blanks', 'hotspot', 'word_cloud', 'numeric_approximation', 'word_scramble', 'triangle'];
 
 const isSet = value => value !== null && value !== undefined && value !== '';
 // pg devuelve NUMERIC como texto
@@ -31,13 +31,13 @@ function optionFromRow(option) {
     });
 }
 
-/** El área se guarda como JSONB; una fila antigua o un driver distinto pueden traerla como texto. */
-function parseArea(area) {
-    if (typeof area !== 'string') return area;
+/** Área y receta son JSONB; una fila antigua o un driver distinto pueden traerlas como texto. */
+function parseJsonColumn(value) {
+    if (typeof value !== 'string') return value;
     try {
-        return JSON.parse(area);
+        return JSON.parse(value);
     } catch (_err) {
-        // Un área ilegible viaja como falta: el validador lo señala con la ubicación de la pregunta
+        // Un valor ilegible viaja como falta: el validador lo señala con la ubicación de la pregunta
         return null;
     }
 }
@@ -61,7 +61,13 @@ function typeFields(row, type) {
         case 'word_scramble':
             return { correctWord: row.correct_word };
         case 'hotspot':
-            return { hotspotArea: parseArea(row.hotspot_area), hotspotTolerance: num(row.hotspot_tolerance) };
+            return { hotspotArea: parseJsonColumn(row.hotspot_area), hotspotTolerance: num(row.hotspot_tolerance) };
+        case 'triangle':
+            return {
+                triangleRecipe: parseJsonColumn(row.triangle_recipe),
+                triangleTolerance: num(row.triangle_tolerance),
+                maxPoints: num(row.max_points)
+            };
         case 'word_cloud':
             return { maxWords: num(row.max_words) };
         default:

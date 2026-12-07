@@ -16,6 +16,11 @@ const {
     hotspotQuestionRule,
     hotspotRuleMessages
 } = require('../application/validators/HotspotQuestionValidator');
+const {
+    triangleFields,
+    triangleQuestionRule,
+    triangleRuleMessages
+} = require('../application/validators/TriangleQuestionValidator');
 
 // Opción de pregunta
 const optionSchema = Joi.object({
@@ -128,6 +133,7 @@ const questionSchema = Joi.object({
         'number.positive': 'El límite de tolerancia debe ser mayor a 0'
     }),
     ...hotspotFields,
+    ...triangleFields,
     // Nube de palabras: cuántas palabras escribe cada jugador (el editor manda null en los demás tipos)
     maxWords: Joi.number().integer().min(1).max(5).allow(null).optional().messages({
         'number.base': 'Las palabras por jugador deben ser un número',
@@ -184,7 +190,7 @@ const questionSchema = Joi.object({
         }),
     options: Joi.when('type', {
         switch: [
-            { is: Joi.valid('numeric_approximation', 'word_scramble', 'hotspot', 'word_cloud'), then: Joi.optional() },
+            { is: Joi.valid('numeric_approximation', 'word_scramble', 'hotspot', 'word_cloud', 'triangle'), then: Joi.optional() },
             { is: 'word_search', then: wordSearchOptionsSchema },
             // Opcionales y posiblemente vacías a nivel de clave: con la frase entre corchetes
             // (JSON importado, que llega con options: []) las palabras las genera
@@ -211,6 +217,8 @@ const questionSchema = Joi.object({
     .custom(fillBlanksQuestionRule, 'fill_blanks question')
     // Toca la imagen: imagen principal y área válida (normalizada)
     .custom(hotspotQuestionRule, 'hotspot question')
-    .messages({ ...fillBlanksRuleMessages, ...hotspotRuleMessages });
+    // El Triángulo: receta válida (normalizada)
+    .custom(triangleQuestionRule, 'triangle question')
+    .messages({ ...fillBlanksRuleMessages, ...hotspotRuleMessages, ...triangleRuleMessages });
 
 module.exports = { optionSchema, orderOptionSchema, questionSchema };

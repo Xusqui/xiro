@@ -14,6 +14,10 @@
     "presenter.reveal.survey_multiple_caption_one": "1 Antwort · jede Person konnte mehrere wählen",
     "presenter.reveal.survey_multiple_caption_other": "{count} Antworten · jede Person konnte mehrere wählen",
     "presenter.reveal.hotspot_inside": "{n} von {total} im Bereich",
-    "presenter.reveal.hotspot_nobody": "Niemand hat geantwortet"
+    "presenter.reveal.hotspot_nobody": "Niemand hat geantwortet",
+    "presenter.reveal.triangle_exact": "{n} von {total} haben ins Schwarze getroffen",
+    "presenter.reveal.triangle_nobody": "Niemand hat geantwortet",
+    "presenter.reveal.triangle_room": "Saal",
+    "presenter.reveal.triangle_real": "Echt"
   }
 }

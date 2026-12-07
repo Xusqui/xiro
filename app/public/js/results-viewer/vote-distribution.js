@@ -52,9 +52,17 @@
         return { label: _t('xiro_results_viewer.vote.hotspot_out', 'Fuera'), correct: false };
     }
 
+    // El Triángulo: cada reparto es distinto; se agrupan en clavados, cerca (con puntos) y lejos
+    function triangleVote(answer) {
+        if (answer.correct === 'Sí') return { label: _t('xiro_results_viewer.vote.triangle_exact', 'Clavada'), correct: true };
+        if (Number(answer.pts) > 0) return { label: _t('xiro_results_viewer.vote.triangle_near', 'Cerca'), correct: null };
+        return { label: _t('xiro_results_viewer.vote.triangle_far', 'Lejos'), correct: false };
+    }
+
     function votesOf(answer, questionType) {
         if (MULTI_SELECT_TYPES.has(questionType)) return selectedOptions(answer);
         if (questionType === 'hotspot') return [hotspotVote(answer)];
+        if (questionType === 'triangle') return [triangleVote(answer)];
         const label = String(answer.answer || '').trim() || NO_SELECTION;
         return [{ label, correct: correctnessOf(answer) }];
     }

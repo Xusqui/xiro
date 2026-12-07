@@ -205,6 +205,15 @@ function hotspotValues(question) {
     ];
 }
 
+/** Receta (JSON) y tolerancia de «El Triángulo»; NULL en el resto de tipos. */
+function triangleValues(question) {
+    const isTriangle = question.type === 'triangle';
+    return [
+        isTriangle && question.triangleRecipe ? JSON.stringify(question.triangleRecipe) : null,
+        isTriangle ? (question.triangleTolerance ?? null) : null
+    ];
+}
+
 // Valores por defecto de las columnas mc_* (migración 20260307000002)
 const MC_DEFAULTS = Object.freeze({ points: 10, penalty: 10, bonus: 20 });
 
@@ -241,7 +250,8 @@ function buildQuestionValues(bankId, question) {
         question.correctWord ?? null,
         question.question_image_url ?? null,
         ...hotspotValues(question),
-        ...mcScoringValues(question)
+        ...mcScoringValues(question),
+        ...triangleValues(question)
     ];
 }
 
@@ -340,7 +350,8 @@ async function updateExistingQuestion(client, question) {
              tolerance_mode = $10, tolerance_value = $11, tolerance_cap = $12,
              correct_word = $13, question_image_url = $14,
              hotspot_area = $15, hotspot_tolerance = $16, image_credit = $17, max_words = $18,
-             mc_points_per_correct = $19, mc_penalty_per_incorrect = $20, mc_perfect_bonus = $21
+             mc_points_per_correct = $19, mc_penalty_per_incorrect = $20, mc_perfect_bonus = $21,
+             triangle_recipe = $22, triangle_tolerance = $23
          WHERE id = $6`,
         [
             question.questionText,
@@ -358,7 +369,8 @@ async function updateExistingQuestion(client, question) {
             question.correctWord ?? null,
             question.question_image_url ?? null,
             ...hotspotValues(question),
-            ...mcScoringValues(question)
+            ...mcScoringValues(question),
+            ...triangleValues(question)
         ]
     );
 }
@@ -369,8 +381,8 @@ async function insertQuestion(client, bankId, question) {
          (bank_id, question_text, question_type, tipo_contenido, url_recurso, time_limit,
           correct_answer, max_points, hint_text, tolerance_mode, tolerance_value, tolerance_cap,
           correct_word, question_image_url, hotspot_area, hotspot_tolerance, image_credit, max_words,
-          mc_points_per_correct, mc_penalty_per_incorrect, mc_perfect_bonus)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21)
+          mc_points_per_correct, mc_penalty_per_incorrect, mc_perfect_bonus, triangle_recipe, triangle_tolerance)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23)
          RETURNING id`,
         buildQuestionValues(bankId, question)
     );
@@ -662,7 +674,7 @@ const BANK_QUESTIONS_SQL = `
                 q.hotspot_area,
                 q.hotspot_tolerance,
                 q.image_credit,
-                q.max_words,
+                q.max_words, q.triangle_recipe, q.triangle_tolerance,
                 json_agg(
                     json_build_object(
                         'optionText', o.option_text,

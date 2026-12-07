@@ -12,9 +12,11 @@ const { processWordSearchAnswer, getWordSearchStreakAction } = require('../../..
 const { getNumericStreakAction } = require('../../../domain/services/NumericAnswerService');
 const { processFillBlanksAnswer } = require('../../../domain/services/FillBlanksService');
 const { processHotspotAnswer } = require('../../../domain/services/HotspotAnswerService');
+const { processTriangleAnswer } = require('../../../domain/services/TriangleAnswerService');
 const { isValidFoundPayload } = require('../../validators/WordSearchQuestionValidator');
 const { isValidWordsPayload } = require('../../validators/FillBlanksQuestionValidator');
 const { isValidTapPayload } = require('../../validators/HotspotQuestionValidator');
+const { isValidMixPayload } = require('../../validators/TriangleQuestionValidator');
 const { freeInputValidator, elapsedSeconds, scoreWithScoringService } = require('./shared');
 
 const numeric = Object.freeze({
@@ -80,10 +82,19 @@ const hotspot = Object.freeze({
     evaluate: (ctx) => processHotspotAnswer({ question: ctx.currentQuestion, playerAnswer: ctx.payload.tap })
 });
 
+const triangle = Object.freeze({
+    lateAnswer: true,
+    // Puntúa por cercanía como la numérica: clavada sube la racha, con puntos la mantiene
+    streakAction: getNumericStreakAction,
+    validate: freeInputValidator((payload) => isValidMixPayload(payload.mix)),
+    evaluate: (ctx) => processTriangleAnswer({ question: ctx.currentQuestion, playerAnswer: ctx.payload.mix })
+});
+
 module.exports = {
     numeric_approximation: numeric,
     word_scramble: wordScramble,
     word_search: wordSearch,
     fill_blanks: fillBlanks,
-    hotspot
+    hotspot,
+    triangle
 };

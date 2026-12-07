@@ -19,7 +19,8 @@ const NORMALIZERS = {
     matching: require('./question-types/matching').normalize,
     survey_multiple: require('./question-types/survey-multiple').normalize,
     hotspot: require('./question-types/hotspot').normalize,
-    word_cloud: require('./question-types/word-cloud').normalize
+    word_cloud: require('./question-types/word-cloud').normalize,
+    triangle: require('./question-types/triangle').normalize
 };
 
 /**

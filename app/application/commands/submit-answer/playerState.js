@@ -17,6 +17,7 @@ const answerStatsStore = require('../../../services/AnswerStatsStore');
 const { normalizeSelection } = require('../../../domain/services/SurveyMultipleAnswerService');
 const { getAnswerHandler } = require('../../question-types/AnswerHandlerRegistry');
 const { normalizeTap } = require('../../../public/js/core/hotspot-area');
+const { normalizeMix } = require('../../../public/js/core/triangle-recipe');
 
 // Respuesta libre tal cual se guarda, según lo que envía el jugador (answerShape)
 const FREE_INPUT_VALUES = Object.freeze({
@@ -24,7 +25,8 @@ const FREE_INPUT_VALUES = Object.freeze({
     text: payload => String(payload.playerAnswer),
     found: payload => [...(payload.found || [])],
     words: payload => [...(payload.words || [])],
-    tap: payload => normalizeTap(payload.tap)
+    tap: payload => normalizeTap(payload.tap),
+    mix: payload => normalizeMix(payload.mix)
 });
 
 function persistFreeInputAnswer({ player, socket, game, questionTimeLimit }, normalizedAnswer) {

@@ -5,7 +5,7 @@
 
 // Tipos en los que se piden candidatas de más (prompt-builder): las inválidas
 // se descartan en vez de rechazar el lote entero.
-const LENIENT_TYPES = new Set(['word_scramble', 'fill_blanks', 'word_search', 'matching']);
+const LENIENT_TYPES = new Set(['word_scramble', 'fill_blanks', 'word_search', 'matching', 'triangle']);
 
 const TYPE_VALIDATORS = {
     quiz: require('./question-types/quiz').validate,
@@ -19,7 +19,8 @@ const TYPE_VALIDATORS = {
     matching: require('./question-types/matching').validate,
     survey_multiple: require('./question-types/survey-multiple').validate,
     hotspot: require('./question-types/hotspot').validate,
-    word_cloud: require('./question-types/word-cloud').validate
+    word_cloud: require('./question-types/word-cloud').validate,
+    triangle: require('./question-types/triangle').validate
 };
 
 /**

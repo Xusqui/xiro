@@ -105,8 +105,8 @@ function cambiarTipoPregunta(qIdx, newType) {
         return;
     }
 
-    // Toca la imagen: sin opciones (la imagen y el área van en su sección)
-    if (newType === 'hotspot') {
+    // Toca la imagen y El Triángulo: sin opciones (sus datos van en su sección)
+    if (newType === 'hotspot' || newType === 'triangle') {
         question.options = [];
     }
     // Para preguntas de aproximación numérica, limpiar opciones

@@ -53,11 +53,17 @@ function _hotspotProblem(q, qIdx) {
     return null;
 }
 
+function _triangleProblemMessage(q, qIdx) {
+    const found = triangleProblem(q, qIdx);
+    return found ? _problem(found.fieldId, found.key, found.fallback) : null;
+}
+
 function _typeProblem(q, qIdx) {
     if (_OPTION_TYPES.has(q.type)) return _optionsProblem(q, qIdx);
     if (q.type === 'matching') return _matchingProblem(q, qIdx);
     if (q.type === 'numeric_approximation') return _numericProblem(q, qIdx);
     if (q.type === 'hotspot') return _hotspotProblem(q, qIdx);
+    if (q.type === 'triangle') return _triangleProblemMessage(q, qIdx);
     if (q.type === 'word_scramble' && !/^.{7,10}$/u.test(q.correctWord || '')) {
         return _problem(`word-${qIdx}`, 'admin.q.err_word', 'La palabra debe tener entre 7 y 10 letras');
     }

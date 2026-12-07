@@ -22,7 +22,8 @@ const HOWTO_TOPICS = [
     'survey',
     'survey_multiple',
     'hotspot',
-    'word_cloud'
+    'word_cloud',
+    'triangle'
 ];
 
 // Obligatorio en las diapositivas 'howto'; en las demás se admite null, vacío o ausente

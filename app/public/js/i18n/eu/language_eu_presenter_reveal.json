@@ -14,6 +14,10 @@
     "presenter.reveal.survey_multiple_caption_one": "Erantzun 1 · jokalari bakoitzak hainbat aukera zitzakeen",
     "presenter.reveal.survey_multiple_caption_other": "{count} erantzun · jokalari bakoitzak hainbat aukera zitzakeen",
     "presenter.reveal.hotspot_inside": "{total}(e)tik {n} eremuaren barruan",
-    "presenter.reveal.hotspot_nobody": "Inork ez du erantzun"
+    "presenter.reveal.hotspot_nobody": "Inork ez du erantzun",
+    "presenter.reveal.triangle_exact": "{total} jokalaritik {n}k bete-betean asmatu dute",
+    "presenter.reveal.triangle_nobody": "Inork ez du erantzun",
+    "presenter.reveal.triangle_room": "Aretoa",
+    "presenter.reveal.triangle_real": "Benetakoa"
   }
 }

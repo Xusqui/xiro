@@ -5,6 +5,7 @@
 
 const { collectMediaRefs } = require('../public/js/core/slide-canvas-model');
 const { stripHidden } = require('../public/js/core/slide-canvas-chart-links');
+const { parseRecipe } = require('../public/js/core/triangle-recipe');
 
 /**
  * Sanitiza una pregunta para jugadores (elimina respuestas correctas)
@@ -47,6 +48,11 @@ function sanitizeQuestionForPlayers(question) {
     // word_cloud: cuántas palabras puede enviar cada jugador (no es secreto)
     if (question.question_type === 'word_cloud') {
         sanitized.max_words = question.max_words;
+    }
+
+    // triangle: solo los ingredientes. ❌ NUNCA triangle_recipe (los porcentajes son la solución)
+    if (question.question_type === 'triangle') {
+        sanitized.triangle_labels = parseRecipe(question.triangle_recipe)?.labels;
     }
 
     // fill_blanks: las opciones SON la solución (una palabra por hueco): no viajan al jugador

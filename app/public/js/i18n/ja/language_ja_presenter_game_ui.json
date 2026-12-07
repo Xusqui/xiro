@@ -19,6 +19,7 @@
     "presenter.game.multiple_choice_label": "✓ 複数選択",
     "presenter.game.survey_multiple_label": "複数選択アンケート",
     "presenter.game.previous_slide": "前へ",
-    "presenter.game.hotspot_devices": "スマホで画像をタップしてください"
+    "presenter.game.hotspot_devices": "スマホで画像をタップしてください",
+    "presenter.game.triangle_devices": "スマホで100を配分しよう"
   }
 }

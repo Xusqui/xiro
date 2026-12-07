@@ -110,7 +110,8 @@ const ANSWER_FORMATTERS = Object.freeze({
     survey_multiple: ({ answerResult, options }) => buildSurveyMultipleAnswer(answerResult, options),
     word_search: ({ answerResult }) => buildWordSearchAnswer(answerResult),
     fill_blanks: ({ answerResult }) => buildFillBlanksAnswer(answerResult),
-    hotspot: ({ answerResult }) => buildHotspotAnswer(answerResult)
+    hotspot: ({ answerResult }) => buildHotspotAnswer(answerResult),
+    triangle: ({ answerResult }) => buildTriangleAnswer(answerResult)
 });
 
 function buildAnswerDetails({ flags, payload, options, answerResult }) {
@@ -142,6 +143,13 @@ function buildHotspotAnswer(answerResult) {
         answerGiven: `${inside ? '✓' : '✗'} ${distancePercent} %`,
         hotspotTap: { x: tap.x, y: tap.y, inside, distancePercent }
     };
+}
+
+/** El Triángulo: ✓ clavada o ✗, el reparto en el orden de la receta y su desviación */
+function buildTriangleAnswer(answerResult) {
+    const { mix, exact = false, deviation } = answerResult?.details || {};
+    if (!mix) return { answerGiven: '—' };
+    return { answerGiven: `${exact ? '✓' : '✗'} ${mix.join('/')} (${deviation})` };
 }
 
 function buildWordSearchAnswer(answerResult) {

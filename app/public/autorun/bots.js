@@ -110,6 +110,13 @@ function randomTap() {
     return { x: coord(), y: coord() };
 }
 
+/** Reparto al azar de 100 entre los tres ingredientes del triángulo */
+function randomMix() {
+    const first = Math.floor(Math.random() * 101);
+    const second = Math.floor(Math.random() * (101 - first));
+    return [first, second, 100 - first - second];
+}
+
 // ─── BaseBot ──────────────────────────────────────────────────────────────────
 class BaseBot {
     constructor(nickname, botIndex) {
@@ -300,6 +307,9 @@ class QuizBotIndividual extends BaseBot {
                 // Toca la imagen: un punto al azar de la imagen (a veces cae dentro del área)
                 payload = { ...base, answerType: 'hotspot', tap: randomTap() };
                 break;
+            case 'triangle':
+                payload = { ...base, answerType: 'triangle', mix: randomMix() };
+                break;
             case 'fill_blanks':
                 // Palabras al azar de la longitud de cada hueco (casi siempre falla, como un jugador despistado)
                 payload = {
@@ -426,6 +436,9 @@ class TrivialBotIndividual extends BaseBot {
             case 'hotspot':
                 // Toca la imagen: un punto al azar de la imagen (a veces cae dentro del área)
                 payload = { ...base, answerType: 'hotspot', tap: randomTap() };
+                break;
+            case 'triangle':
+                payload = { ...base, answerType: 'triangle', mix: randomMix() };
                 break;
             case 'fill_blanks':
                 payload = {

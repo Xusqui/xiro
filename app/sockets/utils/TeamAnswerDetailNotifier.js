@@ -6,7 +6,18 @@
  * un equipo puedan replicar la respuesta de un jugador concreto.
  */
 
-const ANSWER_FIELDS = ['answerType', 'index', 'order', 'matches', 'selectedIndices', 'playerAnswer', 'found', 'words'];
+const ANSWER_FIELDS = [
+    'answerType',
+    'index',
+    'order',
+    'matches',
+    'selectedIndices',
+    'playerAnswer',
+    'found',
+    'words',
+    'tap',
+    'mix'
+];
 
 function pickAnswer(data) {
     const answer = {};
