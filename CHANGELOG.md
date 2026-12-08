@@ -2,6 +2,25 @@
 
 ## 3.21.x
 
+### 3.21.1 — 2026-12-08 · `v3.21.1`
+- **feat:** documenta los 13 tipos de pregunta y unifica los nombres «Triángulo» y «Respuesta múltiple»
+  - Documentación de la nube de palabras y del Triángulo:
+  - README y README_ES: 13 tipos de pregunta, filas word_cloud y triangle, y los proveedores de IA actuales (Groq, Gemini, OpenAI y Ollama).
+  - AGENTS.md, docs/HOWTO_SLIDES.md (tema triangle) y docs/CSS_GUIDE.md (triangle.css, word-cloud.css y fonts.css en cada página).
+  - Página de instrucciones: tarjetas de Emparejar, Toca la imagen y Triángulo.
+  - Manual del admin: sopa de letras, Completa la frase, Toca la imagen y Triángulo.
+  - Textos nuevos en los 10 idiomas.
+  - common.css: clases de color de las tarjetas; la de la nube de palabras usaba border-b-indigo-500 y text-indigo-500, que no existían.
+  - Skill /xiro: banco-schema.json al día y bank.mjs acepta y valida word_cloud y triangle; banco.md y SKILL.md hablan de 13 tipos.
+  - Nombres:
+  - «El Triángulo» pasa a «Triángulo» en código, interfaz, PDF, IA, docs y traducciones (sin artículo en cada idioma).
+  - multiple_choice se llama «Respuesta múltiple» en todas partes, con un único nombre por idioma: selector del editor, generador de IA, insignia, presentador, instrucciones, manuales, ayuda de puntos aleatorios, animación howto, PDF y prompt.
+  - El rótulo del móvil en respuesta múltiple se traduce con la clave nueva player.multiple_choice.strip (antes salía en español en todos los idiomas).
+  - PDF: «Pueden haber» pasa a «Puede haber».
+  - Colores:
+  - Generador de IA: el Triángulo en rosa (pink-50 / pink-700), como en el selector.
+  - Juegos personalizados: insignia del Triángulo en plum-700 con texto blanco (fondo del jugador, contraste 8,2:1).
+
 ### 3.21.0 — 2026-12-08 · `v3.21.0`
 - **feat(instalación):** instalador en un comando desde GitHub y plantilla única.
 - **fix(instalación):** crea las carpetas montadas antes de arrancar (probado en Docker de Synology)
