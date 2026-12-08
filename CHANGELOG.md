@@ -2,6 +2,12 @@
 
 ## 3.21.x
 
+### 3.21.3 — 2026-12-08 · `v3.21.3`
+- **fix(ai-generator):** Completa la frase con corchetes y de 1 a 3 huecos variados
+  - La pantalla de resultado y el JSON descargado muestran la frase con las palabras entre corchetes, no con los marcadores internos {{n}}.
+  - Los lotes siguientes reciben las frases ya hechas con corchetes; con {{n}} la IA copiaba el marcador y el parser descartaba esas frases.
+  - El prompt prohíbe {{n}}, [] y ___, pide mezclar frases de 1, 2 y 3 huecos y usa de ejemplo «La infección por [Helicobacter] [pylori] provoca más del 90% de las úlceras [duodenales]».
+
 ### 3.21.2 — 2026-12-08 · `v3.21.2`
 - **docs(manual presentador):** describe el menú de tres puntos en Controles
 - **docs(manual jugador):** capturas de cinco tipos en «Cómo responder»
