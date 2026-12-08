@@ -12,7 +12,8 @@ const musicSettings = require('../public/js/audio/music-settings.js');
 const reactionsCatalog = require('../public/js/core/reactions-catalog.js');
 const avatarsCatalog = require('../public/js/core/avatars-catalog.js');
 
-const SETTINGS_FILE = path.join(__dirname, 'ui-overrides.json');
+// UI_OVERRIDES_FILE: la plantilla de despliegue monta una carpeta (/data/config) en vez del fichero suelto
+const SETTINGS_FILE = process.env.UI_OVERRIDES_FILE || path.join(__dirname, 'ui-overrides.json');
 
 const TEAM_NAME_PATTERN = /^[a-zA-Z0-9áéíóúÁÉÍÓÚüÜñÑçÇàèìòùÀÈÌÒÙâêîôûÂÊÎÔÛäëïöüÄËÏÖÜœŒæÆ\s._-]+$/;
 const TEAM_NAME_MIN = 2;

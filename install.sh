@@ -1,0 +1,255 @@
+#!/bin/sh
+# =====================================================================
+# XiRo! — instalador en un comando
+#   curl -fsSL https://raw.githubusercontent.com/Xusqui/xiro/main/install.sh | sudo sh
+# Para leerlo antes de ejecutarlo:
+#   curl -fsSLO https://raw.githubusercontent.com/Xusqui/xiro/main/install.sh
+#   less install.sh && sudo sh install.sh
+# Se puede repetir: repara o actualiza la plantilla y nunca toca el .env ni los datos.
+# =====================================================================
+set -eu
+
+XIRO_RAW_BASE="${XIRO_RAW_BASE:-https://raw.githubusercontent.com/Xusqui/xiro}"
+MIN_COMPOSE_VERSION="2.20.0"
+WAIT_TIMEOUT_SECONDS=300
+MIN_MEMORY_MB=1900
+MIN_DISK_MB=5000
+
+say() { printf '%s\n' "$*"; }
+warn() { printf '! %s\n' "$*" >&2; }
+fail() { printf '✗ %s\n' "$*" >&2 && exit 1; }
+usage() { say "Uso: sh install.sh [--domain quiz.ejemplo.com] [--dir CARPETA] [--mode caddy|proxy] [--version X.Y.Z] [--yes]"; }
+
+# version_at_least ACTUAL MINIMA: éxito si ACTUAL >= MINIMA (acepta «v2.29.7-desktop.1»)
+version_at_least() {
+    printf '%s %s\n' "$1" "$2" | awk '{
+        sub(/^v/, "", $1); sub(/[^0-9.].*$/, "", $1)
+        split($1, current, "."); split($2, minimum, ".")
+        for (i = 1; i <= 3; i++) {
+            if (current[i] + 0 > minimum[i] + 0) exit 0
+            if (current[i] + 0 < minimum[i] + 0) exit 1
+        }
+        exit 0
+    }'
+}
+
+# Mismas reglas que app/config/public-domain.js: host[:puerto], sin esquema ni ruta
+normalize_domain() {
+    host=$(printf '%s' "$1" | tr 'A-Z' 'a-z' | sed 's/^[[:space:]]*//; s/[[:space:]]*$//; s#^https\{0,1\}://##; s#/*$##')
+    printf '%s' "$host" | grep -Eq '^[a-z0-9]([a-z0-9.-]*[a-z0-9])?(:[0-9]{1,5})?$' || return 1
+    printf '%s\n' "$host"
+}
+
+# XIRO_HOST_ROOT solo existe para los tests
+detect_nas() {
+    if [ -f "${XIRO_HOST_ROOT:-}/etc/synoinfo.conf" ]; then echo synology && return 0; fi
+    if [ -f "${XIRO_HOST_ROOT:-}/etc/config/qpkg.conf" ]; then echo qnap && return 0; fi
+    echo none
+}
+
+default_install_dir() {
+    case "$1" in
+        synology) echo /volume1/docker/xiro ;;
+        qnap) echo /share/Container/xiro ;;
+        *) echo /opt/xiro ;;
+    esac
+}
+
+# choose_mode NAS PUERTOS_WEB_OCUPADOS: un NAS o un equipo con 80/443 en uso ya tiene su proxy
+choose_mode() {
+    if [ "$1" != none ] || [ "$2" = yes ]; then echo proxy; else echo caddy; fi
+}
+
+# Sin ss ni netstat no se puede saber: se da por libre y lo dirá Docker al arrancar
+port_in_use() {
+    { ss -ltn 2>/dev/null || netstat -ltn 2>/dev/null || true; } | awk '{print $4}' | grep -Eq "[:.]$1\$"
+}
+
+web_ports_busy() {
+    if port_in_use 80 || port_in_use 443; then echo yes; else echo no; fi
+}
+
+# write_env DESTINO DOMINIO MODO PLANTILLA
+write_env() {
+    profiles=""
+    if [ "$3" = caddy ]; then profiles=caddy; fi
+    sed -e "s#^XIRO_DOMAIN=.*#XIRO_DOMAIN=$2#" -e "s#^COMPOSE_PROFILES=.*#COMPOSE_PROFILES=$profiles#" "$4" >"$1"
+}
+
+# migrate_env ENV PLANTILLA_ANTERIOR: completa un .env de antes de XIRO_DOMAIN sin tocar lo que ya tiene
+migrate_env() {
+    if ! grep -q '^XIRO_DOMAIN=' "$1"; then
+        old_host=$(grep '^SERVER_HOST=' "$1" | tail -1 | cut -d= -f2-)
+        printf '\n# Añadido por install.sh\nXIRO_DOMAIN=%s\n' "$old_host" >>"$1"
+    fi
+    if ! grep -q '^COMPOSE_PROFILES=' "$1"; then
+        profiles=""
+        if grep -q '^  caddy:' "$2" 2>/dev/null; then profiles=caddy; fi
+        printf 'COMPOSE_PROFILES=%s\n' "$profiles" >>"$1"
+    fi
+}
+
+env_value() {
+    value=$(grep "^$1=" .env | tail -1 | cut -d= -f2-)
+    printf '%s\n' "${value:-${2:-}}"
+}
+
+download() {
+    if command -v curl >/dev/null 2>&1; then
+        curl -fsSL --retry 3 --max-time 60 "$1" -o "$2" || fail "No se pudo descargar $1"
+    elif command -v wget >/dev/null 2>&1; then
+        wget -q -T 60 -O "$2" "$1" || fail "No se pudo descargar $1"
+    else
+        fail "Hace falta curl o wget para descargar la plantilla."
+    fi
+}
+
+parse_args() {
+    while [ $# -gt 0 ]; do
+        case "$1" in
+            --yes) ASSUME_YES=yes && shift && continue ;;
+            -h | --help) usage && exit 0 ;;
+            --domain | --dir | --mode | --version) [ $# -ge 2 ] || fail "Falta el valor de $1" ;;
+            *) fail "Opción desconocida: $1 (usa --help)" ;;
+        esac
+        case "$1" in
+            --domain) DOMAIN=$2 ;;
+            --dir) INSTALL_DIR=$2 ;;
+            --version) XIRO_REF="v${2#v}" ;;
+            --mode) MODE=$2 ;;
+        esac
+        shift 2
+    done
+    case "$MODE" in "" | caddy | proxy) ;; *) fail "--mode admite caddy o proxy" ;; esac
+}
+
+check_requirements() {
+    command -v docker >/dev/null 2>&1 || fail "No encuentro Docker. Instálalo (en un NAS, desde su centro de paquetes) y vuelve a ejecutar esto."
+    docker info >/dev/null 2>&1 || fail "Docker no responde: ¿está arrancado? Ejecuta el instalador con sudo."
+    compose_version=$(docker compose version --short 2>/dev/null || true)
+    [ -n "$compose_version" ] || fail "Falta Docker Compose v2 (el comando «docker compose»)."
+    version_at_least "$compose_version" "$MIN_COMPOSE_VERSION" ||
+        fail "Docker Compose $compose_version es antiguo: hace falta $MIN_COMPOSE_VERSION o posterior."
+    architecture=$(uname -m)
+    case "$architecture" in
+        x86_64 | amd64) ;;
+        *) fail "Las imágenes de XiRo! son para x86_64 (amd64) y este equipo es $architecture." ;;
+    esac
+}
+
+existing_parent() {
+    dir=$1
+    while [ ! -d "$dir" ]; do dir=$(dirname "$dir"); done
+    printf '%s\n' "$dir"
+}
+
+check_resources() {
+    if [ -r /proc/meminfo ]; then
+        memory_mb=$(awk '/^MemTotal:/ {print int($2 / 1024)}' /proc/meminfo)
+        [ "$memory_mb" -ge "$MIN_MEMORY_MB" ] || warn "Este equipo tiene $memory_mb MB de RAM; XiRo! necesita unos 2 GB."
+    fi
+    disk_mb=$(df -Pk "$(existing_parent "$INSTALL_DIR")" | awk 'NR == 2 {print int($4 / 1024)}')
+    [ "${disk_mb:-0}" -ge "$MIN_DISK_MB" ] || warn "Quedan $disk_mb MB libres; conviene tener al menos 5 GB."
+}
+
+# Solo avisa: detrás de un router el dominio apunta a la IP pública, no a la de este equipo
+check_domain() {
+    host=${1%%:*}
+    command -v getent >/dev/null 2>&1 || command -v nslookup >/dev/null 2>&1 || return 0
+    getent hosts "$host" >/dev/null 2>&1 || nslookup "$host" >/dev/null 2>&1 ||
+        warn "$host todavía no resuelve a ninguna IP: hasta que apunte a este servidor no habrá HTTPS."
+}
+
+ask_domain() {
+    [ "$ASSUME_YES" != yes ] || fail "Con --yes hace falta --domain (p. ej. --domain quiz.ejemplo.com)."
+    [ -r /dev/tty ] || fail "No puedo preguntar el dominio: usa --domain quiz.ejemplo.com"
+    printf 'Dominio por el que se entrará a XiRo! (p. ej. quiz.ejemplo.com): ' >/dev/tty
+    read -r DOMAIN </dev/tty
+}
+
+resolve_new_install() {
+    [ -n "$DOMAIN" ] || ask_domain
+    normalized=$(normalize_domain "$DOMAIN") || fail "«$DOMAIN» no parece un dominio (algo como quiz.ejemplo.com)."
+    DOMAIN=$normalized
+    ports_busy=$(web_ports_busy)
+    MODE=${MODE:-$(choose_mode "$1" "$ports_busy")}
+    if [ "$MODE" = caddy ] && [ "$ports_busy" = yes ]; then
+        fail "Los puertos 80 o 443 ya están en uso: usa --mode proxy con tu proxy inverso, o libéralos."
+    fi
+    check_domain "$DOMAIN"
+    say "Instalando XiRo! en $INSTALL_DIR para https://$DOMAIN (HTTPS: $MODE)"
+}
+
+resolve_settings() {
+    nas=$(detect_nas)
+    INSTALL_DIR=${INSTALL_DIR:-$(default_install_dir "$nas")}
+    if [ -f "$INSTALL_DIR/.env" ]; then
+        IS_NEW_INSTALL=no
+        say "Instalación existente en $INSTALL_DIR: se actualiza la plantilla y se conserva el .env."
+    else
+        IS_NEW_INSTALL=yes
+        resolve_new_install "$nas"
+    fi
+}
+
+install_files() {
+    mkdir -p "$INSTALL_DIR"
+    cd "$INSTALL_DIR"
+    download "$XIRO_RAW_BASE/$XIRO_REF/docker-compose.deploy.yml" docker-compose.yml.new
+    if [ -f .env ]; then
+        migrate_env .env docker-compose.yml
+    else
+        download "$XIRO_RAW_BASE/$XIRO_REF/.env.example" .env.example
+        write_env .env "$DOMAIN" "$MODE" .env.example
+    fi
+    if [ -f docker-compose.yml ] && ! cmp -s docker-compose.yml docker-compose.yml.new; then
+        cp docker-compose.yml docker-compose.yml.anterior
+        say "Plantilla anterior guardada en docker-compose.yml.anterior"
+    fi
+    mv docker-compose.yml.new docker-compose.yml
+}
+
+check_free_app_port() {
+    [ "$IS_NEW_INSTALL" = yes ] || return 0
+    app_port=$(env_value APP_PORT 3000)
+    if port_in_use "$app_port"; then
+        fail "El puerto $app_port ya está en uso. Cambia APP_PORT en $INSTALL_DIR/.env y vuelve a ejecutar el instalador."
+    fi
+}
+
+start_services() {
+    say "Descargando imágenes (la primera vez tarda unos minutos)…"
+    docker compose pull --quiet
+    say "Arrancando XiRo! (espera a que todo responda, hasta $WAIT_TIMEOUT_SECONDS s)…"
+    if ! docker compose up -d --wait --wait-timeout "$WAIT_TIMEOUT_SECONDS" --remove-orphans; then
+        docker compose ps -a >&2 || true
+        docker compose logs --tail 40 >&2 || true
+        fail "XiRo! no ha llegado a arrancar. Arriba tienes el estado y los últimos logs de cada servicio."
+    fi
+}
+
+print_summary() {
+    domain=$(env_value XIRO_DOMAIN)
+    say ""
+    say "✓ XiRo! está en marcha en $INSTALL_DIR"
+    if [ "$(env_value COMPOSE_PROFILES)" != caddy ]; then
+        say "  · Tu proxy inverso: HTTPS para $domain → http://127.0.0.1:$(env_value APP_PORT 3000), con WebSocket."
+    fi
+    say "  · Abre https://$domain/admin.html y crea tu cuenta: la primera es la de administrador."
+    say "  · Copias de seguridad: la carpeta $INSTALL_DIR y el volumen de Docker *_xiro_secrets."
+    say "  · Actualizar: botón «Actualizar» del panel. Reparar: vuelve a ejecutar este instalador."
+}
+
+main() {
+    DOMAIN="" INSTALL_DIR="" MODE="" ASSUME_YES=no XIRO_REF=main IS_NEW_INSTALL=yes
+    parse_args "$@"
+    check_requirements
+    resolve_settings
+    check_resources
+    install_files
+    check_free_app_port
+    start_services
+    print_summary
+}
+
+[ "${XIRO_INSTALL_SOURCED:-0}" = 1 ] || main "$@"

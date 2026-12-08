@@ -47,7 +47,7 @@ Con una clave ya guardada, el campo aparece vacío con la clave enmascarada como
 
 En Groq, Gemini y OpenAI, al guardar solo se comprueba el formato de la clave; no se hace ninguna llamada de prueba. En Ollama sí se consulta el servidor.
 
-Todo se guarda en `app/ai-generator/groq-key.json` dentro del contenedor. El nombre se mantiene por compatibilidad con los bind mounts de `docker-compose.yml` y `docker-compose.deploy.yml`. Formato:
+Todo se guarda en `groq-key.json`: en la plantilla de despliegue, `config/groq-key.json` de la carpeta de instalación (`/data/config` dentro del contenedor, ruta en `AI_KEYS_FILE`); desde el código fuente, `app/ai-generator/groq-key.json`. El nombre se mantiene por compatibilidad con las instalaciones anteriores. Formato:
 
 ```json
 {

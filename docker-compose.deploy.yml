@@ -1,14 +1,24 @@
 # =====================================================================
-# XiRo! — despliegue en un servidor público CON Caddy (opción A del README)
+# XiRo! — plantilla de despliegue (la única)
 #
-# Para un VPS o servidor sin proxy inverso delante: el contenedor «caddy»
-# ocupa los puertos 80 y 443 y obtiene el certificado HTTPS él solo.
-# Cambia «xiro.pro» por tu dominio en el servicio caddy (al final).
+# Instalación en un comando: descarga esta plantilla, crea el .env y arranca.
+#   curl -fsSL https://raw.githubusercontent.com/Xusqui/xiro/main/install.sh | sudo sh
 #
-# ¿Ya tienes tu propio proxy inverso (NAS Synology/QNAP, nginx, Nginx Proxy
-# Manager…)? Usa docker-compose.deploy.nas.yml (opción B del README).
+# A mano: copia este fichero como docker-compose.yml y .env.example como .env,
+# escribe tu dominio en XIRO_DOMAIN y ejecuta «docker compose up -d --wait».
 #
-# Copia este fichero como docker-compose.yml junto al .env.
+# HTTPS, según COMPOSE_PROFILES en el .env:
+#   - caddy (por defecto): para un servidor sin nada delante. El contenedor
+#     «caddy» ocupa los puertos 80 y 443 y consigue el certificado él solo.
+#   - vacío: ya tienes tu propio proxy inverso (NAS Synology/QNAP, nginx,
+#     Nginx Proxy Manager…). El backend escucha en 127.0.0.1:3000 (APP_BIND y
+#     APP_PORT en el .env) y tu proxy debe:
+#       - servir HTTPS con un certificado válido,
+#       - reenviar a http://127.0.0.1:3000,
+#       - dejar pasar WebSocket (cabeceras Upgrade y Connection),
+#       - enviar X-Forwarded-For y X-Forwarded-Proto.
+#
+# Este fichero no lleva nada tuyo: para actualizarlo, cópialo encima sin más.
 # =====================================================================
 
 networks:
@@ -16,17 +26,18 @@ networks:
     driver: bridge
 
 services:
-  # Crea las contraseñas y claves la primera vez (volumen xiro_secrets) y no las toca después.
-  # Si ya tenías DB_PASSWORD, REDIS_PASSWORD, JWT_SECRET o UPDATER_TOKEN en el .env, usa esos valores.
-  secrets:
+  # Prepara la instalación antes de que arranque nada: crea las contraseñas y claves la primera
+  # vez (volumen xiro_secrets; si el .env ya traía DB_PASSWORD, REDIS_PASSWORD, JWT_SECRET o
+  # UPDATER_TOKEN, usa esos valores), las carpetas de datos y los JSON de config/, con el dueño
+  # que necesita el backend. Nunca toca lo que ya existe ni el contenido de las carpetas.
+  init:
     image: xusqui/xiro-backend:latest
-    container_name: xiro_secrets
+    container_name: xiro_init
     user: "0:0"
     working_dir: /usr/src/app
-    command: ["node", "scripts/generate-secrets.js"]
+    command: ["node", "scripts/prepare-install.js"]
     restart: "no"
-    networks:
-      - xiro_internal
+    network_mode: none
     environment:
       DB_PASSWORD: ${DB_PASSWORD:-}
       REDIS_PASSWORD: ${REDIS_PASSWORD:-}
@@ -34,6 +45,10 @@ services:
       UPDATER_TOKEN: ${UPDATER_TOKEN:-}
     volumes:
       - xiro_secrets:/secrets
+      - ./config:/install/config
+      - ./public/uploads:/install/uploads
+      - ./public/images/personalizations:/install/personalizations
+      - ./logs:/install/logs
 
   db:
     image: postgres:15-alpine
@@ -43,18 +58,18 @@ services:
     networks:
       - xiro_internal
     environment:
-      POSTGRES_USER: ${DB_USER}
+      POSTGRES_USER: ${DB_USER:-postgres}
       POSTGRES_PASSWORD_FILE: /secrets/db_password
-      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_DB: ${DB_NAME:-xiro_db}
       POSTGRES_INITDB_ARGS: "-E UTF8 --locale=es_ES.UTF-8"
     volumes:
       - ./postgres_data:/var/lib/postgresql/data
       - xiro_secrets:/secrets:ro
     depends_on:
-      secrets:
+      init:
         condition: service_completed_successfully
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-postgres} -d ${DB_NAME:-xiro_db}"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -78,7 +93,7 @@ services:
       timeout: 3s
       retries: 5
     depends_on:
-      secrets:
+      init:
         condition: service_completed_successfully
 
   chrome:
@@ -100,18 +115,28 @@ services:
     mem_limit: 1500m
     networks:
       - xiro_internal
-    # ports:
-    #   - "80:3000"
+    # Solo en 127.0.0.1 por defecto: lo alcanza un proxy del mismo host (DSM, QTS, nginx).
+    # Si el proxy está en otra máquina o en un contenedor sin acceso al host, pon
+    # APP_BIND=0.0.0.0 (o la IP de la LAN) en el .env. No abras este puerto en el router.
+    ports:
+      - "${APP_BIND:-127.0.0.1}:${APP_PORT:-3000}:3000"
     volumes:
       - ./public/uploads:/usr/src/app/public/uploads
       - ./public/images/personalizations:/usr/src/app/public/images/personalizations
       - ./logs:/usr/src/app/logs
-      - ./config/ui-overrides.json:/usr/src/app/config/ui-overrides.json
-      - ./config/runtime-overrides.json:/usr/src/app/config/runtime-overrides.json
-      - ./config/groq-key.json:/usr/src/app/ai-generator/groq-key.json:rw
+      - ./config:/data/config
       - /etc/machine-id:/host/machine-id:ro
       - xiro_secrets:/secrets:ro
+    env_file: .env
     environment:
+      XIRO_DOMAIN: ${XIRO_DOMAIN:?Falta XIRO_DOMAIN en el .env (tu dominio, p. ej. quiz.ejemplo.com)}
+      DB_HOST: db
+      DB_PORT: "5432"
+      REDIS_URL: redis://redis:6379
+      UI_OVERRIDES_FILE: /data/config/ui-overrides.json
+      RUNTIME_OVERRIDES_FILE: /data/config/runtime-overrides.json
+      AI_KEYS_FILE: /data/config/groq-key.json
+      INSTANCE_ID_FILE: /data/config/instance-id.json
       MACHINE_ID_PATH: /host/machine-id
       CHROME_WS_ENDPOINT: ws://chrome:3000
       CHROME_CONTROL_URL: http://updater:8080
@@ -121,14 +146,20 @@ services:
       REDIS_PASSWORD_FILE: /secrets/redis_password
       UPDATER_TOKEN: ${UPDATER_TOKEN:-}
       UPDATER_TOKEN_FILE: /secrets/updater_token
-    env_file: .env
     depends_on:
-      secrets:
+      init:
         condition: service_completed_successfully
       db:
         condition: service_healthy
       redis:
         condition: service_healthy
+    # «docker compose up -d --wait» espera a que esto responda: instalación lista de verdad.
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3000/ready || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 90s
 
   backup:
     image: xusqui/xiro-backup:latest
@@ -139,13 +170,17 @@ services:
     env_file: .env
     environment:
       DB_PASSWORD_FILE: /secrets/db_password
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_USER: ${DB_USER:-postgres}
+      DB_NAME: ${DB_NAME:-xiro_db}
     volumes:
       - ./backups:/backups
       - ./config:/app-config:ro
       - ./logs:/app/logs
       - xiro_secrets:/secrets:ro
     depends_on:
-      secrets:
+      init:
         condition: service_completed_successfully
       db:
         condition: service_healthy
@@ -171,12 +206,15 @@ services:
       - ./:/deploy:ro
       - xiro_secrets:/secrets:ro
     depends_on:
-      secrets:
+      init:
         condition: service_completed_successfully
 
+  # HTTPS automático (perfil caddy). Necesita los puertos 80 y 443 libres y abiertos, y que el
+  # dominio de XIRO_DOMAIN apunte a este servidor.
   caddy:
     image: caddy:2-alpine
     container_name: xiro_caddy
+    profiles: [caddy]
     restart: unless-stopped
     ports:
       - "80:80"
@@ -184,7 +222,7 @@ services:
     volumes:
       - caddy_data:/data
       - caddy_config:/config
-    command: caddy reverse-proxy --from https://xiro.pro --to http://backend:3000
+    command: caddy reverse-proxy --from https://${XIRO_DOMAIN:?Falta XIRO_DOMAIN en el .env} --to http://backend:3000
     depends_on:
       - backend
     networks:

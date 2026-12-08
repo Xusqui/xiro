@@ -42,52 +42,45 @@
 
 ### Requisitos
 
-- Un servidor **Linux** o un **NAS** con **Docker** y **Docker Compose**
+- Un servidor **Linux** o un **NAS** x86_64 (amd64) con **Docker** y **Docker Compose** 2.20 o posterior
 - Un **dominio** que apunte a él (a XiRo! hay que entrar por `https://`)
 
-### ¿Qué instalación elijo?
+### Instalar con un comando
 
-| | **A. Servidor público con Caddy** | **B. Tu propio proxy inverso** |
-|---|---|---|
-| Para | Un VPS o servidor sin nada delante | Un NAS (Synology, QNAP, TerraMaster, UGREEN…), un servidor de casa u oficina, o un servidor que ya tiene nginx o Nginx Proxy Manager |
-| Plantilla | `docker-compose.deploy.yml` | `docker-compose.deploy.nas.yml` |
-| HTTPS | El contenedor `caddy` consigue el certificado él solo | Tu proxy sirve HTTPS y reenvía a `127.0.0.1:3000` |
-| Puertos | **80** y **443** libres y abiertos | Solo los que ya usa tu proxy |
-
-Las dos usan las mismas imágenes y se actualizan igual. Para construir tú las imágenes, mira [instalar desde el código fuente](#instalar-desde-el-codigo-fuente) al final.
-
-### Paso 1 — Preparar la carpeta
-
-Copia tu plantilla (renombrada a `docker-compose.yml`) y `.env.example` (renombrado a `.env`) de este repositorio a una carpeta nueva:
+Por SSH, en el servidor o el NAS:
 
 ```bash
-mkdir -p /opt/xiro && cd /opt/xiro
-cp /ruta/al/repo/docker-compose.deploy.yml docker-compose.yml          # A. con Caddy
-# cp /ruta/al/repo/docker-compose.deploy.nas.yml docker-compose.yml  # B. tu propio proxy
-cp /ruta/al/repo/.env.example .env
-
-mkdir -p public/uploads public/images/personalizations logs config backups
-echo '{}' > config/ui-overrides.json
-echo '{}' > config/runtime-overrides.json
-echo '{}' > config/groq-key.json
-
-sudo chown -R 1001:1001 public logs config
-sudo chown 1001:1001 config/*
+curl -fsSL https://raw.githubusercontent.com/Xusqui/xiro/main/install.sh | sudo sh
 ```
 
-En un NAS, usa una carpeta de un volumen de datos, p. ej. `/volume1/docker/xiro` (Synology) o `/share/Container/xiro` (QNAP), y ejecuta estos comandos por SSH.
+Solo pregunta el dominio. Lo demás lo decide él:
 
-### Paso 2A — Poner tu dominio en Caddy
+| | |
+|---|---|
+| **HTTPS** | En un NAS Synology o QNAP, o si los puertos 80/443 ya están en uso: tu propio proxy inverso ([apartado siguiente](#si-usas-tu-propio-proxy-inverso)). Si no, el contenedor `caddy` consigue el certificado él solo (puertos **80** y **443** abiertos en el router) |
+| **Carpeta** | `/volume1/docker/xiro` (Synology), `/share/Container/xiro` (QNAP) o `/opt/xiro` |
+| **Antes de instalar** | Comprueba Docker, Compose, la arquitectura, la memoria, el disco, los puertos y que el dominio resuelva |
+| **Al arrancar** | Espera a que todo responda; si algo falla, enseña el estado y los logs de cada servicio |
 
-*Solo instalación A.* En `docker-compose.yml`, servicio `caddy`, sustituye `xiro.pro` por tu dominio:
+Opciones, detrás de `sudo sh -s --` (p. ej. `… | sudo sh -s -- --domain quiz.example.com --mode proxy`):
 
-```yaml
-    command: caddy reverse-proxy --from https://quiz.example.com --to http://backend:3000
-```
+| Opción | Para qué |
+|--------|----------|
+| `--domain quiz.example.com` | No preguntar el dominio |
+| `--mode caddy` o `--mode proxy` | Elegir tú cómo se sirve HTTPS |
+| `--dir /ruta` | Otra carpeta de instalación |
+| `--version 3.20.1` | Una versión concreta en lugar de la última |
+| `--yes` | Sin preguntas (exige `--domain` en una instalación nueva) |
 
-### Paso 2B — Configurar tu proxy inverso
+¿Prefieres leerlo antes de ejecutarlo? `curl -fsSLO https://raw.githubusercontent.com/Xusqui/xiro/main/install.sh`, ábrelo y después `sudo sh install.sh`.
 
-*Solo instalación B.* El backend escucha en `127.0.0.1:3000` (el puerto se cambia con `APP_PORT` en `.env`). Crea en tu proxy una entrada para tu dominio que:
+Se puede repetir sin miedo: nunca toca el `.env` ni los datos; solo repara o actualiza la plantilla (la anterior queda en `docker-compose.yml.anterior`).
+
+**No tienes que inventar ninguna contraseña ni clave**: la primera vez que arrancas XiRo! genera la contraseña de la base de datos, la de Redis, la clave de acceso (`JWT_SECRET`) y la del botón **Actualizar** (`UPDATER_TOKEN`) y las guarda en el volumen de Docker `xiro_secrets`. Incluye ese volumen en tus copias de seguridad y no lo borres nunca con `docker compose down -v`: sin él no se puede abrir la base de datos. Detalles en [docs/SECRETS.md](docs/SECRETS.md).
+
+### Si usas tu propio proxy inverso
+
+Si el instalador eligió tu propio proxy (o usaste `--mode proxy`), el backend escucha en `127.0.0.1:3000` (el puerto se cambia con `APP_PORT` en `.env`). Crea en tu proxy una entrada para tu dominio que:
 
 - sirva **HTTPS** con un certificado válido (p. ej. Let's Encrypt);
 - reenvíe a `http://127.0.0.1:3000`;
@@ -103,7 +96,7 @@ Si el proxy está en otra máquina, o en un contenedor que no llega al `127.0.0.
 
 DSM ya usa los puertos 80 y 443; por eso aquí no hace falta Caddy.
 
-1. **Arrancar XiRo!** Haz el paso 1 en `/volume1/docker/xiro` por SSH con la plantilla **B**, rellena el `.env` (paso 3) y arranca, con `sudo docker compose up -d` en esa carpeta o desde **Container Manager → Proyecto → Crear**: ruta `/volume1/docker/xiro`, origen *Usar el docker-compose.yml existente*.
+1. **Arrancar XiRo!** Ejecuta el instalador por SSH: detecta el NAS, instala en `/volume1/docker/xiro` y deja el HTTPS para el proxy de DSM (pasos siguientes).
 2. **Certificado.** **Panel de control → Seguridad → Certificado → Añadir → Añadir un certificado nuevo → Obtener un certificado de Let's Encrypt**, con tu dominio.
 3. **Proxy inverso.** **Panel de control → Portal de inicio de sesión → Avanzado → Proxy inverso → Crear**:
    - **Origen:** protocolo `HTTPS`, nombre de host `quiz.example.com`, puerto `443`, *Habilitar HSTS*.
@@ -119,7 +112,7 @@ DSM ya usa los puertos 80 y 443; por eso aquí no hace falta Caddy.
 
 <br>
 
-1. **Arrancar XiRo!** Haz el paso 1 en `/share/Container/xiro` por SSH con la plantilla **B**, rellena el `.env` y arranca con `docker compose up -d` en esa carpeta. Una aplicación de Container Station creada pegando el YAML no ve el `.env` ni las carpetas del paso 1.
+1. **Arrancar XiRo!** Ejecuta el instalador por SSH: detecta el NAS, instala en `/share/Container/xiro` y deja el HTTPS para el proxy de QTS (pasos siguientes).
 2. **Certificado.** **Panel de control → Seguridad → Certificado SSL y clave privada → Reemplazar certificado → Obtener de Let's Encrypt**, con tu dominio.
 3. **Proxy inverso.** **Panel de control → Red y servicios de archivos → Acceso de red → Proxy inverso → Añadir**: origen `HTTPS`, tu dominio, puerto `443`; destino `HTTP`, `localhost`, puerto `3000`.
 4. **Router.** Redirige los puertos 80 y 443 al NAS.
@@ -137,7 +130,7 @@ Si los jugadores se quedan en «conectando», el proxy de QTS no está dejando p
 
 TOS usa los puertos 80 y 443 para su propia interfaz web, así que un proxy no puede ocuparlos directamente. Lo más sencillo, sin tocar ningún ajuste de TOS, es Nginx Proxy Manager (NPM) en otros puertos, y que tu router los traduzca:
 
-1. **Arrancar XiRo!** Haz el paso 1 en una carpeta de un volumen de datos por SSH con la plantilla **B**, rellena el `.env` (paso 3), descomenta `APP_BIND=0.0.0.0` y arranca con `docker compose up -d` en esa carpeta.
+1. **Arrancar XiRo!** Ejecuta el instalador por SSH con `--mode proxy --dir <carpeta de un volumen de datos>`. Después descomenta `APP_BIND=0.0.0.0` en el `.env` y ejecuta `sudo docker compose up -d` en esa carpeta.
 2. **Instala NPM** desde **Docker Manager** de TOS (o con Docker Compose), publicando sus puertos como `8080:80`, `8443:443` y `81:81` (su panel de administración) en lugar de los habituales 80 y 443.
 3. **Host proxy.** Sigue el ejemplo de *Nginx Proxy Manager* de más abajo: tu dominio, esquema `http`, la IP del NAS en tu red, puerto `3000`, **Websockets Support** y un certificado SSL de Let's Encrypt.
 4. **Router.** Redirige el puerto externo **80 → puerto 8080 del NAS** y el externo **443 → puerto 8443 del NAS**, nunca el 3000. Let's Encrypt necesita que el puerto externo 80 llegue a NPM.
@@ -155,7 +148,7 @@ No uses el proxy integrado de TOS (Zoraxy) para XiRo!: hay usuarios que reportan
 
 UGOS Pro no tiene una aplicación de proxy inverso que hayamos podido confirmar. Su propia interfaz web usa por defecto los puertos 9999 (HTTP) y 9443 (HTTPS), así que el 80 y el 443 suelen estar libres para Nginx Proxy Manager (NPM). El DDNS integrado es opcional: si tu dominio ya apunta a tu router, no lo necesitas.
 
-1. **Arrancar XiRo!** Haz el paso 1 en una carpeta de un volumen de datos por SSH con la plantilla **B**, rellena el `.env` (paso 3), descomenta `APP_BIND=0.0.0.0` y arranca con `docker compose up -d` en esa carpeta.
+1. **Arrancar XiRo!** Ejecuta el instalador por SSH con `--mode proxy --dir <carpeta de un volumen de datos>`. Después descomenta `APP_BIND=0.0.0.0` en el `.env` y ejecuta `sudo docker compose up -d` en esa carpeta. (Si no quieres NPM, deja que el instalador use Caddy: con el 80 y el 443 libres lo elige solo y te sobran los pasos 2 y 3.)
 2. **Instala NPM** desde la aplicación **Docker** de UGOS (o con Docker Compose), publicando `80:80`, `443:443` y `81:81` (su panel de administración).
 3. **Host proxy.** Sigue el ejemplo de *Nginx Proxy Manager* de más abajo: tu dominio, esquema `http`, la IP del NAS en tu red, puerto `3000`, **Websockets Support** y un certificado SSL de Let's Encrypt.
 4. **Router.** Redirige los puertos 80 y 443 al NAS, nunca el 3000.
@@ -208,27 +201,27 @@ server {
 
 </details>
 
-### Paso 3 — Editar `.env`
+### A mano, sin el instalador
 
-| Variable | Valor |
-|----------|-------|
-| `CORS_ORIGIN`, `ALLOWED_ORIGINS` | Tu URL pública, p. ej. `https://quiz.example.com` |
-| `SERVER_HOST` | Tu dominio sin `https://`, p. ej. `quiz.example.com` |
-
-Deja el resto como está. **No tienes que inventar ninguna contraseña ni clave**: la primera vez que arrancas XiRo! genera la contraseña de la base de datos, la de Redis, la clave de acceso (`JWT_SECRET`) y la del botón **Actualizar** (`UPDATER_TOKEN`) y las guarda en el volumen de Docker `xiro_secrets`. Incluye ese volumen en tus copias de seguridad y no lo borres nunca con `docker compose down -v`: sin él no se puede abrir la base de datos. Detalles en [docs/SECRETS.md](docs/SECRETS.md).
-
-### Paso 4 — Arrancar
+Las dos descargas que hace el instalador:
 
 ```bash
-docker compose up -d
-docker compose ps     # todos los contenedores "Up"; db y redis "healthy"
+mkdir -p /opt/xiro && cd /opt/xiro
+curl -fsSLo docker-compose.yml https://raw.githubusercontent.com/Xusqui/xiro/main/docker-compose.deploy.yml
+curl -fsSLo .env https://raw.githubusercontent.com/Xusqui/xiro/main/.env.example
 ```
 
-En la instalación B, comprueba primero el backend con `curl -I http://127.0.0.1:3000/ready` (debe responder `200`) y después abre `https://<tu-dominio>`.
+En `.env` cambia solo `XIRO_DOMAIN` (tu dominio, sin `https://`) y, si usas tu propio proxy, deja `COMPOSE_PROFILES=` vacío. Después:
 
-### Paso 5 — Crear la cuenta de administrador
+```bash
+docker compose up -d --wait   # vuelve cuando todo responde
+```
 
-Abre `https://<tu-dominio>/admin.html`. **La primera cuenta que registres será admin.** Las siguientes son editores y requieren confirmación por email.
+No hace falta crear carpetas ni cambiar permisos: el contenedor `init` lo prepara todo antes de que arranque nada. Con **Container Manager** (Synology) o **Container Station** (QNAP), descarga los dos ficheros en la carpeta del proyecto y crea el proyecto desde ella (*Usar el docker-compose.yml existente*).
+
+### Crear la cuenta de administrador
+
+Abre `https://<tu-dominio>/admin.html` en cuanto termine la instalación. **La primera cuenta que registres será admin.** Las siguientes son editores y requieren confirmación por email.
 
 ### Actualizar
 
@@ -246,15 +239,15 @@ docker compose up -d
 
 Los datos viven en las subcarpetas (`postgres_data/`, `redis_data/`, `public/`, `config/`, `backups/`), así que actualizar no los borra.
 
-`docker compose pull` actualiza las imágenes, no `docker-compose.yml`. Cuando una versión cambie tu plantilla (`docker-compose.deploy.yml` o `docker-compose.deploy.nas.yml`), vuelve a copiarla encima de tu `docker-compose.yml` (en A, pon otra vez tu dominio en el servicio `caddy`, paso 2A) antes de `docker compose up -d`.
+`docker compose pull` actualiza las imágenes, no `docker-compose.yml`. Cuando una versión cambie la plantilla, vuelve a ejecutar el instalador: la descarga, guarda la anterior en `docker-compose.yml.anterior` y conserva tu `.env`. Como la plantilla ya no lleva nada tuyo, también vale copiarla encima a mano.
 
-**Pasar de A a B** (p. ej. pones el servidor detrás de tu propio proxy): ejecuta `docker compose --profile pdf down`, copia `docker-compose.deploy.nas.yml` encima de `docker-compose.yml`, configura el proxy (paso 2B) y ejecuta `docker compose up -d`. Los datos siguen en las subcarpetas.
+**Pasar de Caddy a tu propio proxy:** en `.env` deja `COMPOSE_PROFILES=` vacío, ejecuta `docker compose --profile caddy rm -sf caddy`, configura el proxy ([apartado del proxy](#si-usas-tu-propio-proxy-inverso)) y ejecuta `docker compose up -d`. Al revés: `COMPOSE_PROFILES=caddy` y `docker compose up -d`.
 
-**¿Instalaste XiRo! antes de que existiera el botón?** Copia tu plantilla actual encima de tu `docker-compose.yml` (en A, vuelve a poner tu dominio, paso 2A), y ejecuta `docker compose pull && docker compose up -d`. La clave del actualizador se genera sola (y tus contraseñas y claves actuales se conservan). A partir de ahí, las actualizaciones se instalan desde el panel.
+**¿Instalaste XiRo! con las plantillas anteriores** (`docker-compose.deploy.yml` con el dominio dentro, o `docker-compose.deploy.nas.yml`)? Ejecuta el instalador con `--dir` apuntando a tu carpeta. Conserva el `.env` y le añade `XIRO_DOMAIN` (tomado de `SERVER_HOST`) y `COMPOSE_PROFILES` (`caddy` si tu plantilla tenía Caddy), cambia la plantilla y retira el contenedor `xiro_secrets`, que ahora se llama `xiro_init`. Tus contraseñas, claves y datos no cambian.
 
 > **La exportación a PDF falla con «Error al generar el PDF»:** comprueba `docker compose logs backend updater`. Chrome se inicia durante la exportación y se detiene al terminar. En una instalación con imágenes, aplica la plantilla Compose actual y actualiza las imágenes de `backend` y `updater` conjuntamente. Si la primera exportación tarda por la descarga de la imagen de Chrome, puedes descargarla antes con `docker compose pull chrome`.
 
-> **Si algo falla:** si falta alguno de los ficheros JSON del paso 1, Docker crea un **directorio** con ese nombre y la app no arranca. Para los servicios, borra ese directorio, crea el fichero y vuelve a arrancar.
+> **Si algo falla:** mira `docker compose ps -a` y `docker compose logs <servicio>`. Si el problema está en las carpetas o en los JSON de `config/`, el contenedor `init` explica en su log qué no ha podido preparar (`docker compose logs init`).
 
 <a id="instalar-desde-el-codigo-fuente"></a>
 
@@ -263,7 +256,7 @@ Los datos viven en las subcarpetas (`postgres_data/`, `redis_data/`, `public/`, 
 
 <br>
 
-Úsala si quieres construir tú las imágenes, o ejecutar XiRo! en un equipo tuyo (Linux, NAS, Mac). Necesitas Docker con Compose v2 y Git. En un servidor público además necesitas tu propio proxy inverso con HTTPS delante (ver [paso 2B](#paso-2b--configurar-tu-proxy-inverso)). Ejecuta todos los comandos desde la carpeta del repositorio.
+Úsala si quieres construir tú las imágenes, o ejecutar XiRo! en un equipo tuyo (Linux, NAS, Mac). Necesitas Docker con Compose v2 y Git. En un servidor público además necesitas tu propio proxy inverso con HTTPS delante (ver [el apartado del proxy](#si-usas-tu-propio-proxy-inverso)). Ejecuta todos los comandos desde la carpeta del repositorio.
 
 **1. Descarga el código y crea el `.env`**
 
@@ -276,9 +269,8 @@ Edita `.env`. Esto es **obligatorio** (está al principio del fichero):
 
 | Variable | Valor |
 |----------|-------|
-| `CORS_ORIGIN`, `ALLOWED_ORIGINS` | La(s) dirección(es) que escribirás en el navegador, separadas por comas. Servidor público: `https://quiz.example.com`. Prueba local: `http://localhost:3000` |
-| `SERVER_HOST` | El mismo host sin `http(s)://`, p. ej. `quiz.example.com` o `localhost` |
-| `DB_PORT` | `5439` (solo en esta instalación; las plantillas publicadas usan `5432`) |
+| `XIRO_DOMAIN` | Tu dominio sin `https://`, p. ej. `quiz.example.com`. De él salen `CORS_ORIGIN`, `ALLOWED_ORIGINS` y `SERVER_HOST` |
+| `CORS_ORIGIN`, `ALLOWED_ORIGINS` | Solo para una prueba local o por IP: quita la `#` y pon la dirección exacta que escribirás en el navegador, p. ej. `http://localhost:3000` |
 
 > **TOCA SÓLO LO SIGUIENTE BAJO TU RESPONSABILIDAD Y SÓLO SI SABES LO QUE HACES.**
 
@@ -326,7 +318,7 @@ curl -I http://127.0.0.1:3000/ready    # debe responder 200
 
 **5. Ábrelo y crea la cuenta de administrador**
 
-- **Servidor público:** deja `APP_BIND` comentada en `.env`, configura tu proxy inverso ([paso 2B](#paso-2b--configurar-tu-proxy-inverso)) y abre `https://<tu-dominio>/admin.html`.
+- **Servidor público:** deja `APP_BIND` comentada en `.env`, configura tu proxy inverso ([apartado del proxy](#si-usas-tu-propio-proxy-inverso)) y abre `https://<tu-dominio>/admin.html`.
 - **Prueba local:** abre `http://localhost:3000/admin.html`.
 - **Desde un móvil u otro equipo de tu red:** descomenta `APP_BIND=0.0.0.0` en `.env`, escribe la dirección exacta en `CORS_ORIGIN` y `ALLOWED_ORIGINS` (p. ej. `http://192.168.1.50:3000`) y su host en `SERVER_HOST`, ejecuta de nuevo `docker compose up -d` y abre esa dirección. Sin HTTPS algunas funciones se comportan distinto, así que úsalo solo para probar y no abras nunca el puerto 3000 en tu router.
 

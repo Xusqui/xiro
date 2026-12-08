@@ -5,6 +5,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { deriveOriginDefaults } = require('./public-domain');
 
 function stripInlineComment(value) {
     const commentIndex = value.indexOf(' #');
@@ -84,5 +85,8 @@ resolveSecretFromFile('JWT_SECRET', 'JWT_SECRET_FILE');
 resolveSecretFromFile('DB_PASSWORD', 'DB_PASSWORD_FILE');
 resolveSecretFromFile('REDIS_PASSWORD', 'REDIS_PASSWORD_FILE');
 resolveSecretFromFile('UPDATER_TOKEN', 'UPDATER_TOKEN_FILE');
+
+// Antes de que ecosystem.config.js copie el entorno a los workers de PM2
+Object.assign(process.env, deriveOriginDefaults(process.env));
 
 module.exports = { loadEnvFile };

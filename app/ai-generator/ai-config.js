@@ -20,7 +20,8 @@
 const fs = require('fs');
 const path = require('path');
 
-const KEY_FILE = path.join(__dirname, 'groq-key.json');
+// AI_KEYS_FILE: la plantilla de despliegue monta una carpeta (/data/config) en vez del fichero suelto
+const KEY_FILE = process.env.AI_KEYS_FILE || path.join(__dirname, 'groq-key.json');
 
 // El orden marca la preferencia al elegir el proveedor de respaldo
 const PROVIDERS = ['groq', 'gemini', 'openai', 'ollama'];
