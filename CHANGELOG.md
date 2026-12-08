@@ -1,5 +1,13 @@
 # Historial de versiones de XiRo!
 
+## 3.21.x
+
+### 3.21.0 — 2026-12-08 · `v3.21.0`
+- **feat(instalación):** instalador en un comando desde GitHub y plantilla única.
+- **fix(instalación):** crea las carpetas montadas antes de arrancar (probado en Docker de Synology)
+
+---
+
 ## 3.20.x
 
 ### 3.20.1 — 2026-12-08 · `v3.20.1`
