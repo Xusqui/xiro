@@ -18,6 +18,8 @@ const OVERRIDES_FILE = process.env.RUNTIME_OVERRIDES_FILE || path.join(__dirname
 // Definición de parámetros gestionables con sus tipos y rangos
 const PARAM_SCHEMA = {
     MAX_PLAYERS_PER_GAME: { type: 'int', min: 1, max: 5000, envKey: 'MAX_PLAYERS_PER_GAME' },
+    // Jugadores (sin el presentador) de un juego de editor sin licencia individual; solo con licencia de sitio
+    UNLICENSED_EDITOR_MAX_PLAYERS: { type: 'int', min: 1, max: 5000, envKey: 'UNLICENSED_EDITOR_MAX_PLAYERS' },
     MAX_LOBBIES: { type: 'int', min: 1, max: 50, envKey: 'MAX_LOBBIES' },
     QUESTION_TIME_LIMIT: { type: 'int', min: 5, max: 120, envKey: 'QUESTION_TIME_LIMIT' },
     GAME_CLEANUP_INTERVAL: { type: 'int', min: 60000, max: 86400000, envKey: 'GAME_CLEANUP_INTERVAL' },
@@ -85,6 +87,7 @@ function _init() {
 function _getDefault(key) {
     const defaults = {
         MAX_PLAYERS_PER_GAME: 1000,
+        UNLICENSED_EDITOR_MAX_PLAYERS: 10,
         MAX_LOBBIES: 10,
         QUESTION_TIME_LIMIT: 30,
         GAME_CLEANUP_INTERVAL: 3600000,

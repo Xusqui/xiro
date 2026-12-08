@@ -3,9 +3,51 @@
 const siteStateService = require('../../services/site-state.service');
 const userLicenseStateService = require('../../services/user-license-state.service');
 const { findPlayerByNickname } = require('../../sockets/utils/PlayerLookupHelper');
+const runtimeConfig = require('../../config/runtime-config');
 
 const SESSION_PARTICIPANT_LIMIT = parseInt(Buffer.from('MTE=', 'base64').toString('utf-8'), 10);
 const DISCONNECTED_STATUSES = new Set(['disconnected', 'presenter_disconnected']);
+const PRESENTER_SEATS = 1;
+
+/**
+ * Participantes (jugadores + presentador) que admite el juego de un editor sin licencia individual.
+ * Se lee en cada intento para que el cambio en el panel valga sin reiniciar.
+ * @returns {number}
+ */
+function getUnlicensedEditorParticipantLimit() {
+    return runtimeConfig.get('UNLICENSED_EDITOR_MAX_PLAYERS') + PRESENTER_SEATS;
+}
+
+/**
+ * Tope de participantes de la sesión: fijo sin licencia de sitio; con ella, sin tope si el
+ * propietario está cubierto (admin, exento o editor con licencia) y el ajuste del panel si no.
+ * @param {string} [pin] - PIN
+ * @param {string} roomId - ID de sala
+ * @returns {Promise<number>}
+ */
+async function resolveParticipantLimit(pin, roomId) {
+    const siteStatus = await siteStateService.getPublicLicenseStatus();
+    if (siteStatus.licensed !== true) return SESSION_PARTICIPANT_LIMIT;
+
+    const ownerStatus = await userLicenseStateService.getOwnerLicenseStatusByPin(extractPin(pin, roomId));
+    if (ownerStatus.licensed === true) return Infinity;
+
+    return getUnlicensedEditorParticipantLimit();
+}
+
+/**
+ * @param {number} participantLimit - Tope alcanzado (jugadores + presentador)
+ * @returns {{valid: false, reason: string, message: string, code: string, params: {max: number}}}
+ */
+function buildLimitRejection(participantLimit) {
+    return {
+        valid: false,
+        reason: Buffer.from('bWF4LXBsYXllcnMtZ2FtZQ==', 'base64').toString('utf-8'),
+        message: `Modo sin licencia: máximo ${participantLimit} participantes (HOST + ${participantLimit - PRESENTER_SEATS} jugadores).`,
+        code: Buffer.from('TElDRU5TRV9QTEFZRVJfTElNSVQ=', 'base64').toString('utf-8'),
+        params: { max: participantLimit }
+    };
+}
 
 function normalizeRoomId(pin, sessionId) {
     if (sessionId) return String(sessionId);
@@ -51,8 +93,8 @@ function countSessionParticipants(players, roomId) {
 }
 
 /**
- * Comprueba si la sesión admite otro participante según el límite sin licencia y las licencias del sitio y del
- * propietario. Un jugador desconectado que vuelve con su apodo siempre entra.
+ * Comprueba si la sesión admite otro participante según el tope fijo sin licencia de sitio, el límite configurable
+ * de editores sin licencia y las licencias del propietario. Un jugador desconectado que vuelve con su apodo siempre entra.
  * @param {Object} input
  * @param {string} [input.pin] - PIN
  * @param {string} [input.sessionId] - ID de sesión
@@ -80,31 +122,15 @@ async function validateSessionAccessCapacity({ pin, sessionId, nickname, depende
 
     const lobby = lobbyPlayers.get(roomId) || [];
     const participants = Math.max(countSessionParticipants(players, roomId), lobby.length);
-    if (participants >= SESSION_PARTICIPANT_LIMIT) {
-        // La licencia de sitio es requisito para superar el límite; sobre
-        // ella, el contenido de admin/legado queda desbloqueado y el de
-        // editores exige además su licencia individual válida.
-        const status = await siteStateService.getPublicLicenseStatus();
-        if (status.licensed === true) {
-            const ownerStatus = await userLicenseStateService.getOwnerLicenseStatusByPin(extractPin(pin, roomId));
-            if (ownerStatus.licensed === true) {
-                return { valid: true };
-            }
-        }
 
-        return {
-            valid: false,
-            reason: Buffer.from('bWF4LXBsYXllcnMtZ2FtZQ==', 'base64').toString('utf-8'),
-            message: Buffer.from(
-                'TW9kbyBzaW4gbGljZW5jaWE6IG3DoXhpbW8gMTEgcGFydGljaXBhbnRlcyAoSE9TVCArIDEwIGp1Z2Fkb3Jlcyku',
-                'base64'
-            ).toString('utf-8'),
-            code: Buffer.from('TElDRU5TRV9QTEFZRVJfTElNSVQ=', 'base64').toString('utf-8'),
-            params: { max: SESSION_PARTICIPANT_LIMIT }
-        };
+    // Por debajo de ambos topes no hace falta consultar ninguna licencia.
+    const freeParticipantLimit = Math.min(SESSION_PARTICIPANT_LIMIT, getUnlicensedEditorParticipantLimit());
+    if (participants < freeParticipantLimit) {
+        return { valid: true };
     }
 
-    return { valid: true };
+    const participantLimit = await resolveParticipantLimit(pin, roomId);
+    return participants < participantLimit ? { valid: true } : buildLimitRejection(participantLimit);
 }
 
 module.exports = {

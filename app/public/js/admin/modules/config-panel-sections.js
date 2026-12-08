@@ -15,6 +15,7 @@ const _PARAM_SECTIONS = [
         color: 'bg-aubergine-500',
         keys: [
             'MAX_PLAYERS_PER_GAME',
+            'UNLICENSED_EDITOR_MAX_PLAYERS',
             'MAX_LOBBIES',
             'QUESTION_TIME_LIMIT',
             'TOP_PLAYERS_DURING_GAME',

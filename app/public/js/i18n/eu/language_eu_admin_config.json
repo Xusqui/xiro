@@ -42,6 +42,8 @@
     "admin.config.badge.siguiente_pregunta": "hurrengo galdera",
     "admin.config.meta.MAX_PLAYERS_PER_GAME.label": "Gehienezko jokalariak partida bakoitzeko",
     "admin.config.meta.MAX_PLAYERS_PER_GAME.desc": "Gela batera sar daitezkeen jokalarien gehieneko kopurua. Muga lortzen denean, saiakera berriek \"gela beteta\" mezua jasoko dute.",
+    "admin.config.meta.UNLICENSED_EDITOR_MAX_PLAYERS.label": "Lizentziarik gabeko editoreen gehienezko jokalariak",
+    "admin.config.meta.UNLICENSED_EDITOR_MAX_PLAYERS.desc": "Banakako lizentziarik gabeko editore batek sortutako joko batek onartzen dituen jokalariak, aurkezleaz gain. Instalazio honek lizentzia badu bakarrik aplikatzen da; bestela, gehienezkoa finkoa da.",
     "admin.config.meta.MAX_LOBBIES.label": "Aldibereko lobby gehienez",
     "admin.config.meta.MAX_LOBBIES.desc": "Aldi berean aktibo egon daitezkeen partidak. Muga lortzen denean, ezin da gela berririk sortu bat amaitu arte.",
     "admin.config.meta.QUESTION_TIME_LIMIT.label": "Galdera bakoitzeko denbora muga",

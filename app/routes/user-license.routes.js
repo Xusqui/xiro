@@ -14,6 +14,7 @@ const logger = require('../config/logger');
 const userLicenseDb = require('../services/db/user-license.service');
 const { invalidateUserLicenseStatus } = require('../services/user-license-state.service');
 const { normalizeSiteToken, probeRemoteStatus } = require('../services/site-probe.service');
+const runtimeConfig = require('../config/runtime-config');
 
 const router = express.Router();
 
@@ -51,6 +52,7 @@ router.get('/api/user/license', authenticateAdmin, async (req, res) => {
         res.json({
             success: true,
             role: req.user?.role || 'editor',
+            unlicensedMaxPlayers: runtimeConfig.get('UNLICENSED_EDITOR_MAX_PLAYERS'),
             ...buildStateResponse(source.license, validation)
         });
     } catch (error) {

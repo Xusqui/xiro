@@ -66,6 +66,8 @@
     "admin.config.badge.siguiente_pregunta": "siguiente pregunta",
     "admin.config.meta.MAX_PLAYERS_PER_GAME.label": "Máximo de jugadores por partida",
     "admin.config.meta.MAX_PLAYERS_PER_GAME.desc": "Número máximo de jugadores que pueden unirse a una sala. Al alcanzar el límite, los nuevos intentos reciben \"sala llena\".",
+    "admin.config.meta.UNLICENSED_EDITOR_MAX_PLAYERS.label": "Máximo de jugadores sin licencia de editor",
+    "admin.config.meta.UNLICENSED_EDITOR_MAX_PLAYERS.desc": "Jugadores, además del presentador, que admite un juego creado por un editor sin licencia individual. Solo cuenta si esta instalación tiene licencia; sin ella el máximo es fijo.",
     "admin.config.meta.MAX_LOBBIES.label": "Máximo de lobbies simultáneos",
     "admin.config.meta.MAX_LOBBIES.desc": "Partidas activas al mismo tiempo. Al llegar al límite no se pueden crear nuevas salas hasta que alguna finalice.",
     "admin.config.meta.QUESTION_TIME_LIMIT.label": "Tiempo límite por pregunta",

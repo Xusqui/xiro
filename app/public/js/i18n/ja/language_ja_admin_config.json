@@ -42,6 +42,8 @@
     "admin.config.badge.siguiente_pregunta": "次の質問",
     "admin.config.meta.MAX_PLAYERS_PER_GAME.label": "ゲームごとの最大プレイヤー数",
     "admin.config.meta.MAX_PLAYERS_PER_GAME.desc": "1つのルームに参加できるプレイヤー数の上限です。上限に達すると、新しい参加は「ルーム満員」になります。",
+    "admin.config.meta.UNLICENSED_EDITOR_MAX_PLAYERS.label": "ライセンスのない編集者の最大プレイヤー数",
+    "admin.config.meta.UNLICENSED_EDITOR_MAX_PLAYERS.desc": "個人ライセンスのない編集者が作成したゲームに参加できるプレイヤー数（プレゼンターを除く）です。このインストールにライセンスがある場合のみ適用され、ない場合の上限は固定です。",
     "admin.config.meta.MAX_LOBBIES.label": "最大同時ロビー数",
     "admin.config.meta.MAX_LOBBIES.desc": "同時にアクティブにできるゲーム数です。上限に達すると、どれかが終了するまで新しいルームは作成できません。",
     "admin.config.meta.QUESTION_TIME_LIMIT.label": "1問あたりの制限時間",

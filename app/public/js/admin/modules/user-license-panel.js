@@ -21,6 +21,12 @@ function _userLicenseDaysLeft(expiryValue) {
     return Math.max(0, Math.ceil((expiryMs - Date.now()) / 86400000));
 }
 
+/** Jugadores que admite un juego sin licencia individual (ajuste del panel); 10 si el servidor no lo manda. */
+function _userLicenseFreeMaxPlayers(data) {
+    const maxPlayers = Number(data && data.unlicensedMaxPlayers);
+    return Number.isInteger(maxPlayers) && maxPlayers > 0 ? maxPlayers : 10;
+}
+
 function _renderUserLicenseStatus(data) {
     const isValid = _userLicenseField(data, 0, false) === true;
     const reason = _userLicenseField(data, 2, null);
@@ -50,14 +56,14 @@ function _renderUserLicenseStatus(data) {
         return `
             <div class="rounded-xl border border-amber-200 bg-amber-50 p-4">
                 <p class="font-bold text-amber-800"><i class="fas fa-exclamation-circle mr-2"></i>${isFormat ? _t('admin.userlicense.invalid_format', null, 'El formato de la clave no es válido') : _t('admin.userlicense.invalid', null, 'Licencia no válida o caducada')}</p>
-                <p class="text-sm text-amber-700 mt-1">${_t('admin.userlicense.limited', null, 'Tus juegos quedan limitados a 10 jugadores + presentador.')}</p>
+                <p class="text-sm text-amber-700 mt-1">${_t('admin.userlicense.limited', { max: _userLicenseFreeMaxPlayers(data) }, 'Tus juegos quedan limitados a {max} jugadores + presentador.')}</p>
             </div>`;
     }
 
     return `
         <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
             <p class="font-bold text-slate-700"><i class="fas fa-info-circle mr-2"></i>${_t('admin.userlicense.no_license', null, 'Sin licencia individual')}</p>
-            <p class="text-sm text-slate-500 mt-1">${_t('admin.userlicense.limited', null, 'Tus juegos quedan limitados a 10 jugadores + presentador.')}</p>
+            <p class="text-sm text-slate-500 mt-1">${_t('admin.userlicense.limited', { max: _userLicenseFreeMaxPlayers(data) }, 'Tus juegos quedan limitados a {max} jugadores + presentador.')}</p>
         </div>`;
 }
 

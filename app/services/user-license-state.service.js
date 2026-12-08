@@ -157,9 +157,10 @@ async function _resolveOwner(pin) {
 /**
  * Desbloqueo por propietario del contenido asociado a un PIN.
  * Solo tiene sentido con licencia de sitio válida: el contenido de
- * administradores, sin propietario (legado) o liberado por el admin
+ * administradores, el antiguo sin propietario o el liberado por el admin
  * (license_exempt) queda desbloqueado por la propia licencia de sitio;
- * el de editores exige su licencia individual.
+ * el de editores exige su licencia individual, y el de una cuenta de
+ * editor borrada queda bloqueado (motivo 'owner_deleted').
  * @param {string} pinValue - PIN del contenido (banco/custom/trivial/quiz/juego)
  * @returns {Promise<{licensed: boolean, reason: string|null}>}
  */
@@ -173,11 +174,18 @@ async function getOwnerLicenseStatusByPin(pinValue) {
 
     try {
         const owner = await _resolveOwner(pin);
-        if (!owner || !owner.userId) {
+        if (!owner) {
             return { licensed: true, reason: 'no_owner' };
         }
         if (owner.licenseExempt === true) {
             return { licensed: true, reason: 'exempt' };
+        }
+        if (!owner.userId) {
+            // Borrar la cuenta vacía created_by_user_id pero conserva created_by_role: rol editor sin usuario es
+            // una cuenta de editor borrada; cualquier otro rol es contenido antiguo del admin.
+            return owner.role === 'editor'
+                ? { licensed: false, reason: 'owner_deleted' }
+                : { licensed: true, reason: 'no_owner' };
         }
         if (owner.role !== 'editor') {
             return { licensed: true, reason: 'admin_owner' };

@@ -12,6 +12,14 @@ const CONFIG_META = {
         icon: 'fa-users',
         iconColor: 'bg-blue-500'
     },
+    UNLICENSED_EDITOR_MAX_PLAYERS: {
+        label: 'admin.config.meta.UNLICENSED_EDITOR_MAX_PLAYERS.label',
+        description: 'admin.config.meta.UNLICENSED_EDITOR_MAX_PLAYERS.desc',
+        badge: 'inmediato',
+        unit: 'admin.config.unit.players',
+        icon: 'fa-user-lock',
+        iconColor: 'bg-amber-500'
+    },
     MAX_LOBBIES: {
         label: 'admin.config.meta.MAX_LOBBIES.label',
         description: 'admin.config.meta.MAX_LOBBIES.desc',

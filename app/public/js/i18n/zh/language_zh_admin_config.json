@@ -42,6 +42,8 @@
     "admin.config.badge.siguiente_pregunta": "下一个问题",
     "admin.config.meta.MAX_PLAYERS_PER_GAME.label": "每场比赛的最大玩家人数",
     "admin.config.meta.MAX_PLAYERS_PER_GAME.desc": "可加入房间的玩家最大数量。达到上限后，新的加入尝试会收到“房间已满”。",
+    "admin.config.meta.UNLICENSED_EDITOR_MAX_PLAYERS.label": "无许可证编辑者的最大玩家数",
+    "admin.config.meta.UNLICENSED_EDITOR_MAX_PLAYERS.desc": "未持有个人许可证的编辑者所创建游戏允许的玩家人数（不含主持人）。仅在本安装已获得许可证时适用；否则上限固定。",
     "admin.config.meta.MAX_LOBBIES.label": "最大同时大厅数",
     "admin.config.meta.MAX_LOBBIES.desc": "可同时进行的活动游戏数量上限。达到上限后，必须等一局结束后才能创建新房间。",
     "admin.config.meta.QUESTION_TIME_LIMIT.label": "每个问题的时间限制",

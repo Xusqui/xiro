@@ -66,6 +66,8 @@
     "admin.config.badge.siguiente_pregunta": "next question",
     "admin.config.meta.MAX_PLAYERS_PER_GAME.label": "Max players per game",
     "admin.config.meta.MAX_PLAYERS_PER_GAME.desc": "Maximum number of players that can join a room. Once the limit is reached, new attempts receive \"room full\".",
+    "admin.config.meta.UNLICENSED_EDITOR_MAX_PLAYERS.label": "Max players without an editor license",
+    "admin.config.meta.UNLICENSED_EDITOR_MAX_PLAYERS.desc": "Players, besides the presenter, allowed in a game created by an editor without an individual license. Only applies if this installation is licensed; without one the maximum is fixed.",
     "admin.config.meta.MAX_LOBBIES.label": "Max simultaneous lobbies",
     "admin.config.meta.MAX_LOBBIES.desc": "Active games at the same time. When the limit is reached, no new rooms can be created until one finishes.",
     "admin.config.meta.QUESTION_TIME_LIMIT.label": "Time limit per question",

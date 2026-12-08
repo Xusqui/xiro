@@ -42,6 +42,8 @@
     "admin.config.badge.siguiente_pregunta": "pregunta següent",
     "admin.config.meta.MAX_PLAYERS_PER_GAME.label": "Màxim de jugadors per partida",
     "admin.config.meta.MAX_PLAYERS_PER_GAME.desc": "Nombre màxim de jugadors que es poden unir a una sala. En arribar al límit, els nous intents reben «sala plena».",
+    "admin.config.meta.UNLICENSED_EDITOR_MAX_PLAYERS.label": "Màxim de jugadors sense llicència d'editor",
+    "admin.config.meta.UNLICENSED_EDITOR_MAX_PLAYERS.desc": "Jugadors, a més del presentador, que admet un joc creat per un editor sense llicència individual. Només s'aplica si aquesta instal·lació té llicència; sense, el màxim és fix.",
     "admin.config.meta.MAX_LOBBIES.label": "Màxim de sales simultànies",
     "admin.config.meta.MAX_LOBBIES.desc": "Partides actives alhora. En arribar al límit no es poden crear sales noves fins que n'acabi alguna.",
     "admin.config.meta.QUESTION_TIME_LIMIT.label": "Temps límit per pregunta",
