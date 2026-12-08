@@ -10,7 +10,7 @@ const { parseLLMResponse } = require('./response-parser');
 const { buildQuestionsForType, buildBankPayload } = require('./schema-builder');
 const { promptTypes, getPromptBuilder } = require('./prompt-builders');
 const { buildChunkPlan } = require('./batch-chunks');
-const { filterNewQuestions, correctAnswerText } = require('./question-dedup');
+const { filterNewQuestions, correctAnswerText, promptQuestionText } = require('./question-dedup');
 const { attachHotspotImages } = require('./hotspot-images');
 const logger = require('../config/logger');
 
@@ -51,7 +51,7 @@ async function buildBatchPromptPayload(input) {
     // Si la IA ya ha repetido, se piden candidatas de más que reponen las que se descarten
     const promptCount = batchCount + (questions.discarded > 0 ? DEDUP_EXTRA_CANDIDATES : 0);
     const prompt = buildPrompt(text, promptCount, dificultad, {
-        previousQuestions: questions.map(q => q.questionText),
+        previousQuestions: questions.map(promptQuestionText),
         previousAnswers: questions.map(correctAnswerText),
         mode,
         language

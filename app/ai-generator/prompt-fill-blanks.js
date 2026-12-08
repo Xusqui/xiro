@@ -13,7 +13,7 @@ const FILL_BLANKS_EXTRA = 3;
 
 const SCHEMA = `[
   {
-    "question_text": "<frase completa y real con 1 a 3 palabras clave entre corchetes, p. ej. La capital de [Francia] es [Paris]>",
+    "question_text": "<frase completa y real con 1 a 3 palabras clave entre corchetes, p. ej. La infección por [Helicobacter] [pylori] provoca más del 90% de las úlceras [duodenales]>",
     "type": "fill_blanks",
     "tipo_contenido": "texto",
     "url_recurso": null,
@@ -24,9 +24,11 @@ const SCHEMA = `[
 
 const RULES = [
     'Cada frase es un dato REAL, completo y con sentido, con entre 1 y 3 palabras entre corchetes [así] que el jugador tiene que adivinar.',
+    'Escribe la palabra oculta tal cual, entre corchetes, dentro de la frase: «con la [Timina]». NUNCA escribas marcadores como {{1}}, {{2}} ni huecos vacíos [] o ___; esas frases se descartan.',
     'Cada palabra entre corchetes es UNA sola palabra de entre 4 y 14 letras y SOLO letras (sin espacios, números, guiones, apóstrofos ni signos).',
     'El resto de la frase da contexto suficiente para deducirlas y no repite la palabra oculta.',
     'Cuenta las letras de cada palabra entre corchetes antes de responder: [Paris] (5) y [Roma] (4) valen; [Uso] (3), [Nueva York] (dos palabras) y [COVID-19] (números y guion) NO valen.',
+    'Varía el número de huecos: mezcla frases con 1, 2 y 3 palabras entre corchetes, y al menos la mitad con 2 o 3. Oculta varias palabras clave de la misma frase cuando las tenga (nombre y apellido, género y especie, causa y efecto).',
     'options=[].'
 ];
 

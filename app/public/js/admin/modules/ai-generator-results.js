@@ -1,7 +1,8 @@
 /**
  * @fileoverview Vista Generador IA – Paso 3 (Resultado) e importación
  * Depende de: ai-generator.js (estado aiGenResult, aiGenConfig, aiGenText)
- * Reutiliza: fetchWithAuth (core/api.js), QUESTION_TYPE_LABELS (ai-generator.js)
+ * Reutiliza: fetchWithAuth (core/api.js), QUESTION_TYPE_LABELS (ai-generator.js),
+ *            displayQuestionTextFrontend (helpers/correct-answer-frontend.js)
  * La pantalla de espera está en ai-generator-wait.js.
  */
 
@@ -41,7 +42,7 @@ function _renderAIStep3Result(data) {
                         : r.questions
                               .map(
                                   (q, i) =>
-                                      `<p class="text-sm py-1 border-b border-slate-50 last:border-0">${i + 1}. ${escapeHtml(q.questionText)}</p>`
+                                      `<p class="text-sm py-1 border-b border-slate-50 last:border-0">${i + 1}. ${escapeHtml(displayQuestionTextFrontend(q))}</p>`
                               )
                               .join('')
                 }
@@ -157,10 +158,25 @@ async function _aiImportBank() {
     }
 }
 
+/**
+ * Completa la frase: el banco generado guarda la frase con marcadores {{n}} y las palabras en
+ * options; el JSON descargado usa el formato de bancos (palabras entre corchetes, sin opciones).
+ * @param {Object} bank - bankPayload del generador
+ * @returns {Object} Copia del banco lista para descargar
+ */
+function _aiBankForDownload(bank) {
+    const questions = (bank.questions || []).map(question =>
+        question.type === 'fill_blanks'
+            ? { ...question, questionText: displayQuestionTextFrontend(question), options: [] }
+            : question
+    );
+    return { ...bank, questions };
+}
+
 async function _aiDownloadJSON() {
     if (!aiGenResult || !aiGenResult.bankPayload) return;
     // Las imágenes (p. ej. la de Commons de «Toca la imagen») van dentro del JSON, como en la exportación de bancos
-    const { bank: payload } = await bundleBankMedia(aiGenResult.bankPayload);
+    const { bank: payload } = await bundleBankMedia(_aiBankForDownload(aiGenResult.bankPayload));
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');

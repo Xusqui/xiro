@@ -8,6 +8,8 @@
  * Trabaja sobre preguntas ya normalizadas (schema-builder): questionText, options, correctWord…
  */
 
+const FB = require('../public/js/core/fill-blanks-text.js');
+
 // Por encima de este parecido (Jaccard de palabras significativas) dos enunciados son la misma pregunta
 const SAME_QUESTION_SIMILARITY = 0.7;
 // Con la misma respuesta correcta basta un parecido menor: «¿Cuál es la capital…?» / «¿Qué ciudad es la capital…?»
@@ -67,6 +69,18 @@ function correctAnswers(question) {
     if (question.type === 'numeric_approximation') return [String(question.correctAnswer ?? '')];
     if (OPTIONS_DEFINE_QUESTION.has(question.type)) return [];
     return (question.options || []).filter(o => o.isCorrect).map(o => String(o.optionText ?? ''));
+}
+
+/**
+ * Enunciado de una pregunta ya aceptada tal como se le pide a la IA. En «Completa la frase» la
+ * frase se guarda con marcadores {{n}}; la IA los copiaba y el parser descartaba sus frases,
+ * así que vuelve con las palabras entre corchetes.
+ * @param {Object} question - Pregunta normalizada (questionText, type, options)
+ * @returns {string} Enunciado para la lista de preguntas ya hechas
+ */
+function promptQuestionText(question) {
+    if (question.type !== 'fill_blanks' || !FB.hasMarkers(question.questionText)) return question.questionText;
+    return FB.toEditorText(question.questionText, FB.wordsFromOptions(question.options));
 }
 
 /**
@@ -141,4 +155,4 @@ function filterNewQuestions(candidates, existing) {
     return { fresh, discarded: candidates.length - fresh.length };
 }
 
-module.exports = { filterNewQuestions, correctAnswerText };
+module.exports = { filterNewQuestions, correctAnswerText, promptQuestionText };
