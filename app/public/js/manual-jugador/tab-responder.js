@@ -53,9 +53,7 @@ export function getTabResponderHTML() {
             title: _t('manual_player.answer.survey_multiple.title'),
             text: _t('manual_player.answer.survey_multiple.text'),
             placeholderId: 'img-survey-multiple',
-            // Sin captura todavía: se ve el hueco «Captura: img-survey-multiple».
-            // Al tenerla, guardarla como ./images/manual/img-survey-multiple.jpg y ponerla aquí.
-            imgSrc: null,
+            imgSrc: './images/manual/img-survey-multiple.jpg',
             mascotImg: 'cool.svg'
         },
         {
@@ -64,8 +62,7 @@ export function getTabResponderHTML() {
             title: _t('manual_player.answer.word_cloud.title'),
             text: _t('manual_player.answer.word_cloud.text'),
             placeholderId: 'img-word-cloud',
-            // Sin captura todavía: se ve el hueco «Captura: img-word-cloud»
-            imgSrc: null,
+            imgSrc: './images/manual/img-word-cloud.jpg',
             mascotImg: 'cool.svg'
         },
         {
@@ -127,8 +124,8 @@ export function getTabResponderHTML() {
             icon: 'fas fa-location-dot',
             title: _t('manual_player.answer.hotspot.title'),
             text: _t('manual_player.answer.hotspot.text'),
-            // Sin captura todavía: el componente pinta el hueco con este id
             placeholderId: 'img-hotspot',
+            imgSrc: './images/manual/img-hotspot.jpg',
             mascotImg: 'pointing.svg'
         },
         {
@@ -136,8 +133,8 @@ export function getTabResponderHTML() {
             icon: 'fas fa-chart-pie',
             title: _t('manual_player.answer.triangle.title'),
             text: _t('manual_player.answer.triangle.text'),
-            // Sin captura todavía, como la de «Toca la imagen»
             placeholderId: 'img-triangle',
+            imgSrc: './images/manual/img-triangle.jpg',
             mascotImg: 'detective.svg'
         }
     ];
