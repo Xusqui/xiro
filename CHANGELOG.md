@@ -2,6 +2,18 @@
 
 ## 3.21.x
 
+### 3.21.2 — 2026-12-08 · `v3.21.2`
+- **docs(manual presentador):** describe el menú de tres puntos en Controles
+- **docs(manual jugador):** capturas de cinco tipos en «Cómo responder»
+  - Añade las capturas que faltaban de Encuesta de selección múltiple, Nube de palabras, Completa la frase, Toca la imagen y Triángulo (pantallas reales del jugador, 1260x2736) y enlaza cada tarjeta con su imagen. Completa la frase ya apuntaba a img-fill-blanks.jpg, pero el fichero no existía.
+- **docs(manual-admin):** documenta las opciones del panel que faltaban, en 10 idiomas
+  - Herramientas: subpestañas nuevas Música, Salud del servidor, Datos legales y Actualizaciones; Partidas añade «Tiempo límite por pregunta» y «Máximo de jugadores sin licencia de editor»; Conexión añade «Reconexión del presentador».
+  - Acceso y Roles: tarjeta «Página de inicio», pestañas Preguntas/Usuario/Config, «Cargar preguntas», «Generador IA» y buscador por nombre o PIN en cada lista.
+  - Bancos: portada y «Ruta o URL» en multimedia; diapositivas de texto/imagen, vídeo, libre e instrucciones, pie y «Dónde añadir»; tarjeta «Diapositivas libres» (editor, temas, biblioteca, .xiroslide, IA).
+  - Tipos de juego: pool «Sin cantidad fija» y tarjeta «Contraseña de lanzamiento».
+  - Exportar / Importar: tarjeta «Juego completo (.xirogame)».
+  - i18n-core.js carga los ficheros manual_admin_tools_{musica,salud,legal,actualizaciones}.
+
 ### 3.21.1 — 2026-12-08 · `v3.21.1`
 - **feat:** documenta los 13 tipos de pregunta y unifica los nombres «Triángulo» y «Respuesta múltiple»
   - Documentación de la nube de palabras y del Triángulo:
