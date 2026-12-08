@@ -1,0 +1,26 @@
+{
+  "keys": {
+    "manual_admin.tools.musica.title": "音楽",
+    "manual_admin.tools.musica.desc": "リアルタイムで生成されるゲーム音楽です。司会者の画面でのみ再生され、スマートフォン、TV、ソロモードでは鳴りません。ここで保存した設定はすべてのゲームに適用されます。",
+    "manual_admin.tools.musica.enable": "ゲーム音楽",
+    "manual_admin.tools.musica.enable_desc": "メインスイッチです。オンにすると、司会者の画面でロビー、問題中（緊張感が高まります）、正解発表、ランキング、表彰台で音楽が流れます。司会者は ⋯ メニューから一時停止できます。オフにすると音楽なしで進行します。",
+    "manual_admin.tools.musica.listen": "試聴",
+    "manual_admin.tools.musica.listen_desc": "「試聴」で、選んだ場面（待合室、問題（20秒）、ランキング）が司会者の画面でどう聞こえるかを再生します。変更は保存前でもすぐに反映されます。",
+    "manual_admin.tools.musica.instruments": "楽器",
+    "manual_admin.tools.musica.instruments_desc": "金管、ピアノ、メロディー、ベース、ドラム、ルーム（リバーブ）の実際のサンプルです。星印は各グループのおすすめです。",
+    "manual_admin.tools.musica.tempo": "テンポと音量",
+    "manual_admin.tools.musica.tempo_desc": "<strong>テンポ</strong>はゲーム全体の基本速度で、問題中は緊張感とともに上がります。<strong>全体の音量</strong>は司会者の画面で音楽が始まるときの音量です。",
+    "manual_admin.tools.musica.seed": "メロディーのシード",
+    "manual_admin.tools.musica.seed_desc": "メロディー、調、コードを決めます。<strong>ゲームごとに変える</strong>では毎回新しい音楽になり、<strong>常に同じ</strong>では入力したシード（英字、数字、- と _、最大32文字）を使います。「ランダムに変更」で候補を提案します。",
+    "manual_admin.tools.musica.tick": "終了前のカウント音",
+    "manual_admin.tools.musica.tick_desc": "各問題の最後の数秒に鳴る音です。クラベス、ウッドブロック、スネアのリム、クラシックなビープ音、機械式時計から選べます。",
+    "manual_admin.tools.musica.mix": "ミックス",
+    "manual_admin.tools.musica.mix_desc": "各レイヤー（パッド、金管、ピアノ、ベース、ドラム、ベル、メロディー）の音量をdBで調整します。<strong>M</strong> でレイヤーをミュートし、「ミックスをリセット」で初期値に戻します。",
+    "manual_admin.tools.musica.song": "曲",
+    "manual_admin.tools.musica.song_desc": "「自分のコード進行を使う」をオンにすると、調、モード（メジャーまたはマイナー）、各小節のコードを選べます。指定しない小節は前のコードを維持します。コード進行は主要なセクションで流れ、メロディーがそれに沿います。",
+    "manual_admin.tools.musica.song_ai": "AIで作成",
+    "manual_admin.tools.musica.song_ai_desc": "テーマ（壮大、ミステリー、中世の祭りなど）を説明すると、AIがコード、テンポ、メロディーのモチーフを提案し、「曲」カードに反映します。<strong>AI</strong> タブのプロバイダー、または選んだモデルを使います。試聴して調整し、保存してください。",
+    "manual_admin.tools.musica.abc": "共有（ABC）",
+    "manual_admin.tools.musica.abc_desc": "曲（コードとモチーフ）を標準のABC形式に書き出してコピーしたり <code>.abc</code> としてダウンロードしたりできます。貼り付けたABCやファイルからの読み込みも可能です（単声、4/4拍子、コードは引用符で囲む、最大200 KB）。"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "keys": {
+    "manual_admin.tools.legal.title": "Lege-datuak",
+    "manual_admin.tools.legal.desc": "Instalazio honen arduradunaren datuak, webguneko lege-testuetan erakusten direnak.",
+    "manual_admin.tools.legal.owner": "Titularra, herria eta posta",
+    "manual_admin.tools.legal.owner_desc": "Pertsona edo erakunde arduradunaren izena, bere herria eta lege-harremanetarako eta eskubideak gauzatzeko posta elektronikoa.",
+    "manual_admin.tools.legal.optional": "IFZ, helbidea eta telefonoa",
+    "manual_admin.tools.legal.optional_desc": "Aukerakoak: hutsik uzten badituzu, ez dira lege-testuetan agertzen."
+  }
+}

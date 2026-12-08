@@ -1,0 +1,14 @@
+{
+  "keys": {
+    "manual_admin.tools.actualizaciones.title": "Eguneratzeak",
+    "manual_admin.tools.actualizaciones.desc": "Egiaztatu XiRo!-ren bertsio berririk dagoen Docker Hub-en eta instalatu zerbitzarian sartu gabe.",
+    "manual_admin.tools.actualizaciones.check": "Instalatutako bertsioa eta azkena",
+    "manual_admin.tools.actualizaciones.check_desc": "Instalatutako bertsioa, argitaratutako azkena eta noiz egiaztatu zen erakusten ditu; «Egiaztatu orain» botoiak berriro kontsultatzen du. Bertsio berri bat badago, panelak «bertsio berria» abisua erakusten du: sakatu ikusteko.",
+    "manual_admin.tools.actualizaciones.changelog": "Berritasunak",
+    "manual_admin.tools.actualizaciones.changelog_desc": "Eguneratu aurretik, zure bertsiotik hona dauden berritasunak erakusten dira («Hemen zaude»). «Bertsioen historia» botoiak bertsio guztien oharrak erakusten ditu; kargatzen ez badira, GitHub-en irakur ditzakezu.",
+    "manual_admin.tools.actualizaciones.update": "Eguneratu orain",
+    "manual_admin.tools.actualizaciones.update_desc": "Lehenik datu-basearen kopia bat egiten da. Bertsio berria abiarazten ez bada, aurrekora itzultzen da automatikoki. Zerbitzaria berrabiarazten da: <strong>abian dauden partidak eta gelak eteten dira</strong> (panelak zenbat dauden abisatzen du). Orria bere kabuz berriro konektatzen da.",
+    "manual_admin.tools.actualizaciones.manual": "Eskuzko eguneratzea",
+    "manual_admin.tools.actualizaciones.manual_desc": "Instalazioak «updater» edukiontzirik ez badu edo iturburu-kodetik instalatu bazen, panelak zerbitzarian exekutatu beharreko komandoa erakusten du."
+  }
+}

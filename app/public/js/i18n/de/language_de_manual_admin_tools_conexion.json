@@ -11,6 +11,8 @@
     "manual_admin.tools.conexion.ws": "WebSocket-Ursprünge",
     "manual_admin.tools.conexion.ws_desc": "Zulässige Ursprünge für Echtzeitverbindungen.",
     "manual_admin.tools.conexion.top_players": "Spieler auf der Bestenliste",
-    "manual_admin.tools.conexion.top_players_desc": "Wie viele Spieler die Rangliste während des Spiels anzeigt."
+    "manual_admin.tools.conexion.top_players_desc": "Wie viele Spieler die Rangliste während des Spiels anzeigt.",
+    "manual_admin.tools.conexion.presenter_reconnection": "Wiederverbindung des Moderators",
+    "manual_admin.tools.conexion.presenter_reconnection_desc": "Minuten, die das Spiel erhalten bleibt, wenn der Moderatorbildschirm die Verbindung verliert (z. B. wenn der Computer in den Ruhezustand geht). Danach endet die Sitzung für alle."
   }
 }

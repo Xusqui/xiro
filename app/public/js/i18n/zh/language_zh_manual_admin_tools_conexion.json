@@ -11,6 +11,8 @@
     "manual_admin.tools.conexion.ws": "WebSocket 来源",
     "manual_admin.tools.conexion.ws_desc": "允许实时连接的来源。",
     "manual_admin.tools.conexion.top_players": "排行榜上的玩家",
-    "manual_admin.tools.conexion.top_players_desc": "游戏期间排行榜显示的玩家数量。"
+    "manual_admin.tools.conexion.top_players_desc": "游戏期间排行榜显示的玩家数量。",
+    "manual_admin.tools.conexion.presenter_reconnection": "主持人重连超时",
+    "manual_admin.tools.conexion.presenter_reconnection_desc": "主持人屏幕断开连接时（例如电脑进入睡眠）游戏保留的分钟数。超时后，所有人的会话都会结束。"
   }
 }

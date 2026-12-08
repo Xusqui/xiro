@@ -1,0 +1,26 @@
+{
+  "keys": {
+    "manual_admin.tools.musica.title": "Musik",
+    "manual_admin.tools.musica.desc": "Spielmusik, live erzeugt. Sie läuft nur beim Moderator, nie auf den Handys, im TV oder im Solo-Modus. Was du hier speicherst, gilt für alle Spiele.",
+    "manual_admin.tools.musica.enable": "Spielmusik",
+    "manual_admin.tools.musica.enable_desc": "Hauptschalter. Eingeschaltet spielt der Moderator Musik in der Lobby, bei den Fragen (mit steigender Spannung), bei der Auflösung, der Rangliste und dem Podium; der Moderator kann sie über das Menü ⋯ pausieren. Ausgeschaltet laufen die Spiele ohne Musik.",
+    "manual_admin.tools.musica.listen": "Vorhören",
+    "manual_admin.tools.musica.listen_desc": "„Anhören“ spielt ab, wie es beim Moderator klingt, in der gewählten Szene: Wartesaal, Frage (20 s) oder Rangliste. Änderungen hörst du sofort, auch bevor du speicherst.",
+    "manual_admin.tools.musica.instruments": "Instrumente",
+    "manual_admin.tools.musica.instruments_desc": "Echte Samples für Blechbläser, Klavier, Melodie, Bass, Schlagzeug und Raum (Hall). Der Stern markiert die empfohlene Option jeder Gruppe.",
+    "manual_admin.tools.musica.tempo": "Tempo und Lautstärke",
+    "manual_admin.tools.musica.tempo_desc": "Das <strong>Tempo</strong> ist die Grundgeschwindigkeit des ganzen Spiels; bei den Fragen steigt es mit der Spannung. Die <strong>Gesamtlautstärke</strong> ist die Lautstärke, mit der die Musik beim Moderator startet.",
+    "manual_admin.tools.musica.seed": "Melodie-Seed",
+    "manual_admin.tools.musica.seed_desc": "Er bestimmt Melodie, Tonart und Akkorde. <strong>In jedem Spiel anders</strong> erzeugt jedes Mal neue Musik; <strong>Immer gleich</strong> nutzt den Seed, den du eingibst (Buchstaben, Ziffern, - und _, höchstens 32). „Zufällig neu“ schlägt einen vor.",
+    "manual_admin.tools.musica.tick": "Ticken am Ende",
+    "manual_admin.tools.musica.tick_desc": "Klang der letzten Sekunden jeder Frage: Claves, Holzblock, Snare-Rand, klassischer Piepton oder mechanische Uhr.",
+    "manual_admin.tools.musica.mix": "Mischung",
+    "manual_admin.tools.musica.mix_desc": "Lautstärke jeder Ebene in dB: Fläche, Blechbläser, Klavier, Bass, Schlagzeug, Glocken und Melodie. <strong>M</strong> schaltet eine Ebene stumm, „Mischung zurücksetzen“ stellt die Werkswerte wieder her.",
+    "manual_admin.tools.musica.song": "Song",
+    "manual_admin.tools.musica.song_desc": "Mit „Meine Akkordfolge verwenden“ wählst du Tonart, Modus (Dur oder Moll) und den Akkord jedes Takts; ein nicht markierter Takt behält den vorherigen Akkord. Die Akkordfolge erklingt in den Hauptteilen, die Melodie folgt ihr.",
+    "manual_admin.tools.musica.song_ai": "Mit KI erstellen",
+    "manual_admin.tools.musica.song_ai_desc": "Beschreibe das Thema (episch, Mystery, mittelalterliches Fest …) und die KI schlägt Akkorde, Tempo und ein melodisches Motiv vor, die die Karte „Song“ füllen. Sie nutzt den Anbieter aus dem Reiter <strong>KI</strong> oder das gewählte Modell. Anhören, anpassen und Speichern drücken.",
+    "manual_admin.tools.musica.abc": "Teilen (ABC)",
+    "manual_admin.tools.musica.abc_desc": "Exportiere den Song (Akkorde und Motiv) ins Standardformat ABC, um ihn zu kopieren oder als <code>.abc</code> herunterzuladen, oder importiere ein eingefügtes ABC oder eine Datei (eine Stimme, 4/4-Takt, Akkorde in Anführungszeichen, höchstens 200 KB)."
+  }
+}

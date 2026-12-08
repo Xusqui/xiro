@@ -1,0 +1,26 @@
+{
+  "keys": {
+    "manual_admin.tools.musica.title": "Musique",
+    "manual_admin.tools.musica.desc": "Musique de la partie, générée en direct. Elle ne joue que chez le présentateur ; jamais sur les téléphones, la TV ni le mode solo. Ce que vous enregistrez ici s'applique à toutes les parties.",
+    "manual_admin.tools.musica.enable": "Musique de la partie",
+    "manual_admin.tools.musica.enable_desc": "Interrupteur général. Activée, la partie joue de la musique chez le présentateur dans le lobby, pendant les questions (avec une tension croissante), la révélation, le classement et le podium ; le présentateur peut la mettre en pause depuis le menu ⋯. Désactivée, les parties se jouent sans musique.",
+    "manual_admin.tools.musica.listen": "Écoute préalable",
+    "manual_admin.tools.musica.listen_desc": "« Écouter » joue le rendu chez le présentateur, dans la scène choisie : salle d'attente, question (20 s) ou classement. Les changements s'entendent tout de suite, même avant d'enregistrer.",
+    "manual_admin.tools.musica.instruments": "Instruments",
+    "manual_admin.tools.musica.instruments_desc": "Échantillons réels pour cuivres, piano, mélodie, basse, batterie et salle (réverbération). L'étoile indique l'option recommandée de chaque groupe.",
+    "manual_admin.tools.musica.tempo": "Tempo et volume",
+    "manual_admin.tools.musica.tempo_desc": "Le <strong>tempo</strong> est la vitesse de base de toute la partie ; pendant les questions il monte avec la tension. Le <strong>volume général</strong> est celui avec lequel la musique démarre chez le présentateur.",
+    "manual_admin.tools.musica.seed": "Graine de la mélodie",
+    "manual_admin.tools.musica.seed_desc": "Elle décide la mélodie, la tonalité et les accords. <strong>Différente à chaque partie</strong> crée une nouvelle musique à chaque fois ; <strong>Toujours la même</strong> utilise la graine que vous saisissez (lettres, chiffres, - et _, 32 au maximum). « Une autre au hasard » en propose une.",
+    "manual_admin.tools.musica.tick": "Tic-tac final",
+    "manual_admin.tools.musica.tick_desc": "Son des dernières secondes de chaque question : claves, wood-block, cercle de caisse claire, bip classique ou horloge mécanique.",
+    "manual_admin.tools.musica.mix": "Mixage",
+    "manual_admin.tools.musica.mix_desc": "Volume en dB de chaque couche : nappe, cuivres, piano, basse, batterie, cloches et mélodie. <strong>M</strong> coupe une couche et « Réinitialiser le mixage » revient aux valeurs d'origine.",
+    "manual_admin.tools.musica.song": "Chanson",
+    "manual_admin.tools.musica.song_desc": "Avec « Utiliser ma progression d'accords », vous choisissez la tonalité, le mode (majeur ou mineur) et l'accord de chaque mesure ; une mesure non cochée garde l'accord précédent. La progression joue dans les sections principales et la mélodie la suit.",
+    "manual_admin.tools.musica.song_ai": "Créer avec l'IA",
+    "manual_admin.tools.musica.song_ai_desc": "Décrivez le thème (épique, mystère, fête médiévale…) et l'IA propose des accords, un tempo et un motif mélodique, qui remplissent la carte « Chanson ». Elle utilise le fournisseur de l'onglet <strong>IA</strong> ou le modèle choisi. Écoutez, retouchez et cliquez sur Enregistrer.",
+    "manual_admin.tools.musica.abc": "Partager (ABC)",
+    "manual_admin.tools.musica.abc_desc": "Exportez la chanson (accords et motif) au format standard ABC pour la copier ou la télécharger en <code>.abc</code>, ou importez un ABC collé ou depuis un fichier (une voix, mesure 4/4, accords entre guillemets, 200 Ko au maximum)."
+  }
+}

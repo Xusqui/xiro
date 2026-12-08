@@ -11,6 +11,8 @@
     "manual_admin.tools.conexion.ws": "Orígens WebSocket",
     "manual_admin.tools.conexion.ws_desc": "Orígens permesos per a la connexió en temps real.",
     "manual_admin.tools.conexion.top_players": "Jugadors al rànquing",
-    "manual_admin.tools.conexion.top_players_desc": "Quants jugadors mostra el rànquing durant la partida."
+    "manual_admin.tools.conexion.top_players_desc": "Quants jugadors mostra el rànquing durant la partida.",
+    "manual_admin.tools.conexion.presenter_reconnection": "Reconnexió del presentador",
+    "manual_admin.tools.conexion.presenter_reconnection_desc": "Minuts que es manté la partida si es desconnecta la pantalla del presentador (per exemple, si l'ordinador entra en repòs). En expirar, la sessió acaba per a tothom."
   }
 }

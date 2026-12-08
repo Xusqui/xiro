@@ -1,0 +1,16 @@
+{
+  "keys": {
+    "manual_admin.tools.salud.title": "Serverzustand",
+    "manual_admin.tools.salud.desc": "Live-Status dieses Servers: Dienste, Ressourcen, Spiele und Protokolle. Der Server wird nur abgefragt, solange der Bereich geöffnet und sichtbar ist.",
+    "manual_admin.tools.salud.verdict": "Statusübersicht",
+    "manual_admin.tools.salud.verdict_desc": "Oben steht das Urteil (<strong>Alles in Ordnung</strong>, <strong>Läuft, mit Warnungen</strong> oder <strong>Es gibt Fehler</strong>) mit der Liste der Warnungen: langsame oder ausgefallene Dienste, hohe CPU, langsame Event-Loop oder hoher Container-Speicher. Darunter: Spieler, Spiele, Wartesäle, Laufzeit und Worker.",
+    "manual_admin.tools.salud.refresh": "Aktualisierung",
+    "manual_admin.tools.salud.refresh_desc": "Drücke „Aktualisieren“ oder wähle eine automatische Aktualisierung alle paar Sekunden. Du kannst sie auch pausieren.",
+    "manual_admin.tools.salud.overview": "Reiter „Übersicht“",
+    "manual_admin.tools.salud.overview_desc": "Dienste, Prozess (CPU, Event-Loop, Speicher), Datenbank, Spiele und Spieler, Cache, Sockets und Räume, Worker und Timer, Verlaufsdiagramme seit dem Öffnen des Bereichs und aktuelle Fehler.",
+    "manual_admin.tools.salud.devices": "Reiter „Geräte“",
+    "manual_admin.tools.salud.devices_desc": "Mit welchen Systemen, Browsern und Gerätetypen sich die Spieler in den letzten 24 Stunden, 7 Tagen oder 30 Tagen verbinden, mit Filtern nach System und Browser. Spitznamen und die vollständige Browserkennung werden nie gespeichert.",
+    "manual_admin.tools.salud.logs": "Reiter „Protokolle“",
+    "manual_admin.tools.salud.logs_desc": "Live-Protokolle des Servers, filterbar nach Stufe (Fehler, Warnungen, Info, HTTP, Debug) und nach Text, Gerät oder Raum."
+  }
+}

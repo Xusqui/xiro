@@ -1,0 +1,10 @@
+{
+  "keys": {
+    "manual_admin.tools.legal.title": "Informations légales",
+    "manual_admin.tools.legal.desc": "Coordonnées du responsable de cette installation, affichées dans les mentions légales du site.",
+    "manual_admin.tools.legal.owner": "Titulaire, ville et e-mail",
+    "manual_admin.tools.legal.owner_desc": "Nom de la personne ou de l'organisme responsable, sa ville et l'e-mail pour le contact juridique et l'exercice des droits.",
+    "manual_admin.tools.legal.optional": "Numéro fiscal, adresse et téléphone",
+    "manual_admin.tools.legal.optional_desc": "Facultatifs : s'ils restent vides, ils n'apparaissent pas dans les mentions légales."
+  }
+}

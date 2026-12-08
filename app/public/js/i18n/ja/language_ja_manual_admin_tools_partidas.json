@@ -9,6 +9,10 @@
     "manual_admin.tools.partidas.inactive_game": "非アクティブゲームのしきい値",
     "manual_admin.tools.partidas.inactive_game_desc": "ゲームが放棄されたとみなされ、メモリから消去されるまでの無活動時間（時間）。",
     "manual_admin.tools.partidas.empty_lobby": "空のロビーのタイムアウト",
-    "manual_admin.tools.partidas.empty_lobby_desc": "プレイヤーがいないロビーが自動的に破棄されるまでの分数。"
+    "manual_admin.tools.partidas.empty_lobby_desc": "プレイヤーがいないロビーが自動的に破棄されるまでの分数。",
+    "manual_admin.tools.partidas.question_time": "1問あたりの制限時間",
+    "manual_admin.tools.partidas.question_time_desc": "新しい問題に既定で設定される秒数です（問題ごとに個別の時間も設定できます）。スピードボーナスに影響します。推奨範囲：15〜60秒。",
+    "manual_admin.tools.partidas.unlicensed": "ライセンスのない編集者の最大プレイヤー数",
+    "manual_admin.tools.partidas.unlicensed_desc": "個人ライセンスのない編集者が作成したゲームに参加できるプレイヤー数（司会者を除く）。このインストールにライセンスがある場合のみ有効で、ライセンスがない場合の上限は固定です。"
   }
 }

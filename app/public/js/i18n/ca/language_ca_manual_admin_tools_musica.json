@@ -1,0 +1,26 @@
+{
+  "keys": {
+    "manual_admin.tools.musica.title": "Música",
+    "manual_admin.tools.musica.desc": "Música de la partida, generada en directe. Només sona al presentador; mai als mòbils, a la TV ni al mode solitari. El que desis aquí s'aplica a totes les partides.",
+    "manual_admin.tools.musica.enable": "Música de la partida",
+    "manual_admin.tools.musica.enable_desc": "Interruptor general. Activada, la partida sona al presentador al lobby, a les preguntes (amb tensió creixent), a la revelació, al marcador i al podi; el presentador la pot posar en pausa des del menú ⋯. Desactivada, les partides sonen sense música.",
+    "manual_admin.tools.musica.listen": "Escolta prèvia",
+    "manual_admin.tools.musica.listen_desc": "«Escoltar» reprodueix com sonarà al presentador, a l'escena que triïs: sala d'espera, pregunta (20 s) o marcador. Els canvis se senten de seguida, encara que no estiguin desats.",
+    "manual_admin.tools.musica.instruments": "Instruments",
+    "manual_admin.tools.musica.instruments_desc": "Mostres reals per a metalls, piano, melodia, baix, bateria i sala (reverb). L'estrella marca l'opció recomanada de cada grup.",
+    "manual_admin.tools.musica.tempo": "Tempo i volum",
+    "manual_admin.tools.musica.tempo_desc": "El <strong>tempo</strong> és la velocitat base de tota la partida; a les preguntes puja amb la tensió. El <strong>volum general</strong> és el volum amb què comença la música al presentador.",
+    "manual_admin.tools.musica.seed": "Llavor de la melodia",
+    "manual_admin.tools.musica.seed_desc": "Decideix la melodia, la tonalitat i els acords. <strong>Diferent a cada partida</strong> genera música nova cada vegada; <strong>Sempre la mateixa</strong> fa servir la llavor que escriguis (lletres, números, - i _, màxim 32). «Una altra a l'atzar» en proposa una.",
+    "manual_admin.tools.musica.tick": "Tic-tac final",
+    "manual_admin.tools.musica.tick_desc": "So dels últims segons de cada pregunta: claus, bloc de fusta, cèrcol de la caixa, bip clàssic o rellotge mecànic.",
+    "manual_admin.tools.musica.mix": "Mescla",
+    "manual_admin.tools.musica.mix_desc": "Volum en dB de cada capa: fons, metalls, piano, baix, bateria, campanes i melodia. <strong>M</strong> silencia una capa i «Restaurar la mescla» torna als valors de fàbrica.",
+    "manual_admin.tools.musica.song": "Cançó",
+    "manual_admin.tools.musica.song_desc": "Amb «Fer servir la meva progressió d'acords» tries tonalitat, mode (major o menor) i l'acord de cada compàs; un compàs sense marcar manté l'anterior. La progressió sona a les seccions principals i la melodia la segueix.",
+    "manual_admin.tools.musica.song_ai": "Crear amb IA",
+    "manual_admin.tools.musica.song_ai_desc": "Descriu el tema (èpic, misteri, festa medieval…) i la IA proposa acords, tempo i un motiu melòdic, que omplen la targeta «Cançó». Fa servir el proveïdor de la pestanya <strong>IA</strong> o el model que triïs. Escolta'l, retoca'l i prem Desa.",
+    "manual_admin.tools.musica.abc": "Compartir (ABC)",
+    "manual_admin.tools.musica.abc_desc": "Exporta la cançó (acords i motiu) al format estàndard ABC per copiar-la o baixar-la com a <code>.abc</code>, o importa un ABC enganxat o des d'un fitxer (una veu, compàs 4/4, acords entre cometes, màxim 200 KB)."
+  }
+}

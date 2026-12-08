@@ -1,0 +1,14 @@
+{
+  "keys": {
+    "manual_admin.tools.actualizaciones.title": "Updates",
+    "manual_admin.tools.actualizaciones.desc": "Check whether there is a new version of XiRo! on Docker Hub and install it without logging into the server.",
+    "manual_admin.tools.actualizaciones.check": "Installed and latest version",
+    "manual_admin.tools.actualizaciones.check_desc": "Shows the installed version, the latest published one and when it was checked; «Check now» checks again. When there is a new version, the panel shows a «New version» notice: press it to see it.",
+    "manual_admin.tools.actualizaciones.changelog": "What's new",
+    "manual_admin.tools.actualizaciones.changelog_desc": "Before updating you see the changes since your version («You are here»). «Version history» shows the notes of every version; if they do not load, you can read them on GitHub.",
+    "manual_admin.tools.actualizaciones.update": "Update now",
+    "manual_admin.tools.actualizaciones.update_desc": "First the database is backed up. If the new version does not start, it goes back to the previous one automatically. The server restarts: <strong>games and lobbies in progress are cut off</strong> (the panel tells you how many there are). The page reconnects by itself.",
+    "manual_admin.tools.actualizaciones.manual": "Manual update",
+    "manual_admin.tools.actualizaciones.manual_desc": "If the installation has no «updater» container or was installed from source code, the panel shows the command to run on the server."
+  }
+}

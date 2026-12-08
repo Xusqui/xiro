@@ -1,0 +1,16 @@
+{
+  "keys": {
+    "manual_admin.tools.salud.title": "Santé du serveur",
+    "manual_admin.tools.salud.desc": "État en direct de ce serveur : services, ressources, parties et journaux. Le serveur n'est interrogé que pendant que la section est ouverte et visible.",
+    "manual_admin.tools.salud.verdict": "Résumé de l'état",
+    "manual_admin.tools.salud.verdict_desc": "En haut s'affiche le verdict (<strong>Tout va bien</strong>, <strong>Fonctionne, avec des avertissements</strong> ou <strong>Des erreurs sont présentes</strong>) avec la liste des avertissements : services lents ou en panne, CPU élevé, boucle d'événements lente ou mémoire du conteneur élevée. En dessous : joueurs, parties, salles d'attente, durée de fonctionnement et workers.",
+    "manual_admin.tools.salud.refresh": "Actualisation",
+    "manual_admin.tools.salud.refresh_desc": "Cliquez sur « Actualiser » ou choisissez une actualisation automatique toutes les quelques secondes. Vous pouvez aussi la laisser en pause.",
+    "manual_admin.tools.salud.overview": "Onglet « Résumé »",
+    "manual_admin.tools.salud.overview_desc": "Services, processus (CPU, boucle d'événements, mémoire), base de données, parties et joueurs, cache, sockets et salles, workers et minuteurs, courbes d'évolution depuis l'ouverture de la section et erreurs récentes.",
+    "manual_admin.tools.salud.devices": "Onglet « Appareils »",
+    "manual_admin.tools.salud.devices_desc": "Avec quels systèmes, navigateurs et types d'appareil les joueurs se connectent sur les dernières 24 heures, 7 jours ou 30 jours, avec des filtres par système et navigateur. Ni les pseudos ni l'identifiant complet du navigateur ne sont enregistrés.",
+    "manual_admin.tools.salud.logs": "Onglet « Journaux »",
+    "manual_admin.tools.salud.logs_desc": "Journaux du serveur en direct, filtrables par niveau (erreurs, avertissements, informations, HTTP, débogage) et par texte, appareil ou salle."
+  }
+}

@@ -11,6 +11,8 @@
     "manual_admin.tools.conexion.ws": "Orixes WebSocket",
     "manual_admin.tools.conexion.ws_desc": "Orixes permitidas para a conexión en tempo real.",
     "manual_admin.tools.conexion.top_players": "Xogadores no ranking",
-    "manual_admin.tools.conexion.top_players_desc": "Cantos xogadores mostra o ranking durante a partida."
+    "manual_admin.tools.conexion.top_players_desc": "Cantos xogadores mostra o ranking durante a partida.",
+    "manual_admin.tools.conexion.presenter_reconnection": "Reconexión do presentador",
+    "manual_admin.tools.conexion.presenter_reconnection_desc": "Minutos que se mantén a partida se se desconecta a pantalla do presentador (por exemplo, se o ordenador entra en repouso). Ao expirar, a sesión remata para todos."
   }
 }

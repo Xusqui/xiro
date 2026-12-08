@@ -1,0 +1,26 @@
+{
+  "keys": {
+    "manual_admin.tools.musica.title": "Music",
+    "manual_admin.tools.musica.desc": "Game music, generated live. It plays only on the presenter screen, never on phones, the TV or standalone mode. What you save here applies to every game.",
+    "manual_admin.tools.musica.enable": "Game music",
+    "manual_admin.tools.musica.enable_desc": "Main switch. When on, the presenter plays music in the lobby, during questions (with rising tension), the reveal, the scoreboard and the podium; the presenter can pause it from the ⋯ menu. When off, games run without music.",
+    "manual_admin.tools.musica.listen": "Preview",
+    "manual_admin.tools.musica.listen_desc": "«Listen» plays how it will sound on the presenter, in the scene you choose: lobby, question (20 s) or scoreboard. Changes are heard at once, even before saving.",
+    "manual_admin.tools.musica.instruments": "Instruments",
+    "manual_admin.tools.musica.instruments_desc": "Real samples for brass, piano, melody, bass, drums and room (reverb). The star marks the recommended option in each group.",
+    "manual_admin.tools.musica.tempo": "Tempo and volume",
+    "manual_admin.tools.musica.tempo_desc": "The <strong>tempo</strong> is the base speed of the whole game; during questions it rises with the tension. The <strong>overall volume</strong> is the volume the music starts at on the presenter.",
+    "manual_admin.tools.musica.seed": "Melody seed",
+    "manual_admin.tools.musica.seed_desc": "It decides the melody, the key and the chords. <strong>Different every game</strong> creates new music each time; <strong>Always the same</strong> uses the seed you type (letters, numbers, - and _, up to 32). «Random one» suggests one.",
+    "manual_admin.tools.musica.tick": "Final countdown tick",
+    "manual_admin.tools.musica.tick_desc": "Sound of the last seconds of each question: claves, wood block, snare rim, classic beep or mechanical clock.",
+    "manual_admin.tools.musica.mix": "Mix",
+    "manual_admin.tools.musica.mix_desc": "Volume in dB of each layer: pad, brass, piano, bass, drums, bells and melody. <strong>M</strong> mutes a layer and «Reset mix» restores the factory values.",
+    "manual_admin.tools.musica.song": "Song",
+    "manual_admin.tools.musica.song_desc": "With «Use my chord progression» you choose the key, the mode (major or minor) and the chord of each bar; an unmarked bar keeps the previous chord. The progression plays in the main sections and the melody follows it.",
+    "manual_admin.tools.musica.song_ai": "Create with AI",
+    "manual_admin.tools.musica.song_ai_desc": "Describe the theme (epic, mystery, medieval party…) and the AI suggests chords, tempo and a melodic motif, which fill in the «Song» card. It uses the provider of the <strong>AI</strong> tab or the model you choose. Listen to it, adjust it and press Save.",
+    "manual_admin.tools.musica.abc": "Share (ABC)",
+    "manual_admin.tools.musica.abc_desc": "Export the song (chords and motif) to the standard ABC format to copy it or download it as <code>.abc</code>, or import an ABC you paste or load from a file (one voice, 4/4 time, chords in quotes, up to 200 KB)."
+  }
+}

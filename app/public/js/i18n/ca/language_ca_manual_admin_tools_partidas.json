@@ -9,6 +9,10 @@
     "manual_admin.tools.partidas.inactive_game": "Llindar de partida inactiva",
     "manual_admin.tools.partidas.inactive_game_desc": "Hores sense activitat perquè una partida es consideri abandonada i s'esborri.",
     "manual_admin.tools.partidas.empty_lobby": "Timeout de lobby buit",
-    "manual_admin.tools.partidas.empty_lobby_desc": "Minuts fins que un lobby sense jugadors es destrueix automàticament."
+    "manual_admin.tools.partidas.empty_lobby_desc": "Minuts fins que un lobby sense jugadors es destrueix automàticament.",
+    "manual_admin.tools.partidas.question_time": "Temps límit per pregunta",
+    "manual_admin.tools.partidas.question_time_desc": "Segons que reben per defecte les preguntes noves (cada pregunta pot tenir el seu). Influeix en el bonus de velocitat. Interval recomanat: 15–60 s.",
+    "manual_admin.tools.partidas.unlicensed": "Màxim de jugadors sense llicència d'editor",
+    "manual_admin.tools.partidas.unlicensed_desc": "Jugadors, a més del presentador, que admet un joc creat per un editor sense llicència individual. Només compta si aquesta instal·lació té llicència; sense, el màxim és fix."
   }
 }

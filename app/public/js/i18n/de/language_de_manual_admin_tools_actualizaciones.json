@@ -1,0 +1,14 @@
+{
+  "keys": {
+    "manual_admin.tools.actualizaciones.title": "Aktualisierungen",
+    "manual_admin.tools.actualizaciones.desc": "Prüfe, ob es auf Docker Hub eine neue Version von XiRo! gibt, und installiere sie, ohne dich am Server anzumelden.",
+    "manual_admin.tools.actualizaciones.check": "Installierte und neueste Version",
+    "manual_admin.tools.actualizaciones.check_desc": "Zeigt die installierte Version, die neueste veröffentlichte und wann geprüft wurde; „Jetzt prüfen“ fragt erneut ab. Gibt es eine neue Version, zeigt das Panel den Hinweis „Neue Version“: Klicke darauf, um sie zu sehen.",
+    "manual_admin.tools.actualizaciones.changelog": "Neuigkeiten",
+    "manual_admin.tools.actualizaciones.changelog_desc": "Vor dem Aktualisieren siehst du die Neuigkeiten seit deiner Version („Sie sind hier“). „Versionsverlauf“ zeigt die Notizen aller Versionen; laden sie nicht, kannst du sie auf GitHub lesen.",
+    "manual_admin.tools.actualizaciones.update": "Jetzt aktualisieren",
+    "manual_admin.tools.actualizaciones.update_desc": "Zuerst wird die Datenbank gesichert. Startet die neue Version nicht, wird automatisch zur vorherigen zurückgekehrt. Der Server startet neu: <strong>laufende Spiele und Räume werden abgebrochen</strong> (das Panel zeigt, wie viele es sind). Die Seite verbindet sich von selbst wieder.",
+    "manual_admin.tools.actualizaciones.manual": "Manuelle Aktualisierung",
+    "manual_admin.tools.actualizaciones.manual_desc": "Hat die Installation keinen „updater“-Container oder wurde sie aus dem Quellcode installiert, zeigt das Panel den Befehl, der auf dem Server auszuführen ist."
+  }
+}

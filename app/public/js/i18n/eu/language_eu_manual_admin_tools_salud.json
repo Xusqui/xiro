@@ -1,0 +1,16 @@
+{
+  "keys": {
+    "manual_admin.tools.salud.title": "Zerbitzariaren osasuna",
+    "manual_admin.tools.salud.desc": "Zerbitzari honen egoera zuzenean: zerbitzuak, baliabideak, partidak eta erregistroak. Atala irekita eta ikusgai dagoen bitartean bakarrik kontsultatzen du zerbitzaria.",
+    "manual_admin.tools.salud.verdict": "Egoeraren laburpena",
+    "manual_admin.tools.salud.verdict_desc": "Goian epaia agertzen da (<strong>Dena ondo</strong>, <strong>Badabil, abisuekin</strong> edo <strong>Akatsak daude</strong>) abisuen zerrendarekin: zerbitzu motelak edo eroriak, CPU altua, gertaera-begizta motela edo edukiontziaren memoria altua. Azpian: jokalariak, partidak, itxaron-gelak, martxan dagoen denbora eta workerrak.",
+    "manual_admin.tools.salud.refresh": "Freskatzea",
+    "manual_admin.tools.salud.refresh_desc": "Sakatu «Eguneratu» edo aukeratu freskatze automatiko bat segundo gutxitik behin. Pausan ere utz dezakezu.",
+    "manual_admin.tools.salud.overview": "«Laburpena» fitxa",
+    "manual_admin.tools.salud.overview_desc": "Zerbitzuak, prozesua (CPU, gertaera-begizta, memoria), datu-basea, partidak eta jokalariak, cachea, socketak eta gelak, workerrak eta tenporizadoreak, atala ireki zenuenetik bilakaera-grafikoak eta azken erroreak.",
+    "manual_admin.tools.salud.devices": "«Gailuak» fitxa",
+    "manual_admin.tools.salud.devices_desc": "Zein sistema, nabigatzaile eta gailu motarekin konektatzen diren jokalariak azken 24 orduetan, 7 egunetan edo 30 egunetan, sistemaren eta nabigatzailearen araberako iragazkiekin. Ez dira ezizenak gordetzen, ezta nabigatzailearen identifikatzaile osoa ere.",
+    "manual_admin.tools.salud.logs": "«Erregistroak» fitxa",
+    "manual_admin.tools.salud.logs_desc": "Zerbitzariaren erregistroak zuzenean, mailaren arabera (erroreak, abisuak, informazioa, HTTP, arazketa) eta testuaren, gailuaren edo gelaren arabera iragaz daitezkeenak."
+  }
+}

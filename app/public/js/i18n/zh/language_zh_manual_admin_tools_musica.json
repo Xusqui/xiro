@@ -1,0 +1,26 @@
+{
+  "keys": {
+    "manual_admin.tools.musica.title": "音乐",
+    "manual_admin.tools.musica.desc": "实时生成的游戏音乐。只在主持人屏幕上播放，绝不会在手机、电视或单人模式中播放。这里保存的设置适用于所有游戏。",
+    "manual_admin.tools.musica.enable": "游戏音乐",
+    "manual_admin.tools.musica.enable_desc": "总开关。开启后，主持人屏幕会在大厅、答题（紧张感逐渐增强）、揭晓答案、排行榜和领奖台环节播放音乐；主持人可以在 ⋯ 菜单中暂停。关闭后，游戏没有音乐。",
+    "manual_admin.tools.musica.listen": "试听",
+    "manual_admin.tools.musica.listen_desc": "“试听”会在所选场景中播放主持人屏幕上的效果：等候室、答题（20 秒）或排行榜。修改即时可听，即使尚未保存。",
+    "manual_admin.tools.musica.instruments": "乐器",
+    "manual_admin.tools.musica.instruments_desc": "铜管、钢琴、旋律、贝斯、鼓和空间混响均使用真实采样。星标表示每组的推荐选项。",
+    "manual_admin.tools.musica.tempo": "速度与音量",
+    "manual_admin.tools.musica.tempo_desc": "<strong>速度</strong>是整场游戏的基础节奏，答题时会随紧张感加快。<strong>总音量</strong>是音乐在主持人屏幕上开始播放时的音量。",
+    "manual_admin.tools.musica.seed": "旋律种子",
+    "manual_admin.tools.musica.seed_desc": "决定旋律、调性和和弦。<strong>每场游戏不同</strong>每次生成新的音乐；<strong>始终相同</strong>使用您输入的种子（字母、数字、- 和 _，最多 32 个字符）。“随机换一个”会给出一个建议。",
+    "manual_admin.tools.musica.tick": "结束前的滴答声",
+    "manual_admin.tools.musica.tick_desc": "每道题最后几秒的声音：响棒、木鱼、军鼓鼓边、经典哔声或机械钟。",
+    "manual_admin.tools.musica.mix": "混音",
+    "manual_admin.tools.musica.mix_desc": "以 dB 调整各层音量：铺底、铜管、钢琴、贝斯、鼓、钟琴和旋律。<strong>M</strong> 可静音某一层，“恢复默认混音”会恢复出厂值。",
+    "manual_admin.tools.musica.song": "歌曲",
+    "manual_admin.tools.musica.song_desc": "开启“使用我的和弦进行”后，可选择调性、调式（大调或小调）以及每小节的和弦；未标记的小节沿用前一个和弦。和弦进行在主要段落中播放，旋律随之变化。",
+    "manual_admin.tools.musica.song_ai": "用 AI 创作",
+    "manual_admin.tools.musica.song_ai_desc": "描述主题（史诗、悬疑、中世纪庆典……），AI 会给出和弦、速度和旋律动机，并填入“歌曲”卡片。它使用<strong>人工智能</strong>选项卡中的服务商或您选择的模型。试听、调整后点击保存。",
+    "manual_admin.tools.musica.abc": "分享（ABC）",
+    "manual_admin.tools.musica.abc_desc": "将歌曲（和弦和动机）导出为标准 ABC 格式，可复制或下载为 <code>.abc</code> 文件；也可以导入粘贴的 ABC 或从文件导入（单声部、4/4 拍、和弦写在引号内，最大 200 KB）。"
+  }
+}

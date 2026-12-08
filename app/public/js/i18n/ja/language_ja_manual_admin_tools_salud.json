@@ -1,0 +1,16 @@
+{
+  "keys": {
+    "manual_admin.tools.salud.title": "サーバーの状態",
+    "manual_admin.tools.salud.desc": "このサーバーのリアルタイムの状態（サービス、リソース、ゲーム、ログ）です。このセクションを開いて表示している間だけサーバーに問い合わせます。",
+    "manual_admin.tools.salud.verdict": "状態の概要",
+    "manual_admin.tools.salud.verdict_desc": "上部に判定（<strong>すべて正常</strong>、<strong>動作中（警告あり）</strong>、<strong>障害があります</strong>）と警告の一覧が表示されます（遅い・停止中のサービス、高いCPU、遅いイベントループ、コンテナのメモリ使用量の高さなど）。その下にプレイヤー、ゲーム、待合室、稼働時間、ワーカーが表示されます。",
+    "manual_admin.tools.salud.refresh": "更新",
+    "manual_admin.tools.salud.refresh_desc": "「更新」を押すか、数秒ごとの自動更新を選びます。一時停止にもできます。",
+    "manual_admin.tools.salud.overview": "「概要」タブ",
+    "manual_admin.tools.salud.overview_desc": "サービス、プロセス（CPU、イベントループ、メモリ）、データベース、ゲームとプレイヤー、キャッシュ、ソケットとルーム、ワーカーとタイマー、セクションを開いてからの推移グラフ、最近のエラー。",
+    "manual_admin.tools.salud.devices": "「デバイス」タブ",
+    "manual_admin.tools.salud.devices_desc": "過去24時間、7日間、30日間に、プレイヤーがどのOS、ブラウザー、デバイスの種類で接続したかを、OSとブラウザーで絞り込んで表示します。ニックネームやブラウザーの完全な識別子は保存されません。",
+    "manual_admin.tools.salud.logs": "「ログ」タブ",
+    "manual_admin.tools.salud.logs_desc": "サーバーのリアルタイムのログです。レベル（エラー、警告、情報、HTTP、デバッグ）や、テキスト、デバイス、ルームで絞り込めます。"
+  }
+}

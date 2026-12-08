@@ -290,9 +290,40 @@
                                         </span>
                                         <span data-i18n-html="manual_admin.access.nav.trivial">...</span>
                                     </li>
+                                    <li class="flex items-center gap-2">
+                                        <span
+                                            class="w-7 h-7 bg-plum-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                                            <i class="fas fa-upload text-white text-xs"></i>
+                                        </span>
+                                        <span data-i18n-html="manual_admin.access.nav.upload">...</span>
+                                    </li>
+                                    <li class="flex items-center gap-2">
+                                        <span
+                                            class="w-7 h-7 bg-aubergine-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                                            <i class="fas fa-pen-to-square text-white text-xs"></i>
+                                        </span>
+                                        <span data-i18n-html="manual_admin.access.nav.ai">...</span>
+                                    </li>
                                 </ul>
                             </div>
                             <img src="./images/chamaleon/pointing.svg" alt="" class="w-16 sm:w-24 shrink-0 ml-4">
+                        </div>
+                    </div>
+
+                    <!-- Página de inicio -->
+                    <div class="card h-full">
+                        <div class="bg-white h-full rounded-3xl shadow-xl p-8 text-slate-800 border-b-8 flex flex-row items-start justify-between"
+                            style="border-bottom-color: #e65453;">
+                            <div class="flex-1">
+                                <div class="step-badge" style="background-color:#e65453;">4</div>
+                                <h2 class="text-xl font-black mb-2 text-slate-800 flex items-center">
+                                    <i class="fas fa-house text-[#e65453] mr-3"></i> <span
+                                        data-i18n="manual_admin.access.home.title">...</span>
+                                </h2>
+                                <p class="text-slate-600 text-base mb-3" data-i18n-html="manual_admin.access.home.p1">...</p>
+                            </div>
+                            <img loading="lazy" src="./images/chamaleon/hello.svg" alt=""
+                                class="w-16 sm:w-24 shrink-0 ml-4">
                         </div>
                     </div>
 
@@ -301,7 +332,7 @@
                         <div class="bg-white h-full rounded-3xl shadow-xl p-8 text-slate-800 border-b-8 flex flex-row items-start justify-between"
                             style="border-bottom-color: #e65453;">
                             <div class="flex-1">
-                                <div class="step-badge" style="background-color:#e65453;">4</div>
+                                <div class="step-badge" style="background-color:#e65453;">5</div>
                                 <h2 class="text-xl font-black mb-2 text-slate-800 flex items-center">
                                     <i class="fas fa-search text-[#e65453] mr-3"></i> <span
                                         data-i18n="manual_admin.access.search.title">...</span>
@@ -309,6 +340,7 @@
                                 <p class="text-slate-600 text-base mb-3" data-i18n-html="manual_admin.access.search.p1">
                                     ...</p>
                                 <p class="text-slate-500 text-sm" data-i18n="manual_admin.access.search.p2">...</p>
+                                <p class="text-slate-500 text-sm mt-2" data-i18n-html="manual_admin.access.search.lists">...</p>
                             </div>
                             <img src="./images/chamaleon/searching.svg" alt="" class="w-16 sm:w-24 shrink-0 ml-4">
                         </div>
@@ -319,7 +351,7 @@
                         <div class="bg-white h-full rounded-3xl shadow-xl p-8 text-slate-800 border-b-8 flex flex-row items-start justify-between"
                             style="border-bottom-color: #e65453;">
                             <div class="flex-1">
-                                <div class="step-badge" style="background-color:#e65453;">5</div>
+                                <div class="step-badge" style="background-color:#e65453;">6</div>
                                 <h2 class="text-xl font-black mb-2 text-slate-800 flex items-center">
                                     <i class="fas fa-user-circle text-[#e65453] mr-3"></i> <span
                                         data-i18n="manual_admin.access.account.title">...</span>
@@ -346,7 +378,7 @@
                         <div class="bg-white h-full rounded-3xl shadow-xl p-8 text-slate-800 border-b-8 flex flex-row items-start justify-between"
                             style="border-bottom-color: #e65453;">
                             <div class="flex-1">
-                                <div class="step-badge" style="background-color:#e65453;">6</div>
+                                <div class="step-badge" style="background-color:#e65453;">7</div>
                                 <h2 class="text-xl font-black mb-2 text-slate-800 flex items-center">
                                     <i class="fas fa-users-cog text-[#e65453] mr-3"></i> <span
                                         data-i18n="manual_admin.access.users.title">...</span>
@@ -507,6 +539,16 @@
                                         <span class="text-slate-700 text-sm"
                                             data-i18n-html="manual_admin.banks.media.url">...</span>
                                     </div>
+                                    <div class="flex items-center gap-2 p-2 bg-plum-50 rounded-lg">
+                                        <i class="fas fa-panorama text-plum-500 w-5 text-center"></i>
+                                        <span class="text-slate-700 text-sm"
+                                            data-i18n-html="manual_admin.banks.media.cover">...</span>
+                                    </div>
+                                    <div class="flex items-center gap-2 p-2 bg-slate-50 rounded-lg">
+                                        <i class="fas fa-route text-slate-500 w-5 text-center"></i>
+                                        <span class="text-slate-700 text-sm"
+                                            data-i18n-html="manual_admin.banks.media.reuse">...</span>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -543,9 +585,101 @@
                                             data-i18n="manual_admin.banks.slides.info_text">
                                             ...</p>
                                     </div>
+                                    <div class="p-3 bg-blue-50 rounded-xl border border-blue-200">
+                                        <p class="text-slate-700 text-sm font-bold mb-1">
+                                            <i class="fas fa-image text-blue-600 mr-1"></i> <span
+                                                data-i18n="manual_admin.banks.slides.content_title">...</span>
+                                        </p>
+                                        <p class="text-slate-600 text-sm"
+                                            data-i18n-html="manual_admin.banks.slides.content_text">...</p>
+                                    </div>
+                                    <div class="p-3 bg-orange-50 rounded-xl border border-orange-200">
+                                        <p class="text-slate-700 text-sm font-bold mb-1">
+                                            <i class="fas fa-film text-orange-600 mr-1"></i> <span
+                                                data-i18n="manual_admin.banks.slides.video_title">...</span>
+                                        </p>
+                                        <p class="text-slate-600 text-sm"
+                                            data-i18n-html="manual_admin.banks.slides.video_text">...</p>
+                                    </div>
+                                    <div class="p-3 bg-plum-50 rounded-xl border border-plum-200">
+                                        <p class="text-slate-700 text-sm font-bold mb-1">
+                                            <i class="fas fa-shapes text-plum-600 mr-1"></i> <span
+                                                data-i18n="manual_admin.banks.slides.canvas_title">...</span>
+                                        </p>
+                                        <p class="text-slate-600 text-sm"
+                                            data-i18n-html="manual_admin.banks.slides.canvas_text">...</p>
+                                    </div>
+                                    <div class="p-3 bg-green-50 rounded-xl border border-green-200">
+                                        <p class="text-slate-700 text-sm font-bold mb-1">
+                                            <i class="fas fa-chalkboard-user text-green-600 mr-1"></i> <span
+                                                data-i18n="manual_admin.banks.slides.howto_title">...</span>
+                                        </p>
+                                        <p class="text-slate-600 text-sm"
+                                            data-i18n-html="manual_admin.banks.slides.howto_text">...</p>
+                                    </div>
                                 </div>
+                                <p class="text-slate-500 text-sm mt-3" data-i18n-html="manual_admin.banks.slides.footer_text">...</p>
+                                <p class="text-slate-500 text-sm mt-2" data-i18n-html="manual_admin.banks.slides.insert_text">...</p>
                             </div>
                             <img loading="lazy" src="./images/chamaleon/thinking.svg" alt=""
+                                class="w-16 sm:w-24 shrink-0 ml-4">
+                        </div>
+                    </div>
+
+                    <!-- Diapositivas libres -->
+                    <div class="card h-full md:col-span-2">
+                        <div class="bg-white h-full rounded-3xl shadow-xl p-8 text-slate-800 border-b-8 flex flex-row items-start justify-between"
+                            style="border-bottom-color: #e65453;">
+                            <div class="flex-1">
+                                <h2 class="text-xl font-black mb-3 text-slate-800 flex items-center">
+                                    <i class="fas fa-shapes text-[#e65453] mr-3"></i> <span
+                                        data-i18n="manual_admin.banks.canvas.title">...</span>
+                                </h2>
+                                <p class="text-slate-600 text-sm mb-3" data-i18n-html="manual_admin.banks.canvas.intro">...</p>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                    <div class="p-3 bg-blue-50 rounded-xl border border-blue-200">
+                                        <p class="text-slate-700 text-sm font-bold mb-1">
+                                            <i class="fas fa-pen-ruler text-blue-600 mr-1"></i> <span
+                                                data-i18n="manual_admin.banks.canvas.editor_title">...</span>
+                                        </p>
+                                        <p class="text-slate-600 text-sm"
+                                            data-i18n-html="manual_admin.banks.canvas.editor_text">...</p>
+                                    </div>
+                                    <div class="p-3 bg-plum-50 rounded-xl border border-plum-200">
+                                        <p class="text-slate-700 text-sm font-bold mb-1">
+                                            <i class="fas fa-palette text-plum-600 mr-1"></i> <span
+                                                data-i18n="manual_admin.banks.canvas.theme_title">...</span>
+                                        </p>
+                                        <p class="text-slate-600 text-sm"
+                                            data-i18n-html="manual_admin.banks.canvas.theme_text">...</p>
+                                    </div>
+                                    <div class="p-3 bg-green-50 rounded-xl border border-green-200">
+                                        <p class="text-slate-700 text-sm font-bold mb-1">
+                                            <i class="fas fa-book-open text-green-600 mr-1"></i> <span
+                                                data-i18n="manual_admin.banks.canvas.library_title">...</span>
+                                        </p>
+                                        <p class="text-slate-600 text-sm"
+                                            data-i18n-html="manual_admin.banks.canvas.library_text">...</p>
+                                    </div>
+                                    <div class="p-3 bg-orange-50 rounded-xl border border-orange-200">
+                                        <p class="text-slate-700 text-sm font-bold mb-1">
+                                            <i class="fas fa-right-left text-orange-600 mr-1"></i> <span
+                                                data-i18n="manual_admin.banks.canvas.io_title">...</span>
+                                        </p>
+                                        <p class="text-slate-600 text-sm"
+                                            data-i18n-html="manual_admin.banks.canvas.io_text">...</p>
+                                    </div>
+                                    <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                                        <p class="text-slate-700 text-sm font-bold mb-1">
+                                            <i class="fas fa-robot text-slate-600 mr-1"></i> <span
+                                                data-i18n="manual_admin.banks.canvas.ai_title">...</span>
+                                        </p>
+                                        <p class="text-slate-600 text-sm"
+                                            data-i18n-html="manual_admin.banks.canvas.ai_text">...</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <img loading="lazy" src="./images/chamaleon/pintor.svg" alt=""
                                 class="w-16 sm:w-24 shrink-0 ml-4">
                         </div>
                     </div>
@@ -727,6 +861,7 @@
                                         <span data-i18n-html="manual_admin.games.mix.s3">...</span>
                                     </li>
                                 </ol>
+                                <p class="text-slate-500 text-sm mt-3" data-i18n-html="manual_admin.games.mix.pool">...</p>
                             </div>
                             <img loading="lazy" src="./images/chamaleon/gaming.svg" alt=""
                                 class="w-16 sm:w-24 shrink-0 ml-4">
@@ -805,6 +940,40 @@
                                 </div>
                             </div>
                             <img loading="lazy" src="./images/chamaleon/party.svg" alt=""
+                                class="w-16 sm:w-24 shrink-0 ml-4">
+                        </div>
+                    </div>
+
+                    <!-- Contraseña de lanzamiento -->
+                    <div class="card h-full md:col-span-2">
+                        <div class="bg-white h-full rounded-3xl shadow-xl p-8 text-slate-800 border-b-8 flex flex-row items-start justify-between"
+                            style="border-bottom-color: #e65453;">
+                            <div class="flex-1">
+                                <h2 class="text-xl font-black mb-3 text-slate-800 flex items-center">
+                                    <i class="fas fa-key text-[#e65453] mr-3"></i> <span
+                                        data-i18n="manual_admin.games.launch.title">...</span>
+                                </h2>
+                                <p class="text-slate-600 text-sm mb-3" data-i18n-html="manual_admin.games.launch.intro">...</p>
+                                <ul class="text-slate-600 text-sm space-y-2">
+                                    <li class="flex items-start gap-2">
+                                        <i class="fas fa-caret-right text-[#8ab817] mt-1"></i>
+                                        <span data-i18n-html="manual_admin.games.launch.set">...</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <i class="fas fa-caret-right text-[#8ab817] mt-1"></i>
+                                        <span data-i18n-html="manual_admin.games.launch.date">...</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <i class="fas fa-caret-right text-[#8ab817] mt-1"></i>
+                                        <span data-i18n-html="manual_admin.games.launch.remove">...</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <i class="fas fa-caret-right text-[#8ab817] mt-1"></i>
+                                        <span data-i18n-html="manual_admin.games.launch.export">...</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <img loading="lazy" src="./images/chamaleon/detective.svg" alt=""
                                 class="w-16 sm:w-24 shrink-0 ml-4">
                         </div>
                     </div>
@@ -962,6 +1131,36 @@
                         </div>
                     </div>
 
+                    <!-- Juego completo (.xirogame) -->
+                    <div class="card h-full md:col-span-2">
+                        <div class="bg-white h-full rounded-3xl shadow-xl p-8 text-slate-800 border-b-8 flex flex-row items-start justify-between"
+                            style="border-bottom-color: #e65453;">
+                            <div class="flex-1">
+                                <h2 class="text-xl font-black mb-3 text-slate-800 flex items-center">
+                                    <i class="fas fa-box-archive text-[#e65453] mr-3"></i> <span
+                                        data-i18n="manual_admin.export.package.title">...</span>
+                                </h2>
+                                <p class="text-slate-600 text-sm mb-3" data-i18n-html="manual_admin.export.package.intro">...</p>
+                                <div class="space-y-3">
+                                    <div class="p-3 bg-blue-50 rounded-xl border border-blue-200">
+                                        <p class="text-slate-600 text-sm"
+                                            data-i18n-html="manual_admin.export.package.export_text">...</p>
+                                    </div>
+                                    <div class="p-3 bg-green-50 rounded-xl border border-green-200">
+                                        <p class="text-slate-600 text-sm"
+                                            data-i18n-html="manual_admin.export.package.import_text">...</p>
+                                    </div>
+                                    <div class="p-3 bg-red-50 rounded-xl border border-red-200">
+                                        <p class="text-slate-600 text-sm"
+                                            data-i18n-html="manual_admin.export.package.errors_text">...</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <img loading="lazy" src="./images/chamaleon/juegos-personalizados.svg" alt=""
+                                class="w-16 sm:w-24 shrink-0 ml-4">
+                        </div>
+                    </div>
+
                 </div>
             </div>
 
@@ -1026,6 +1225,30 @@
 
                         <button
                             class="sub-tab-btn  text-white px-4 py-3 text-sm rounded-xl text-left hover:bg-white/10 transition whitespace-nowrap"
+                            data-target="sub-salud" style="" role="tab" id="subtabbtn-salud"
+                            aria-controls="sub-salud" aria-selected="false" tabindex="-1">
+                            <i class="fas fa-heart-pulse mr-2 w-4 text-center"></i><span
+                                data-i18n="manual_admin.tools.salud.title">...</span>
+                        </button>
+
+                        <button
+                            class="sub-tab-btn  text-white px-4 py-3 text-sm rounded-xl text-left hover:bg-white/10 transition whitespace-nowrap"
+                            data-target="sub-legal" style="" role="tab" id="subtabbtn-legal"
+                            aria-controls="sub-legal" aria-selected="false" tabindex="-1">
+                            <i class="fas fa-scale-balanced mr-2 w-4 text-center"></i><span
+                                data-i18n="manual_admin.tools.legal.title">...</span>
+                        </button>
+
+                        <button
+                            class="sub-tab-btn  text-white px-4 py-3 text-sm rounded-xl text-left hover:bg-white/10 transition whitespace-nowrap"
+                            data-target="sub-actualizaciones" style="" role="tab" id="subtabbtn-actualizaciones"
+                            aria-controls="sub-actualizaciones" aria-selected="false" tabindex="-1">
+                            <i class="fas fa-cloud-download-alt mr-2 w-4 text-center"></i><span
+                                data-i18n="manual_admin.tools.actualizaciones.title">...</span>
+                        </button>
+
+                        <button
+                            class="sub-tab-btn  text-white px-4 py-3 text-sm rounded-xl text-left hover:bg-white/10 transition whitespace-nowrap"
                             data-target="sub-correo" style="" role="tab" id="subtabbtn-correo"
                             aria-controls="sub-correo" aria-selected="false" tabindex="-1">
                             <i class="fas fa-envelope mr-2 w-4 text-center"></i><span
@@ -1054,6 +1277,14 @@
                             aria-controls="sub-interfaz" aria-selected="false" tabindex="-1">
                             <i class="fas fa-desktop mr-2 w-4 text-center"></i><span
                                 data-i18n="manual_admin.tools.interfaz.title">...</span>
+                        </button>
+
+                        <button
+                            class="sub-tab-btn  text-white px-4 py-3 text-sm rounded-xl text-left hover:bg-white/10 transition whitespace-nowrap"
+                            data-target="sub-musica" style="" role="tab" id="subtabbtn-musica"
+                            aria-controls="sub-musica" aria-selected="false" tabindex="-1">
+                            <i class="fas fa-music mr-2 w-4 text-center"></i><span
+                                data-i18n="manual_admin.tools.musica.title">...</span>
                         </button>
 
                         <button
@@ -1145,6 +1376,28 @@
                                                     data-i18n="manual_admin.tools.partidas.empty_lobby">...</strong>
                                                 <p class="text-slate-500 text-xs mt-1"
                                                     data-i18n-html="manual_admin.tools.partidas.empty_lobby_desc">...
+                                                </p>
+                                            </div>
+                                        </li>
+
+                                        <li class="flex items-start gap-3">
+                                            <i class="fas fa-caret-right text-[#8ab817] mt-1"></i>
+                                            <div>
+                                                <strong class="text-slate-700"
+                                                    data-i18n="manual_admin.tools.partidas.question_time">...</strong>
+                                                <p class="text-slate-500 text-xs mt-1"
+                                                    data-i18n-html="manual_admin.tools.partidas.question_time_desc">...
+                                                </p>
+                                            </div>
+                                        </li>
+
+                                        <li class="flex items-start gap-3">
+                                            <i class="fas fa-caret-right text-[#8ab817] mt-1"></i>
+                                            <div>
+                                                <strong class="text-slate-700"
+                                                    data-i18n="manual_admin.tools.partidas.unlicensed">...</strong>
+                                                <p class="text-slate-500 text-xs mt-1"
+                                                    data-i18n-html="manual_admin.tools.partidas.unlicensed_desc">...
                                                 </p>
                                             </div>
                                         </li>
@@ -1283,6 +1536,17 @@
                                                     data-i18n="manual_admin.tools.conexion.reconnection">...</strong>
                                                 <p class="text-slate-500 text-xs mt-1"
                                                     data-i18n-html="manual_admin.tools.conexion.reconnection_desc">...
+                                                </p>
+                                            </div>
+                                        </li>
+
+                                        <li class="flex items-start gap-3">
+                                            <i class="fas fa-caret-right text-[#8ab817] mt-1"></i>
+                                            <div>
+                                                <strong class="text-slate-700"
+                                                    data-i18n="manual_admin.tools.conexion.presenter_reconnection">...</strong>
+                                                <p class="text-slate-500 text-xs mt-1"
+                                                    data-i18n-html="manual_admin.tools.conexion.presenter_reconnection_desc">...
                                                 </p>
                                             </div>
                                         </li>
@@ -1448,6 +1712,181 @@
                                 </div>
                                 <img loading="lazy" src="./images/chamaleon/cool.svg" class="w-16 sm:w-24 shrink-0 ml-4"
                                     alt="">
+                            </div>
+                        </div>
+
+                        <!-- SUB-SALUD -->
+                        <div id="sub-salud" class="sub-tab-content hidden" role="tabpanel"
+                            aria-labelledby="subtabbtn-salud" aria-hidden="true">
+                            <div class="flex flex-col md:flex-row items-start justify-between">
+                                <div class="flex-1 w-full">
+                                    <h3 class="text-2xl font-black mb-2 text-slate-800 flex items-center">
+                                        <span data-i18n="manual_admin.tools.salud.title">...</span>
+                                    </h3>
+                                    <p class="text-slate-600 mb-6" data-i18n="manual_admin.tools.salud.desc">...</p>
+                                    <ul class="text-slate-600 text-sm space-y-4">
+
+                                        <li class="flex items-start gap-3">
+                                            <i class="fas fa-caret-right text-[#8ab817] mt-1"></i>
+                                            <div>
+                                                <strong class="text-slate-700"
+                                                    data-i18n="manual_admin.tools.salud.verdict">...</strong>
+                                                <p class="text-slate-500 text-xs mt-1"
+                                                    data-i18n-html="manual_admin.tools.salud.verdict_desc">...
+                                                </p>
+                                            </div>
+                                        </li>
+
+                                        <li class="flex items-start gap-3">
+                                            <i class="fas fa-caret-right text-[#8ab817] mt-1"></i>
+                                            <div>
+                                                <strong class="text-slate-700"
+                                                    data-i18n="manual_admin.tools.salud.refresh">...</strong>
+                                                <p class="text-slate-500 text-xs mt-1"
+                                                    data-i18n-html="manual_admin.tools.salud.refresh_desc">...
+                                                </p>
+                                            </div>
+                                        </li>
+
+                                        <li class="flex items-start gap-3">
+                                            <i class="fas fa-caret-right text-[#8ab817] mt-1"></i>
+                                            <div>
+                                                <strong class="text-slate-700"
+                                                    data-i18n="manual_admin.tools.salud.overview">...</strong>
+                                                <p class="text-slate-500 text-xs mt-1"
+                                                    data-i18n-html="manual_admin.tools.salud.overview_desc">...
+                                                </p>
+                                            </div>
+                                        </li>
+
+                                        <li class="flex items-start gap-3">
+                                            <i class="fas fa-caret-right text-[#8ab817] mt-1"></i>
+                                            <div>
+                                                <strong class="text-slate-700"
+                                                    data-i18n="manual_admin.tools.salud.devices">...</strong>
+                                                <p class="text-slate-500 text-xs mt-1"
+                                                    data-i18n-html="manual_admin.tools.salud.devices_desc">...
+                                                </p>
+                                            </div>
+                                        </li>
+
+                                        <li class="flex items-start gap-3">
+                                            <i class="fas fa-caret-right text-[#8ab817] mt-1"></i>
+                                            <div>
+                                                <strong class="text-slate-700"
+                                                    data-i18n="manual_admin.tools.salud.logs">...</strong>
+                                                <p class="text-slate-500 text-xs mt-1"
+                                                    data-i18n-html="manual_admin.tools.salud.logs_desc">...
+                                                </p>
+                                            </div>
+                                        </li>
+
+                                    </ul>
+                                </div>
+                                <img loading="lazy" src="./images/chamaleon/searching.svg"
+                                    class="w-16 sm:w-24 shrink-0 ml-4" alt="">
+                            </div>
+                        </div>
+
+                        <!-- SUB-LEGAL -->
+                        <div id="sub-legal" class="sub-tab-content hidden" role="tabpanel"
+                            aria-labelledby="subtabbtn-legal" aria-hidden="true">
+                            <div class="flex flex-col md:flex-row items-start justify-between">
+                                <div class="flex-1 w-full">
+                                    <h3 class="text-2xl font-black mb-2 text-slate-800 flex items-center">
+                                        <span data-i18n="manual_admin.tools.legal.title">...</span>
+                                    </h3>
+                                    <p class="text-slate-600 mb-6" data-i18n="manual_admin.tools.legal.desc">...</p>
+                                    <ul class="text-slate-600 text-sm space-y-4">
+
+                                        <li class="flex items-start gap-3">
+                                            <i class="fas fa-caret-right text-[#8ab817] mt-1"></i>
+                                            <div>
+                                                <strong class="text-slate-700"
+                                                    data-i18n="manual_admin.tools.legal.owner">...</strong>
+                                                <p class="text-slate-500 text-xs mt-1"
+                                                    data-i18n-html="manual_admin.tools.legal.owner_desc">...
+                                                </p>
+                                            </div>
+                                        </li>
+
+                                        <li class="flex items-start gap-3">
+                                            <i class="fas fa-caret-right text-[#8ab817] mt-1"></i>
+                                            <div>
+                                                <strong class="text-slate-700"
+                                                    data-i18n="manual_admin.tools.legal.optional">...</strong>
+                                                <p class="text-slate-500 text-xs mt-1"
+                                                    data-i18n-html="manual_admin.tools.legal.optional_desc">...
+                                                </p>
+                                            </div>
+                                        </li>
+
+                                    </ul>
+                                </div>
+                                <img loading="lazy" src="./images/chamaleon/maestro.svg"
+                                    class="w-16 sm:w-24 shrink-0 ml-4" alt="">
+                            </div>
+                        </div>
+
+                        <!-- SUB-ACTUALIZACIONES -->
+                        <div id="sub-actualizaciones" class="sub-tab-content hidden" role="tabpanel"
+                            aria-labelledby="subtabbtn-actualizaciones" aria-hidden="true">
+                            <div class="flex flex-col md:flex-row items-start justify-between">
+                                <div class="flex-1 w-full">
+                                    <h3 class="text-2xl font-black mb-2 text-slate-800 flex items-center">
+                                        <span data-i18n="manual_admin.tools.actualizaciones.title">...</span>
+                                    </h3>
+                                    <p class="text-slate-600 mb-6" data-i18n="manual_admin.tools.actualizaciones.desc">...</p>
+                                    <ul class="text-slate-600 text-sm space-y-4">
+
+                                        <li class="flex items-start gap-3">
+                                            <i class="fas fa-caret-right text-[#8ab817] mt-1"></i>
+                                            <div>
+                                                <strong class="text-slate-700"
+                                                    data-i18n="manual_admin.tools.actualizaciones.check">...</strong>
+                                                <p class="text-slate-500 text-xs mt-1"
+                                                    data-i18n-html="manual_admin.tools.actualizaciones.check_desc">...
+                                                </p>
+                                            </div>
+                                        </li>
+
+                                        <li class="flex items-start gap-3">
+                                            <i class="fas fa-caret-right text-[#8ab817] mt-1"></i>
+                                            <div>
+                                                <strong class="text-slate-700"
+                                                    data-i18n="manual_admin.tools.actualizaciones.changelog">...</strong>
+                                                <p class="text-slate-500 text-xs mt-1"
+                                                    data-i18n-html="manual_admin.tools.actualizaciones.changelog_desc">...
+                                                </p>
+                                            </div>
+                                        </li>
+
+                                        <li class="flex items-start gap-3">
+                                            <i class="fas fa-caret-right text-[#8ab817] mt-1"></i>
+                                            <div>
+                                                <strong class="text-slate-700"
+                                                    data-i18n="manual_admin.tools.actualizaciones.update">...</strong>
+                                                <p class="text-slate-500 text-xs mt-1"
+                                                    data-i18n-html="manual_admin.tools.actualizaciones.update_desc">...
+                                                </p>
+                                            </div>
+                                        </li>
+
+                                        <li class="flex items-start gap-3">
+                                            <i class="fas fa-caret-right text-[#8ab817] mt-1"></i>
+                                            <div>
+                                                <strong class="text-slate-700"
+                                                    data-i18n="manual_admin.tools.actualizaciones.manual">...</strong>
+                                                <p class="text-slate-500 text-xs mt-1"
+                                                    data-i18n-html="manual_admin.tools.actualizaciones.manual_desc">...
+                                                </p>
+                                            </div>
+                                        </li>
+
+                                    </ul>
+                                </div>
+                                <img loading="lazy" src="./images/chamaleon/jetpack.svg"
+                                    class="w-16 sm:w-24 shrink-0 ml-4" alt="">
                             </div>
                         </div>
 
@@ -1681,6 +2120,134 @@
                                     </ul>
                                 </div>
                                 <img loading="lazy" src="./images/chamaleon/gaming.svg"
+                                    class="w-16 sm:w-24 shrink-0 ml-4" alt="">
+                            </div>
+                        </div>
+
+                        <!-- SUB-MUSICA -->
+                        <div id="sub-musica" class="sub-tab-content hidden" role="tabpanel"
+                            aria-labelledby="subtabbtn-musica" aria-hidden="true">
+                            <div class="flex flex-col md:flex-row items-start justify-between">
+                                <div class="flex-1 w-full">
+                                    <h3 class="text-2xl font-black mb-2 text-slate-800 flex items-center">
+                                        <span data-i18n="manual_admin.tools.musica.title">...</span>
+                                    </h3>
+                                    <p class="text-slate-600 mb-6" data-i18n="manual_admin.tools.musica.desc">...</p>
+                                    <ul class="text-slate-600 text-sm space-y-4">
+
+                                        <li class="flex items-start gap-3">
+                                            <i class="fas fa-caret-right text-[#8ab817] mt-1"></i>
+                                            <div>
+                                                <strong class="text-slate-700"
+                                                    data-i18n="manual_admin.tools.musica.enable">...</strong>
+                                                <p class="text-slate-500 text-xs mt-1"
+                                                    data-i18n-html="manual_admin.tools.musica.enable_desc">...
+                                                </p>
+                                            </div>
+                                        </li>
+
+                                        <li class="flex items-start gap-3">
+                                            <i class="fas fa-caret-right text-[#8ab817] mt-1"></i>
+                                            <div>
+                                                <strong class="text-slate-700"
+                                                    data-i18n="manual_admin.tools.musica.listen">...</strong>
+                                                <p class="text-slate-500 text-xs mt-1"
+                                                    data-i18n-html="manual_admin.tools.musica.listen_desc">...
+                                                </p>
+                                            </div>
+                                        </li>
+
+                                        <li class="flex items-start gap-3">
+                                            <i class="fas fa-caret-right text-[#8ab817] mt-1"></i>
+                                            <div>
+                                                <strong class="text-slate-700"
+                                                    data-i18n="manual_admin.tools.musica.instruments">...</strong>
+                                                <p class="text-slate-500 text-xs mt-1"
+                                                    data-i18n-html="manual_admin.tools.musica.instruments_desc">...
+                                                </p>
+                                            </div>
+                                        </li>
+
+                                        <li class="flex items-start gap-3">
+                                            <i class="fas fa-caret-right text-[#8ab817] mt-1"></i>
+                                            <div>
+                                                <strong class="text-slate-700"
+                                                    data-i18n="manual_admin.tools.musica.tempo">...</strong>
+                                                <p class="text-slate-500 text-xs mt-1"
+                                                    data-i18n-html="manual_admin.tools.musica.tempo_desc">...
+                                                </p>
+                                            </div>
+                                        </li>
+
+                                        <li class="flex items-start gap-3">
+                                            <i class="fas fa-caret-right text-[#8ab817] mt-1"></i>
+                                            <div>
+                                                <strong class="text-slate-700"
+                                                    data-i18n="manual_admin.tools.musica.seed">...</strong>
+                                                <p class="text-slate-500 text-xs mt-1"
+                                                    data-i18n-html="manual_admin.tools.musica.seed_desc">...
+                                                </p>
+                                            </div>
+                                        </li>
+
+                                        <li class="flex items-start gap-3">
+                                            <i class="fas fa-caret-right text-[#8ab817] mt-1"></i>
+                                            <div>
+                                                <strong class="text-slate-700"
+                                                    data-i18n="manual_admin.tools.musica.tick">...</strong>
+                                                <p class="text-slate-500 text-xs mt-1"
+                                                    data-i18n-html="manual_admin.tools.musica.tick_desc">...
+                                                </p>
+                                            </div>
+                                        </li>
+
+                                        <li class="flex items-start gap-3">
+                                            <i class="fas fa-caret-right text-[#8ab817] mt-1"></i>
+                                            <div>
+                                                <strong class="text-slate-700"
+                                                    data-i18n="manual_admin.tools.musica.mix">...</strong>
+                                                <p class="text-slate-500 text-xs mt-1"
+                                                    data-i18n-html="manual_admin.tools.musica.mix_desc">...
+                                                </p>
+                                            </div>
+                                        </li>
+
+                                        <li class="flex items-start gap-3">
+                                            <i class="fas fa-caret-right text-[#8ab817] mt-1"></i>
+                                            <div>
+                                                <strong class="text-slate-700"
+                                                    data-i18n="manual_admin.tools.musica.song">...</strong>
+                                                <p class="text-slate-500 text-xs mt-1"
+                                                    data-i18n-html="manual_admin.tools.musica.song_desc">...
+                                                </p>
+                                            </div>
+                                        </li>
+
+                                        <li class="flex items-start gap-3">
+                                            <i class="fas fa-caret-right text-[#8ab817] mt-1"></i>
+                                            <div>
+                                                <strong class="text-slate-700"
+                                                    data-i18n="manual_admin.tools.musica.song_ai">...</strong>
+                                                <p class="text-slate-500 text-xs mt-1"
+                                                    data-i18n-html="manual_admin.tools.musica.song_ai_desc">...
+                                                </p>
+                                            </div>
+                                        </li>
+
+                                        <li class="flex items-start gap-3">
+                                            <i class="fas fa-caret-right text-[#8ab817] mt-1"></i>
+                                            <div>
+                                                <strong class="text-slate-700"
+                                                    data-i18n="manual_admin.tools.musica.abc">...</strong>
+                                                <p class="text-slate-500 text-xs mt-1"
+                                                    data-i18n-html="manual_admin.tools.musica.abc_desc">...
+                                                </p>
+                                            </div>
+                                        </li>
+
+                                    </ul>
+                                </div>
+                                <img loading="lazy" src="./images/chamaleon/musico.svg"
                                     class="w-16 sm:w-24 shrink-0 ml-4" alt="">
                             </div>
                         </div>

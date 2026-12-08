@@ -11,6 +11,8 @@
     "manual_admin.tools.conexion.ws": "Origens WebSocket",
     "manual_admin.tools.conexion.ws_desc": "Origens permitidas para a conexão em tempo real.",
     "manual_admin.tools.conexion.top_players": "Jogadores no ranking",
-    "manual_admin.tools.conexion.top_players_desc": "Quantos jogadores mostra o ranking durante a partida."
+    "manual_admin.tools.conexion.top_players_desc": "Quantos jogadores mostra o ranking durante a partida.",
+    "manual_admin.tools.conexion.presenter_reconnection": "Reconexão do apresentador",
+    "manual_admin.tools.conexion.presenter_reconnection_desc": "Minutos que a partida se mantém se o ecrã do apresentador se desligar (por exemplo, se o computador entrar em suspensão). Quando expira, a sessão termina para todos."
   }
 }

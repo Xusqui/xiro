@@ -1,0 +1,10 @@
+{
+  "keys": {
+    "manual_admin.tools.legal.title": "Legal details",
+    "manual_admin.tools.legal.desc": "Details of the person responsible for this installation, shown in the site's legal texts.",
+    "manual_admin.tools.legal.owner": "Owner, town and email",
+    "manual_admin.tools.legal.owner_desc": "Name of the responsible person or organisation, their town and the email for legal contact and data protection requests.",
+    "manual_admin.tools.legal.optional": "Tax ID, address and phone",
+    "manual_admin.tools.legal.optional_desc": "Optional: if you leave them empty, they do not appear in the legal texts."
+  }
+}

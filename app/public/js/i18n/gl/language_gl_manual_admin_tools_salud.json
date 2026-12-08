@@ -1,0 +1,16 @@
+{
+  "keys": {
+    "manual_admin.tools.salud.title": "Saúde do servidor",
+    "manual_admin.tools.salud.desc": "Estado en directo deste servidor: servizos, recursos, partidas e rexistros. Só consulta o servidor mentres a sección está aberta e visible.",
+    "manual_admin.tools.salud.verdict": "Resumo do estado",
+    "manual_admin.tools.salud.verdict_desc": "Arriba aparece o veredicto (<strong>Todo en orde</strong>, <strong>Funciona, con avisos</strong> ou <strong>Hai fallos</strong>) coa lista de avisos: servizos lentos ou caídos, CPU alta, bucle de eventos lento ou memoria do contedor alta. Debaixo: xogadores, partidas, salas de espera, tempo activo e workers.",
+    "manual_admin.tools.salud.refresh": "Actualización",
+    "manual_admin.tools.salud.refresh_desc": "Preme «Actualizar» ou escolle unha actualización automática cada poucos segundos. Tamén podes deixala en pausa.",
+    "manual_admin.tools.salud.overview": "Lapela «Resumo»",
+    "manual_admin.tools.salud.overview_desc": "Servizos, proceso (CPU, bucle de eventos, memoria), base de datos, partidas e xogadores, caché, sockets e salas, workers e temporizadores, gráficas de evolución desde que abriches a sección e erros recentes.",
+    "manual_admin.tools.salud.devices": "Lapela «Dispositivos»",
+    "manual_admin.tools.salud.devices_desc": "Con que sistemas, navegadores e tipos de dispositivo se conectan os xogadores nas últimas 24 horas, 7 días ou 30 días, con filtros por sistema e navegador. Non se gardan alcumes nin o identificador completo do navegador.",
+    "manual_admin.tools.salud.logs": "Lapela «Rexistros»",
+    "manual_admin.tools.salud.logs_desc": "Rexistros do servidor en directo, filtrables por nivel (erros, avisos, información, HTTP, depuración) e por texto, dispositivo ou sala."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "keys": {
+    "manual_admin.tools.actualizaciones.title": "Mises à jour",
+    "manual_admin.tools.actualizaciones.desc": "Vérifiez s'il existe une nouvelle version de XiRo! sur Docker Hub et installez-la sans vous connecter au serveur.",
+    "manual_admin.tools.actualizaciones.check": "Version installée et dernière version",
+    "manual_admin.tools.actualizaciones.check_desc": "Affiche la version installée, la dernière publiée et la date de vérification ; « Vérifier maintenant » relance la vérification. S'il y a une nouvelle version, le panneau affiche l'avis « Nouvelle version » : cliquez dessus pour la voir.",
+    "manual_admin.tools.actualizaciones.changelog": "Nouveautés",
+    "manual_admin.tools.actualizaciones.changelog_desc": "Avant la mise à jour, les nouveautés depuis votre version s'affichent (« Vous êtes ici »). « Historique des versions » montre les notes de toutes les versions ; si elles ne se chargent pas, vous pouvez les lire sur GitHub.",
+    "manual_admin.tools.actualizaciones.update": "Mettre à jour maintenant",
+    "manual_admin.tools.actualizaciones.update_desc": "La base de données est d'abord sauvegardée. Si la nouvelle version ne démarre pas, l'ancienne est rétablie automatiquement. Le serveur redémarre : <strong>les parties et salles en cours sont coupées</strong> (le panneau indique combien il y en a). La page se reconnecte toute seule.",
+    "manual_admin.tools.actualizaciones.manual": "Mise à jour manuelle",
+    "manual_admin.tools.actualizaciones.manual_desc": "Si l'installation n'a pas le conteneur « updater » ou a été installée depuis le code source, le panneau affiche la commande à lancer sur le serveur."
+  }
+}

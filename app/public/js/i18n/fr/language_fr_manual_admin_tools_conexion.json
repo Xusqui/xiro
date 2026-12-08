@@ -11,6 +11,8 @@
     "manual_admin.tools.conexion.ws": "Origines WebSocket",
     "manual_admin.tools.conexion.ws_desc": "Origines autorisées pour la connexion temps réel.",
     "manual_admin.tools.conexion.top_players": "Joueurs dans le classement",
-    "manual_admin.tools.conexion.top_players_desc": "Combien de joueurs le classement affiche pendant la partie."
+    "manual_admin.tools.conexion.top_players_desc": "Combien de joueurs le classement affiche pendant la partie.",
+    "manual_admin.tools.conexion.presenter_reconnection": "Reconnexion du présentateur",
+    "manual_admin.tools.conexion.presenter_reconnection_desc": "Minutes pendant lesquelles la partie est conservée si l'écran du présentateur se déconnecte (par exemple si l'ordinateur se met en veille). À l'expiration, la session se termine pour tout le monde."
   }
 }

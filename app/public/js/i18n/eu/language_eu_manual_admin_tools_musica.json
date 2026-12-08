@@ -1,0 +1,26 @@
+{
+  "keys": {
+    "manual_admin.tools.musica.title": "Musika",
+    "manual_admin.tools.musica.desc": "Partidako musika, zuzenean sortua. Aurkezlean bakarrik entzuten da; inoiz ez mugikorretan, telebistan edo bakarkako moduan. Hemen gordetzen duzuna partida guztiei aplikatzen zaie.",
+    "manual_admin.tools.musica.enable": "Partidako musika",
+    "manual_admin.tools.musica.enable_desc": "Etengailu nagusia. Aktibatuta, aurkezlean musika entzuten da lobbyan, galderetan (tentsioa handituz), erantzuna agertzean, markagailuan eta podioan; aurkezleak ⋯ menutik pausatu dezake. Desaktibatuta, partidak musikarik gabe jokatzen dira.",
+    "manual_admin.tools.musica.listen": "Aurretiko entzunaldia",
+    "manual_admin.tools.musica.listen_desc": "«Entzun» botoiak aurkezlean nola entzungo den erreproduzitzen du, aukeratzen duzun eszenan: itxaron-gela, galdera (20 s) edo markagailua. Aldaketak berehala entzuten dira, gorde gabe egon arren.",
+    "manual_admin.tools.musica.instruments": "Instrumentuak",
+    "manual_admin.tools.musica.instruments_desc": "Benetako laginak metaletarako, pianorako, melodiarako, baxurako, bateriarako eta aretorako (erreberberazioa). Izarrak talde bakoitzeko aukera gomendatua markatzen du.",
+    "manual_admin.tools.musica.tempo": "Tempoa eta bolumena",
+    "manual_admin.tools.musica.tempo_desc": "<strong>Tempoa</strong> partida osoaren oinarrizko abiadura da; galderetan tentsioarekin batera igotzen da. <strong>Bolumen orokorra</strong> aurkezlean musika hasten den bolumena da.",
+    "manual_admin.tools.musica.seed": "Melodiaren hazia",
+    "manual_admin.tools.musica.seed_desc": "Melodia, tonalitatea eta akordeak erabakitzen ditu. <strong>Desberdina partida bakoitzean</strong> aukerak musika berria sortzen du aldi bakoitzean; <strong>Beti berdina</strong> aukerak idazten duzun hazia erabiltzen du (letrak, zenbakiak, - eta _, gehienez 32). «Beste bat ausaz» botoiak bat proposatzen du.",
+    "manual_admin.tools.musica.tick": "Amaierako tik-taka",
+    "manual_admin.tools.musica.tick_desc": "Galdera bakoitzaren azken segundoetako soinua: klabeak, egur-blokea, kaxaren ertza, bip klasikoa edo erloju mekanikoa.",
+    "manual_admin.tools.musica.mix": "Nahasketa",
+    "manual_admin.tools.musica.mix_desc": "Geruza bakoitzaren bolumena dB-tan: hondoa, metalak, pianoa, baxua, bateria, kanpaiak eta melodia. <strong>M</strong> botoiak geruza bat isilarazten du, eta «Berrezarri nahasketa» botoiak fabrikako balioak itzultzen ditu.",
+    "manual_admin.tools.musica.song": "Abestia",
+    "manual_admin.tools.musica.song_desc": "«Erabili nire akorde-progresioa» aukerarekin tonalitatea, modua (maiorra edo minorra) eta konpas bakoitzeko akordea aukeratzen dituzu; markatu gabeko konpasak aurreko akordea mantentzen du. Progresioa atal nagusietan entzuten da, eta melodiak jarraitzen dio.",
+    "manual_admin.tools.musica.song_ai": "Sortu AArekin",
+    "manual_admin.tools.musica.song_ai_desc": "Deskribatu gaia (epikoa, misterioa, Erdi Aroko jaia…) eta AAk akordeak, tempoa eta motibo melodiko bat proposatzen ditu, «Abestia» txartela betetzeko. <strong>AA</strong> fitxako hornitzailea edo zuk aukeratutako eredua erabiltzen du. Entzun, egokitu eta sakatu Gorde.",
+    "manual_admin.tools.musica.abc": "Partekatu (ABC)",
+    "manual_admin.tools.musica.abc_desc": "Esportatu abestia (akordeak eta motiboa) ABC formatu estandarrera, kopiatzeko edo <code>.abc</code> gisa deskargatzeko, edo inportatu itsatsitako ABC bat edo fitxategi batetik (ahots bat, 4/4 konpasa, akordeak komatxo artean, gehienez 200 KB)."
+  }
+}

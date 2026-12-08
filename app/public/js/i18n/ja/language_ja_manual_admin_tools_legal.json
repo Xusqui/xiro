@@ -1,0 +1,10 @@
+{
+  "keys": {
+    "manual_admin.tools.legal.title": "法的情報",
+    "manual_admin.tools.legal.desc": "このインストールの責任者の情報で、サイトの法的文書に表示されます。",
+    "manual_admin.tools.legal.owner": "責任者、所在地、メール",
+    "manual_admin.tools.legal.owner_desc": "責任者（個人または団体）の名前、所在地、法的な連絡と権利行使のためのメールアドレス。",
+    "manual_admin.tools.legal.optional": "税番号、住所、電話番号",
+    "manual_admin.tools.legal.optional_desc": "任意です。空欄のままにすると法的文書には表示されません。"
+  }
+}

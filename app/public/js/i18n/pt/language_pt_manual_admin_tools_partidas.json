@@ -9,6 +9,10 @@
     "manual_admin.tools.partidas.inactive_game": "Limite de jogo inativo",
     "manual_admin.tools.partidas.inactive_game_desc": "Horas sem atividade para que uma partida seja considerada abandonada e limpa.",
     "manual_admin.tools.partidas.empty_lobby": "Timeout de lobby vazio",
-    "manual_admin.tools.partidas.empty_lobby_desc": "Minutos até que um lobby sem jogadores seja destruído automaticamente."
+    "manual_admin.tools.partidas.empty_lobby_desc": "Minutos até que um lobby sem jogadores seja destruído automaticamente.",
+    "manual_admin.tools.partidas.question_time": "Limite de tempo por pergunta",
+    "manual_admin.tools.partidas.question_time_desc": "Segundos que as perguntas novas recebem por defeito (cada pergunta pode ter o seu). Influencia o bónus de velocidade. Intervalo recomendado: 15–60 s.",
+    "manual_admin.tools.partidas.unlicensed": "Máximo de jogadores sem licença de editor",
+    "manual_admin.tools.partidas.unlicensed_desc": "Jogadores, além do apresentador, que um jogo criado por um editor sem licença individual admite. Só conta se esta instalação tiver licença; sem ela o máximo é fixo."
   }
 }

@@ -9,6 +9,10 @@
     "manual_admin.tools.partidas.inactive_game": "Seuil de partie inactive",
     "manual_admin.tools.partidas.inactive_game_desc": "Heures sans activité avant qu'une partie soit considérée comme abandonnée et effacée.",
     "manual_admin.tools.partidas.empty_lobby": "Délai d'expiration salon vide",
-    "manual_admin.tools.partidas.empty_lobby_desc": "Minutes avant la destruction automatique d'un salon sans joueurs."
+    "manual_admin.tools.partidas.empty_lobby_desc": "Minutes avant la destruction automatique d'un salon sans joueurs.",
+    "manual_admin.tools.partidas.question_time": "Limite de temps par question",
+    "manual_admin.tools.partidas.question_time_desc": "Secondes attribuées par défaut aux nouvelles questions (chaque question peut avoir la sienne). Influe sur le bonus de rapidité. Plage recommandée : 15–60 s.",
+    "manual_admin.tools.partidas.unlicensed": "Nombre maximum de joueurs sans licence d'éditeur",
+    "manual_admin.tools.partidas.unlicensed_desc": "Joueurs, en plus du présentateur, admis dans un jeu créé par un éditeur sans licence individuelle. Ne compte que si cette installation a une licence ; sans licence, le maximum est fixe."
   }
 }

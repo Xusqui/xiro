@@ -11,6 +11,8 @@
     "manual_admin.tools.conexion.ws": "WebSocket jatorriak",
     "manual_admin.tools.conexion.ws_desc": "Denbora errealeko konexiorako baimendutako jatorriak.",
     "manual_admin.tools.conexion.top_players": "Jokalariak ranking-ean",
-    "manual_admin.tools.conexion.top_players_desc": "Zenbat jokalari erakusten dituen sailkapenak partidan."
+    "manual_admin.tools.conexion.top_players_desc": "Zenbat jokalari erakusten dituen sailkapenak partidan.",
+    "manual_admin.tools.conexion.presenter_reconnection": "Aurkezlearen berrkonexioa",
+    "manual_admin.tools.conexion.presenter_reconnection_desc": "Aurkezlearen pantaila deskonektatzen bada (adibidez, ordenagailua lo geratzen bada) partida mantentzen den minutuak. Iraungitzean, saioa amaitu egiten da guztientzat."
   }
 }

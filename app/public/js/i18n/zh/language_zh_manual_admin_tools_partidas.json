@@ -9,6 +9,10 @@
     "manual_admin.tools.partidas.inactive_game": "非活跃游戏阈值",
     "manual_admin.tools.partidas.inactive_game_desc": "无活动的时间（小时），之后游戏被认为已放弃并清理。",
     "manual_admin.tools.partidas.empty_lobby": "空大厅超时",
-    "manual_admin.tools.partidas.empty_lobby_desc": "无玩家大厅自动销毁的分钟数。"
+    "manual_admin.tools.partidas.empty_lobby_desc": "无玩家大厅自动销毁的分钟数。",
+    "manual_admin.tools.partidas.question_time": "每个问题的时间限制",
+    "manual_admin.tools.partidas.question_time_desc": "新题目默认获得的秒数（每道题也可单独设置）。会影响速度奖励。建议范围：15–60 秒。",
+    "manual_admin.tools.partidas.unlicensed": "无许可证编辑者的最大玩家数",
+    "manual_admin.tools.partidas.unlicensed_desc": "由没有个人许可证的编辑者创建的游戏可容纳的玩家数（不含主持人）。仅在本安装有许可证时生效；没有许可证时上限固定。"
   }
 }

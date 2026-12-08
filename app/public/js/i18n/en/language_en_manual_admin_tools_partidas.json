@@ -9,6 +9,10 @@
     "manual_admin.tools.partidas.inactive_game": "Inactive game threshold",
     "manual_admin.tools.partidas.inactive_game_desc": "Hours without activity for a game to be considered abandoned and cleaned from memory.",
     "manual_admin.tools.partidas.empty_lobby": "Empty lobby timeout",
-    "manual_admin.tools.partidas.empty_lobby_desc": "Minutes until a lobby without players is automatically destroyed."
+    "manual_admin.tools.partidas.empty_lobby_desc": "Minutes until a lobby without players is automatically destroyed.",
+    "manual_admin.tools.partidas.question_time": "Time limit per question",
+    "manual_admin.tools.partidas.question_time_desc": "Seconds new questions get by default (each question can have its own). It affects the speed bonus. Recommended range: 15–60 s.",
+    "manual_admin.tools.partidas.unlicensed": "Max players without an editor license",
+    "manual_admin.tools.partidas.unlicensed_desc": "Players, besides the presenter, allowed in a game created by an editor without an individual license. It only applies if this installation has a license; without one the maximum is fixed."
   }
 }

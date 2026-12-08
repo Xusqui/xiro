@@ -1,0 +1,16 @@
+{
+  "keys": {
+    "manual_admin.tools.salud.title": "Saúde do servidor",
+    "manual_admin.tools.salud.desc": "Estado ao vivo deste servidor: serviços, recursos, partidas e registos. Só consulta o servidor enquanto a secção está aberta e visível.",
+    "manual_admin.tools.salud.verdict": "Resumo do estado",
+    "manual_admin.tools.salud.verdict_desc": "No topo aparece o veredicto (<strong>Tudo em ordem</strong>, <strong>Funciona, com avisos</strong> ou <strong>Há falhas</strong>) com a lista de avisos: serviços lentos ou em baixo, CPU alta, ciclo de eventos lento ou memória do contentor alta. Por baixo: jogadores, partidas, salas de espera, tempo ativo e workers.",
+    "manual_admin.tools.salud.refresh": "Atualização",
+    "manual_admin.tools.salud.refresh_desc": "Carrega em «Atualizar» ou escolhe uma atualização automática a cada poucos segundos. Também a podes deixar em pausa.",
+    "manual_admin.tools.salud.overview": "Separador «Resumo»",
+    "manual_admin.tools.salud.overview_desc": "Serviços, processo (CPU, ciclo de eventos, memória), base de dados, partidas e jogadores, cache, sockets e salas, workers e temporizadores, gráficos de evolução desde que abriste a secção e erros recentes.",
+    "manual_admin.tools.salud.devices": "Separador «Dispositivos»",
+    "manual_admin.tools.salud.devices_desc": "Com que sistemas, navegadores e tipos de dispositivo os jogadores se ligam nas últimas 24 horas, 7 dias ou 30 dias, com filtros por sistema e navegador. Não se guardam alcunhas nem o identificador completo do navegador.",
+    "manual_admin.tools.salud.logs": "Separador «Registos»",
+    "manual_admin.tools.salud.logs_desc": "Registos do servidor ao vivo, filtráveis por nível (erros, avisos, informação, HTTP, depuração) e por texto, dispositivo ou sala."
+  }
+}

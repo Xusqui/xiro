@@ -172,7 +172,11 @@
                 'ia',
                 'historial',
                 'botrunner',
-                'mantenimiento'
+                'mantenimiento',
+                'musica',
+                'salud',
+                'legal',
+                'actualizaciones'
             ];
             toolTabs.forEach(t => sections.add('manual_admin_tools_' + t));
         }

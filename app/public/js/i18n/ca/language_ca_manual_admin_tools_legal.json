@@ -1,0 +1,10 @@
+{
+  "keys": {
+    "manual_admin.tools.legal.title": "Dades legals",
+    "manual_admin.tools.legal.desc": "Dades del responsable d'aquesta instal·lació que es mostren als textos legals del web.",
+    "manual_admin.tools.legal.owner": "Titular, localitat i correu",
+    "manual_admin.tools.legal.owner_desc": "Nom de la persona o entitat responsable, la seva localitat i el correu per al contacte legal i l'exercici de drets.",
+    "manual_admin.tools.legal.optional": "NIF, domicili i telèfon",
+    "manual_admin.tools.legal.optional_desc": "Opcionals: si els deixes buits, no apareixen als textos legals."
+  }
+}

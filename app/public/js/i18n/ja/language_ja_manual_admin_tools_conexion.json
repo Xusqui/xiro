@@ -11,6 +11,8 @@
     "manual_admin.tools.conexion.ws": "WebSocket オリジン",
     "manual_admin.tools.conexion.ws_desc": "リアルタイム接続に許可されるオリジン。",
     "manual_admin.tools.conexion.top_players": "リーダーボードのプレイヤー",
-    "manual_admin.tools.conexion.top_players_desc": "ゲーム中にリーダーボードに表示されるプレイヤー数。"
+    "manual_admin.tools.conexion.top_players_desc": "ゲーム中にリーダーボードに表示されるプレイヤー数。",
+    "manual_admin.tools.conexion.presenter_reconnection": "プレゼンターの再接続タイムアウト",
+    "manual_admin.tools.conexion.presenter_reconnection_desc": "司会者の画面の接続が切れたとき（コンピューターがスリープしたときなど）にゲームを保持する分数です。時間が過ぎると、全員のセッションが終了します。"
   }
 }

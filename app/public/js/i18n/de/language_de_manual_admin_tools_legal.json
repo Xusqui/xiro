@@ -1,0 +1,10 @@
+{
+  "keys": {
+    "manual_admin.tools.legal.title": "Rechtliche Angaben",
+    "manual_admin.tools.legal.desc": "Angaben zum Verantwortlichen dieser Installation, die in den Rechtstexten der Website erscheinen.",
+    "manual_admin.tools.legal.owner": "Inhaber, Ort und E-Mail",
+    "manual_admin.tools.legal.owner_desc": "Name der verantwortlichen Person oder Organisation, ihr Ort und die E-Mail für rechtlichen Kontakt und Betroffenenrechte.",
+    "manual_admin.tools.legal.optional": "Steuernummer, Anschrift und Telefon",
+    "manual_admin.tools.legal.optional_desc": "Optional: Bleiben sie leer, erscheinen sie nicht in den Rechtstexten."
+  }
+}

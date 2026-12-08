@@ -9,6 +9,10 @@
     "manual_admin.tools.partidas.inactive_game": "Partida inaktiboaren muga",
     "manual_admin.tools.partidas.inactive_game_desc": "Aktibitaterik gabeko orduak partida bat bertan behera utzi eta garbitzeko.",
     "manual_admin.tools.partidas.empty_lobby": "Lobby hutsaren iraungipena",
-    "manual_admin.tools.partidas.empty_lobby_desc": "Minutuak jokalaririk gabeko lobby bat automatikoki suntsitzeko."
+    "manual_admin.tools.partidas.empty_lobby_desc": "Minutuak jokalaririk gabeko lobby bat automatikoki suntsitzeko.",
+    "manual_admin.tools.partidas.question_time": "Galdera bakoitzeko denbora muga",
+    "manual_admin.tools.partidas.question_time_desc": "Galdera berriek lehenespenez jasotzen dituzten segundoak (galdera bakoitzak berea izan dezake). Abiadura-bonusean eragiten du. Gomendatutako tartea: 15–60 s.",
+    "manual_admin.tools.partidas.unlicensed": "Lizentziarik gabeko editoreen gehienezko jokalariak",
+    "manual_admin.tools.partidas.unlicensed_desc": "Banakako lizentziarik gabeko editore batek sortutako jokoak onartzen dituen jokalariak, aurkezleaz gain. Instalazio honek lizentzia badu bakarrik hartzen da kontuan; lizentziarik gabe, gehienezkoa finkoa da."
   }
 }

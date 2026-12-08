@@ -9,6 +9,10 @@
     "manual_admin.tools.partidas.inactive_game": "Schwellenwert inaktives Spiel",
     "manual_admin.tools.partidas.inactive_game_desc": "Stunden ohne Aktivität, bevor ein Spiel als verlassen gilt und gelöscht wird.",
     "manual_admin.tools.partidas.empty_lobby": "Timeout für leere Lobbys",
-    "manual_admin.tools.partidas.empty_lobby_desc": "Minuten, bis eine Lobby ohne Spieler automatisch zerstört wird."
+    "manual_admin.tools.partidas.empty_lobby_desc": "Minuten, bis eine Lobby ohne Spieler automatisch zerstört wird.",
+    "manual_admin.tools.partidas.question_time": "Zeitlimit pro Frage",
+    "manual_admin.tools.partidas.question_time_desc": "Sekunden, die neue Fragen standardmäßig erhalten (jede Frage kann ihr eigenes haben). Beeinflusst den Geschwindigkeitsbonus. Empfohlen: 15–60 s.",
+    "manual_admin.tools.partidas.unlicensed": "Max. Spieler ohne Editor-Lizenz",
+    "manual_admin.tools.partidas.unlicensed_desc": "Spieler zusätzlich zum Moderator, die ein Spiel eines Editors ohne eigene Lizenz zulässt. Gilt nur, wenn diese Installation eine Lizenz hat; ohne Lizenz ist das Maximum fest."
   }
 }

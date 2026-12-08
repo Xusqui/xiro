@@ -1,0 +1,26 @@
+{
+  "keys": {
+    "manual_admin.tools.musica.title": "Música",
+    "manual_admin.tools.musica.desc": "Música da partida, xerada en directo. Só soa no presentador; nunca nos móbiles, na TV nin no modo solitario. O que gardes aquí aplícase a todas as partidas.",
+    "manual_admin.tools.musica.enable": "Música da partida",
+    "manual_admin.tools.musica.enable_desc": "Interruptor xeral. Activada, a partida soa no presentador no lobby, nas preguntas (con tensión crecente), na revelación, no marcador e no podio; o presentador pode poñela en pausa desde o menú ⋯. Desactivada, as partidas soan sen música.",
+    "manual_admin.tools.musica.listen": "Escoita previa",
+    "manual_admin.tools.musica.listen_desc": "«Escoitar» reproduce como soará no presentador, na escena que escollas: sala de espera, pregunta (20 s) ou marcador. Os cambios óense ao momento, aínda que non estean gardados.",
+    "manual_admin.tools.musica.instruments": "Instrumentos",
+    "manual_admin.tools.musica.instruments_desc": "Mostras reais para metais, piano, melodía, baixo, batería e sala (reverb). A estrela marca a opción recomendada de cada grupo.",
+    "manual_admin.tools.musica.tempo": "Tempo e volume",
+    "manual_admin.tools.musica.tempo_desc": "O <strong>tempo</strong> é a velocidade base de toda a partida; nas preguntas sobe coa tensión. O <strong>volume xeral</strong> é o volume co que arrinca a música no presentador.",
+    "manual_admin.tools.musica.seed": "Semente da melodía",
+    "manual_admin.tools.musica.seed_desc": "Decide a melodía, a tonalidade e os acordes. <strong>Distinta en cada partida</strong> xera música nova cada vez; <strong>Sempre a mesma</strong> usa a semente que escribas (letras, números, - e _, máximo 32). «Outra ao chou» propón unha.",
+    "manual_admin.tools.musica.tick": "Tic-tac final",
+    "manual_admin.tools.musica.tick_desc": "Son dos últimos segundos de cada pregunta: claves, bloque de madeira, aro da caixa, bip clásico ou reloxo mecánico.",
+    "manual_admin.tools.musica.mix": "Mestura",
+    "manual_admin.tools.musica.mix_desc": "Volume en dB de cada capa: fondo, metais, piano, baixo, batería, campás e melodía. <strong>M</strong> silencia unha capa e «Restaurar a mestura» volve aos valores de fábrica.",
+    "manual_admin.tools.musica.song": "Canción",
+    "manual_admin.tools.musica.song_desc": "Con «Usar a miña progresión de acordes» escolles tonalidade, modo (maior ou menor) e o acorde de cada compás; un compás sen marcar mantén o anterior. A progresión soa nas seccións principais e a melodía séguea.",
+    "manual_admin.tools.musica.song_ai": "Crear con IA",
+    "manual_admin.tools.musica.song_ai_desc": "Describe o tema (épico, misterio, festa medieval…) e a IA propón acordes, tempo e un motivo melódico, que enchen a tarxeta «Canción». Usa o provedor da lapela <strong>IA</strong> ou o modelo que escollas. Escóitao, retócao e preme Gardar.",
+    "manual_admin.tools.musica.abc": "Compartir (ABC)",
+    "manual_admin.tools.musica.abc_desc": "Exporta a canción (acordes e motivo) ao formato estándar ABC para copiala ou descargala como <code>.abc</code>, ou importa un ABC pegado ou desde un ficheiro (unha voz, compás 4/4, acordes entre comiñas, máximo 200 KB)."
+  }
+}

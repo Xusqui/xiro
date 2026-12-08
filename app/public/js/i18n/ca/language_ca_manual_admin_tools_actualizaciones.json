@@ -1,0 +1,14 @@
+{
+  "keys": {
+    "manual_admin.tools.actualizaciones.title": "Actualitzacions",
+    "manual_admin.tools.actualizaciones.desc": "Comprova si hi ha una versió nova de XiRo! a Docker Hub i instal·la-la sense entrar al servidor.",
+    "manual_admin.tools.actualizaciones.check": "Versió instal·lada i última publicada",
+    "manual_admin.tools.actualizaciones.check_desc": "Mostra la versió instal·lada, l'última publicada i quan es va comprovar; «Comprovar ara» torna a consultar. Si hi ha una versió nova, el tauler mostra l'avís «Nova versió»: prem-lo per veure-la.",
+    "manual_admin.tools.actualizaciones.changelog": "Novetats",
+    "manual_admin.tools.actualizaciones.changelog_desc": "Abans d'actualitzar es mostren les novetats des de la teva versió («Ets aquí»). «Historial de versions» ensenya les notes de totes les versions; si no es carreguen, les pots llegir a GitHub.",
+    "manual_admin.tools.actualizaciones.update": "Actualitzar ara",
+    "manual_admin.tools.actualizaciones.update_desc": "Primer es fa una còpia de la base de dades. Si la versió nova no arrenca, es torna a l'anterior automàticament. El servidor es reinicia: <strong>les partides i sales en curs es tallen</strong> (el tauler avisa de quantes n'hi ha). La pàgina es reconnecta sola.",
+    "manual_admin.tools.actualizaciones.manual": "Actualització manual",
+    "manual_admin.tools.actualizaciones.manual_desc": "Si la instal·lació no té el contenidor «updater» o es va instal·lar des del codi font, el tauler mostra l'ordre que cal executar al servidor."
+  }
+}
