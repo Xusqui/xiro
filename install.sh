@@ -14,6 +14,8 @@ MIN_COMPOSE_VERSION="2.20.0"
 WAIT_TIMEOUT_SECONDS=300
 MIN_MEMORY_MB=1900
 MIN_DISK_MB=5000
+# Carpetas que monta docker-compose.deploy.yml (un test lo comprueba contra la plantilla)
+DATA_FOLDERS="config public/uploads public/images/personalizations logs backups postgres_data redis_data"
 
 say() { printf '%s\n' "$*"; }
 warn() { printf '! %s\n' "$*" >&2; }
@@ -102,6 +104,11 @@ download() {
     else
         fail "Hace falta curl o wget para descargar la plantilla."
     fi
+}
+
+# El Docker de algunos NAS (Synology) no crea la carpeta de un montaje que falta: se crean antes de arrancar
+create_data_folders() {
+    for folder in $DATA_FOLDERS; do mkdir -p "$folder"; done
 }
 
 parse_args() {
@@ -207,6 +214,7 @@ install_files() {
         say "Plantilla anterior guardada en docker-compose.yml.anterior"
     fi
     mv docker-compose.yml.new docker-compose.yml
+    create_data_folders
 }
 
 check_free_app_port() {

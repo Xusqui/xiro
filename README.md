@@ -44,6 +44,7 @@
 
 - A **Linux** server or a **NAS**, x86_64 (amd64), with **Docker** and **Docker Compose** 2.20 or later
 - A **domain** pointing to it (XiRo! must be reached over `https://`)
+- SSH access with `sudo` (or as root), and `curl` or `wget`
 
 ### Install with one command
 
@@ -72,11 +73,24 @@ Options go after `sudo sh -s --` (e.g. `… | sudo sh -s -- --domain quiz.exampl
 | `--version 3.20.1` | A specific version instead of the latest |
 | `--yes` | No questions (a new installation then needs `--domain`) |
 
-Rather read it before running it? `curl -fsSLO https://raw.githubusercontent.com/Xusqui/xiro/main/install.sh`, open it, then `sudo sh install.sh`.
+You can read it before running it, and there are other ways to launch it: see [Where to install from](#where-to-install-from).
 
 Running it again is safe: it never touches `.env` or your data; it only repairs or updates the template (the previous one is kept as `docker-compose.yml.anterior`).
 
 **You don't have to make up any password or key**: on first start XiRo! generates the database password, the Redis password, the access key (`JWT_SECRET`) and the key for the **Update** button (`UPDATER_TOKEN`) and stores them in the Docker volume `xiro_secrets`. Include that volume in your backups and never delete it with `docker compose down -v`: without it the database cannot be opened. Details in [docs/SECRETS.md](docs/SECRETS.md).
+
+### Where to install from
+
+| Where or how | What to do |
+|---|---|
+| A Linux server or a NAS with internet access (Synology, QNAP, TerraMaster, UGREEN, a VPS…) | Over SSH, the command above |
+| You want to read the script first | `curl -fsSLO https://raw.githubusercontent.com/Xusqui/xiro/main/install.sh`, open it, then `sudo sh install.sh` |
+| The machine has no `curl`, only `wget` | `wget -qO- https://raw.githubusercontent.com/Xusqui/xiro/main/install.sh \| sudo sh` |
+| A specific version | `… \| sudo sh -s -- --version 3.20.1` |
+| No questions (scripts, Ansible, cloud-init) | `… \| sudo sh -s -- --domain quiz.example.com --yes` |
+| Container Manager (Synology), Container Station (QNAP) or Portainer | [By hand, without the installer](#by-hand-without-the-installer): two downloads, the folders, and create the project from that folder |
+| A server that cannot reach GitHub | Bring `docker-compose.deploy.yml` and `.env.example` over by any means and follow [By hand, without the installer](#by-hand-without-the-installer). The images still come from Docker Hub |
+| Mac, Windows or an ARM machine (Raspberry Pi, Apple Silicon Mac) | The installer does not support them: the published images are x86_64. To try XiRo! on your computer, [install from source](#install-from-source) |
 
 ### If you use your own reverse proxy
 
@@ -203,12 +217,13 @@ server {
 
 ### By hand, without the installer
 
-The two downloads the installer makes:
+The same steps the installer takes:
 
 ```bash
 mkdir -p /opt/xiro && cd /opt/xiro
 curl -fsSLo docker-compose.yml https://raw.githubusercontent.com/Xusqui/xiro/main/docker-compose.deploy.yml
 curl -fsSLo .env https://raw.githubusercontent.com/Xusqui/xiro/main/.env.example
+mkdir -p config public/uploads public/images/personalizations logs backups postgres_data redis_data
 ```
 
 In `.env` change only `XIRO_DOMAIN` (your domain, without `https://`) and, if you use your own proxy, leave `COMPOSE_PROFILES=` empty. Then:
@@ -217,7 +232,7 @@ In `.env` change only `XIRO_DOMAIN` (your domain, without `https://`) and, if yo
 docker compose up -d --wait   # returns once everything answers
 ```
 
-No folders or permissions to prepare: the `init` container sets everything up before anything else starts. With **Container Manager** (Synology) or **Container Station** (QNAP), download both files into the project folder and create the project from it (*Use existing docker-compose.yml*).
+The folders are created first because Docker on some NAS (Synology) does not create missing ones. Permissions, the JSON files under `config/` and the keys need no work: the `init` container prepares them before anything else starts. With **Container Manager** (Synology) or **Container Station** (QNAP), download both files into the project folder and create the project from it (*Use existing docker-compose.yml*).
 
 ### Create the admin account
 
