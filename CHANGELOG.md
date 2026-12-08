@@ -2,6 +2,12 @@
 
 ## 3.20.x
 
+### 3.20.1 — 2026-12-08 · `v3.20.1`
+- **feat(licencias):** límite configurable para juegos de editores sin licencia
+  - Nuevo ajuste UNLICENSED_EDITOR_MAX_PLAYERS en Configuración → Partidas (10 jugadores + presentador por defecto, se aplica en caliente). Solo cuenta con licencia de sitio; sin ella sigue el tope fijo de 11.
+  - «Mi licencia» muestra el número configurado ({max} en los 10 idiomas).
+  - Los juegos de una cuenta de editor borrada mantienen el límite de editor sin licencia (owner_deleted); el contenido antiguo del admin sigue sin límite y el exento sigue liberado.
+
 ### 3.20.0 — 2026-12-07 · `v3.20.0`
 - **feat(player):** rediseña las pantallas de reconexión del móvil
   - Las cuatro pantallas de reconexión del jugador comparten una tarjeta
