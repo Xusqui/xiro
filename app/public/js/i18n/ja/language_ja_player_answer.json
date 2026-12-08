@@ -14,6 +14,7 @@
     "player.answer.players_answered": "人が回答しました",
     "player.answer.vote_registered": "投票受付完了！",
     "player.answer.survey_label": "アンケート",
+    "player.multiple_choice.strip": "複数回答（いくつでも選べます）",
     "player.survey_multiple.label": "複数選択アンケート",
     "player.survey_multiple.strip": "アンケート・好きなだけ選択（選ばなくても可）",
     "player.survey_multiple.send": "回答を送信",

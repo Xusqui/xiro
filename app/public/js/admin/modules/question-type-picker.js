@@ -10,7 +10,7 @@ const QUESTION_TYPE_PICKER = [
     {
         type: 'multiple_choice',
         icon: 'fa-list-check',
-        name: 'Selección múltiple',
+        name: 'Respuesta múltiple',
         hint: 'De 1 a 6 respuestas correctas'
     },
     { type: 'survey', icon: 'fa-square-poll-vertical', name: 'Encuesta', hint: 'Votos, sin respuesta correcta' },
@@ -25,7 +25,7 @@ const QUESTION_TYPE_PICKER = [
     { type: 'matching', icon: 'fa-right-left', name: 'Emparejar', hint: 'Unir dos columnas' },
     { type: 'numeric_approximation', icon: 'fa-bullseye', name: 'Numérica', hint: 'Acercarse a un número' },
     { type: 'hotspot', icon: 'fa-location-dot', name: 'Toca la imagen', hint: 'Señalar una zona de la imagen' },
-    { type: 'triangle', icon: 'fa-chart-pie', name: 'El Triángulo', hint: 'Repartir 100 entre tres' },
+    { type: 'triangle', icon: 'fa-chart-pie', name: 'Triángulo', hint: 'Repartir 100 entre tres' },
     { type: 'word_scramble', icon: 'fa-shuffle', name: 'Anagrama', hint: 'Descifrar la palabra' },
     { type: 'word_search', icon: 'fa-table-cells', name: 'Sopa de letras', hint: 'Encontrar las palabras' },
     { type: 'fill_blanks', icon: 'fa-i-cursor', name: 'Completa la frase', hint: 'Rellenar los huecos' }

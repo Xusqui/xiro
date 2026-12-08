@@ -16,7 +16,7 @@ let _aiGeneratorDelegationReady = false;
 // Son los colores de la paleta de tipos (DESIGN.md, css/admin-question-type-picker.css).
 const QUESTION_TYPE_LABELS = [
     { type: 'quiz', label: 'Test (quiz)', icon: 'fa-check-circle', tile: 'bg-plum-100', ink: 'text-plum-600' },
-    { type: 'multiple_choice', label: 'Selección múltiple', icon: 'fa-tasks', tile: 'bg-aubergine-100', ink: 'text-aubergine-600' },
+    { type: 'multiple_choice', label: 'Respuesta múltiple', icon: 'fa-tasks', tile: 'bg-aubergine-100', ink: 'text-aubergine-600' },
     { type: 'order', label: 'Ordenar secuencia', icon: 'fa-sort', tile: 'bg-green-100', ink: 'text-green-600' },
     { type: 'matching', label: 'Emparejar', icon: 'fa-link', tile: 'bg-orange-100', ink: 'text-orange-600' },
     { type: 'word_scramble', label: 'Adivinar palabra', icon: 'fa-font', tile: 'bg-pink-100', ink: 'text-pink-600' },
@@ -24,7 +24,7 @@ const QUESTION_TYPE_LABELS = [
     { type: 'numeric_approximation', label: 'Aproximación numérica', icon: 'fa-hashtag', tile: 'bg-teal-100', ink: 'text-teal-700' },
     { type: 'word_search', label: 'Sopa de letras', icon: 'fa-th', tile: 'bg-yellow-100', ink: 'text-yellow-600' },
     { type: 'hotspot', label: 'Toca la imagen', key: 'admin.ai.type_hotspot', icon: 'fa-location-dot', tile: 'bg-red-100', ink: 'text-red-600' },
-    { type: 'triangle', label: 'El Triángulo', key: 'admin.ai.type_triangle', icon: 'fa-chart-pie', tile: 'bg-red-100', ink: 'text-red-600' },
+    { type: 'triangle', label: 'Triángulo', key: 'admin.ai.type_triangle', icon: 'fa-chart-pie', tile: 'bg-pink-50', ink: 'text-pink-700' },
     { type: 'survey', label: 'Encuesta (survey)', icon: 'fa-poll', tile: 'bg-blue-100', ink: 'text-blue-600' },
     {
         type: 'survey_multiple',

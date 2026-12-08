@@ -9,7 +9,7 @@ const { generateHotspotSolutionHTML } = require('./pdf-hotspot');
 const { generateTriangleSolutionHTML } = require('./pdf-triangle');
 const { escapeHtml } = require('./pdf-html');
 
-/** Respuesta según el tipo: sopa, Completa la frase, Toca la imagen y El Triángulo tienen su propia página */
+/** Respuesta según el tipo: sopa, Completa la frase, Toca la imagen y Triángulo tienen su propia página */
 function answerContentHTML(question) {
     if (question.question_type === 'word_search') return generateWordSearchSolutionHTML(question, escapeHtml);
     if (question.question_type === 'fill_blanks') return generateFillBlanksSolutionHTML(question, escapeHtml);

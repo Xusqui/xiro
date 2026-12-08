@@ -1,5 +1,5 @@
 /**
- * @fileoverview «El Triángulo» (triangle) en el modo individual, como player-triangle-ui.js: tocar el
+ * @fileoverview «Triángulo» (triangle) en el modo individual, como player-triangle-ui.js: tocar el
  * triángulo pone un punto (se puede mover) y «Enviar» manda el reparto; al agotarse el tiempo se envía
  * solo el reparto puesto. El resultado enseña la tabla con el reparto y, al revelar, la receta.
  * HTML compartido en core/triangle-view.js.

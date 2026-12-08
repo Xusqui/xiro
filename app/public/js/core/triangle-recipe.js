@@ -1,5 +1,5 @@
 /**
- * @fileoverview Núcleo compartido de «El Triángulo»: reglas de la receta y del reparto del
+ * @fileoverview Núcleo compartido de «Triángulo»: reglas de la receta y del reparto del
  * jugador, y geometría del triángulo.
  *
  * La receta son tres ingredientes y su porcentaje: { labels: [3], parts: [3], source }. El

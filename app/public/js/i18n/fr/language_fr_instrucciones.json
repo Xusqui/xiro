@@ -25,13 +25,19 @@
     "instructions.question_types.order.description": "Une liste d'éléments est présentée que le joueur doit glisser et placer dans le bon ordre logique.",
     "instructions.question_types.word_scramble.title": "Devinez le mot (mots brouillés)",
     "instructions.question_types.word_scramble.description": "Le défi consiste à trouver un mot caché en ordonnant les lettres désordonnées qui apparaissent à l'écran.",
-    "instructions.question_types.multiple.title": "Choix multiples",
+    "instructions.question_types.multiple.title": "Réponse multiple",
     "instructions.question_types.multiple.description": "Similaire au Quiz, mais dans ce cas il peut y avoir entre 1 et 6 bonnes réponses simultanément.",
     "instructions.question_types.word_search.title": "Mots mêlés (Word Search)",
     "instructions.question_types.word_search.description": "Il faut trouver dans une grille de 10x10 les mots cachés dans n’importe quelle direction. Chaque mot trouvé rapporte des points. Touchez un mot pour voir où il commence, mais il ne vaudra que la moitié.",
     "instructions.question_types.fill_blanks.title": "Complète la Phrase (Fill Blanks)",
     "instructions.question_types.fill_blanks.description": "Une phrase avec jusqu’à trois trous : il faut écrire le mot de chacun (le nombre de lettres est visible). Chaque mot juste rapporte des points, plus un bonus de temps. Tu peux demander jusqu’à trois lettres d’indice par trou, mais le mot vaudra moins.",
     "instructions.question_types.word_cloud.title": "Nuage de mots",
-    "instructions.question_types.word_cloud.description": "Une question ouverte : chaque joueur écrit un ou plusieurs mots (jusqu’à 5) et ensemble ils forment un nuage qui grandit à l’écran, les mots les plus répétés étant les plus gros. Il n’y a ni bonnes réponses ni points."
+    "instructions.question_types.word_cloud.description": "Une question ouverte : chaque joueur écrit un ou plusieurs mots (jusqu’à 5) et ensemble ils forment un nuage qui grandit à l’écran, les mots les plus répétés étant les plus gros. Il n’y a ni bonnes réponses ni points.",
+    "instructions.question_types.matching.title": "Association",
+    "instructions.question_types.matching.description": "Deux colonnes d’éléments : il faut relier chacun à sa bonne paire (jusqu’à 6 paires). Chaque paire bien reliée rapporte des points.",
+    "instructions.question_types.hotspot.title": "Touche l’image",
+    "instructions.question_types.hotspot.description": "Il faut toucher sur l’image l’endroit demandé par la question. Dans la bonne zone, tu gagnes tous les points plus un bonus ; si tu es proche, tu en gagnes moins à mesure que tu t’éloignes.",
+    "instructions.question_types.triangle.title": "Triangle",
+    "instructions.question_types.triangle.description": "Répartis 100 % entre trois ingrédients en plaçant un point dans un triangle : plus il est près d’un sommet, plus cet ingrédient pèse. Si tu tombes pile sur la vraie recette, tu gagnes tous les points plus un bonus ; si tu es proche, une partie."
   }
 }

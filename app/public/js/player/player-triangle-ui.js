@@ -1,5 +1,5 @@
 /**
- * @fileoverview Pantalla de «El Triángulo» en el móvil: el enunciado y el área para repartir.
+ * @fileoverview Pantalla de «Triángulo» en el móvil: el enunciado y el área para repartir.
  * Estilos en css/triangle.css.
  */
 
@@ -10,7 +10,7 @@ import { t } from '../core/translate.js?v=20261105120000';
 import { startTriangle, setTriangleMix } from './player-triangle-state.js?v=20261207120000';
 
 /**
- * Pantalla de la pregunta «El Triángulo».
+ * Pantalla de la pregunta «Triángulo».
  * @param {Object} pregunta - Pregunta saneada (triangle_labels, sin la receta)
  */
 export function renderizarPreguntaTriangle(pregunta) {

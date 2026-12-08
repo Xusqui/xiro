@@ -32,7 +32,7 @@
     "manual_admin.banks.create.s4": "完了したら<strong>「バンクを保存」</strong>をクリックします。",
     "manual_admin.banks.types.title": "問題の種類",
     "manual_admin.banks.types.quiz": "<strong>クイズ</strong> — 1つの正解がある多肢選択式。各選択肢に解説を追加できます。",
-    "manual_admin.banks.types.multiple": "<strong>複数選択</strong> — 同時に複数の正解がある形式。",
+    "manual_admin.banks.types.multiple": "<strong>複数回答</strong> — 同時に複数の正解がある形式。",
     "manual_admin.banks.types.numeric": "<strong>数値入力</strong> — プレイヤーが数字を入力します。完全一致・パーセント・四捨五入の許容範囲を設定できます。",
     "manual_admin.banks.types.scramble": "<strong>文字並べ替え</strong> — バラバラの文字が表示され、プレイヤーが正しい単語を組み立てます。",
     "manual_admin.banks.types.order": "<strong>順序並べ替え</strong> — プレイヤーが要素を正しい順序にドラッグして並べます。",
@@ -171,6 +171,10 @@
     "manual_admin.banks.visibility.show_title": "すべて表示",
     "manual_admin.banks.visibility.show_text": "すべての項目を一度に司会者に再表示します。",
     "manual_admin.banks.visibility.scope_note": "編集者は自分が作成したリソースにのみ影響し、管理者は一覧のすべてに影響します。",
-    "manual_admin.banks.types.word_cloud": "<strong>ワードクラウド</strong> — 正解のないオープンな質問：各プレイヤーが1〜5個の単語（エディターで設定）を送り、リアルタイムのクラウドにまとめられます。禁止語は拒否され、他の単語は手動で非表示にできます。得点はなく、トリビアには出ません。"
+    "manual_admin.banks.types.word_cloud": "<strong>ワードクラウド</strong> — 正解のないオープンな質問：各プレイヤーが1〜5個の単語（エディターで設定）を送り、リアルタイムのクラウドにまとめられます。禁止語は拒否され、他の単語は手動で非表示にできます。得点はなく、トリビアには出ません。",
+    "manual_admin.banks.types.word_search": "<strong>ワードサーチ</strong> — 2〜6個の単語（3〜10文字、文字のみ）を入力すると、10×10のマスにあらゆる方向で隠されます。見つけた単語ごとに得点。プレイヤーが書き出しのヒントを使うと半分の点になります。",
+    "manual_admin.banks.types.fill_blanks": "<strong>穴埋め</strong> — 当てる単語を角かっこで囲んで文を書きます（1〜3個、それぞれ4〜14文字の1単語）。正解の単語ごとに得点と時間ボーナス。文字のヒントを使うとその単語の価値が下がります。",
+    "manual_admin.banks.types.hotspot": "<strong>画像をタップ</strong> — 画像をアップロードし、その上に正解エリア（多角形）を描きます。エリア内なら最大ポイントとボーナス、外なら離れるほど少なくなり、許容範囲（画像の幅に対する割合）で0になります。",
+    "manual_admin.banks.types.triangle": "<strong>トライアングル</strong> — 三つの材料と、合計100になる整数の割合で本当のレシピを入力します（出典は任意）。プレイヤーは三角形に点を置いて100を分けます。ぴったり（ずれ3ポイント以内）なら最大ポイントとボーナス、それ以外は許容範囲（既定は30）で0になるまで点が下がります。"
   }
 }

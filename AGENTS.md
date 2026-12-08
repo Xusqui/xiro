@@ -4,7 +4,7 @@ Guidance for Codex (claude.ai/code) working in this repo.
 
 ## What is XiRo!
 
-XiRo! = self-hosted real-time quiz platform (Kahoot-style). Presenter controls game flow; players join via QR/PIN on phones. 11 question types, 4 game modes, team play, AI question generation via Groq, Gemini or Ollama, Trivial Pursuit-style board mode.
+XiRo! = self-hosted real-time quiz platform (Kahoot-style). Presenter controls game flow; players join via QR/PIN on phones. 13 question types, 4 game modes, team play, AI question generation via Groq, Gemini or Ollama, Trivial Pursuit-style board mode.
 
 ## Important
 Al editar ficheros, intentar no superar 200 líneas de código efectivo.
@@ -99,14 +99,14 @@ public/          # Static frontend: vanilla JS, hand-written CSS in public/css/ 
 
 ### Question types and content types
 
-Bank questions accept eleven types: `quiz`, `survey`, `order`, `numeric_approximation`, `hotspot`, `word_scramble`, `multiple_choice`, `matching`, `word_search`, `fill_blanks`, `survey_multiple`. Single source: catalog `public/js/core/question-types.js` (UMD, shared by server and clients; survey / random points / Trivial flags). `__tests__/question-types.contract.test.js` fails if DB CHECK, Joi, editor picker, Trivial SQL guard or player screens disagree with it. Adding a type: see `docs/QUESTION_TYPES.md`.
+Bank questions accept thirteen types: `quiz`, `survey`, `order`, `numeric_approximation`, `hotspot`, `word_scramble`, `multiple_choice`, `matching`, `word_search`, `fill_blanks`, `survey_multiple`, `word_cloud`, `triangle`. Single source: catalog `public/js/core/question-types.js` (UMD, shared by server and clients; survey / random points / Trivial flags). `__tests__/question-types.contract.test.js` fails if DB CHECK, Joi, editor picker, Trivial SQL guard or player screens disagree with it. Adding a type: see `docs/QUESTION_TYPES.md`.
 
 Three content/game types at DB and socket layer: `bank` (question bank — sequential or shuffled), `custom` (hand-picked question set), `trivial` (Trivial Pursuit board mode).
 
 ### Feature docs
 
 Read the feature's doc before touching it. Rules that apply outside the feature stay in this file.
-- `docs/QUESTION_TYPES.md` — `hotspot` («Toca la imagen»: polygon area in 0-1 coordinates, rules in `public/js/core/hotspot-area.js`; the area never reaches phones before the reveal), `fill_blanks` (rules in `public/js/core/fill-blanks-text.js`, shared by server and every client), `survey_multiple` and the single `survey` results list. Trivial never picks `survey_multiple` (literal SQL guard, no interpolation).
+- `docs/QUESTION_TYPES.md` — `hotspot` («Toca la imagen»: polygon area in 0-1 coordinates, rules in `public/js/core/hotspot-area.js`; the area never reaches phones before the reveal), `fill_blanks` (rules in `public/js/core/fill-blanks-text.js`, shared by server and every client), `survey_multiple`, the single `survey` results list, `word_cloud` («Nube de palabras»: one `words` message per player, live cloud only for players who already sent, grouping in `public/js/core/word-cloud-text.js`) and `triangle` («Triángulo»: three-ingredient recipe that adds up to 100, rules and geometry in `public/js/core/triangle-recipe.js`; the recipe never reaches phones before the reveal, only its labels). Trivial never picks `survey_multiple` or `word_cloud` (literal SQL guard, no interpolation).
 - `docs/FREE_SLIDES.md` — video slides (legacy type), free `canvas` slides (1920×1080 model, render, editor), `.xiroslide` export/import (SSRF-guarded downloads, svg-guard) and shared library. `__tests__/slide-types.contract.test.js` fails if a slide dispatch point forgets `'canvas'`.
 - `omit/SLIDE_TABLES_CHARTS.md` — `table` and `chart` elements of free slides: a chart reads its numbers from a table of the same canvas (hidden or not); `hidden` elements never reach screens or PDF, except tables feeding a chart; «Sin datos» labels per surface; `.xiroslide` `formatVersion` 6.
 - `omit/SLIDE_THEMES.md` — themes (palette, fonts, 6 accents) and master layouts of free slides: `role` on elements and `layout` on the canvas; applying a theme rewrites resolved values and keeps unroled elements readable; whole-game and per-slide apply with their own undo; `slide_theme` on custom games; AI slides carry roles; `.xiroslide` `formatVersion` 7.

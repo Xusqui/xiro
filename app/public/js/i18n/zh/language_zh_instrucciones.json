@@ -25,13 +25,19 @@
     "instructions.question_types.order.description": "呈现一个元素列表，玩家必须将其拖动并按正确的逻辑顺序放置。",
     "instructions.question_types.word_scramble.title": "猜字（猜字）",
     "instructions.question_types.word_scramble.description": "挑战是通过对屏幕上出现的无序字母进行排序来找到隐藏的单词。",
-    "instructions.question_types.multiple.title": "多项选择",
+    "instructions.question_types.multiple.title": "多选题",
     "instructions.question_types.multiple.description": "与测验类似，但在这种情况下，可以同时有 1 到 6 个正确答案。",
     "instructions.question_types.word_search.title": "找字游戏 (Word Search)",
     "instructions.question_types.word_search.description": "在 10×10 的字母格中找出隐藏在任意方向的单词。每找到一个单词都能得分。点击单词可查看起始位置，但该词得分减半。",
     "instructions.question_types.fill_blanks.title": "填空（Fill Blanks）",
     "instructions.question_types.fill_blanks.description": "一个最多有三个空格的句子：输入每个空格的单词（显示字母数）。每个正确单词得分，另有时间奖励。每个空格最多可请求三个提示字母，但该单词分值会降低。",
     "instructions.question_types.word_cloud.title": "词云",
-    "instructions.question_types.word_cloud.description": "开放式问题：每位玩家输入一个或多个词语（最多 5 个），大家的词语汇成一朵在屏幕上不断变大的词云，出现次数越多的词越大。没有正确答案，也没有分数。"
+    "instructions.question_types.word_cloud.description": "开放式问题：每位玩家输入一个或多个词语（最多 5 个），大家的词语汇成一朵在屏幕上不断变大的词云，出现次数越多的词越大。没有正确答案，也没有分数。",
+    "instructions.question_types.matching.title": "配对",
+    "instructions.question_types.matching.description": "两列项目：把每一项与正确的另一半连起来（最多 6 对）。每连对一对都得分。",
+    "instructions.question_types.hotspot.title": "点击图片",
+    "instructions.question_types.hotspot.description": "在图片上点击题目要求的位置。点在正确区域内得全部分数加奖励；靠近则离得越远得分越少。",
+    "instructions.question_types.triangle.title": "三角配比",
+    "instructions.question_types.triangle.description": "在三角形内放一个点，把 100% 分给三种成分：离哪个顶点越近，该成分的比例越大。猜中真实配方可得全部分数加奖励；接近则得部分分数。"
   }
 }

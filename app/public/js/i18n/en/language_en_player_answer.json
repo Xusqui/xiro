@@ -14,6 +14,7 @@
     "player.answer.players_answered": "players have answered",
     "player.answer.vote_registered": "Vote Registered!",
     "player.answer.survey_label": "Survey",
+    "player.multiple_choice.strip": "Multiple answer (you can tick several)",
     "player.survey_multiple.label": "Multiple-choice survey",
     "player.survey_multiple.strip": "Survey · tick as many as you like, or none",
     "player.survey_multiple.send": "SUBMIT ANSWER",

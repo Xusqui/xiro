@@ -28,7 +28,7 @@
     "manual_player.answer.quiz_music.text": "Abra bem os ouvidos. Um trecho musical tocará na sala ou no seu celular. Adivinhe do que se trata.",
     "manual_player.answer.survey.title": "Enquete",
     "manual_player.answer.survey.text": "Mostra múltiplas opções. Não há respostas certas ou erradas. Seu voto contribui para as estatísticas finais.",
-    "manual_player.answer.multiple.title": "Múltipla escolha",
+    "manual_player.answer.multiple.title": "Resposta múltipla",
     "manual_player.answer.multiple.text": "Entre 1 e 6 respostas são corretas. Marque todas as que considerar válidas e toque em Confirmar.",
     "manual_player.answer.survey_multiple.title": "Inquérito de escolha múltipla",
     "manual_player.answer.survey_multiple.text": "Como o inquérito, mas podes marcar as opções que quiseres, ou nenhuma, e tocar em Enviar (ou Nenhuma). Não há respostas certas nem pontos. No fim verás a percentagem de jogadores que escolheu cada opção, com as tuas destacadas.",
@@ -67,7 +67,7 @@
     "manual_player.answer.fill_blanks.text": "Toca num espaço e escreve a palavra com o teclado: cada casa é uma letra. Se ficares preso, pede uma pista (revela a primeira letra, depois a última e a central), mas essa palavra valerá menos (70 %, 40 %, 25 %). Conta como acerto com metade dos espaços ou mais. Em equipas, cada palavra é verificada ao completá-la e o acertado é visto por todo o grupo; o primeiro a enviar fecha a pergunta para todos.",
     "manual_player.answer.hotspot.title": "Toca na Imagem",
     "manual_player.answer.hotspot.text": "Toca na imagem o sítio que a pergunta pede: aparece um pionés, que podes mover tocando outra vez, e carrega em «Enviar». Se ficar dentro da zona correta ganhas os pontos máximos mais um bónus; se ficar perto, ganhas menos quanto mais longe estiver. Ao revelar vês a zona correta e o teu toque.",
-    "manual_player.answer.triangle.title": "O Triângulo",
+    "manual_player.answer.triangle.title": "Triângulo",
     "manual_player.answer.triangle.text": "Divida 100 por três ingredientes: toque dentro do triângulo e arraste o ponto (quanto mais perto de um ingrediente, mais ele tem) e toque em «Enviar». Se acertar em cheio ganha os pontos máximos mais um bónus; se ficar perto, ganha menos quanto mais longe estiver. Na revelação vê a receita real e a sua divisão.",
     "manual_player.answer.word_cloud.title": "Nuvem de palavras",
     "manual_player.answer.word_cloud.text": "Escreve uma palavra, ou as que a pergunta permitir, e toca em Enviar. Não há respostas corretas nem pontos. Ao enviar vês a nuvem no telemóvel e como cresce com as palavras dos outros."

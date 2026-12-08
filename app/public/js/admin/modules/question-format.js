@@ -143,7 +143,7 @@
         };
     }
 
-    /** El Triángulo: receta, tolerancia y puntos (triangle-fields.js). */
+    /** Triángulo: receta, tolerancia y puntos (triangle-fields.js). */
     function mapTriangleForExport(question) {
         return {
             question_text: questionText(question),

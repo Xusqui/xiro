@@ -76,7 +76,7 @@ function multipleChoiceBadgeHtml() {
     return `
                 <div class="flex justify-center mb-4">
                     <div class="bg-plum-600 text-white px-6 py-2 rounded-full font-bold text-lg uppercase tracking-wide shadow-lg border-2 border-white/30">
-                        ${_t('presenter.game.multiple_choice_label', null, 'Selección múltiple')}
+                        ${_t('presenter.game.multiple_choice_label', null, 'Respuesta múltiple')}
                     </div>
                 </div>`;
 }
@@ -95,7 +95,7 @@ function surveyMultipleBadgeHtml() {
 function mediaHtml(view, q) {
     // Toca la imagen: la imagen en su escenario, donde se dibujan el área y los toques al revelar
     if (view.esHotspot && view.tieneImagen) return hotspotMediaHtml(q);
-    // El Triángulo: su hueco siempre está; la imagen lo ocupa mientras se responde y el audio va debajo
+    // Triángulo: su hueco siempre está; la imagen lo ocupa mientras se responde y el audio va debajo
     if (view.esTriangle) {
         const image = view.tieneImagen ? sanitizeResourceUrl(view.urlRecurso) : null;
         return triangleMediaHtml(q, image) + audioHtml(view);

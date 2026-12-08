@@ -1,5 +1,5 @@
 /**
- * @fileoverview Estado del reparto en «El Triángulo»: recuerda los ingredientes y el reparto elegido.
+ * @fileoverview Estado del reparto en «Triángulo»: recuerda los ingredientes y el reparto elegido.
  * Sin imports: usa el núcleo global core/triangle-recipe.js.
  */
 

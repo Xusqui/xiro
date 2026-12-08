@@ -14,6 +14,7 @@
     "player.answer.players_answered": "Spieler haben geantwortet",
     "player.answer.vote_registered": "Stimme Registriert!",
     "player.answer.survey_label": "Umfrage",
+    "player.multiple_choice.strip": "Mehrfachantwort (mehrere möglich)",
     "player.survey_multiple.label": "Umfrage mit Mehrfachauswahl",
     "player.survey_multiple.strip": "Umfrage · wähle so viele du willst, oder keine",
     "player.survey_multiple.send": "ANTWORT SENDEN",

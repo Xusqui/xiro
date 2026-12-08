@@ -217,7 +217,7 @@ const questionSchema = Joi.object({
     .custom(fillBlanksQuestionRule, 'fill_blanks question')
     // Toca la imagen: imagen principal y área válida (normalizada)
     .custom(hotspotQuestionRule, 'hotspot question')
-    // El Triángulo: receta válida (normalizada)
+    // Triángulo: receta válida (normalizada)
     .custom(triangleQuestionRule, 'triangle question')
     .messages({ ...fillBlanksRuleMessages, ...hotspotRuleMessages, ...triangleRuleMessages });
 

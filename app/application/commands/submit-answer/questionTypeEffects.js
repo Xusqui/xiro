@@ -64,7 +64,7 @@ const QUESTION_TYPE_STATS = Object.freeze({
     // Toca la imagen: cada toque, para pintarlos todos al revelar
     hotspot: ({ game, sPin, answerResult }) =>
         recordHotspotTap(sPin, questionSlot(game), answerResult.details, answerResult.pointsEarned),
-    // El Triángulo: cada reparto, para pintarlos todos y su media al revelar
+    // Triángulo: cada reparto, para pintarlos todos y su media al revelar
     triangle: ({ game, sPin, answerResult }) => recordTriangleMix(sPin, questionSlot(game), answerResult.details)
 });
 

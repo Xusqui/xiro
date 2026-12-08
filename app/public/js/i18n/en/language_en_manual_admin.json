@@ -32,7 +32,7 @@
     "manual_admin.banks.create.s4": "Click <strong>«Save bank»</strong> when you are done.",
     "manual_admin.banks.types.title": "Question types",
     "manual_admin.banks.types.quiz": "<strong>Quiz</strong> — Multiple choice with one correct answer. You can add a justification to each option.",
-    "manual_admin.banks.types.multiple": "<strong>Multiple selection</strong> — Several simultaneous correct answers.",
+    "manual_admin.banks.types.multiple": "<strong>Multiple answer</strong> — Several simultaneous correct answers.",
     "manual_admin.banks.types.numeric": "<strong>Numeric</strong> — The player enters a number. Configure exact, percentage or rounding tolerance.",
     "manual_admin.banks.types.scramble": "<strong>Letter scramble</strong> — Scrambled letters are shown; the player reconstructs the correct word.",
     "manual_admin.banks.types.order": "<strong>Order elements</strong> — The player drags elements into the correct order.",
@@ -171,6 +171,10 @@
     "manual_admin.banks.visibility.show_title": "Show all",
     "manual_admin.banks.visibility.show_text": "Shows all of them to the presenter again at once.",
     "manual_admin.banks.visibility.scope_note": "An editor only affects the resources they created; an admin affects everyone's in the list.",
-    "manual_admin.banks.types.word_cloud": "<strong>Word cloud</strong> — Open question with no correct answer: each player sends 1 to 5 words (set in the editor) and they are grouped into a live cloud. Banned words are rejected and you can hide others by hand. It does not score and never appears in Trivial."
+    "manual_admin.banks.types.word_cloud": "<strong>Word cloud</strong> — Open question with no correct answer: each player sends 1 to 5 words (set in the editor) and they are grouped into a live cloud. Banned words are rejected and you can hide others by hand. It does not score and never appears in Trivial.",
+    "manual_admin.banks.types.word_search": "<strong>Word search</strong> — Enter 2 to 6 words (3 to 10 letters, letters only) and they are hidden in a 10×10 grid in any direction. Each word found scores points; if the player asks for the hint showing where it starts, it is worth half.",
+    "manual_admin.banks.types.fill_blanks": "<strong>Fill in the blanks</strong> — Write the sentence with the words to guess in square brackets (1 to 3, each a single word of 4 to 14 letters). Each correct word scores points plus a time bonus; letter hints lower its value.",
+    "manual_admin.banks.types.hotspot": "<strong>Tap the image</strong> — Upload an image and draw the correct area on it (a polygon). Inside the area players get the maximum points plus a bonus; outside, fewer the further away, down to 0 at the tolerance (a percentage of the image width).",
+    "manual_admin.banks.types.triangle": "<strong>Triangle</strong> — Enter three ingredients and their real recipe as whole percentages that add up to 100, with an optional source. Players split the 100 by placing a point in a triangle: spot on (3 points off or less) gives the maximum plus a bonus; otherwise points drop to 0 at the tolerance (30 by default)."
   }
 }

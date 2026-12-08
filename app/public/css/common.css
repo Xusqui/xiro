@@ -35,3 +35,9 @@
 .mascot3d.player-chameleon{animation:none;opacity:1 !important;right:0;bottom:3.25rem}
 /* En pantallas estrechas quedaría tapada por el formulario: pasa debajo, en el flujo */
 @media (max-width:640px){.mascot3d.player-chameleon{position:static;margin:.5rem auto 4rem}}
+/* Tipos de pregunta (instrucciones y manual del admin): nube de palabras, emparejar, Toca la imagen y Triángulo */
+.border-b-indigo-500{border-bottom-color:#6366f1}
+.text-indigo-500{color:#6366f1}
+.border-b-orange-500{border-bottom-color:#f97316}
+.border-b-red-500{border-bottom-color:#ef4444}
+.border-b-pink-700{border-bottom-color:#be185d}

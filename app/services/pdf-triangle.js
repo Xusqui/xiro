@@ -1,5 +1,5 @@
 /**
- * @fileoverview Páginas PDF de «El Triángulo»: la de la pregunta enseña los tres ingredientes y
+ * @fileoverview Páginas PDF de «Triángulo»: la de la pregunta enseña los tres ingredientes y
  * la de respuesta, la receta con su fuente.
  */
 
@@ -33,7 +33,7 @@ function generateTriangleQuestionHTML(question, index, total, escapeHtml) {
     </div>
     <div style="width: 100%; max-width: 1100px; text-align: center;">
         <div style="background: rgba(255,255,255,0.2); display: inline-block; padding: 10px 24px; border-radius: 12px; color: white; font-size: 20px; font-weight: 700; margin-bottom: 30px;">
-            EL TRIÁNGULO &mdash; repartid el 100 entre los tres
+            TRIÁNGULO &mdash; repartid el 100 entre los tres
         </div>
         <div style="background: rgba(255,255,255,0.95); padding: 40px 45px; border-radius: 24px; color: #1e293b; font-size: ${(question.question_text || '').length > 150 ? '28px' : '34px'}; font-weight: 700; line-height: 1.4;">
             ${escapeHtml(question.question_text || '')}

@@ -16,7 +16,7 @@
 
   <br>
 
-  > Plataforma autoalojable para partidas de preguntas en tiempo real · 11 tipos de pregunta · 4 modos de juego
+  > Plataforma autoalojable para partidas de preguntas en tiempo real · 13 tipos de pregunta · 4 modos de juego
 
   <br>
 
@@ -363,11 +363,11 @@ Gestión con `./manage.sh start | stop | restart | status | logs | backup | rest
 <img src="https://xiro.pro/images/chamaleon/party.svg" alt="" width="110" align="right">
 
 - Juego en **tiempo real**: los jugadores entran desde el móvil con un código QR o PIN
-- **11 tipos de pregunta** y **4 modos de juego**, incluido el tablero Trivial XiRo!
+- **13 tipos de pregunta** y **4 modos de juego**, incluido el tablero Trivial XiRo!
 - **Modo por equipos** con revelado de respuestas sincronizado
 - **Rachas configurables** con bonificaciones progresivas
 - **Reconexión transparente** para jugadores y presentadores
-- **Generador de preguntas con IA** (Groq o Gemini) a partir de un documento o un tema
+- **Generador de preguntas con IA** (Groq, Gemini, OpenAI o un servidor Ollama local) a partir de un documento o un tema
 - **Exportación a PDF** de juegos personalizados e **importación/exportación JSON** de bancos
 - **Control remoto del presentador** desde el móvil
 - **Historial de partidas** con exportación CSV/JSON y visor gráfico de resultados
@@ -394,6 +394,8 @@ Gestión con `./manage.sh start | stop | restart | status | logs | backup | rest
 | `fill_blanks` | Escribir las palabras que faltan en una frase (hasta 3 huecos) | Puntos por palabra acertada + bonus de tiempo |
 | `survey_multiple` | Encuesta en la que se marcan varias opciones o ninguna | No puntúa |
 | `hotspot` | «Toca la imagen»: señalar la zona correcta de una imagen (el área se dibuja en el editor) | Por cercanía al área: puntos completos dentro, menos cuanto más lejos |
+| `word_cloud` | «Nube de palabras»: cada jugador envía de 1 a 5 palabras y forman una nube en directo, con las más repetidas más grandes | No puntúa |
+| `triangle` | «Triángulo»: repartir el 100 % entre tres ingredientes colocando un punto dentro de un triángulo | Por cercanía a la receta real: puntos completos + bonus a 3 puntos o menos, cero en la tolerancia |
 
 ---
 
@@ -432,7 +434,7 @@ Dos roles: **admin** (acceso total) y **editor** (solo edita lo que ha creado).
 Desde `/admin.html` puedes:
 
 - Crear y editar **bancos de preguntas**, **mezclas**, **juegos personalizados** y tableros de **Trivial**
-- Generar preguntas con **IA** (introduce la API key de Groq o de Gemini, y elige el proveedor activo, en la sección Config)
+- Generar preguntas con **IA** (introduce la API key de Groq, Gemini u OpenAI, o la URL y el modelo de Ollama, y elige el proveedor activo, en la sección Config; ver [docs/AI_SETUP.md](docs/AI_SETUP.md))
 - Ajustar parámetros de juego, puntuación, fuegos artificiales, interfaz y backups sin reiniciar
 - Consultar el **historial de partidas** y descargar resultados
 - **Actualizar** XiRo! con un clic cuando se publica una versión nueva (**Config → Actualizaciones**)

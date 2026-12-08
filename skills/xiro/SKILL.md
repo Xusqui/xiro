@@ -80,7 +80,7 @@ Una sola diapositiva se abre en el editor: pulsa «Aplicar» y guarda el juego. 
 
 Solo si el usuario lo pide. Se genera un JSON de banco (formato 2) con la estructura de `references/banco-schema.json`, copia de `app/public/data/schema.json` de XiRo.
 
-1. Lee entero `references/banco.md`: reglas de cada uno de los 11 tipos, límites y qué dejar en `null` (imágenes, audios, área de `hotspot`).
+1. Lee entero `references/banco.md`: reglas de cada uno de los 13 tipos, límites y qué dejar en `null` (imágenes, audios, área de `hotspot`).
 2. Entiende la petición: tema, número de preguntas, tipos, idioma (el del usuario por defecto), dificultad, tiempo. Lo que el usuario escriba va tal cual; lo que falte lo decides tú. Sin tipo indicado, `quiz` de 4 opciones. No preguntes salvo que falte algo imprescindible.
 3. Escribe el banco en la carpeta de trabajo (como en el flujo de diapositivas) y ejecuta:
    `node ~/.claude/skills/xiro/scripts/xiroslide.mjs bank <carpeta>/banco.json [--out DIR|archivo.json]`

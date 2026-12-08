@@ -14,6 +14,7 @@
     "player.answer.players_answered": "位玩家已回答",
     "player.answer.vote_registered": "投票已记录！",
     "player.answer.survey_label": "问卷",
+    "player.multiple_choice.strip": "多选题（可选择多个）",
     "player.survey_multiple.label": "多选调查",
     "player.survey_multiple.strip": "调查 · 可任意多选，也可不选",
     "player.survey_multiple.send": "提交答案",

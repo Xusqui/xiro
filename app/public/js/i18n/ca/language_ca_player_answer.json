@@ -14,6 +14,7 @@
     "player.answer.players_answered": "jugadors han respost",
     "player.answer.vote_registered": "Vot Registrat!",
     "player.answer.survey_label": "Enquesta",
+    "player.multiple_choice.strip": "Resposta múltiple (en pots marcar diverses)",
     "player.survey_multiple.label": "Enquesta de selecció múltiple",
     "player.survey_multiple.strip": "Enquesta · marca les que vulguis, o cap",
     "player.survey_multiple.send": "ENVIAR RESPOSTA",

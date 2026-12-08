@@ -32,7 +32,7 @@
     "manual_admin.banks.create.s4": "Cliquez sur <strong>«Enregistrer la banque»</strong> lorsque vous avez terminé.",
     "manual_admin.banks.types.title": "Types de question",
     "manual_admin.banks.types.quiz": "<strong>Quiz</strong> — Choix multiple avec une seule bonne réponse. Vous pouvez ajouter une justification à chaque option.",
-    "manual_admin.banks.types.multiple": "<strong>Sélection multiple</strong> — Plusieurs bonnes réponses simultanées.",
+    "manual_admin.banks.types.multiple": "<strong>Réponse multiple</strong> — Plusieurs bonnes réponses simultanées.",
     "manual_admin.banks.types.numeric": "<strong>Numérique</strong> — Le joueur saisit un nombre. Configurez la tolérance exacte, en pourcentage ou par arrondi.",
     "manual_admin.banks.types.scramble": "<strong>Lettres mélangées</strong> — Des lettres désordonnées sont affichées ; le joueur reconstruit le mot correct.",
     "manual_admin.banks.types.order": "<strong>Ordonner les éléments</strong> — Le joueur fait glisser les éléments dans le bon ordre.",
@@ -171,6 +171,10 @@
     "manual_admin.banks.visibility.show_title": "Afficher tout",
     "manual_admin.banks.visibility.show_text": "Les affiche tous de nouveau au présentateur en une seule fois.",
     "manual_admin.banks.visibility.scope_note": "Un éditeur n'affecte que les ressources qu'il a créées ; un administrateur affecte tous les éléments de la liste.",
-    "manual_admin.banks.types.word_cloud": "<strong>Nuage de mots</strong> — Question ouverte sans bonne réponse : chaque joueur envoie de 1 à 5 mots (réglable dans l’éditeur) regroupés en un nuage en direct. Les mots interdits sont refusés et tu peux en masquer d’autres à la main. Elle ne rapporte pas de points et n’apparaît pas dans le Trivial."
+    "manual_admin.banks.types.word_cloud": "<strong>Nuage de mots</strong> — Question ouverte sans bonne réponse : chaque joueur envoie de 1 à 5 mots (réglable dans l’éditeur) regroupés en un nuage en direct. Les mots interdits sont refusés et tu peux en masquer d’autres à la main. Elle ne rapporte pas de points et n’apparaît pas dans le Trivial.",
+    "manual_admin.banks.types.word_search": "<strong>Mots mêlés</strong> — Saisissez de 2 à 6 mots (3 à 10 lettres, uniquement des lettres) ; ils sont cachés dans une grille de 10×10 dans n’importe quelle direction. Chaque mot trouvé rapporte des points ; si le joueur demande l’indice de sa première lettre, il vaut la moitié.",
+    "manual_admin.banks.types.fill_blanks": "<strong>Complète la phrase</strong> — Écrivez la phrase avec les mots à deviner entre crochets (de 1 à 3, chacun un seul mot de 4 à 14 lettres). Chaque mot trouvé rapporte des points plus un bonus de temps ; les indices de lettres réduisent sa valeur.",
+    "manual_admin.banks.types.hotspot": "<strong>Touche l’image</strong> — Importez une image et dessinez dessus la zone correcte (un polygone). Dans la zone, le joueur gagne le maximum de points plus un bonus ; en dehors, moins à mesure qu’il s’éloigne, jusqu’à 0 à la tolérance (pourcentage de la largeur de l’image).",
+    "manual_admin.banks.types.triangle": "<strong>Triangle</strong> — Saisissez trois ingrédients et leur vraie recette en pourcentages entiers dont la somme fait 100, avec une source facultative. Le joueur répartit les 100 en plaçant un point dans un triangle : en plein dans le mille (3 points d’écart ou moins), il gagne le maximum plus un bonus ; sinon, les points baissent jusqu’à 0 à la tolérance (30 par défaut)."
   }
 }

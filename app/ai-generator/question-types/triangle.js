@@ -1,5 +1,5 @@
 /**
- * @fileoverview Esquema y validación para preguntas «El Triángulo»: la IA escribe el enunciado y la
+ * @fileoverview Esquema y validación para preguntas «Triángulo»: la IA escribe el enunciado y la
  * receta (public/js/core/triangle-recipe.js); tolerancia y puntos son los de por defecto.
  */
 

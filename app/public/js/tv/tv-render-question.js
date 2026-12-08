@@ -207,7 +207,7 @@ window.TVApp.RenderQuestion = (function () {
             // Toca la imagen: escenario donde se dibujan el área y los toques al revelar
             multimediaHTML = window.TVApp.Hotspot.questionImageHtml(q);
         } else if (q.question_type === 'triangle') {
-            // El Triángulo: su hueco siempre está; la imagen lo ocupa mientras se responde
+            // Triángulo: su hueco siempre está; la imagen lo ocupa mientras se responde
             multimediaHTML = window.TVApp.Triangle.questionHtml(q, tieneImagen ? urlRecurso : null);
         } else if (tieneImagen) {
             multimediaHTML = imageHtml(urlRecurso);

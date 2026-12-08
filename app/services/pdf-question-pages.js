@@ -115,7 +115,7 @@ const MULTI_SELECT_PAGE = {
     multiple_choice: {
         letters: '#06b6d4 0%, #0891b2 100%',
         background: '#0e7490 0%, #06b6d4 50%, #22d3ee 100%',
-        label: '✓ SELECCIÓN MÚLTIPLE &mdash; Pueden haber varias respuestas correctas'
+        label: '✓ RESPUESTA MÚLTIPLE &mdash; Puede haber varias respuestas correctas'
     },
     survey_multiple: {
         letters: '#3b82f6 0%, #1d4ed8 100%',

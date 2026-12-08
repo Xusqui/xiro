@@ -1,5 +1,5 @@
 /**
- * @fileoverview Resultado de «El Triángulo» en el móvil: veredicto, puntos y la tabla «tú / real»
+ * @fileoverview Resultado de «Triángulo» en el móvil: veredicto, puntos y la tabla «tú / real»
  * (la columna real aparece en cuanto llega la revelación). Usa el global core/triangle-view.js y _t.
  */
 

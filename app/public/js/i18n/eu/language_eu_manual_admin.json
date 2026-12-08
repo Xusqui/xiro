@@ -32,7 +32,7 @@
     "manual_admin.banks.create.s4": "Sakatu <strong>«Bankua gorde»</strong> amaitu duzunean.",
     "manual_admin.banks.types.title": "Galdera motak",
     "manual_admin.banks.types.quiz": "<strong>Quiz</strong> — Aukera anitzeko erantzun zuzen bakarrarekin. Aukera bakoitzari justifikazioa gehi diezaiokezu.",
-    "manual_admin.banks.types.multiple": "<strong>Hautaketa anitzekoa</strong> — Hainbat erantzun zuzen aldi berean.",
+    "manual_admin.banks.types.multiple": "<strong>Erantzun anitza</strong> — Hainbat erantzun zuzen aldi berean.",
     "manual_admin.banks.types.numeric": "<strong>Numerikoa</strong> — Jokalaria zenbaki bat sartzen da. Konfiguratu tolerantzia zehatza, ehunekoa edo biribiltze bidez.",
     "manual_admin.banks.types.scramble": "<strong>Letrak ordenatu</strong> — Nahasitako letrak erakusten dira; jokalariak hitz zuzena berreraiki behar du.",
     "manual_admin.banks.types.order": "<strong>Elementuak ordenatu</strong> — Jokalariak elementuak ordena egokian jarri behar ditu arrastaka.",
@@ -171,6 +171,10 @@
     "manual_admin.banks.visibility.show_title": "Erakutsi guztiak",
     "manual_admin.banks.visibility.show_text": "Guztiak aldi berean berriz ere erakusten dizkio aurkezleari.",
     "manual_admin.banks.visibility.scope_note": "Editatzaile batek berak sortutako baliabideei bakarrik eragiten die; administratzaile batek zerrendako guztiei eragiten die.",
-    "manual_admin.banks.types.word_cloud": "<strong>Hitz-hodeia</strong> — Erantzun zuzenik gabeko galdera irekia: jokalari bakoitzak 1etik 5era hitz bidaltzen ditu (editorean hautatzen da) eta zuzeneko hodei batean biltzen dira. Debekatutako hitzak baztertzen dira eta besteak eskuz ezkuta ditzakezu. Ez du punturik ematen eta ez da Trivialean ateratzen."
+    "manual_admin.banks.types.word_cloud": "<strong>Hitz-hodeia</strong> — Erantzun zuzenik gabeko galdera irekia: jokalari bakoitzak 1etik 5era hitz bidaltzen ditu (editorean hautatzen da) eta zuzeneko hodei batean biltzen dira. Debekatutako hitzak baztertzen dira eta besteak eskuz ezkuta ditzakezu. Ez du punturik ematen eta ez da Trivialean ateratzen.",
+    "manual_admin.banks.types.word_search": "<strong>Letra-zopa</strong> — Idatzi 2tik 6ra hitz (3tik 10era letra, letrak bakarrik) eta 10×10eko sare batean ezkutatzen dira edozein norabidetan. Aurkitutako hitz bakoitzak puntuak ematen ditu; jokalariak non hasten den pista eskatzen badu, erdia balio du.",
+    "manual_admin.banks.types.fill_blanks": "<strong>Osatu esaldia</strong> — Idatzi esaldia, asmatu beharreko hitzak kortxete artean jarrita (1etik 3ra, bakoitza 4tik 14ra letrako hitz bakarra). Asmatutako hitz bakoitzak puntuak eta denbora-saria ematen ditu; letra-pistek balioa jaisten diote.",
+    "manual_admin.banks.types.hotspot": "<strong>Ukitu irudia</strong> — Igo irudi bat eta marraztu gainean eremu zuzena (poligono bat). Eremuaren barruan gehienezko puntuak eta sari bat irabazten dira; kanpoan, gutxiago zenbat eta urrunago, tolerantzian 0ra iritsi arte (irudiaren zabaleraren ehunekoa).",
+    "manual_admin.banks.types.triangle": "<strong>Triangelua</strong> — Idatzi hiru osagai eta haien benetako errezeta, guztira 100 egiten duten ehuneko osoetan, iturri batekin nahi izanez gero. Jokalariak 100 banatzen du triangelu batean puntu bat jarriz: bete-betean asmatzeak (3 puntu edo gutxiagoko desbideratzea) gehienezkoa eta sari bat ematen ditu; bestela, puntuak tolerantzian 0ra jaisten dira (30 lehenespenez)."
   }
 }

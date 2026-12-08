@@ -1,5 +1,5 @@
 /**
- * @fileoverview Dibujo compartido de «El Triángulo» (opción Áreas): el mando del móvil, el
+ * @fileoverview Dibujo compartido de «Triángulo» (opción Áreas): el mando del móvil, el
  * escenario de la pantalla grande y la tabla «tú / real».
  *
  * ES5 a propósito (webOS 3.5): nada de =>, plantillas, ?., ?? ni spread.

@@ -197,7 +197,7 @@ function showsCorrectAnswer(data, isApproximate) {
         return true;
     // Toca la imagen: el área se dibuja sobre la propia imagen del resultado al revelar
     if (data.hotspotDetails) return true;
-    // El Triángulo: la receta se añade a la propia tabla del resultado al revelar
+    // Triángulo: la receta se añade a la propia tabla del resultado al revelar
     if (data.triangleDetails) return true;
     if (data.orderDetails || isApproximate) return false;
     return hasCorrectAnswer(data);

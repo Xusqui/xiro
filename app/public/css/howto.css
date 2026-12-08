@@ -383,7 +383,7 @@
     .howto-cell.howto-anchor, .howto-cell.howto-hint, .howto-word.howto-pulse, .howto-finish.howto-glow, .howto-tile.howto-pulse { -webkit-animation: none; animation: none; }
 }
 
-/* «El Triángulo»: el mando es el mismo SVG del juego (triangle-view.js, estilos en triangle.css) */
+/* «Triángulo»: el mando es el mismo SVG del juego (triangle-view.js, estilos en triangle.css) */
 .howto-tri-pad { width: 300px; height: 334px; margin: 8px auto 0; }
 .howto-tri-hint { margin: 8px 10px 0; color: #fff; font-size: 12px; font-weight: 800; text-align: center; opacity: .85; }
 .howto-tri-hint + .howto-footer { margin-top: auto; }

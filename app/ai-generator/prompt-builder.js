@@ -221,8 +221,8 @@ const MULTIPLE_CHOICE_SCHEMA = schemaFor('multiple_choice', 45, {
  */
 function buildMultipleChoicePrompt(text, count, dificultad, options = {}) {
     return composePrompt(text, {
-        role: 'Eres un generador experto de preguntas de selección múltiple educativas. El usuario te indica un tema.',
-        task: 'preguntas de selección múltiple (varias respuestas correctas)',
+        role: 'Eres un generador experto de preguntas de respuesta múltiple educativas. El usuario te indica un tema.',
+        task: 'preguntas de respuesta múltiple (varias respuestas correctas)',
         item: 'preguntas',
         count,
         dificultad,

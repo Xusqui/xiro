@@ -1,5 +1,5 @@
 /**
- * @fileoverview Guion de la instrucción «triangle» (El Triángulo): línea de tiempo (ms) de gestos y efectos sobre el
+ * @fileoverview Guion de la instrucción «triangle» (Triángulo): línea de tiempo (ms) de gestos y efectos sobre el
  * escenario de howto-triangle-ui.js. Cada gesto arranca a una fracción de la duración de su clip (T.dur), para que
  * encaje con la voz en cualquier idioma. Orden: repartir 100, la pregunta, colocar y mover el punto, enviar, clavada,
  * cerca o lejos, la racha y el truco. La locución nunca dice cantidades. ES5: lo carga también tv.html.

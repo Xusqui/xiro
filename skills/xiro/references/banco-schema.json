@@ -443,6 +443,15 @@
             "time_limit": 30
         },
         {
+            "question_text": "¿Qué palabra asocias con el verano?",
+            "type": "word_cloud",
+            "tipo_contenido": "texto",
+            "url_recurso": null,
+            "question_image_url": null,
+            "max_words": 3,
+            "time_limit": 60
+        },
+        {
             "question_text": "Toca Francia en el mapa de Europa",
             "type": "hotspot",
             "tipo_contenido": "imagen",
@@ -450,6 +459,21 @@
             "question_image_url": null,
             "hotspot_area": null,
             "hotspot_tolerance": null,
+            "time_limit": 30
+        },
+        {
+            "question_text": "¿Cómo se reparte el peso de un huevo de gallina?",
+            "type": "triangle",
+            "tipo_contenido": "texto",
+            "url_recurso": null,
+            "question_image_url": null,
+            "triangle_recipe": {
+                "labels": ["Clara", "Yema", "Cáscara"],
+                "parts": [60, 30, 10],
+                "source": "Valores aproximados de un huevo mediano"
+            },
+            "triangle_tolerance": 30,
+            "max_points": 100,
             "time_limit": 30
         }
     ]

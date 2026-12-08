@@ -1,5 +1,5 @@
 /**
- * @fileoverview Prompt de «El Triángulo» (triangle): repartos reales entre tres partes.
+ * @fileoverview Prompt de «Triángulo» (triangle): repartos reales entre tres partes.
  * prompt-markdown.js compone el Markdown; aquí solo van rol, tarea, reglas y esquema.
  */
 

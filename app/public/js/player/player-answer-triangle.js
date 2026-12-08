@@ -1,5 +1,5 @@
 /**
- * @fileoverview Envío de «El Triángulo»: manda tres porcentajes que suman 100.
+ * @fileoverview Envío de «Triángulo»: manda tres porcentajes que suman 100.
  * Sin reparto no hay envío. Al agotarse el tiempo se envía el reparto puesto (blocked-answer).
  */
 

@@ -40,7 +40,7 @@ function renderRandomPointsHtml(prefix, config = {}) {
     const max = config.random_points_max ?? RANDOM_POINTS_DEFAULT_MAX;
 
     return `
-        <div class="flex items-center gap-3 mb-2" title="${_t('admin.random_points.help', null, 'Antes de cada pregunta se sortean los puntos que vale. Solo afecta a Quiz y Anagrama: Encuesta, Ordena, Emparejar, Numérica y Selección Múltiple mantienen su puntuación.')}">
+        <div class="flex items-center gap-3 mb-2" title="${_t('admin.random_points.help', null, 'Antes de cada pregunta se sortean los puntos que vale. Solo afecta a Quiz y Anagrama: Encuesta, Ordena, Emparejar, Numérica y Respuesta Múltiple mantienen su puntuación.')}">
             <span class="text-sm font-bold text-slate-700"><i class="fas fa-dice text-plum-500 mr-1"></i>${_t('admin.random_points.label', null, 'Puntuación Aleatoria')}</span>
             ${renderCheckbox({ id: ids.toggle, checked: enabled, action: null, attrs: `data-admin-change="toggleRandomPointsPanel('${prefix}')"` })}
         </div>

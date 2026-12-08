@@ -205,7 +205,7 @@ function hotspotValues(question) {
     ];
 }
 
-/** Receta (JSON) y tolerancia de «El Triángulo»; NULL en el resto de tipos. */
+/** Receta (JSON) y tolerancia de «Triángulo»; NULL en el resto de tipos. */
 function triangleValues(question) {
     const isTriangle = question.type === 'triangle';
     return [

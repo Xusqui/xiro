@@ -14,6 +14,7 @@
     "player.answer.players_answered": "joueurs ont répondu",
     "player.answer.vote_registered": "Vote Enregistré !",
     "player.answer.survey_label": "Sondage",
+    "player.multiple_choice.strip": "Réponse multiple (tu peux en cocher plusieurs)",
     "player.survey_multiple.label": "Sondage à choix multiples",
     "player.survey_multiple.strip": "Sondage · coche autant de réponses que tu veux, ou aucune",
     "player.survey_multiple.send": "ENVOYER LA RÉPONSE",

@@ -1,4 +1,4 @@
-/* «El Triángulo» (js/core/triangle-view.js). La comparten jugador, presentador, modo individual
+/* «Triángulo» (js/core/triangle-view.js). La comparten jugador, presentador, modo individual
    y TV: sin grid, gap, variables, inset ni aspect-ratio, para los navegadores de TV antiguos. */
 
 /* Mando del móvil: el contenedor es quien recibe el dedo y el foco */

@@ -1,5 +1,5 @@
 /**
- * @fileoverview «El Triángulo» (triangle) en la TV: triángulo vacío al lanzar y, al revelar, los
+ * @fileoverview «Triángulo» (triangle) en la TV: triángulo vacío al lanzar y, al revelar, los
  * repartos anónimos, la media, la receta y cuántos la clavaron. ES5 (webOS 3.5): nada de =>, plantillas,
  * ?., ?? ni spread.
  */

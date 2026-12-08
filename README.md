@@ -16,7 +16,7 @@
 
   <br>
 
-  > Self-hostable platform for real-time quiz sessions · 11 question types · 4 game modes
+  > Self-hostable platform for real-time quiz sessions · 13 question types · 4 game modes
 
   <br>
 
@@ -363,11 +363,11 @@ Manage it with `./manage.sh start | stop | restart | status | logs | backup | re
 <img src="https://xiro.pro/images/chamaleon/party.svg" alt="" width="110" align="right">
 
 - **Real-time** play: players join from their phones with a QR code or PIN
-- **11 question types** and **4 game modes**, including the Trivial XiRo! board
+- **13 question types** and **4 game modes**, including the Trivial XiRo! board
 - **Team mode** with synchronized answer reveal
 - **Configurable streaks** with progressive bonuses
 - **Transparent reconnection** for players and presenters
-- **AI question generator** (Groq or Gemini) from a document or a topic
+- **AI question generator** (Groq, Gemini, OpenAI or a local Ollama server) from a document or a topic
 - **PDF export** of custom games and **JSON import/export** of question banks
 - **Presenter remote control** from a mobile phone
 - **Game history** with CSV/JSON export and a graphical results viewer
@@ -394,6 +394,8 @@ Manage it with `./manage.sh start | stop | restart | status | logs | backup | re
 | `fill_blanks` | Type the missing words in a sentence (up to 3 blanks) | Points per correct word + time bonus |
 | `survey_multiple` | Survey where players tick several options or none | None |
 | `hotspot` | Tap the right area of an image (you draw the area in the editor) | By proximity to the area: full points inside, fewer the farther away |
+| `word_cloud` | Word cloud: each player sends 1–5 words and they build a live cloud, most repeated biggest | None |
+| `triangle` | «Triangle»: split 100 % among three ingredients by placing a point inside a triangle | By closeness to the real recipe: full points + bonus within 3 points, zero at the tolerance |
 
 ---
 
@@ -432,7 +434,7 @@ Two roles: **admin** (full access) and **editor** (edits only what they created)
 From `/admin.html` you can:
 
 - Create and edit **question banks**, **mixes**, **custom games** and **Trivial** boards
-- Generate questions with **AI** (enter the Groq or Gemini API key, and pick the active provider, in the Config section)
+- Generate questions with **AI** (enter the Groq, Gemini or OpenAI API key, or the Ollama URL and model, and pick the active provider, in the Config section; see [docs/AI_SETUP.md](docs/AI_SETUP.md))
 - Adjust game parameters, scoring, fireworks, UI and backups without restarting
 - See the **game history** and download results
 - **Update** XiRo! with one click when a new version is published (**Config → Updates**)

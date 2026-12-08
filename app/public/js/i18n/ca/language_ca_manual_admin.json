@@ -32,7 +32,7 @@
     "manual_admin.banks.create.s4": "Prem <strong>«Desar banc»</strong> quan hagis acabat.",
     "manual_admin.banks.types.title": "Tipus de pregunta",
     "manual_admin.banks.types.quiz": "<strong>Quiz</strong> — Opció múltiple amb una resposta correcta. Pots afegir una justificació a cada opció.",
-    "manual_admin.banks.types.multiple": "<strong>Selecció múltiple</strong> — Diverses respostes correctes simultànies.",
+    "manual_admin.banks.types.multiple": "<strong>Resposta múltiple</strong> — Diverses respostes correctes simultànies.",
     "manual_admin.banks.types.numeric": "<strong>Numèrica</strong> — El jugador introdueix un número. Configura tolerància exacta, percentual o per arrodoniment.",
     "manual_admin.banks.types.scramble": "<strong>Ordenar lletres</strong> — Es mostren lletres desordenades; el jugador reconstrueix la paraula correcta.",
     "manual_admin.banks.types.order": "<strong>Ordenar elements</strong> — El jugador arrossega elements fins a posar-los en l'ordre correcte.",
@@ -171,6 +171,10 @@
     "manual_admin.banks.visibility.show_title": "Mostra-ho tot",
     "manual_admin.banks.visibility.show_text": "Els torna a mostrar tots alhora al presentador.",
     "manual_admin.banks.visibility.scope_note": "Un editor només afecta els recursos que ha creat; un administrador afecta tots els de la llista.",
-    "manual_admin.banks.types.word_cloud": "<strong>Núvol de paraules</strong> — Pregunta oberta sense resposta correcta: cada jugador envia d’1 a 5 paraules (a triar a l’editor) i s’agrupen en un núvol en directe. Les paraules prohibides es rebutgen i en pots ocultar d’altres a mà. No puntua i no surt al Trivial."
+    "manual_admin.banks.types.word_cloud": "<strong>Núvol de paraules</strong> — Pregunta oberta sense resposta correcta: cada jugador envia d’1 a 5 paraules (a triar a l’editor) i s’agrupen en un núvol en directe. Les paraules prohibides es rebutgen i en pots ocultar d’altres a mà. No puntua i no surt al Trivial.",
+    "manual_admin.banks.types.word_search": "<strong>Sopa de lletres</strong> — Escriu de 2 a 6 paraules (de 3 a 10 lletres, només lletres) i s’amaguen en una graella de 10×10 en qualsevol direcció. Cada paraula trobada suma punts; si el jugador demana la pista d’on comença, val la meitat.",
+    "manual_admin.banks.types.fill_blanks": "<strong>Completa la frase</strong> — Escriu la frase amb les paraules que cal endevinar entre claudàtors (d’1 a 3, cadascuna una sola paraula de 4 a 14 lletres). Cada paraula encertada suma punts amb bonificació de temps; les pistes de lletres en redueixen el valor.",
+    "manual_admin.banks.types.hotspot": "<strong>Toca la imatge</strong> — Puja una imatge i dibuixa-hi l’àrea correcta (un polígon). Dins de l’àrea es guanyen els punts màxims més un extra; fora, menys com més lluny, fins a 0 a la tolerància (percentatge de l’amplada de la imatge).",
+    "manual_admin.banks.types.triangle": "<strong>Triangle</strong> — Escriu tres ingredients i la seva recepta real en percentatges enters que sumin 100, amb una font opcional. El jugador reparteix el 100 col·locant un punt en un triangle: encertar-la (3 punts o menys de desviació) dona el màxim més un extra; si no, els punts baixen fins a 0 a la tolerància (30 per defecte)."
   }
 }

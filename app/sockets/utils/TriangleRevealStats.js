@@ -1,5 +1,5 @@
 /**
- * @fileoverview «El Triángulo»: repartos de todos los jugadores para el revelado.
+ * @fileoverview «Triángulo»: repartos de todos los jugadores para el revelado.
  *
  * Se guardan en Redis con AnswerStatsStore (compartido entre workers) en una clave propia por
  * pregunta (`<índice>:tr`). Cada campo es un reparto y su valor cuántos jugadores lo dieron igual:

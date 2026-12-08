@@ -32,7 +32,7 @@
     "manual_admin.banks.create.s4": "Klicke auf <strong>«Fragenbank speichern»</strong>, wenn du fertig bist.",
     "manual_admin.banks.types.title": "Fragetypen",
     "manual_admin.banks.types.quiz": "<strong>Quiz</strong> — Multiple Choice mit einer richtigen Antwort. Du kannst jeder Option eine Begründung hinzufügen.",
-    "manual_admin.banks.types.multiple": "<strong>Mehrfachauswahl</strong> — Mehrere gleichzeitig richtige Antworten.",
+    "manual_admin.banks.types.multiple": "<strong>Mehrfachantwort</strong> — Mehrere gleichzeitig richtige Antworten.",
     "manual_admin.banks.types.numeric": "<strong>Numerisch</strong> — Der Spieler gibt eine Zahl ein. Konfiguriere exakte, prozentuale oder Rundungstoleranz.",
     "manual_admin.banks.types.scramble": "<strong>Buchstaben ordnen</strong> — Ungeordnete Buchstaben werden angezeigt; der Spieler setzt das richtige Wort zusammen.",
     "manual_admin.banks.types.order": "<strong>Elemente ordnen</strong> — Der Spieler zieht Elemente in die richtige Reihenfolge.",
@@ -171,6 +171,10 @@
     "manual_admin.banks.visibility.show_title": "Alle anzeigen",
     "manual_admin.banks.visibility.show_text": "Zeigt sie alle auf einmal wieder dem Moderator an.",
     "manual_admin.banks.visibility.scope_note": "Ein Redakteur wirkt sich nur auf die von ihm erstellten Ressourcen aus; ein Administrator wirkt sich auf alle Elemente der Liste aus.",
-    "manual_admin.banks.types.word_cloud": "<strong>Wortwolke</strong> — Offene Frage ohne richtige Antwort: Jeder Spieler sendet 1 bis 5 Wörter (im Editor einstellbar), die zu einer Live-Wolke gruppiert werden. Verbotene Wörter werden abgelehnt, andere kannst du von Hand ausblenden. Sie gibt keine Punkte und kommt im Trivial nicht vor."
+    "manual_admin.banks.types.word_cloud": "<strong>Wortwolke</strong> — Offene Frage ohne richtige Antwort: Jeder Spieler sendet 1 bis 5 Wörter (im Editor einstellbar), die zu einer Live-Wolke gruppiert werden. Verbotene Wörter werden abgelehnt, andere kannst du von Hand ausblenden. Sie gibt keine Punkte und kommt im Trivial nicht vor.",
+    "manual_admin.banks.types.word_search": "<strong>Buchstabensalat</strong> — Gib 2 bis 6 Wörter ein (3 bis 10 Buchstaben, nur Buchstaben); sie werden in einem 10×10-Gitter in beliebiger Richtung versteckt. Jedes gefundene Wort bringt Punkte; fordert der Spieler den Hinweis auf den Wortanfang an, zählt es die Hälfte.",
+    "manual_admin.banks.types.fill_blanks": "<strong>Lückentext</strong> — Schreibe den Satz mit den gesuchten Wörtern in eckigen Klammern (1 bis 3, jeweils ein einzelnes Wort mit 4 bis 14 Buchstaben). Jedes richtige Wort bringt Punkte plus Zeitbonus; Buchstabenhinweise senken seinen Wert.",
+    "manual_admin.banks.types.hotspot": "<strong>Tippe auf das Bild</strong> — Lade ein Bild hoch und zeichne darauf den richtigen Bereich (ein Polygon). Innerhalb gibt es die Höchstpunktzahl plus Bonus; außerhalb umso weniger, je weiter entfernt, bis 0 an der Toleranzgrenze (Prozent der Bildbreite).",
+    "manual_admin.banks.types.triangle": "<strong>Dreieck</strong> — Gib drei Zutaten und ihr echtes Rezept in ganzen Prozentwerten mit der Summe 100 ein, optional mit Quelle. Der Spieler verteilt die 100, indem er einen Punkt in ein Dreieck setzt: Ein Volltreffer (höchstens 3 Punkte Abweichung) bringt das Maximum plus Bonus; sonst sinken die Punkte bis 0 an der Toleranzgrenze (standardmäßig 30)."
   }
 }

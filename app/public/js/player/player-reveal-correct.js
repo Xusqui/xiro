@@ -32,7 +32,7 @@ function correctContentHtml(data) {
     if (data.hotspot && getHotspotImage()) {
         return window.XiroHotspotView.stageHtml({ imageUrl: getHotspotImage(), area: data.hotspot.area });
     }
-    // El Triángulo: los porcentajes de la receta
+    // Triángulo: los porcentajes de la receta
     if (data.triangle) {
         const { labels, parts } = data.triangle;
         return window.XiroTriangleView.tableHtml({ labels, parts, realText: _t('player.triangle.real', null, 'Real') });

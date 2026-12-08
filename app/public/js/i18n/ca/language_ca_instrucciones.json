@@ -25,13 +25,19 @@
     "instructions.question_types.order.description": "Es presenta una llista d'elements que el jugador ha d'arrossegar i col·locar a l'ordre lògic correcte.",
     "instructions.question_types.word_scramble.title": "Endevinar Paraula (Word Scramble)",
     "instructions.question_types.word_scramble.description": "El repte consisteix a trobar una paraula oculta ordenant les lletres desordenades que apareixen a la pantalla.",
-    "instructions.question_types.multiple.title": "Opció Múltiple",
+    "instructions.question_types.multiple.title": "Resposta Múltiple",
     "instructions.question_types.multiple.description": "Similar al Quiz, però en aquest cas hi pot haver entre 1 i 6 respostes correctes simultàniament.",
     "instructions.question_types.word_search.title": "Sopa de Lletres (Word Search)",
     "instructions.question_types.word_search.description": "Cal trobar en una graella de 10x10 les paraules amagades en qualsevol direcció. Cada paraula trobada suma punts. Si toques una paraula veuràs on comença, però valdrà la meitat.",
     "instructions.question_types.fill_blanks.title": "Completa la Frase (Fill Blanks)",
     "instructions.question_types.fill_blanks.description": "Una frase amb fins a tres buits: cal escriure la paraula de cadascun (es veu quantes lletres té). Cada paraula encertada suma punts i hi ha un bonus de temps. Pots demanar fins a tres lletres de pista per buit, però la paraula valdrà menys.",
     "instructions.question_types.word_cloud.title": "Núvol de paraules",
-    "instructions.question_types.word_cloud.description": "Una pregunta oberta: cada jugador escriu una o diverses paraules (fins a 5) i entre tots formen un núvol que creix a la pantalla, amb les més repetides més grans. No hi ha respostes correctes ni punts."
+    "instructions.question_types.word_cloud.description": "Una pregunta oberta: cada jugador escriu una o diverses paraules (fins a 5) i entre tots formen un núvol que creix a la pantalla, amb les més repetides més grans. No hi ha respostes correctes ni punts.",
+    "instructions.question_types.matching.title": "Emparellar",
+    "instructions.question_types.matching.description": "Dues columnes d’elements: cal unir cadascun amb la seva parella correcta (fins a 6 parelles). Cada parella ben unida suma punts.",
+    "instructions.question_types.hotspot.title": "Toca la imatge",
+    "instructions.question_types.hotspot.description": "Cal tocar a la imatge el lloc que demana la pregunta. Dins de la zona correcta guanyes tots els punts i un extra; si et quedes a prop, en guanyes menys com més lluny siguis.",
+    "instructions.question_types.triangle.title": "Triangle",
+    "instructions.question_types.triangle.description": "Reparteix el 100 % entre tres ingredients col·locant un punt dins d’un triangle: com més a prop d’un vèrtex, més percentatge té aquell ingredient. Si encertes la recepta real guanyes tots els punts i un extra; si et quedes a prop, una part."
   }
 }

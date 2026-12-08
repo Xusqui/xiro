@@ -22,7 +22,7 @@ Cada `option_text` hasta 500 caracteres. Enunciados y respuestas se leen en un m
 
 ## Tipos
 
-Todos los tipos con `options` llevan de 2 a 6.
+Trece tipos. Todos los tipos con `options` llevan de 2 a 6.
 
 | `type` | Qué lleva |
 |---|---|
@@ -37,6 +37,8 @@ Todos los tipos con `options` llevan de 2 a 6.
 | `fill_blanks` | `question_text` es la frase completa con 1–3 palabras entre corchetes: `La capital de Francia es [París]`. Cada palabra: UNA sola, 4–14 letras, solo letras. Sin `options`. |
 | `word_search` | `question_text` es la consigna (sin las palabras ocultas); 2–6 `options`, cada `option_text` en MAYÚSCULAS, 3–10 letras, solo letras, sin repetir, `is_correct: true` y `order_index` 0, 1, 2… |
 | `hotspot` | «Toca la imagen»: consigna que pide tocar un lugar de una imagen. `tipo_contenido: "imagen"`, `url_recurso`, `hotspot_area` y `hotspot_tolerance` en `null`, sin `options`. La imagen y el área las pone el usuario en XiRo!. |
+| `word_cloud` | «Nube de palabras»: pregunta abierta que se responde con palabras sueltas («¿Qué palabra asocias con el verano?»). Sin respuesta correcta y sin `options`. `max_words`: entero de 1 a 5, las palabras que puede enviar cada jugador (1 si no se indica). No puntúa y el Trivial no la elige. |
+| `triangle` | «Triángulo»: `question_text` pregunta cómo se reparte algo entre tres partes. `triangle_recipe` con `labels` (3 nombres distintos de hasta 30 caracteres), `parts` (3 porcentajes ENTEROS de 0 a 100 que suman exactamente 100, en el mismo orden) y `source` (de dónde sale el dato, o `null`). `triangle_tolerance` 30, `max_points` 100, sin `options`. Solo datos reales y verificables; evita repartos casi a partes iguales. |
 
 Las claves se escriben exactamente como en `banco-schema.json` (mezcla de `snake_case` y `camelCase`: `correctAnswer`, `correctWord`, `toleranceMode`…). Partir de un ejemplo del esquema para cada tipo evita errores.
 

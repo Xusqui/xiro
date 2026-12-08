@@ -1,5 +1,5 @@
 /**
- * @fileoverview Validación de «El Triángulo» (triangle):
+ * @fileoverview Validación de «Triángulo» (triangle):
  * - triangleFields: claves propias de la pregunta (receta, tolerancia).
  * - triangleQuestionRule: regla de pregunta completa. Exige una receta válida, que deja normalizada.
  * - isValidMixPayload: forma del reparto que manda el móvil.

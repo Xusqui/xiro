@@ -76,7 +76,7 @@ function _extractFillBlanksAnswer(question) {
     return items.length > 0 ? { type: 'fill_blanks', items } : null;
 }
 
-/** El Triángulo: los tres ingredientes con su porcentaje. */
+/** Triángulo: los tres ingredientes con su porcentaje. */
 function _extractTriangleAnswer(question) {
     const raw = question.triangle_recipe || question.triangleRecipe;
     const recipe = window.XiroTriangle ? window.XiroTriangle.parseRecipe(raw) : null;

@@ -28,7 +28,7 @@
     "manual_player.answer.quiz_music.text": "Listen carefully. A musical clip will play in the room or on your phone. Guess what it is.",
     "manual_player.answer.survey.title": "Survey",
     "manual_player.answer.survey.text": "Shows multiple options. There are no right or wrong answers. Your vote contributes to the final statistics.",
-    "manual_player.answer.multiple.title": "Multiple Choice",
+    "manual_player.answer.multiple.title": "Multiple Answer",
     "manual_player.answer.multiple.text": "Between 1 and 6 answers are correct. Check all the ones you think are valid and tap Confirm.",
     "manual_player.answer.survey_multiple.title": "Multiple-choice survey",
     "manual_player.answer.survey_multiple.text": "Like the survey, but you can tick as many options as you like, or none, and tap Submit (or None). There are no right answers and no points. At the end you'll see the share of players who chose each option, with yours highlighted.",
@@ -67,7 +67,7 @@
     "manual_player.answer.fill_blanks.text": "Tap a blank and type the word with the keyboard: each box is one letter. If you get stuck, ask for a hint (it reveals the first letter, then the last, then the middle one), but that word will be worth less (70%, 40%, 25%). It counts as correct with half of the blanks or more. In teams, each word is checked when complete and correct words are shared with the group; the first player to send closes the question for everyone.",
     "manual_player.answer.hotspot.title": "Tap the Image",
     "manual_player.answer.hotspot.text": "Tap the spot the question asks for on the image: a pin appears, which you can move by tapping again, then press Send. Inside the correct area you get the maximum points plus a bonus; close by, you get fewer the further away you are. On reveal you see the correct area and your tap.",
-    "manual_player.answer.triangle.title": "The Triangle",
+    "manual_player.answer.triangle.title": "Triangle",
     "manual_player.answer.triangle.text": "Split 100 between three ingredients: tap inside the triangle and drag the dot (the closer to an ingredient, the more it has), then press «Send». Spot on earns the maximum points plus a bonus; if you are close, you earn less the further away you are. At the reveal you see the real recipe and your split.",
     "manual_player.answer.word_cloud.title": "Word cloud",
     "manual_player.answer.word_cloud.text": "Type a word, or as many as the question allows, and tap Send. There are no correct answers or points. After sending you see the cloud on your phone and watch it grow with everyone else’s words."

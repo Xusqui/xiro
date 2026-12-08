@@ -1,6 +1,6 @@
 /* eslint-disable quotes, quote-props -- fichero generado (JSON) */
 /**
- * @fileoverview Textos de la instrucción «triangle» (El Triángulo) en los 10 idiomas de XiRo (es, ca, de, en, eu, fr, gl,
+ * @fileoverview Textos de la instrucción «triangle» (Triángulo) en los 10 idiomas de XiRo (es, ca, de, en, eu, fr, gl,
  * ja, pt, zh): interfaz del móvil de la demo, pasos, pies de texto y duración (ms) de cada clip de locución
  * /audio/howto/triangle/<idioma>/c0..c7.mp3. Fichero generado: no se edita a mano. Si se regenera un clip, hay que
  * actualizar su duración aquí.
@@ -34,8 +34,8 @@
             "rKeep": "Racha igual",
             "rLost": "Racha a 0",
             "kicker": "XiRo! · Pantalla del jugador",
-            "title": "Cómo responder «El Triángulo»",
-            "introName": "El Triángulo",
+            "title": "Cómo responder «Triángulo»",
+            "introName": "Triángulo",
             "introLabel": "Instrucciones",
             "steps": [
                 [
@@ -105,8 +105,8 @@
             "rKeep": "Ratxa igual",
             "rLost": "Ratxa a 0",
             "kicker": "XiRo! · Pantalla del jugador",
-            "title": "Com respondre «El Triangle»",
-            "introName": "El Triangle",
+            "title": "Com respondre «Triangle»",
+            "introName": "Triangle",
             "introLabel": "Instruccions",
             "steps": [
                 [
@@ -176,8 +176,8 @@
             "rKeep": "Serie bleibt",
             "rLost": "Serie 0",
             "kicker": "XiRo! · Spielerbildschirm",
-            "title": "So antwortest du: „Das Dreieck“",
-            "introName": "Das Dreieck",
+            "title": "So antwortest du: „Dreieck“",
+            "introName": "Dreieck",
             "introLabel": "Anleitung",
             "steps": [
                 [
@@ -247,8 +247,8 @@
             "rKeep": "Streak stays",
             "rLost": "Streak 0",
             "kicker": "XiRo! · Player screen",
-            "title": "How to answer “The Triangle”",
-            "introName": "The Triangle",
+            "title": "How to answer “Triangle”",
+            "introName": "Triangle",
             "introLabel": "Instructions",
             "steps": [
                 [
@@ -389,8 +389,8 @@
             "rKeep": "Série inchangée",
             "rLost": "Série à 0",
             "kicker": "XiRo! · Écran du joueur",
-            "title": "Comment répondre à « Le Triangle »",
-            "introName": "Le Triangle",
+            "title": "Comment répondre à « Triangle »",
+            "introName": "Triangle",
             "introLabel": "Instructions",
             "steps": [
                 [
@@ -460,8 +460,8 @@
             "rKeep": "Racha igual",
             "rLost": "Racha a 0",
             "kicker": "XiRo! · Pantalla do xogador",
-            "title": "Como responder «O Triángulo»",
-            "introName": "O Triángulo",
+            "title": "Como responder «Triángulo»",
+            "introName": "Triángulo",
             "introLabel": "Instrucións",
             "steps": [
                 [
@@ -602,8 +602,8 @@
             "rKeep": "Série igual",
             "rLost": "Série a 0",
             "kicker": "XiRo! · Ecrã do jogador",
-            "title": "Como responder «O Triângulo»",
-            "introName": "O Triângulo",
+            "title": "Como responder «Triângulo»",
+            "introName": "Triângulo",
             "introLabel": "Instruções",
             "steps": [
                 [

@@ -105,7 +105,7 @@ function cambiarTipoPregunta(qIdx, newType) {
         return;
     }
 
-    // Toca la imagen y El Triángulo: sin opciones (sus datos van en su sección)
+    // Toca la imagen y Triángulo: sin opciones (sus datos van en su sección)
     if (newType === 'hotspot' || newType === 'triangle') {
         question.options = [];
     }

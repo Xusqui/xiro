@@ -1,5 +1,5 @@
 /**
- * @fileoverview «El Triángulo» (triangle) en el presentador: triángulo vacío al lanzar y, al revelar, los
+ * @fileoverview «Triángulo» (triangle) en el presentador: triángulo vacío al lanzar y, al revelar, los
  * repartos anónimos, la media, la receta y cuántos la clavaron (en el cartel de abajo).
  */
 

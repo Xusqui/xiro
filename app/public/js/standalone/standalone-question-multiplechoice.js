@@ -26,7 +26,7 @@ const StandaloneQuestionMultipleChoice = (() => {
     const MULTIPLE_VARIANT = {
         answerType: 'multiple_choice',
         allowEmpty: false,
-        banner: () => `✓ ${t('standalone.game.multiple_hint', 'Selección múltiple (puedes marcar varias)')}`,
+        banner: () => `✓ ${t('standalone.game.multiple_hint', 'Selecciona todas las opciones correctas')}`,
         sendLabel: () => t('standalone.game.submit', 'Enviar respuesta'),
         emptyLabel: () => t('standalone.game.submit', 'Enviar respuesta')
     };

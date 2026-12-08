@@ -166,10 +166,11 @@ const _CUSTOM_TYPE_BADGES = [
     ['matching', 'bg-orange-100 text-orange-700', 'admin.custom.badge_matching', 'EMPAREJAR'],
     ['numeric_approximation', 'bg-teal-100 text-teal-700', 'admin.custom.badge_numeric', 'NUMÉRICA'],
     ['hotspot', 'bg-red-100 text-red-800', 'admin.custom.badge_hotspot', 'TOCA LA IMAGEN'],
-    ['triangle', 'bg-red-100 text-red-800', 'admin.custom.badge_triangle', 'EL TRIÁNGULO'],
+    // Triángulo, sólida con el fondo del jugador: en pálido se confundiría con QUIZ (plum) y RESPUESTA MÚLTIPLE (aubergine)
+    ['triangle', 'bg-plum-700 text-white', 'admin.custom.badge_triangle', 'TRIÁNGULO'],
     ['order', 'bg-green-100 text-green-700', 'admin.custom.badge_order', 'ORDENA'],
     ['word_scramble', 'bg-pink-100 text-pink-700', 'admin.custom.badge_scramble', 'ANAGRAMA'],
-    ['multiple_choice', 'bg-aubergine-100 text-aubergine-700', 'admin.custom.badge_multiple', 'MÚLTIPLE'],
+    ['multiple_choice', 'bg-aubergine-100 text-aubergine-700', 'admin.custom.badge_multiple', 'RESPUESTA MÚLTIPLE'],
     ['survey_multiple', 'bg-sky-100 text-sky-700', 'admin.custom.badge_survey_multiple', 'ENCUESTA DE SELECCIÓN MÚLTIPLE'],
     ['word_search', 'bg-yellow-100 text-yellow-800', 'admin.custom.badge_wordsearch', 'SOPA DE LETRAS'],
     ['fill_blanks', 'bg-slate-100 text-slate-700', 'admin.custom.badge_fillblanks', 'COMPLETA LA FRASE']

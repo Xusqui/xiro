@@ -32,7 +32,7 @@
     "manual_admin.banks.create.s4": "Clica em <strong>«Guardar banco»</strong> quando terminares.",
     "manual_admin.banks.types.title": "Tipos de questão",
     "manual_admin.banks.types.quiz": "<strong>Quiz</strong> — Escolha múltipla com uma resposta correta. Podes adicionar uma justificação a cada opção.",
-    "manual_admin.banks.types.multiple": "<strong>Seleção múltipla</strong> — Várias respostas corretas em simultâneo.",
+    "manual_admin.banks.types.multiple": "<strong>Resposta múltipla</strong> — Várias respostas corretas em simultâneo.",
     "manual_admin.banks.types.numeric": "<strong>Numérica</strong> — O jogador introduz um número. Configura tolerância exata, percentual ou por arredondamento.",
     "manual_admin.banks.types.scramble": "<strong>Ordenar letras</strong> — São mostradas letras desordenadas; o jogador reconstrói a palavra correta.",
     "manual_admin.banks.types.order": "<strong>Ordenar elementos</strong> — O jogador arrasta elementos até os colocar na ordem correta.",
@@ -171,6 +171,10 @@
     "manual_admin.banks.visibility.show_title": "Mostrar todos",
     "manual_admin.banks.visibility.show_text": "Volta a mostrá-los todos de uma vez ao apresentador.",
     "manual_admin.banks.visibility.scope_note": "Um editor só afeta os recursos que criou; um administrador afeta todos os da lista.",
-    "manual_admin.banks.types.word_cloud": "<strong>Nuvem de palavras</strong> — Pergunta aberta sem resposta correta: cada jogador envia de 1 a 5 palavras (à escolha no editor) e agrupam-se numa nuvem em direto. As palavras proibidas são rejeitadas e podes ocultar outras à mão. Não pontua e não sai no Trivial."
+    "manual_admin.banks.types.word_cloud": "<strong>Nuvem de palavras</strong> — Pergunta aberta sem resposta correta: cada jogador envia de 1 a 5 palavras (à escolha no editor) e agrupam-se numa nuvem em direto. As palavras proibidas são rejeitadas e podes ocultar outras à mão. Não pontua e não sai no Trivial.",
+    "manual_admin.banks.types.word_search": "<strong>Caça-palavras</strong> — Escreve de 2 a 6 palavras (de 3 a 10 letras, só letras) e ficam escondidas numa grelha de 10×10 em qualquer direção. Cada palavra encontrada soma pontos; se o jogador pedir a pista de onde começa, vale metade.",
+    "manual_admin.banks.types.fill_blanks": "<strong>Completa a frase</strong> — Escreve a frase com as palavras a adivinhar entre parênteses retos (de 1 a 3, cada uma uma só palavra de 4 a 14 letras). Cada palavra certa soma pontos com bónus de tempo; as pistas de letras baixam o seu valor.",
+    "manual_admin.banks.types.hotspot": "<strong>Toca na imagem</strong> — Carrega uma imagem e desenha nela a área correta (um polígono). Dentro da área ganham-se os pontos máximos mais um extra; fora, menos quanto mais longe, até 0 na tolerância (percentagem da largura da imagem).",
+    "manual_admin.banks.types.triangle": "<strong>Triângulo</strong> — Escreve três ingredientes e a sua receita real em percentagens inteiras que somem 100, com uma fonte opcional. O jogador reparte os 100 colocando um ponto num triângulo: acertar em cheio (3 pontos ou menos de desvio) dá o máximo mais um extra; caso contrário, os pontos descem até 0 na tolerância (30 por omissão)."
   }
 }

@@ -1,5 +1,5 @@
 /**
- * @fileoverview Puntuación de «El Triángulo», como la numérica: si el reparto se desvía de la
+ * @fileoverview Puntuación de «Triángulo», como la numérica: si el reparto se desvía de la
  * receta 3 puntos o menos se gana el máximo más el bonus; si no, los puntos bajan en línea recta
  * con la desviación y son 0 a la tolerancia de la pregunta. Sin bonus de velocidad.
  * Reglas de la receta: public/js/core/triangle-recipe.js.

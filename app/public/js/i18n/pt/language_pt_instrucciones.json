@@ -25,13 +25,19 @@
     "instructions.question_types.order.description": "É apresentada uma lista de elementos que o jogador deve arrastar e colocar na ordem lógica correta.",
     "instructions.question_types.word_scramble.title": "Adivinhe a palavra (embaralhamento de palavras)",
     "instructions.question_types.word_scramble.description": "O desafio é encontrar uma palavra escondida ordenando as letras desordenadas que aparecem na tela.",
-    "instructions.question_types.multiple.title": "Múltipla escolha",
+    "instructions.question_types.multiple.title": "Resposta múltipla",
     "instructions.question_types.multiple.description": "Semelhante ao Quiz, mas neste caso pode haver entre 1 e 6 respostas corretas simultaneamente.",
     "instructions.question_types.word_search.title": "Caça-palavras (Word Search)",
     "instructions.question_types.word_search.description": "É preciso encontrar numa grelha de 10x10 as palavras escondidas em qualquer direção. Cada palavra encontrada soma pontos. Se tocar numa palavra verá onde começa, mas valerá metade.",
     "instructions.question_types.fill_blanks.title": "Completa a Frase (Fill Blanks)",
     "instructions.question_types.fill_blanks.description": "Uma frase com até três espaços: é preciso escrever a palavra de cada um (vê-se quantas letras tem). Cada palavra certa soma pontos e há um bónus de tempo. Podes pedir até três letras de pista por espaço, mas a palavra valerá menos.",
     "instructions.question_types.word_cloud.title": "Nuvem de palavras",
-    "instructions.question_types.word_cloud.description": "Uma pergunta aberta: cada jogador escreve uma ou várias palavras (até 5) e entre todos formam uma nuvem que cresce no ecrã, com as mais repetidas maiores. Não há respostas corretas nem pontos."
+    "instructions.question_types.word_cloud.description": "Uma pergunta aberta: cada jogador escreve uma ou várias palavras (até 5) e entre todos formam uma nuvem que cresce no ecrã, com as mais repetidas maiores. Não há respostas corretas nem pontos.",
+    "instructions.question_types.matching.title": "Emparelhar",
+    "instructions.question_types.matching.description": "Duas colunas de elementos: é preciso ligar cada um ao seu par correto (até 6 pares). Cada par bem ligado soma pontos.",
+    "instructions.question_types.hotspot.title": "Toca na imagem",
+    "instructions.question_types.hotspot.description": "É preciso tocar na imagem o sítio que a pergunta pede. Dentro da zona correta ganhas todos os pontos e um extra; se ficares perto, ganhas menos quanto mais longe estiveres.",
+    "instructions.question_types.triangle.title": "Triângulo",
+    "instructions.question_types.triangle.description": "Reparte 100 % por três ingredientes colocando um ponto dentro de um triângulo: quanto mais perto de um vértice, maior a percentagem desse ingrediente. Se acertares em cheio na receita real ganhas todos os pontos e um extra; se ficares perto, uma parte."
   }
 }

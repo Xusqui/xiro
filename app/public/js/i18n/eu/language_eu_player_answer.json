@@ -14,6 +14,7 @@
     "player.answer.players_answered": "jokalari erantzun dute",
     "player.answer.vote_registered": "Botoa Erregistratuta!",
     "player.answer.survey_label": "Inkesta",
+    "player.multiple_choice.strip": "Erantzun anitza (bat baino gehiago marka dezakezu)",
     "player.survey_multiple.label": "Aukera anitzeko inkesta",
     "player.survey_multiple.strip": "Inkesta · markatu nahi dituzunak, edo bat ere ez",
     "player.survey_multiple.send": "BIDALI ERANTZUNA",

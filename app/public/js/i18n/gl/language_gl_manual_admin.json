@@ -32,7 +32,7 @@
     "manual_admin.banks.create.s4": "Preme <strong>«Gardar banco»</strong> cando remates.",
     "manual_admin.banks.types.title": "Tipos de pregunta",
     "manual_admin.banks.types.quiz": "<strong>Quiz</strong> — Opción múltiple cunha resposta correcta. Podes engadir unha xustificación a cada opción.",
-    "manual_admin.banks.types.multiple": "<strong>Selección múltiple</strong> — Varias respostas correctas simultáneas.",
+    "manual_admin.banks.types.multiple": "<strong>Resposta múltiple</strong> — Varias respostas correctas simultáneas.",
     "manual_admin.banks.types.numeric": "<strong>Numérica</strong> — O xogador introduce un número. Configura tolerancia exacta, porcentual ou por redondeo.",
     "manual_admin.banks.types.scramble": "<strong>Ordenar letras</strong> — Móstranse letras desordenadas; o xogador reconstrúe a palabra correcta.",
     "manual_admin.banks.types.order": "<strong>Ordenar elementos</strong> — O xogador arrastra elementos ata poñelos na orde correcta.",
@@ -171,6 +171,10 @@
     "manual_admin.banks.visibility.show_title": "Amosar todos",
     "manual_admin.banks.visibility.show_text": "Vólveos amosar todos de vez ao presentador.",
     "manual_admin.banks.visibility.scope_note": "Un editor só afecta os recursos que creou; un administrador afecta a todos os da listaxe.",
-    "manual_admin.banks.types.word_cloud": "<strong>Nube de palabras</strong> — Pregunta aberta sen resposta correcta: cada xogador envía de 1 a 5 palabras (a escoller no editor) e agrúpanse nunha nube en directo. As palabras prohibidas rexéitanse e podes ocultar outras a man. Non puntúa e non sae no Trivial."
+    "manual_admin.banks.types.word_cloud": "<strong>Nube de palabras</strong> — Pregunta aberta sen resposta correcta: cada xogador envía de 1 a 5 palabras (a escoller no editor) e agrúpanse nunha nube en directo. As palabras prohibidas rexéitanse e podes ocultar outras a man. Non puntúa e non sae no Trivial.",
+    "manual_admin.banks.types.word_search": "<strong>Sopa de letras</strong> — Escribe de 2 a 6 palabras (de 3 a 10 letras, só letras) e agóchanse nunha grella de 10×10 en calquera dirección. Cada palabra atopada suma puntos; se o xogador pide a pista de onde comeza, vale a metade.",
+    "manual_admin.banks.types.fill_blanks": "<strong>Completa a frase</strong> — Escribe a frase coas palabras que hai que adiviñar entre corchetes (de 1 a 3, cada unha unha soa palabra de 4 a 14 letras). Cada palabra acertada suma puntos con bonus de tempo; as pistas de letras rebáixanlle o valor.",
+    "manual_admin.banks.types.hotspot": "<strong>Toca a imaxe</strong> — Sobe unha imaxe e debuxa sobre ela a área correcta (un polígono). Dentro da área gáñanse os puntos máximos máis un extra; fóra, menos canto máis lonxe, ata 0 na tolerancia (porcentaxe da largura da imaxe).",
+    "manual_admin.banks.types.triangle": "<strong>Triángulo</strong> — Escribe tres ingredientes e a súa receita real en porcentaxes enteiras que sumen 100, cunha fonte opcional. O xogador reparte o 100 colocando un punto nun triángulo: cravala (3 puntos ou menos de desvío) dá o máximo máis un extra; se non, os puntos baixan ata 0 na tolerancia (30 por defecto)."
   }
 }

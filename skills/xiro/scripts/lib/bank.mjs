@@ -4,7 +4,7 @@
  * si cambian allí, cambian aquí (ver references/banco.md).
  */
 
-export const QUESTION_TYPES = ['quiz', 'survey', 'order', 'numeric_approximation', 'hotspot', 'word_scramble', 'multiple_choice', 'matching', 'word_search', 'fill_blanks', 'survey_multiple'];
+export const QUESTION_TYPES = ['quiz', 'survey', 'order', 'numeric_approximation', 'hotspot', 'word_scramble', 'multiple_choice', 'matching', 'word_search', 'fill_blanks', 'survey_multiple', 'word_cloud', 'triangle'];
 const TOLERANCE_MODES = ['absolute', 'percentage', 'hybrid'];
 const MEDIA_REF = /^media:[a-z0-9]+$/;
 const isInt = n => Number.isInteger(n);
@@ -107,10 +107,39 @@ function checkHotspot(q, where, errors) {
     }
 }
 
+function checkWordCloud(q, where, errors) {
+    if (q.options !== undefined) errors.push(`${where}: word_cloud no lleva options`);
+    if (!isInt(q.max_words) || q.max_words < 1 || q.max_words > 5) errors.push(`${where}: max_words debe ser un entero de 1 a 5`);
+}
+
+const TRIANGLE_PARTS = 3;
+
+function triangleRecipeErrors(recipe) {
+    if (!recipe || typeof recipe !== 'object' || !Array.isArray(recipe.labels) || recipe.labels.length !== TRIANGLE_PARTS) return ['triangle_recipe.labels lleva 3 ingredientes'];
+    const errors = [];
+    const labels = recipe.labels.map(label => (typeof label === 'string' ? label.trim() : ''));
+    if (labels.some(label => !label || label.length > 30)) errors.push('cada ingrediente de triangle_recipe.labels es un texto de 1 a 30 caracteres');
+    if (new Set(labels.map(label => label.toLowerCase())).size !== TRIANGLE_PARTS) errors.push('los 3 ingredientes deben ser distintos');
+    const parts = recipe.parts;
+    const partsOk = Array.isArray(parts) && parts.length === TRIANGLE_PARTS && parts.every(n => isInt(n) && n >= 0 && n <= 100);
+    if (!partsOk || parts.reduce((sum, n) => sum + n, 0) !== 100) errors.push('triangle_recipe.parts son 3 enteros de 0 a 100 que suman exactamente 100');
+    const source = recipe.source;
+    if (source !== null && source !== undefined && (typeof source !== 'string' || source.trim().length > 200)) errors.push('triangle_recipe.source es un texto de hasta 200 caracteres o null');
+    return errors;
+}
+
+function checkTriangle(q, where, errors) {
+    if (q.options !== undefined) errors.push(`${where}: triangle no lleva options`);
+    triangleRecipeErrors(q.triangle_recipe).forEach(message => errors.push(`${where}: ${message}`));
+    const tolerance = q.triangle_tolerance;
+    if (tolerance !== null && tolerance !== undefined && (!isInt(tolerance) || tolerance < 1 || tolerance > 100)) errors.push(`${where}: triangle_tolerance es un entero de 1 a 100 (30 por defecto)`);
+    if (q.max_points !== null && q.max_points !== undefined && (!isInt(q.max_points) || q.max_points <= 0)) errors.push(`${where}: max_points debe ser un entero mayor que 0`);
+}
+
 const CHECKS = {
     quiz: checkQuiz, survey: checkSurvey, survey_multiple: checkSurvey, order: checkOrder, numeric_approximation: checkNumeric,
     word_scramble: checkScramble, multiple_choice: checkMultipleChoice, matching: checkMatching, word_search: checkWordSearch,
-    fill_blanks: checkFillBlanks, hotspot: checkHotspot
+    fill_blanks: checkFillBlanks, hotspot: checkHotspot, word_cloud: checkWordCloud, triangle: checkTriangle
 };
 
 function checkQuestion(q, index, media, errors) {

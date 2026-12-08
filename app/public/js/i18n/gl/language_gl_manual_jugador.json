@@ -28,7 +28,7 @@
     "manual_player.answer.quiz_music.text": "Abre ben os oídos. Soará un fragmento musical na sala ou no teu móbil. Adiviña de que se trata.",
     "manual_player.answer.survey.title": "Enquisa",
     "manual_player.answer.survey.text": "Mostra múltiples opcións. Non hai respostas correctas ou incorrectas. O teu voto aporta á estatística final.",
-    "manual_player.answer.multiple.title": "Opción múltiple",
+    "manual_player.answer.multiple.title": "Resposta múltiple",
     "manual_player.answer.multiple.text": "Entre 1 e 6 respostas son correctas. Marca todas as que consideres válidas e preme Confirmar.",
     "manual_player.answer.survey_multiple.title": "Enquisa de selección múltiple",
     "manual_player.answer.survey_multiple.text": "Coma a enquisa, pero podes marcar tantas opcións como queiras, ou ningunha, e premer Enviar (ou Ningunha). Non hai respostas correctas nin puntos. Ao final verás a porcentaxe de xogadores que escolleu cada opción, coas túas marcadas.",
@@ -67,7 +67,7 @@
     "manual_player.answer.fill_blanks.text": "Toca un oco e escribe a palabra co teclado: cada casa é unha letra. Se te atascas, pide unha pista (destapa a primeira letra, logo a última e a central), pero esa palabra valerá menos (70 %, 40 %, 25 %). Conta como acerto coa metade dos ocos ou máis. En equipos, cada palabra compróbase ao completala e o acertado veo todo o grupo; o primeiro que envía cerra a pregunta para todos.",
     "manual_player.answer.hotspot.title": "Toca a Imaxe",
     "manual_player.answer.hotspot.text": "Toca na imaxe o lugar que pide a pregunta: aparece unha chincheta, que podes mover tocando outra vez, e preme «Enviar». Se cae dentro da zona correcta gañas os puntos máximos máis unha bonificación; se cae preto, gañas menos canto máis lonxe estea. Ao revelar ves a zona correcta e o teu toque.",
-    "manual_player.answer.triangle.title": "O Triángulo",
+    "manual_player.answer.triangle.title": "Triángulo",
     "manual_player.answer.triangle.text": "Reparte 100 entre tres ingredientes: toca dentro do triángulo e arrastra o punto (canto máis preto dun ingrediente, máis ten) e preme «Enviar». Se a cravas gañas os puntos máximos máis un bonus; se quedas preto, gañas menos canto máis lonxe esteas. Ao revelar ves a receita real e o teu reparto.",
     "manual_player.answer.word_cloud.title": "Nube de palabras",
     "manual_player.answer.word_cloud.text": "Escribe unha palabra, ou as que permita a pregunta, e preme Enviar. Non hai respostas correctas nin puntos. Ao enviar ves a nube no móbil e como medra coas palabras dos demais."

@@ -28,11 +28,11 @@ let selectedIndices = [];
 let autoSubmitTimeout = null;
 let hasSubmitted = false;
 
-/** Selección múltiple: al menos una opción; el rótulo y el botón se traducen por su texto. */
+/** Respuesta múltiple: al menos una opción; el rótulo se traduce con player.multiple_choice.strip. */
 const MULTIPLE_CHOICE_CONFIG = {
     answerType: 'multiple_choice',
     allowEmpty: false,
-    stripHtml: () => '✓ Selección Múltiple (puedes marcar varias)',
+    stripHtml: () => `✓ ${_t('player.multiple_choice.strip', null, 'Respuesta múltiple (puedes marcar varias)')}`,
     sendLabel: () => 'ENVIAR RESPUESTA',
     emptyLabel: () => 'ENVIAR RESPUESTA'
 };

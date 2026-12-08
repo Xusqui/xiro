@@ -110,7 +110,7 @@
     "admin.games.pool_total_help": "Quantas perguntas no total são sorteadas aleatoriamente dos bancos marcados como \"sem quantidade fixa\", combinados entre si.",
     "admin.games.error_pool_count": "Indica quantas perguntas são sorteadas do pool compartilhado",
     "admin.random_points.label": "Pontuação aleatória",
-    "admin.random_points.help": "Antes de cada pergunta sorteiam-se os pontos que vale. Só afeta Quiz e Anagrama: Sondagem, Ordenar, Associar, Numérica e Escolha Múltipla mantêm a sua pontuação.",
+    "admin.random_points.help": "Antes de cada pergunta sorteiam-se os pontos que vale. Só afeta Quiz e Anagrama: Sondagem, Ordenar, Associar, Numérica e Resposta Múltipla mantêm a sua pontuação.",
     "admin.random_points.min_label": "Pontos mínimos",
     "admin.random_points.min_help": "Valor mais baixo que pode sair",
     "admin.random_points.max_label": "Pontos máximos",

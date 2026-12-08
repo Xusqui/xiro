@@ -1,4 +1,4 @@
-// Editor de preguntas del admin: sección de «El Triángulo» (tres ingredientes que suman 100) y
+// Editor de preguntas del admin: sección de «Triángulo» (tres ingredientes que suman 100) y
 // su validación. Los campos de ida y vuelta están en triangle-fields.js.
 
 const TRIANGLE_INGREDIENTS = [0, 1, 2];
@@ -76,7 +76,7 @@ function _triangleScoringHtml(q, qIdx) {
     return `<div class="xq-fields-2">${tolerance}${points}</div>${source}`;
 }
 
-/** Sección de la tarjeta de una pregunta «El Triángulo». */
+/** Sección de la tarjeta de una pregunta «Triángulo». */
 function triangleEditorSectionHtml(q, qIdx) {
     applyTriangleDefaults(q);
     const warning = _t('admin.q.tri_center_warning', null, 'Casi a partes iguales: quien pulse el centro sin saberlo puntuará alto');

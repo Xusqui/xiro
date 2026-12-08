@@ -145,7 +145,7 @@ function buildHotspotAnswer(answerResult) {
     };
 }
 
-/** El Triángulo: ✓ clavada o ✗, el reparto en el orden de la receta y su desviación */
+/** Triángulo: ✓ clavada o ✗, el reparto en el orden de la receta y su desviación */
 function buildTriangleAnswer(answerResult) {
     const { mix, exact = false, deviation } = answerResult?.details || {};
     if (!mix) return { answerGiven: '—' };

@@ -48,7 +48,7 @@
     "admin.custom.badge_numeric": "数値入力",
     "admin.custom.badge_order": "並べ替え",
     "admin.custom.badge_scramble": "アナグラム",
-    "admin.custom.badge_multiple": "複数選択",
+    "admin.custom.badge_multiple": "複数回答",
     "admin.custom.survey_answer": "アンケート（投票）",
     "admin.custom.survey_multiple_answer": "複数選択アンケート（投票）",
     "admin.custom.badge_survey_multiple": "複数選択アンケート",

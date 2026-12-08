@@ -25,13 +25,19 @@
     "instructions.question_types.order.description": "A list of elements is presented that the player must drag and place in the correct logical order.",
     "instructions.question_types.word_scramble.title": "Guess Word (Word Scramble)",
     "instructions.question_types.word_scramble.description": "The challenge is to find a hidden word by ordering the disordered letters that appear on the screen.",
-    "instructions.question_types.multiple.title": "Multiple Choice",
+    "instructions.question_types.multiple.title": "Multiple Answer",
     "instructions.question_types.multiple.description": "Similar to the Quiz, but in this case there can be between 1 and 6 correct answers simultaneously.",
     "instructions.question_types.word_search.title": "Word Search",
     "instructions.question_types.word_search.description": "Find the words hidden in a 10x10 grid in any direction. Every word found scores points. Tap a word to see where it starts, but it will be worth half.",
     "instructions.question_types.fill_blanks.title": "Fill in the Blanks",
     "instructions.question_types.fill_blanks.description": "A sentence with up to three blanks: type the word for each one (the number of letters is shown). Every correct word scores points, plus a time bonus. You can ask for up to three hint letters per blank, but the word will be worth less.",
     "instructions.question_types.word_cloud.title": "Word cloud",
-    "instructions.question_types.word_cloud.description": "An open question: each player types one or more words (up to 5) and together they form a cloud that grows on screen, with the most repeated words bigger. There are no correct answers or points."
+    "instructions.question_types.word_cloud.description": "An open question: each player types one or more words (up to 5) and together they form a cloud that grows on screen, with the most repeated words bigger. There are no correct answers or points.",
+    "instructions.question_types.matching.title": "Matching",
+    "instructions.question_types.matching.description": "Two columns of items: link each one to its correct pair (up to 6 pairs). Every correct pair scores points.",
+    "instructions.question_types.hotspot.title": "Tap the image",
+    "instructions.question_types.hotspot.description": "Tap the spot on the image that the question asks for. Inside the correct area you get all the points plus a bonus; close by, you get fewer the further away you are.",
+    "instructions.question_types.triangle.title": "Triangle",
+    "instructions.question_types.triangle.description": "Split 100 % between three ingredients by placing a point inside a triangle: the closer to a corner, the bigger that ingredient's share. Hit the real recipe and you get all the points plus a bonus; get close and you get part of them."
   }
 }

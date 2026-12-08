@@ -1,5 +1,5 @@
 /**
- * @fileoverview Rótulos de «El Triángulo»: los nombres (hasta 30 caracteres) se encajan en su
+ * @fileoverview Rótulos de «Triángulo»: los nombres (hasta 30 caracteres) se encajan en su
  * casilla del SVG: una línea; si no cabe, algo más pequeña; después dos líneas; y en último caso comprimida.
  *
  * El ancho se estima por tipo de carácter (negrita 900) para no medir en el DOM.

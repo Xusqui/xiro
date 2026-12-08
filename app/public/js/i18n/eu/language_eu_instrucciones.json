@@ -25,13 +25,19 @@
     "instructions.question_types.order.description": "Jokalariak arrastatu eta ordena logiko egokian jarri behar dituen elementuen zerrenda aurkezten da.",
     "instructions.question_types.word_scramble.title": "Guess Word (Word Scramble)",
     "instructions.question_types.word_scramble.description": "Erronka ezkutuko hitz bat aurkitzea da, pantailan agertzen diren letra desordenatuak ordenatuz.",
-    "instructions.question_types.multiple.title": "Aukera anitzak",
+    "instructions.question_types.multiple.title": "Erantzun anitza",
     "instructions.question_types.multiple.description": "Galdetegiaren antzekoa, baina kasu honetan 1 eta 6 erantzun zuzen artean egon daitezke aldi berean.",
     "instructions.question_types.word_search.title": "Letra-zopa (Word Search)",
     "instructions.question_types.word_search.description": "10x10eko sare batean edozein norabidetan ezkutatutako hitzak aurkitu behar dira. Aurkitutako hitz bakoitzak puntuak ematen ditu. Hitz bat ukituz gero non hasten den ikusiko duzu, baina erdia balioko du.",
     "instructions.question_types.fill_blanks.title": "Osatu Esaldia (Fill Blanks)",
     "instructions.question_types.fill_blanks.description": "Hiru hutsune arteko esaldi bat: bakoitzaren hitza idatzi behar da (zenbat letra dituen ikusten da). Asmatutako hitz bakoitzak puntuak ematen ditu eta denbora-bonus bat dago. Hutsune bakoitzeko hiru pista-letra arte eska ditzakezu, baina hitzak gutxiago balioko du.",
     "instructions.question_types.word_cloud.title": "Hitz-hodeia",
-    "instructions.question_types.word_cloud.description": "Galdera irekia: jokalari bakoitzak hitz bat edo gehiago idazten ditu (5era arte) eta denen artean pantailan hazten den hodei bat osatzen dute, gehien errepikatuak handiagoak. Ez dago erantzun zuzenik ez punturik."
+    "instructions.question_types.word_cloud.description": "Galdera irekia: jokalari bakoitzak hitz bat edo gehiago idazten ditu (5era arte) eta denen artean pantailan hazten den hodei bat osatzen dute, gehien errepikatuak handiagoak. Ez dago erantzun zuzenik ez punturik.",
+    "instructions.question_types.matching.title": "Parekatu",
+    "instructions.question_types.matching.description": "Elementuen bi zutabe: bakoitza bere bikote zuzenarekin lotu behar da (gehienez 6 bikote). Ondo lotutako bikote bakoitzak puntuak ematen ditu.",
+    "instructions.question_types.hotspot.title": "Ukitu irudia",
+    "instructions.question_types.hotspot.description": "Ukitu irudian galderak eskatzen duen tokia. Eremu zuzenaren barruan puntu guztiak eta sari bat irabazten dituzu; gertu geratzen bazara, gutxiago zenbat eta urrunago egon.",
+    "instructions.question_types.triangle.title": "Triangelua",
+    "instructions.question_types.triangle.description": "Banatu % 100 hiru osagairen artean triangelu baten barruan puntu bat jarriz: erpin batetik zenbat eta hurbilago, orduan eta portzentaje handiagoa du osagai horrek. Benetako errezeta asmatzen baduzu, puntu guztiak eta sari bat irabazten dituzu; gertu geratzen bazara, zati bat."
   }
 }

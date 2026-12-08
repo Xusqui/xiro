@@ -110,7 +110,7 @@
     "admin.games.pool_total_help": "Wie viele Fragen insgesamt zufällig aus den als „keine feste Anzahl“ markierten Fragenbanken gezogen werden, kombiniert.",
     "admin.games.error_pool_count": "Gib an, wie viele Fragen aus dem gemeinsamen Pool gezogen werden",
     "admin.random_points.label": "Zufällige Punktzahl",
-    "admin.random_points.help": "Vor jeder Frage wird ihr Punktwert ausgelost. Betrifft nur Quiz und Anagramm: Umfrage, Reihenfolge, Zuordnen, Zahlenschätzung und Mehrfachauswahl behalten ihre Punktevergabe.",
+    "admin.random_points.help": "Vor jeder Frage wird ihr Punktwert ausgelost. Betrifft nur Quiz und Anagramm: Umfrage, Reihenfolge, Zuordnen, Zahlenschätzung und Mehrfachantwort behalten ihre Punktevergabe.",
     "admin.random_points.min_label": "Mindestpunkte",
     "admin.random_points.min_help": "Niedrigster mögliche Wert",
     "admin.random_points.max_label": "Höchstpunkte",

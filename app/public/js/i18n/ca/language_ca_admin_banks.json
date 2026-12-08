@@ -110,7 +110,7 @@
     "admin.games.pool_total_help": "Quantes preguntes en total se n'extreuen a l'atzar dels bancs marcats com a \"sense quantitat fixa\", combinats entre si.",
     "admin.games.error_pool_count": "Indica quantes preguntes s'extreuen del pool compartit",
     "admin.random_points.label": "Puntuació aleatòria",
-    "admin.random_points.help": "Abans de cada pregunta se sortegen els punts que val. Només afecta Quiz i Anagrama: Enquesta, Ordena, Aparella, Numèrica i Selecció Múltiple mantenen la seva puntuació.",
+    "admin.random_points.help": "Abans de cada pregunta se sortegen els punts que val. Només afecta Quiz i Anagrama: Enquesta, Ordena, Aparella, Numèrica i Resposta Múltiple mantenen la seva puntuació.",
     "admin.random_points.min_label": "Punts mínims",
     "admin.random_points.min_help": "Valor més baix que pot sortir",
     "admin.random_points.max_label": "Punts màxims",

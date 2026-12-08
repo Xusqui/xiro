@@ -23,7 +23,7 @@ const _HOWTO_TOPICS = [
     { key: 'fill_blanks', icon: 'fa-pen', label: 'Completa la frase', ready: true },
     { key: 'hotspot', icon: 'fa-location-dot', label: 'Toca la imagen', ready: true },
     { key: 'word_cloud', icon: 'fa-cloud', label: 'Nube de palabras', ready: true },
-    { key: 'triangle', icon: 'fa-chart-pie', label: 'El Triángulo', ready: true }
+    { key: 'triangle', icon: 'fa-chart-pie', label: 'Triángulo', ready: true }
 ];
 
 function _howToTopic(key) {

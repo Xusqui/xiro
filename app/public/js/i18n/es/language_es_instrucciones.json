@@ -25,13 +25,19 @@
     "instructions.question_types.order.description": "Se presenta un listado de elementos que el jugador debe arrastrar y colocar en el orden lógico correcto.",
     "instructions.question_types.word_scramble.title": "Adivinar Palabra (Word Scramble)",
     "instructions.question_types.word_scramble.description": "El reto consiste en encontrar una palabra oculta ordenando las letras desordenadas que aparecen en pantalla.",
-    "instructions.question_types.multiple.title": "Opción Múltiple",
+    "instructions.question_types.multiple.title": "Respuesta Múltiple",
     "instructions.question_types.multiple.description": "Similar al Quiz, pero en este caso puede haber entre 1 y 6 respuestas correctas simultáneamente.",
     "instructions.question_types.word_search.title": "Sopa de Letras (Word Search)",
     "instructions.question_types.word_search.description": "Hay que encontrar en una rejilla de 10x10 las palabras escondidas en cualquier dirección. Cada palabra encontrada suma puntos. Si tocas una palabra verás dónde empieza, pero valdrá la mitad.",
     "instructions.question_types.fill_blanks.title": "Completa la Frase (Fill Blanks)",
     "instructions.question_types.fill_blanks.description": "Una frase con hasta tres huecos: hay que escribir la palabra de cada uno (se ve cuántas letras tiene). Cada palabra acertada suma puntos y hay un bonus de tiempo. Puedes pedir hasta tres letras de pista por hueco, pero la palabra valdrá menos.",
     "instructions.question_types.word_cloud.title": "Nube de palabras",
-    "instructions.question_types.word_cloud.description": "Una pregunta abierta: cada jugador escribe una o varias palabras (hasta 5) y entre todos forman una nube que crece en la pantalla, con las más repetidas más grandes. No hay respuestas correctas ni puntos."
+    "instructions.question_types.word_cloud.description": "Una pregunta abierta: cada jugador escribe una o varias palabras (hasta 5) y entre todos forman una nube que crece en la pantalla, con las más repetidas más grandes. No hay respuestas correctas ni puntos.",
+    "instructions.question_types.matching.title": "Emparejar",
+    "instructions.question_types.matching.description": "Dos columnas de elementos: hay que unir cada uno con su pareja correcta (hasta 6 pares). Cada pareja bien unida suma puntos.",
+    "instructions.question_types.hotspot.title": "Toca la imagen",
+    "instructions.question_types.hotspot.description": "Hay que tocar en la imagen el lugar que pide la pregunta. Dentro de la zona correcta ganas todos los puntos y un extra; si te quedas cerca, ganas menos cuanto más lejos estés.",
+    "instructions.question_types.triangle.title": "Triángulo",
+    "instructions.question_types.triangle.description": "Reparte el 100 % entre tres ingredientes colocando un punto dentro de un triángulo: cuanto más cerca de un vértice, más porcentaje tiene ese ingrediente. Si clavas la receta real ganas todos los puntos y un extra; si te quedas cerca, una parte."
   }
 }

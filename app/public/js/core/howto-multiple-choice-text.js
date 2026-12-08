@@ -20,7 +20,7 @@
                 "Águila",
                 "Mono"
             ],
-            "hint": "Selección múltiple (puedes marcar varias)",
+            "hint": "Respuesta múltiple (puedes marcar varias)",
             "btn": "Enviar respuesta",
             "sentTitle": "¡Respuesta enviada!",
             "sentBody": "Cuando acabe el tiempo, el presentador revelará las correctas.",
@@ -89,7 +89,7 @@
                 "Àguila",
                 "Mono"
             ],
-            "hint": "Selecció múltiple (en pots marcar diverses)",
+            "hint": "Resposta múltiple (en pots marcar diverses)",
             "btn": "Envia la resposta",
             "sentTitle": "Resposta enviada!",
             "sentBody": "Quan s'acabi el temps, el presentador revelarà les correctes.",
@@ -158,7 +158,7 @@
                 "Adler",
                 "Affe"
             ],
-            "hint": "Mehrfachauswahl (mehrere möglich)",
+            "hint": "Mehrfachantwort (mehrere möglich)",
             "btn": "Antwort senden",
             "sentTitle": "Antwort gesendet!",
             "sentBody": "Wenn die Zeit abläuft, deckt der Moderator die richtigen auf.",
@@ -170,8 +170,8 @@
             "sExample": "Beispiel",
             "ptsUnit": "Punkte",
             "kicker": "XiRo! · Spielerbildschirm",
-            "title": "So beantwortest du eine Mehrfachauswahl-Frage",
-            "introName": "Mehrfachauswahl",
+            "title": "So beantwortest du eine Mehrfachantwort-Frage",
+            "introName": "Mehrfachantwort",
             "introLabel": "Anleitung",
             "steps": [
                 [
@@ -227,7 +227,7 @@
                 "Eagle",
                 "Monkey"
             ],
-            "hint": "Multiple selection (you can tick several)",
+            "hint": "Multiple answer (you can tick several)",
             "btn": "Send answer",
             "sentTitle": "Answer sent!",
             "sentBody": "When time is up, the host will reveal the correct ones.",
@@ -239,8 +239,8 @@
             "sExample": "Example",
             "ptsUnit": "points",
             "kicker": "XiRo! · Player screen",
-            "title": "How to answer a multiple-selection question",
-            "introName": "Multiple selection",
+            "title": "How to answer a multiple-answer question",
+            "introName": "Multiple answer",
             "introLabel": "Instructions",
             "steps": [
                 [
@@ -296,7 +296,7 @@
                 "Arranoa",
                 "Tximinoa"
             ],
-            "hint": "Hautaketa anitza (bat baino gehiago marka dezakezu)",
+            "hint": "Erantzun anitza (bat baino gehiago marka dezakezu)",
             "btn": "Bidali erantzuna",
             "sentTitle": "Erantzuna bidali da!",
             "sentBody": "Denbora amaitzean, aurkezleak zuzenak erakutsiko ditu.",
@@ -365,7 +365,7 @@
                 "Aigle",
                 "Singe"
             ],
-            "hint": "Choix multiple (tu peux en cocher plusieurs)",
+            "hint": "Réponse multiple (tu peux en cocher plusieurs)",
             "btn": "Envoyer la réponse",
             "sentTitle": "Réponse envoyée !",
             "sentBody": "Quand le temps sera écoulé, le présentateur révélera les bonnes.",
@@ -377,8 +377,8 @@
             "sExample": "Exemple",
             "ptsUnit": "points",
             "kicker": "XiRo! · Écran du joueur",
-            "title": "Comment répondre à une question à choix multiple",
-            "introName": "Choix multiple",
+            "title": "Comment répondre à une question à réponse multiple",
+            "introName": "Réponse multiple",
             "introLabel": "Instructions",
             "steps": [
                 [
@@ -434,7 +434,7 @@
                 "Aguia",
                 "Mono"
             ],
-            "hint": "Selección múltiple (podes marcar varias)",
+            "hint": "Resposta múltiple (podes marcar varias)",
             "btn": "Enviar resposta",
             "sentTitle": "Resposta enviada!",
             "sentBody": "Cando remate o tempo, o presentador revelará as correctas.",
@@ -503,7 +503,7 @@
                 "ワシ",
                 "サル"
             ],
-            "hint": "複数選択（いくつでも選べます）",
+            "hint": "複数回答（いくつでも選べます）",
             "btn": "回答を送信",
             "sentTitle": "回答を送信しました！",
             "sentBody": "時間が終わると、司会者が正解を発表します。",
@@ -515,8 +515,8 @@
             "sExample": "例",
             "ptsUnit": "ポイント",
             "kicker": "XiRo! · プレイヤー画面",
-            "title": "複数選択問題の答え方",
-            "introName": "複数選択",
+            "title": "複数回答問題の答え方",
+            "introName": "複数回答",
             "introLabel": "遊び方",
             "steps": [
                 [
@@ -572,7 +572,7 @@
                 "Águia",
                 "Macaco"
             ],
-            "hint": "Seleção múltipla (podes marcar várias)",
+            "hint": "Resposta múltipla (podes marcar várias)",
             "btn": "Enviar resposta",
             "sentTitle": "Resposta enviada!",
             "sentBody": "Quando o tempo acabar, o apresentador vai revelar as corretas.",
@@ -584,8 +584,8 @@
             "sExample": "Exemplo",
             "ptsUnit": "pontos",
             "kicker": "XiRo! · Ecrã do jogador",
-            "title": "Como responder a uma pergunta de seleção múltipla",
-            "introName": "Seleção múltipla",
+            "title": "Como responder a uma pergunta de resposta múltipla",
+            "introName": "Resposta múltipla",
             "introLabel": "Instruções",
             "steps": [
                 [

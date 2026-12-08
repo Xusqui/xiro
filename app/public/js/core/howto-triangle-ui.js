@@ -1,5 +1,5 @@
 /**
- * @fileoverview Escenario de la instrucción «triangle» (El Triángulo): un móvil con el mando real del juego
+ * @fileoverview Escenario de la instrucción «triangle» (Triángulo): un móvil con el mando real del juego
  * (triangle-view.js), el panel de ejemplo de puntos y el panel de pasos, sobre el marco de howto-kit.js. ES5 (lo
  * carga también tv.html). Los textos llegan en `T` (howto-triangle-text.js); nada viene de la base de datos ni del
  * usuario. El guion está en howto-triangle.js.
