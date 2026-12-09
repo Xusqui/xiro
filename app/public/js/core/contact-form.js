@@ -1,25 +1,59 @@
 /**
- * @fileoverview Formulario de contacto: pide el desafío antibot y envía el mensaje.
+ * @fileoverview Formulario de contacto: carga el desafío «Encaja la pieza en su sombra» y envía el mensaje.
+ *
+ * El servidor manda dos PNG (sombra y pieza) y un token cifrado; aquí solo se gira la pieza con la
+ * barra y se envía el ángulo. La respuesta nunca llega al navegador.
  */
 (function () {
     let form = document.getElementById('contact-form');
     let tokenInput = document.getElementById('contact-token');
-    let questionEl = document.getElementById('captcha-question');
+    let shadowImage = document.getElementById('captcha-shadow');
+    let pieceImage = document.getElementById('captcha-piece');
+    let rotationSlider = document.getElementById('cnt-rotation');
+    let captchaStatus = document.getElementById('captcha-status');
     let submitBtn = document.getElementById('submit-btn');
     let errorMsg = document.getElementById('error-msg');
     let successMsg = document.getElementById('success-msg');
+    let pendingRotationFrame = 0;
 
-    function loadToken() {
-        fetch('/api/contact/token')
-            .then(function (r) {
-                return r.json();
+    function translate(key, fallbackText) {
+        return typeof window._t === 'function' ? window._t(key, null, fallbackText) : fallbackText;
+    }
+
+    function showCaptchaStatus(text) {
+        captchaStatus.textContent = text;
+        captchaStatus.classList.toggle('hidden', !text);
+    }
+
+    function applyPieceRotation() {
+        pendingRotationFrame = 0;
+        pieceImage.style.transform = 'rotate(' + rotationSlider.value + 'deg)';
+    }
+
+    function scheduleRotation() {
+        if (!pendingRotationFrame) pendingRotationFrame = requestAnimationFrame(applyPieceRotation);
+    }
+
+    function showChallenge(challenge) {
+        tokenInput.value = challenge.token;
+        shadowImage.src = challenge.shadowImage;
+        pieceImage.src = challenge.pieceImage;
+        rotationSlider.value = '0';
+        applyPieceRotation();
+        rotationSlider.disabled = false;
+        showCaptchaStatus('');
+    }
+
+    function loadChallenge() {
+        rotationSlider.disabled = true;
+        fetch('/api/contact/token', { cache: 'no-store' })
+            .then(function (response) {
+                if (!response.ok) throw new Error('HTTP ' + response.status);
+                return response.json();
             })
-            .then(function (data) {
-                tokenInput.value = data.token;
-                questionEl.textContent = data.question;
-            })
+            .then(showChallenge)
             .catch(function () {
-                questionEl.textContent = 'Error al cargar. Recarga la página.';
+                showCaptchaStatus(translate('contact.form.captcha.load_error', 'Error al cargar. Recarga la página.'));
             });
     }
 
@@ -29,7 +63,45 @@
         });
     }
 
-    loadToken();
+    function restoreSubmitButton() {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<i class="fas fa-paper-plane mr-2"></i>Enviar mensaje';
+    }
+
+    function showSendError(text) {
+        errorMsg.textContent = text;
+        errorMsg.classList.remove('hidden');
+        restoreSubmitButton();
+    }
+
+    function collectPayload() {
+        return {
+            name: document.getElementById('cnt-name').value,
+            email: document.getElementById('cnt-email').value,
+            message: document.getElementById('cnt-message').value,
+            rotation: parseInt(rotationSlider.value, 10),
+            token: tokenInput.value,
+            website: document.getElementById('website').value,
+            privacyAccepted: document.getElementById('cnt-privacy').checked
+        };
+    }
+
+    function handleSendResult(result, payload) {
+        if (result.ok) {
+            form.classList.add('hidden');
+            document.getElementById('reply-email').textContent = payload.email;
+            successMsg.classList.remove('hidden');
+            return;
+        }
+        showSendError(result.data.error || 'Error al enviar. Inténtalo de nuevo.');
+        // Cada desafío vale para un solo intento: tras un fallo se pide uno nuevo
+        if (result.data.code === 'CONTACT_CHALLENGE_INCORRECT' || result.data.code === 'CONTACT_FORM_EXPIRED') {
+            loadChallenge();
+        }
+    }
+
+    rotationSlider.addEventListener('input', scheduleRotation);
+    loadChallenge();
 
     form.addEventListener('submit', function (e) {
         e.preventDefault();
@@ -37,41 +109,18 @@
         submitBtn.disabled = true;
         submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Enviando...';
 
-        let payload = {
-            name: document.getElementById('cnt-name').value,
-            email: document.getElementById('cnt-email').value,
-            message: document.getElementById('cnt-message').value,
-            captcha: document.getElementById('cnt-captcha').value,
-            token: tokenInput.value,
-            website: document.getElementById('website').value,
-            privacyAccepted: document.getElementById('cnt-privacy').checked
-        };
-
+        let payload = collectPayload();
         fetch('/api/contact', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(payload)
         })
             .then(readResult)
-            .then(function (res) {
-                if (res.ok) {
-                    form.classList.add('hidden');
-                    document.getElementById('reply-email').textContent = payload.email;
-                    successMsg.classList.remove('hidden');
-                } else {
-                    errorMsg.textContent = res.data.error || 'Error al enviar. Inténtalo de nuevo.';
-                    errorMsg.classList.remove('hidden');
-                    submitBtn.disabled = false;
-                    submitBtn.innerHTML = '<i class="fas fa-paper-plane mr-2"></i>Enviar mensaje';
-                    loadToken();
-                    document.getElementById('cnt-captcha').value = '';
-                }
+            .then(function (result) {
+                handleSendResult(result, payload);
             })
             .catch(function () {
-                errorMsg.textContent = 'Error de conexión. Comprueba tu red e inténtalo de nuevo.';
-                errorMsg.classList.remove('hidden');
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = '<i class="fas fa-paper-plane mr-2"></i>Enviar mensaje';
+                showSendError('Error de conexión. Comprueba tu red e inténtalo de nuevo.');
             });
     });
 })();

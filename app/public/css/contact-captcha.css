@@ -1,0 +1,54 @@
+/* Desafío antibot del formulario de contacto: «Encaja la pieza en su sombra».
+   La pieza se superpone a la sombra y la barra la gira (contact-form.js). */
+
+.contact-captcha-stage {
+    position: relative;
+    width: 160px;
+    height: 160px;
+    margin: 0.25rem auto 0.75rem;
+    border-radius: 1rem;
+    overflow: hidden;
+    background: #f9e6f7;
+    box-shadow: inset 0 0 0 2px #f2ceed;
+}
+
+.contact-captcha-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 160px;
+    height: 160px;
+}
+
+/* Sin desafío cargado todavía no se muestra el icono de imagen rota */
+.contact-captcha-layer:not([src]) {
+    visibility: hidden;
+}
+
+.contact-captcha-piece {
+    transform-origin: 50% 50%;
+    will-change: transform;
+}
+
+.contact-captcha-slider {
+    display: block;
+    width: 100%;
+    max-width: 20rem;
+    margin: 0 auto;
+    accent-color: #a21caf;
+    cursor: grab;
+}
+
+.contact-captcha-slider:active {
+    cursor: grabbing;
+}
+
+.contact-captcha-slider:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.contact-captcha-status {
+    margin: 0 0 0.5rem;
+    text-align: center;
+}

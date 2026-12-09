@@ -122,7 +122,8 @@ function _getDefault(key) {
         SMTP_USER: '',
         SMTP_PASS: '',
         SMTP_FROM: '"XiRo! Contacto" <noreply@xiro.pro>',
-        CONTACT_TOKEN_SECRET: 'xiro-contact-default-secret-2026',
+        // Vacío a propósito: sin valor propio, contact.routes.js deriva la clave de JWT_SECRET (secreta por instalación)
+        CONTACT_TOKEN_SECRET: '',
         AI_CHUNK_CHARS: 3500
     };
     return defaults[key];

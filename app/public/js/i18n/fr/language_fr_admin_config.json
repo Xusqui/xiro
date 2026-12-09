@@ -101,7 +101,7 @@
     "admin.config.meta.SMTP_FROM.label": "Adresse de l'expéditeur",
     "admin.config.meta.SMTP_FROM.desc": "Nom et adresse affichés comme expéditeur. Format : « Nom » <email@domain.com>.",
     "admin.config.meta.CONTACT_TOKEN_SECRET.label": "Secret du formulaire de contact",
-    "admin.config.meta.CONTACT_TOKEN_SECRET.desc": "Clé HMAC servant à signer les jetons anti-bot du formulaire de contact. Modifiez-la pour invalider tous les jetons actifs.",
+    "admin.config.meta.CONTACT_TOKEN_SECRET.desc": "Clé servant à chiffrer les défis anti-bot du formulaire de contact. Si elle est vide, elle est dérivée de JWT_SECRET. Modifiez-la pour invalider tous les défis actifs.",
     "admin.config.fw.fireworksShellSize.label": "Taille du feu d'artifice",
     "admin.config.fw.fireworksShellSize.desc": "Taille visuelle des feux d'artifice sur le podium. 0 = petit et discret, 16 = énorme et spectaculaire. Influence le nombre de particules.",
     "admin.config.fw.fireworksFinaleMode.label": "Mode grande finale",

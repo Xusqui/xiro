@@ -1,18 +1,20 @@
 /**
  * @fileoverview Ruta del formulario de contacto
  *
- * GET  /api/contact/token  → emite un token firmado con desafío matemático
+ * GET  /api/contact/token  → emite un desafío «Encaja la pieza en su sombra» y su token cifrado
  * POST /api/contact        → valida y envía el email a info@xiro.pro
  *
  * Protección antibot:
  *  1. Honeypot (campo oculto que los bots rellenan)
- *  2. Token HMAC con marca de tiempo (4 s – 2 h de validez)
- *  3. Desafío matemático generado en el servidor
- *  4. Rate limit: 5 envíos / hora / IP
+ *  2. Desafío visual: dos PNG generados en el servidor (sombra y pieza de una forma nueva);
+ *     hay que girar la pieza hasta que encaje. Ver services/contact-captcha/rotation-puzzle.js
+ *  3. Token AES-256-GCM con la respuesta y la marca de tiempo (4 s – 2 h de validez)
+ *  4. Cada desafío vale para un solo intento, acierte o no (marca en Redis)
+ *  5. Rate limit: 5 envíos / hora / IP y 30 desafíos / 10 min / IP
  *
  * Variables de entorno necesarias:
  *  SMTP_HOST, SMTP_PORT, SMTP_SECURE (true/false), SMTP_USER, SMTP_PASS, SMTP_FROM
- *  CONTACT_TOKEN_SECRET  (opcional, clave para firmar los tokens)
+ *  CONTACT_TOKEN_SECRET  (opcional, clave para cifrar los tokens)
  */
 
 'use strict';
@@ -22,10 +24,16 @@ const crypto = require('crypto');
 const nodemailer = require('nodemailer');
 const rateLimit = require('express-rate-limit');
 const runtimeConfig = require('../config/runtime-config');
+const { createRotationPuzzle, isRotationCorrect } = require('../services/contact-captcha/rotation-puzzle');
+const { sealChallenge, openChallenge } = require('../services/contact-captcha/challenge-seal');
+const { claimChallengeOnce } = require('../services/contact-captcha/challenge-replay-guard');
 
 const router = express.Router();
 
 const DEST_EMAIL = 'info@xiro.pro';
+const MIN_SOLVE_MILLISECONDS = 4000;
+const CHALLENGE_LIFETIME_MILLISECONDS = 2 * 60 * 60 * 1000;
+const CHALLENGE_ID_BYTES = 16;
 
 function getTokenSecret() {
     // Sin secreto propio se deriva de JWT_SECRET: es común a todos los workers
@@ -35,7 +43,7 @@ function getTokenSecret() {
     );
 }
 
-// ── Rate limiter ─────────────────────────────────────────────────────────────
+// ── Rate limiters ────────────────────────────────────────────────────────────
 const contactLimiter = rateLimit({
     windowMs: 60 * 60 * 1000, // 1 hora
     max: 5,
@@ -44,52 +52,46 @@ const contactLimiter = rateLimit({
     legacyHeaders: false
 });
 
-// ── Generación de token ──────────────────────────────────────────────────────
-function generateToken() {
-    const ts = Date.now();
-    const ops = ['+', '-', '*'];
-    const op = ops[Math.floor(Math.random() * 3)];
-    const a = Math.floor(Math.random() * 9) + 1;
-    const b = Math.floor(Math.random() * 9) + 1;
-    const answer = op === '+' ? a + b : op === '-' ? a - b : a * b;
-    const payload = `${ts}.${answer}`;
-    const hmac = crypto.createHmac('sha256', getTokenSecret()).update(payload).digest('hex');
+// Dibujar un desafío cuesta unos milisegundos de CPU: se limita para que no sirva para saturar el servidor.
+const challengeLimiter = rateLimit({
+    windowMs: 10 * 60 * 1000,
+    max: 30,
+    message: { error: 'Demasiados desafíos pedidos. Espera unos minutos.', code: 'CONTACT_CHALLENGE_RATE_LIMITED' },
+    standardHeaders: true,
+    legacyHeaders: false
+});
+
+// ── Desafío ──────────────────────────────────────────────────────────────────
+function toPngDataUrl(pngBuffer) {
+    return `data:image/png;base64,${pngBuffer.toString('base64')}`;
+}
+
+/**
+ * Crea un desafío y sella su respuesta.
+ * @returns {{token: string, shadowImage: string, pieceImage: string}}
+ */
+function issueChallenge() {
+    const puzzle = createRotationPuzzle();
+    const challenge = {
+        issuedAt: Date.now(),
+        answerDegrees: puzzle.answerDegrees,
+        challengeId: crypto.randomBytes(CHALLENGE_ID_BYTES).toString('hex')
+    };
     return {
-        token: `${payload}.${hmac}`,
-        question: `\u00bfCu\u00e1nto es ${a} ${op} ${b}?`
+        token: sealChallenge(challenge, getTokenSecret()),
+        shadowImage: toPngDataUrl(puzzle.shadowPng),
+        pieceImage: toPngDataUrl(puzzle.piecePng)
     };
 }
 
-// ── Validación de token ──────────────────────────────────────────────────────
-function validateToken(token) {
-    if (!token || typeof token !== 'string') return null;
-
-    // Formato esperado: "<ts>.<answer>.<hmac64hex>"
-    const lastDot = token.lastIndexOf('.');
-    if (lastDot < 0) return null;
-    const payload = token.slice(0, lastDot);
-    const hmac = token.slice(lastDot + 1);
-
-    if (!/^[0-9a-f]{64}$/.test(hmac)) return null;
-
-    const expected = crypto.createHmac('sha256', getTokenSecret()).update(payload).digest('hex');
-    try {
-        if (!crypto.timingSafeEqual(Buffer.from(hmac, 'hex'), Buffer.from(expected, 'hex'))) return null;
-    } catch {
-        return null;
-    }
-
-    const firstDot = payload.indexOf('.');
-    if (firstDot < 0) return null;
-    const ts = parseInt(payload.slice(0, firstDot), 10);
-    const answer = parseInt(payload.slice(firstDot + 1), 10);
-    if (isNaN(ts) || isNaN(answer)) return null;
-
-    const age = Date.now() - ts;
-    // Demasiado rápido (< 4 s) o expirado (> 2 h)
-    if (age < 4000 || age > 7200000) return null;
-
-    return { answer };
+/** @returns {{answerDegrees: number, challengeId: string}|null} null si el token no vale o está fuera de plazo */
+function openFreshChallenge(token) {
+    const challenge = openChallenge(token, getTokenSecret());
+    if (!challenge) return null;
+    const ageMilliseconds = Date.now() - challenge.issuedAt;
+    // Demasiado rápido para una persona, o caducado
+    if (ageMilliseconds < MIN_SOLVE_MILLISECONDS || ageMilliseconds > CHALLENGE_LIFETIME_MILLISECONDS) return null;
+    return challenge;
 }
 
 // ── Escape HTML para el cuerpo del email ──────────────────────────────────────
@@ -98,34 +100,31 @@ function escapeHtml(str) {
 }
 
 // ── GET /api/contact/token ───────────────────────────────────────────────────
-router.get('/api/contact/token', (req, res) => {
-    res.json(generateToken());
+router.get('/api/contact/token', challengeLimiter, (req, res) => {
+    res.set('Cache-Control', 'no-store');
+    res.json(issueChallenge());
 });
 
 // ── POST /api/contact ────────────────────────────────────────────────────────
 /**
- * Valida el formulario de contacto: honeypot, token HMAC con su tiempo, desafío matemático y campos.
+ * Valida el formulario de contacto: honeypot, token cifrado con su tiempo y campos. El giro de la pieza
+ * se comprueba después, una vez gastado el desafío.
  * @param {Object} body - Cuerpo de la petición
- * @returns {{error: string, code: string}|{fields: {nameStr: string, emailStr: string, messageStr: string}}}
+ * @returns {{error: string, code: string}|{challenge: {answerDegrees: number, challengeId: string}, fields: {nameStr: string, emailStr: string, messageStr: string}}}
  */
-function validateContactForm({ name, email, message, token, captcha, website, privacyAccepted }) {
+function validateContactForm({ name, email, message, token, website, privacyAccepted }) {
     // 1. Honeypot
     if (website && String(website).trim() !== '') {
-        return { error: 'Solicitud inv\u00e1lida.', code: 'CONTACT_INVALID_REQUEST' };
+        return { error: 'Solicitud inválida.', code: 'CONTACT_INVALID_REQUEST' };
     }
 
-    // 2. Token HMAC + timing
-    const tokenData = validateToken(token);
-    if (!tokenData) {
+    // 2. Token cifrado + tiempo
+    const challenge = openFreshChallenge(token);
+    if (!challenge) {
         return {
-            error: 'El formulario ha expirado o es inv\u00e1lido. Recarga la p\u00e1gina.',
+            error: 'El formulario ha expirado o es inválido. Recarga la página.',
             code: 'CONTACT_FORM_EXPIRED'
         };
-    }
-
-    // 3. Desafío matemático
-    if (parseInt(captcha, 10) !== tokenData.answer) {
-        return { error: 'Respuesta incorrecta al desaf\u00edo matem\u00e1tico.', code: 'CONTACT_CHALLENGE_INCORRECT' };
     }
 
     // 4. Campos requeridos
@@ -148,7 +147,7 @@ function validateContactForm({ name, email, message, token, captcha, website, pr
         return { error: 'Debes aceptar la pol\u00edtica de privacidad.', code: 'CONTACT_PRIVACY_REQUIRED' };
     }
 
-    return { fields: { nameStr, emailStr, messageStr } };
+    return { challenge, fields: { nameStr, emailStr, messageStr } };
 }
 
 function sendContactEmail({ nameStr, emailStr, messageStr }) {
@@ -181,7 +180,25 @@ router.post('/api/contact', contactLimiter, async (req, res) => {
         return res.status(400).json({ error: form.error, code: form.code });
     }
 
-    // 6. Envío de email
+    // 6. Un solo intento por desafío, acierte o no: así no se puede probar ángulo tras ángulo. Se gasta
+    //    después de validar los campos para que un email mal escrito no obligue a resolver otro.
+    const isFirstUse = await claimChallengeOnce(form.challenge.challengeId, CHALLENGE_LIFETIME_MILLISECONDS / 1000);
+    if (!isFirstUse) {
+        return res.status(400).json({
+            error: 'El formulario ha expirado o es inválido. Recarga la página.',
+            code: 'CONTACT_FORM_EXPIRED'
+        });
+    }
+
+    // 7. Desafío visual
+    if (!isRotationCorrect(form.challenge.answerDegrees, req.body.rotation)) {
+        return res.status(400).json({
+            error: 'La pieza no encaja en su sombra. Prueba con esta nueva.',
+            code: 'CONTACT_CHALLENGE_INCORRECT'
+        });
+    }
+
+    // 8. Envío de email
     try {
         const info = await sendContactEmail(form.fields);
 

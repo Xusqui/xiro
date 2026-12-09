@@ -101,7 +101,7 @@
     "admin.config.meta.SMTP_FROM.label": "送信者のアドレス",
     "admin.config.meta.SMTP_FROM.desc": "送信者として表示する名前とアドレスです。形式: 「名前」 <email@domain.com>。",
     "admin.config.meta.CONTACT_TOKEN_SECRET.label": "お問い合わせフォームの秘密",
-    "admin.config.meta.CONTACT_TOKEN_SECRET.desc": "お問い合わせフォームのボット対策トークンに署名するための HMAC キーです。変更すると有効なトークンはすべて無効になります。",
+    "admin.config.meta.CONTACT_TOKEN_SECRET.desc": "お問い合わせフォームのボット対策チャレンジを暗号化するキーです。空の場合は JWT_SECRET から生成されます。変更すると有効なチャレンジはすべて無効になります。",
     "admin.config.fw.fireworksShellSize.label": "花火のサイズ",
     "admin.config.fw.fireworksShellSize.desc": "表彰台で表示される花火の見た目の大きさです。0 = 小さく控えめ、16 = 非常に大きく派手。粒子数に影響します。",
     "admin.config.fw.fireworksFinaleMode.label": "グランドフィナーレモード",

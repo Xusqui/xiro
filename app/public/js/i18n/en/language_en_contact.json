@@ -8,10 +8,10 @@
     "contact.form.name": "Name",
     "contact.form.email": "Your email",
     "contact.form.message": "Message",
-    "contact.form.verification": "Verification —",
+    "contact.form.verification": "Verification: turn the piece with the slider until it fits its shadow.",
     "contact.form.name.placeholder": "your name",
     "contact.form.message.placeholder": "How can we help you?",
-    "contact.form.captcha.placeholder": "Answer",
-    "contact.form.submit": "Send message"
+    "contact.form.submit": "Send message",
+    "contact.form.captcha.load_error": "The challenge could not be loaded. Reload the page."
   }
 }

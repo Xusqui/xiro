@@ -8,10 +8,10 @@
     "contact.form.name": "姓名",
     "contact.form.email": "您的电子邮件",
     "contact.form.message": "信息",
-    "contact.form.verification": "确认 -",
+    "contact.form.verification": "验证：用滑块旋转拼块，直到它与阴影完全重合。",
     "contact.form.name.placeholder": "你的名字",
     "contact.form.message.placeholder": "我们能为您提供什么帮助？",
-    "contact.form.captcha.placeholder": "回答",
-    "contact.form.submit": "发送消息"
+    "contact.form.submit": "发送消息",
+    "contact.form.captcha.load_error": "无法加载验证。请刷新页面。"
   }
 }

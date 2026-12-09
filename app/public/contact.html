@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="./css/common.css?v=20260922172926">
     <link rel="stylesheet" href="./css/output-index.css?v=20260922172926">
     <link rel="stylesheet" href="./css/index-style.css?v=20260922172926">
+    <link rel="stylesheet" href="./css/contact-captcha.css?v=20261209120000">
     <link rel="stylesheet" href="/vendor/fontawesome/css/all.min.css">
     <script src="/js/i18n/i18n-core.js?v=20260922172926"></script>
     <script src="/js/i18n/i18n-dom.js?v=20260922172926"></script>
@@ -104,16 +105,22 @@
                             responderte.</span>
                     </label>
 
-                    <!-- Desafío matemático (antibot) -->
+                    <!-- Desafío antibot: girar la pieza hasta que encaje en su sombra -->
                     <div class="bg-plum-50 rounded-2xl p-4 border-2 border-plum-100">
-                        <label class="block text-slate-700 font-bold mb-2 text-sm" for="cnt-captcha">
+                        <label class="block text-slate-700 font-bold mb-2 text-sm" for="cnt-rotation"
+                            id="captcha-instructions">
                             <i class="fas fa-shield-alt text-plum-500 mr-1"></i>
                             <span data-i18n="contact.form.verification">...</span>
-                            <span id="captcha-question" class="text-plum-700">Cargando...</span>
                         </label>
-                        <input type="number" id="cnt-captcha" name="captcha" required
-                            class="w-32 border-2 border-plum-200 rounded-xl px-4 py-3 text-slate-800 focus:outline-none focus:border-plum-500 focus:ring-2 focus:ring-offset-2 focus:ring-plum-500 transition"
-                            placeholder="Respuesta" data-i18n-placeholder="contact.form.captcha.placeholder">
+                        <div class="contact-captcha-stage" aria-hidden="true">
+                            <img id="captcha-shadow" class="contact-captcha-layer" alt="" width="160" height="160">
+                            <img id="captcha-piece" class="contact-captcha-layer contact-captcha-piece" alt=""
+                                width="160" height="160">
+                        </div>
+                        <p id="captcha-status" class="contact-captcha-status text-sm text-plum-700 hidden"
+                            role="status"></p>
+                        <input type="range" id="cnt-rotation" name="rotation" min="0" max="359" step="1" value="0"
+                            class="contact-captcha-slider" aria-describedby="captcha-instructions" disabled>
                     </div>
 
                     <input type="hidden" id="contact-token" name="token">
@@ -143,7 +150,7 @@
     </div>
 
     <script type="module" src="/js/mascot3d/mascot3d-init.js?v=20261129000000"></script>
-    <script src="/js/core/contact-form.js?v=20261109120000"></script>
+    <script src="/js/core/contact-form.js?v=20261209120000"></script>
     <script src="/js/core/site-badge.js?v=20260922172926"></script>
     <script src="/js/core/app-version.js?v=20260922172926"></script>
     <script src="/js/core/hojas-bg.js?v=20260922172926"></script>

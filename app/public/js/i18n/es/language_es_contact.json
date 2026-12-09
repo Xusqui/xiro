@@ -8,10 +8,10 @@
     "contact.form.name": "Nombre",
     "contact.form.email": "Tu email",
     "contact.form.message": "Mensaje",
-    "contact.form.verification": "Verificación —",
+    "contact.form.verification": "Verificación: gira la pieza con la barra hasta que encaje en su sombra.",
     "contact.form.name.placeholder": "Tu nombre",
     "contact.form.message.placeholder": "¿En qué podemos ayudarte?",
-    "contact.form.captcha.placeholder": "Respuesta",
-    "contact.form.submit": "Enviar mensaje"
+    "contact.form.submit": "Enviar mensaje",
+    "contact.form.captcha.load_error": "No se pudo cargar el desafío. Recarga la página."
   }
 }

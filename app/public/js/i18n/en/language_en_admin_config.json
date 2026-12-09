@@ -125,7 +125,7 @@
     "admin.config.meta.SMTP_FROM.label": "Sender address",
     "admin.config.meta.SMTP_FROM.desc": "Name and address shown as the sender. Format: \"Name\" <email@domain.com>.",
     "admin.config.meta.CONTACT_TOKEN_SECRET.label": "Contact form secret",
-    "admin.config.meta.CONTACT_TOKEN_SECRET.desc": "HMAC key for signing contact form anti-bot tokens. Change it to invalidate all active tokens.",
+    "admin.config.meta.CONTACT_TOKEN_SECRET.desc": "Key used to encrypt the contact form anti-bot challenges. If empty, it is derived from JWT_SECRET. Change it to invalidate all active challenges.",
     "admin.config.fw.fireworksShellSize.label": "Firework size",
     "admin.config.fw.fireworksShellSize.desc": "Visual size of fireworks on the podium. 0 = small and subtle, 16 = huge and spectacular. Affects particle count.",
     "admin.config.fw.fireworksFinaleMode.label": "Grand Finale mode",

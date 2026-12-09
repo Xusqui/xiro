@@ -8,10 +8,10 @@
     "contact.form.name": "Izena",
     "contact.form.email": "Zure posta elektronikoa",
     "contact.form.message": "Mezua",
-    "contact.form.verification": "Egiaztapena —",
+    "contact.form.verification": "Egiaztapena: biratu pieza barrarekin bere itzalean ondo sartu arte.",
     "contact.form.name.placeholder": "zure izena",
     "contact.form.message.placeholder": "Nola lagundu dezakegu?",
-    "contact.form.captcha.placeholder": "Erantzun",
-    "contact.form.submit": "Bidali mezua"
+    "contact.form.submit": "Bidali mezua",
+    "contact.form.captcha.load_error": "Ezin izan da erronka kargatu. Kargatu berriro orria."
   }
 }

@@ -8,10 +8,10 @@
     "contact.form.name": "Nom",
     "contact.form.email": "Votre email",
     "contact.form.message": "Message",
-    "contact.form.verification": "Vérification —",
+    "contact.form.verification": "Vérification : tournez la pièce avec le curseur jusqu’à ce qu’elle s’emboîte dans son ombre.",
     "contact.form.name.placeholder": "ton nom",
     "contact.form.message.placeholder": "Comment pouvons-nous vous aider ?",
-    "contact.form.captcha.placeholder": "Répondre",
-    "contact.form.submit": "Envoyer un message"
+    "contact.form.submit": "Envoyer un message",
+    "contact.form.captcha.load_error": "Impossible de charger le défi. Rechargez la page."
   }
 }

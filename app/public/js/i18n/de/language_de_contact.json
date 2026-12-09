@@ -8,10 +8,10 @@
     "contact.form.name": "Name",
     "contact.form.email": "Ihre E-Mail",
     "contact.form.message": "Nachricht",
-    "contact.form.verification": "Verifizierung –",
+    "contact.form.verification": "Verifizierung: Drehen Sie das Teil mit dem Regler, bis es in seinen Schatten passt.",
     "contact.form.name.placeholder": "Ihr Name",
     "contact.form.message.placeholder": "Wie können wir Ihnen helfen?",
-    "contact.form.captcha.placeholder": "Antwort",
-    "contact.form.submit": "Nachricht senden"
+    "contact.form.submit": "Nachricht senden",
+    "contact.form.captcha.load_error": "Die Aufgabe konnte nicht geladen werden. Laden Sie die Seite neu."
   }
 }

@@ -101,7 +101,7 @@
     "admin.config.meta.SMTP_FROM.label": "Endereço do remetente",
     "admin.config.meta.SMTP_FROM.desc": "Nome e endereço exibidos como remetente. Formato: \"Nome\" <email@domain.com>.",
     "admin.config.meta.CONTACT_TOKEN_SECRET.label": "Segredo do formulário de contato",
-    "admin.config.meta.CONTACT_TOKEN_SECRET.desc": "Chave HMAC para assinar os tokens anti-bot do formulário de contato. Altere-a para invalidar todos os tokens ativos.",
+    "admin.config.meta.CONTACT_TOKEN_SECRET.desc": "Chave para cifrar os desafios anti-bot do formulário de contato. Se estiver vazia, é derivada de JWT_SECRET. Altere-a para invalidar todos os desafios ativos.",
     "admin.config.fw.fireworksShellSize.label": "Tamanho do fogo de artifício",
     "admin.config.fw.fireworksShellSize.desc": "Tamanho visual dos fogos de artifício no pódio. 0 = pequeno e discreto, 16 = enorme e espetacular. Afeta a quantidade de partículas.",
     "admin.config.fw.fireworksFinaleMode.label": "Modo grande final",

@@ -101,7 +101,7 @@
     "admin.config.meta.SMTP_FROM.label": "Bidaltzailearen helbidea",
     "admin.config.meta.SMTP_FROM.desc": "Bidaltzaile gisa erakusten den izena eta helbidea. Formatua: \"Izena\" <email@domain.com>.",
     "admin.config.meta.CONTACT_TOKEN_SECRET.label": "Harremanetarako formulario sekretua",
-    "admin.config.meta.CONTACT_TOKEN_SECRET.desc": "Harremanetarako formularioaren boten aurkako tokenak sinatzeko HMAC gakoa. Aldatu ezazu aktibo dauden token guztiak baliogabetzeko.",
+    "admin.config.meta.CONTACT_TOKEN_SECRET.desc": "Harremanetarako formularioaren boten aurkako erronkak zifratzeko gakoa. Hutsik badago, JWT_SECRET-etik ateratzen da. Aldatu ezazu aktibo dauden erronka guztiak baliogabetzeko.",
     "admin.config.fw.fireworksShellSize.label": "Su artifizialaren tamaina",
     "admin.config.fw.fireworksShellSize.desc": "Podiumeko su artifizialen tamaina bisuala. 0 = txikia eta sotila, 16 = erraldoia eta ikusgarria. Partikula kopuruari eragiten dio.",
     "admin.config.fw.fireworksFinaleMode.label": "Final handia modua",

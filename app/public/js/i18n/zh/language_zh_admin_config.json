@@ -101,7 +101,7 @@
     "admin.config.meta.SMTP_FROM.label": "发件人地址",
     "admin.config.meta.SMTP_FROM.desc": "显示为发件人的名称和地址。格式：“名称” <email@domain.com>。",
     "admin.config.meta.CONTACT_TOKEN_SECRET.label": "联系表格秘密",
-    "admin.config.meta.CONTACT_TOKEN_SECRET.desc": "用于签署联系表单防机器人令牌的 HMAC 密钥。修改后将立即使所有现有令牌失效。",
+    "admin.config.meta.CONTACT_TOKEN_SECRET.desc": "用于加密联系表单防机器人验证的密钥。留空时由 JWT_SECRET 派生。修改后将使所有有效的验证立即失效。",
     "admin.config.fw.fireworksShellSize.label": "烟花尺寸",
     "admin.config.fw.fireworksShellSize.desc": "领奖台烟花的视觉大小。0 = 小而克制，16 = 巨大而震撼。会影响粒子数量。",
     "admin.config.fw.fireworksFinaleMode.label": "大结局模式",

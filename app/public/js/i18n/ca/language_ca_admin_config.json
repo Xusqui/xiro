@@ -101,7 +101,7 @@
     "admin.config.meta.SMTP_FROM.label": "Remitent del correu",
     "admin.config.meta.SMTP_FROM.desc": "Nom i adreça del remitent. Format: \"Nom\" <correu@domini.com>.",
     "admin.config.meta.CONTACT_TOKEN_SECRET.label": "Secret del formulari de contacte",
-    "admin.config.meta.CONTACT_TOKEN_SECRET.desc": "Clau HMAC per signar els tokens antibot. Canvia-la per invalidar tots els tokens actius.",
+    "admin.config.meta.CONTACT_TOKEN_SECRET.desc": "Clau per xifrar els reptes antibot del formulari de contacte. Si és buida, es deriva de JWT_SECRET. Canvia-la per invalidar tots els reptes actius.",
     "admin.config.fw.fireworksShellSize.label": "Mida dels focs",
     "admin.config.fw.fireworksShellSize.desc": "Mida visual dels focs al podi. 0 = petits, 16 = enormes. Afecta la quantitat de partícules.",
     "admin.config.fw.fireworksFinaleMode.label": "Mode gran final",

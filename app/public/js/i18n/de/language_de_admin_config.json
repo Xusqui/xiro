@@ -101,7 +101,7 @@
     "admin.config.meta.SMTP_FROM.label": "Absenderadresse",
     "admin.config.meta.SMTP_FROM.desc": "Name und Adresse, die als Absender angezeigt werden. Format: \"Name\" <email@domain.com>.",
     "admin.config.meta.CONTACT_TOKEN_SECRET.label": "Kontaktformular geheim",
-    "admin.config.meta.CONTACT_TOKEN_SECRET.desc": "HMAC-Schlüssel zum Signieren von Anti-Bot-Tokens des Kontaktformulars. Ändern Sie ihn, um alle aktiven Tokens ungültig zu machen.",
+    "admin.config.meta.CONTACT_TOKEN_SECRET.desc": "Schlüssel zum Verschlüsseln der Anti-Bot-Aufgaben des Kontaktformulars. Ist er leer, wird er aus JWT_SECRET abgeleitet. Ändern Sie ihn, um alle aktiven Aufgaben ungültig zu machen.",
     "admin.config.fw.fireworksShellSize.label": "Feuerwerksgröße",
     "admin.config.fw.fireworksShellSize.desc": "Visuelle Größe des Feuerwerks auf dem Podium. 0 = klein und dezent, 16 = riesig und spektakulär. Beeinflusst die Partikelanzahl.",
     "admin.config.fw.fireworksFinaleMode.label": "Grand-Finale-Modus",

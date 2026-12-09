@@ -8,10 +8,10 @@
     "contact.form.name": "名前",
     "contact.form.email": "あなたのメールアドレス",
     "contact.form.message": "メッセージ",
-    "contact.form.verification": "検証 -",
+    "contact.form.verification": "確認：スライダーでピースを回し、影にぴったり重ねてください。",
     "contact.form.name.placeholder": "あなたの名前",
     "contact.form.message.placeholder": "どのようにお手伝いできるでしょうか?",
-    "contact.form.captcha.placeholder": "答え",
-    "contact.form.submit": "メッセージを送信する"
+    "contact.form.submit": "メッセージを送信する",
+    "contact.form.captcha.load_error": "チャレンジを読み込めませんでした。ページを再読み込みしてください。"
   }
 }
