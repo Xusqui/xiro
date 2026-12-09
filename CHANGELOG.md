@@ -2,6 +2,13 @@
 
 ## 3.21.x
 
+### 3.21.4 — 2026-12-09 · `v3.21.4`
+- **chore(deps):** corrige vulnerabilidades de npm audit
+  - npm audit fix: cross-spawn (crítica) y engine.io (alta, producción)
+  - override ws ^8.23.1 para socket.io-client (alta, solo tests)
+  - quedan 24 avisos moderados de glob en Jest 29 y ESLint 8, sin arreglo compatible
+- **Contact Form:** Modificar el capcha, algo más difícil para bots. Sistema propio de XiRo.
+
 ### 3.21.3 — 2026-12-08 · `v3.21.3`
 - **fix(ai-generator):** Completa la frase con corchetes y de 1 a 3 huecos variados
   - La pantalla de resultado y el JSON descargado muestran la frase con las palabras entre corchetes, no con los marcadores internos {{n}}.
