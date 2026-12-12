@@ -2,6 +2,9 @@
 
 ## 3.22.x
 
+### 3.22.4 — 2026-12-12 · `v3.22.4`
+- **fix(install):** usar volúmenes de Docker Desktop en macOS
+
 ### 3.22.3 — 2026-12-12 · `v3.22.3`
 - **fix(install):** admitir ARM64 y Docker Desktop en macOS
 
