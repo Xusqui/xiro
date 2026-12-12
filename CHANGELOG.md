@@ -2,6 +2,11 @@
 
 ## 3.22.x
 
+### 3.22.1 — 2026-12-12 · `v3.22.1`
+- **docs:** complemento de PowerPoint marcado como obsoleto
+- **chore:** eliminar el complemento de PowerPoint
+- **chore:** eliminar /api/all-games, sin uso desde que se retiró el complemento
+
 ### 3.22.0 — 2026-12-12 · `v3.22.0`
 - **perf:** carga agrupada, listas con esqueleto y velocidad de usuarios reales
   - Scripts y textos agrupados al servir, Brotli precomprimido y precarga de módulos
