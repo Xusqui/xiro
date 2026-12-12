@@ -93,6 +93,8 @@ Se puede repetir sin miedo: nunca toca el `.env` ni los datos; solo repara o act
 | Mac con Apple Silicon o Intel | Arranca Docker Desktop. En Terminal, ejecuta el comando de arriba sustituyendo `sudo sh` por `sh`. Docker descarga la variante de tu procesador. |
 | Windows | Para probar XiRo! en tu equipo, [instala desde el código fuente](#instalar-desde-el-codigo-fuente). |
 
+En macOS, el instalador guarda la configuración, los archivos, las bases de datos y los volcados en volúmenes de Docker. Para copiar los volcados al Mac, ejecuta `docker compose cp backup:/backups/. ./backups` desde la carpeta de instalación. Incluye los volúmenes del proyecto en tu copia de seguridad.
+
 ### Si usas tu propio proxy inverso
 
 Si el instalador eligió tu propio proxy (o usaste `--mode proxy`), el backend escucha en `127.0.0.1:3000` (el puerto se cambia con `APP_PORT` en `.env`). Crea en tu proxy una entrada para tu dominio que:

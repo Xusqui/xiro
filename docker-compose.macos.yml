@@ -1,0 +1,35 @@
+# El instalador añade este fichero a COMPOSE_FILE en macOS. Los volúmenes
+# gestionados por Docker permiten que init y Postgres ajusten propietarios.
+services:
+  init:
+    volumes:
+      - xiro_config:/install/config
+      - xiro_uploads:/install/uploads
+      - xiro_personalizations:/install/personalizations
+      - xiro_logs:/install/logs
+  db:
+    volumes:
+      - xiro_postgres:/var/lib/postgresql/data
+  redis:
+    volumes:
+      - xiro_redis:/data
+  backend:
+    volumes:
+      - xiro_uploads:/usr/src/app/public/uploads
+      - xiro_personalizations:/usr/src/app/public/images/personalizations
+      - xiro_logs:/usr/src/app/logs
+      - xiro_config:/data/config
+  backup:
+    volumes:
+      - xiro_backups:/backups
+      - xiro_config:/app-config:ro
+      - xiro_logs:/app/logs
+
+volumes:
+  xiro_config:
+  xiro_uploads:
+  xiro_personalizations:
+  xiro_logs:
+  xiro_postgres:
+  xiro_redis:
+  xiro_backups:

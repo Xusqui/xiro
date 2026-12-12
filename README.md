@@ -93,6 +93,8 @@ Running it again is safe: it never touches `.env` or your data; it only repairs 
 | Mac with Apple Silicon or Intel | Start Docker Desktop. In Terminal, run the command above with `sh` in place of `sudo sh`. Docker pulls the image for your processor. |
 | Windows | To try XiRo! on your computer, [install from source](#install-from-source). |
 
+On macOS, the installer stores configuration, files, databases, and backups in Docker volumes. To copy database dumps to your Mac, run `docker compose cp backup:/backups/. ./backups` from the installation directory. Include the project's volumes in your backups.
+
 ### If you use your own reverse proxy
 
 If the installer chose your own proxy (or you used `--mode proxy`), the backend listens on `127.0.0.1:3000` (change the port with `APP_PORT` in `.env`). Create an entry for your domain in your proxy that:

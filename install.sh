@@ -16,6 +16,7 @@ MIN_MEMORY_MB=1900
 MIN_DISK_MB=5000
 # Carpetas que monta docker-compose.deploy.yml (un test lo comprueba contra la plantilla)
 DATA_FOLDERS="config public/uploads public/images/personalizations logs backups postgres_data redis_data"
+MACOS_COMPOSE_FILES=docker-compose.yml:docker-compose.macos.yml
 
 say() { printf '%s\n' "$*"; }
 warn() { printf '! %s\n' "$*" >&2; }
@@ -224,9 +225,34 @@ configure_macos_machine_id() {
     fi
 }
 
+check_macos_bind_data() {
+    for data_folder in $DATA_FOLDERS; do
+        [ -d "./$data_folder" ] || continue
+        contents=$(find "./$data_folder" -mindepth 1 ! -path './config/host-machine-id' -print) ||
+            fail "No se pudo comprobar $INSTALL_DIR/$data_folder."
+        [ -z "$contents" ] ||
+            fail "Hay datos en $INSTALL_DIR/$data_folder. La migración a volúmenes Docker requiere conservarlos antes de actualizar la instalación."
+    done
+}
+
+prepare_macos_volumes() {
+    MACOS_VOLUMES=no
+    [ "$HOST_OS" = Darwin ] || return 0
+    configured_compose=
+    if [ -f .env ]; then configured_compose=$(env_value COMPOSE_FILE); fi
+    case "${COMPOSE_FILE:-$configured_compose}" in
+        "") check_macos_bind_data ;;
+        "$MACOS_COMPOSE_FILES") ;;
+        *) return 0 ;;
+    esac
+    download "$XIRO_RAW_BASE/$XIRO_REF/docker-compose.macos.yml" docker-compose.macos.yml.new
+    MACOS_VOLUMES=yes
+}
+
 install_files() {
     mkdir -p "$INSTALL_DIR"
     cd "$INSTALL_DIR"
+    prepare_macos_volumes
     download "$XIRO_RAW_BASE/$XIRO_REF/docker-compose.deploy.yml" docker-compose.yml.new
     if [ -f .env ]; then
         migrate_env .env docker-compose.yml
@@ -241,6 +267,13 @@ install_files() {
     mv docker-compose.yml.new docker-compose.yml
     create_data_folders
     configure_macos_machine_id
+    if [ "$MACOS_VOLUMES" = yes ]; then
+        mv docker-compose.macos.yml.new docker-compose.macos.yml
+        if [ -z "$configured_compose" ]; then
+            printf '\nCOMPOSE_FILE=%s\n' "$MACOS_COMPOSE_FILES" >> .env
+        fi
+        say "Docker Desktop: los datos se guardarán en volúmenes de Docker."
+    fi
 }
 
 check_free_app_port() {
@@ -270,7 +303,12 @@ print_summary() {
         say "  · Tu proxy inverso: HTTPS para $domain → http://127.0.0.1:$(env_value APP_PORT 3000), con WebSocket."
     fi
     say "  · Abre https://$domain/admin.html y crea tu cuenta: la primera es la de administrador."
-    say "  · Copias de seguridad: la carpeta $INSTALL_DIR y el volumen de Docker *_xiro_secrets."
+    if [ "$MACOS_VOLUMES" = yes ]; then
+        say "  · Copias de seguridad: la carpeta $INSTALL_DIR y los volúmenes de Docker del proyecto."
+        say "    Para copiar los volcados al Mac: docker compose cp backup:/backups/. ./backups"
+    else
+        say "  · Copias de seguridad: la carpeta $INSTALL_DIR y el volumen de Docker *_xiro_secrets."
+    fi
     say "  · Actualizar: botón «Actualizar» del panel. Reparar: vuelve a ejecutar este instalador."
 }
 
