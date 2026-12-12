@@ -83,6 +83,8 @@ docs/DOCKERHUB_README.md
 
 # Docker
 build-image.sh
+/scripts/build-image-docker.sh
+/scripts/normalize-docker-manifests.js
 *.tar.gz
 
 .codex

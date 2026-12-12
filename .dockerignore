@@ -16,6 +16,8 @@ backups
 *.tar.gz
 *.sql.gz
 docker_images
+scripts/build-image-docker.sh
+scripts/normalize-docker-manifests.js
 **/screenshots*
 **/screenshots-*
 app/scripts/autorun-tests/screenshots*
