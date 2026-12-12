@@ -2,6 +2,14 @@
 
 ## 3.21.x
 
+### 3.21.5 — 2026-12-12 · `v3.21.5`
+- **feat(player):** fondo verde, pantalla completa, webapp en iPhone y esperas honestas
+  - Fondo del jugador y de juego-concluido: verde del logo oscurecido (.player-field en common.css); entrada (ID, apodo, reintentos) en verde de acción camaleon-600.
+  - Pantalla completa al pulsar INGRESAR/UNIRSE en móviles táctiles que la admiten (Android, iPad); Safari de iPhone no tiene la API.
+  - Webapp en iPhone: apple-touch-icon con la «X!», nombre «XiRo!», barra de estado translúcida, theme-color verde y márgenes de safe-area.
+  - Espera del equipo: un círculo por compañero que se rellena con ✓ al responder, en lugar de los puntos que latían sin parar.
+  - Reconexión: cuenta atrás al siguiente intento real de socket.io (lee el retraso con jitter de backoff.duration) en lugar del carril indeterminado; textos nuevos en los 10 idiomas.
+
 ### 3.21.4 — 2026-12-09 · `v3.21.4`
 - **chore(deps):** corrige vulnerabilidades de npm audit
   - npm audit fix: cross-spawn (crítica) y engine.io (alta, producción)
