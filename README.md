@@ -42,9 +42,9 @@
 
 ### Requirements
 
-- A **Linux** server or a **NAS**, x86_64 (amd64), with **Docker** and **Docker Compose** 2.20 or later
+- A **Linux** server, **NAS**, or **Mac** with a 64-bit AMD64 or ARM64 processor, **Docker**, and **Docker Compose** 2.20 or later. On a Mac, use **Docker Desktop**.
 - A **domain** pointing to it (XiRo! must be reached over `https://`)
-- SSH access with `sudo` (or as root), and `curl` or `wget`
+- `curl` or `wget`. On a server or NAS, SSH access with `sudo` or as root.
 
 ### Install with one command
 
@@ -59,7 +59,7 @@ It only asks for your domain. It works out the rest:
 | | |
 |---|---|
 | **HTTPS** | On a Synology or QNAP NAS, or when ports 80/443 are already in use: your own reverse proxy ([next section](#if-you-use-your-own-reverse-proxy)). Otherwise the `caddy` container gets the certificate by itself (ports **80** and **443** open on the router) |
-| **Folder** | `/volume1/docker/xiro` (Synology), `/share/Container/xiro` (QNAP) or `/opt/xiro` |
+| **Folder** | `/volume1/docker/xiro` (Synology), `/share/Container/xiro` (QNAP), `/Users/Shared/xiro` (Mac), or `/opt/xiro` |
 | **Before installing** | Checks Docker, Compose, the architecture, memory, disk, ports and that the domain resolves |
 | **On start** | Waits until everything answers; if something fails, it shows the status and the logs of each service |
 
@@ -90,7 +90,8 @@ Running it again is safe: it never touches `.env` or your data; it only repairs 
 | No questions (scripts, Ansible, cloud-init) | `… \| sudo sh -s -- --domain quiz.example.com --yes` |
 | Container Manager (Synology), Container Station (QNAP) or Portainer | [By hand, without the installer](#by-hand-without-the-installer): two downloads, the folders, and create the project from that folder |
 | A server that cannot reach GitHub | Bring `docker-compose.deploy.yml` and `.env.example` over by any means and follow [By hand, without the installer](#by-hand-without-the-installer). The images still come from Docker Hub |
-| Mac, Windows or an ARM machine (Raspberry Pi, Apple Silicon Mac) | The installer does not support them: the published images are x86_64. To try XiRo! on your computer, [install from source](#install-from-source) |
+| Mac with Apple Silicon or Intel | Start Docker Desktop. In Terminal, run the command above with `sh` in place of `sudo sh`. Docker pulls the image for your processor. |
+| Windows | To try XiRo! on your computer, [install from source](#install-from-source). |
 
 ### If you use your own reverse proxy
 

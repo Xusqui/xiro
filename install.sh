@@ -50,9 +50,10 @@ detect_nas() {
 }
 
 default_install_dir() {
-    case "$1" in
-        synology) echo /volume1/docker/xiro ;;
-        qnap) echo /share/Container/xiro ;;
+    case "$1:${HOST_OS:-Linux}" in
+        synology:*) echo /volume1/docker/xiro ;;
+        qnap:*) echo /share/Container/xiro ;;
+        none:Darwin) echo /Users/Shared/xiro ;;
         *) echo /opt/xiro ;;
     esac
 }
@@ -137,10 +138,11 @@ check_requirements() {
     [ -n "$compose_version" ] || fail "Falta Docker Compose v2 (el comando «docker compose»)."
     version_at_least "$compose_version" "$MIN_COMPOSE_VERSION" ||
         fail "Docker Compose $compose_version es antiguo: hace falta $MIN_COMPOSE_VERSION o posterior."
+    HOST_OS=$(uname -s)
     architecture=$(uname -m)
     case "$architecture" in
-        x86_64 | amd64) ;;
-        *) fail "Las imágenes de XiRo! son para x86_64 (amd64) y este equipo es $architecture." ;;
+        x86_64 | amd64 | aarch64 | arm64) ;;
+        *) fail "Las imágenes de XiRo! requieren AMD64 o ARM64 de 64 bits. Este equipo es $architecture." ;;
     esac
 }
 
@@ -199,6 +201,29 @@ resolve_settings() {
     fi
 }
 
+# El contenedor espera un identificador de 32 dígitos hexadecimales. macOS
+# proporciona el UUID mediante ioreg y Docker Desktop comparte la carpeta de XiRo!.
+configure_macos_machine_id() {
+    [ "$HOST_OS" = Darwin ] || return 0
+    machine_id_file=./config/host-machine-id
+    configured_machine_id_file=$(env_value XIRO_MACHINE_ID_FILE)
+    case "$configured_machine_id_file" in "" | "$machine_id_file") ;; *) return 0 ;; esac
+
+    if [ ! -f "$machine_id_file" ]; then
+        machine_id=$(ioreg -rd1 -c IOPlatformExpertDevice 2>/dev/null |
+            sed -n 's/.*"IOPlatformUUID" = "\([^"]*\)".*/\1/p' |
+            tr -d '-' | tr '[:upper:]' '[:lower:]')
+        if ! printf '%s\n' "$machine_id" | grep -Eq '^[0-9a-f]{32}$'; then
+            warn "No se pudo leer el identificador de hardware de macOS. XiRo! usará su identificador de reserva."
+            machine_id=
+        fi
+        printf '%s\n' "$machine_id" > "$machine_id_file"
+    fi
+    if [ -z "$configured_machine_id_file" ]; then
+        printf '\nXIRO_MACHINE_ID_FILE=%s\n' "$machine_id_file" >> .env
+    fi
+}
+
 install_files() {
     mkdir -p "$INSTALL_DIR"
     cd "$INSTALL_DIR"
@@ -215,6 +240,7 @@ install_files() {
     fi
     mv docker-compose.yml.new docker-compose.yml
     create_data_folders
+    configure_macos_machine_id
 }
 
 check_free_app_port() {

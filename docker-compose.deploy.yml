@@ -125,7 +125,7 @@ services:
       - ./public/images/personalizations:/usr/src/app/public/images/personalizations
       - ./logs:/usr/src/app/logs
       - ./config:/data/config
-      - /etc/machine-id:/host/machine-id:ro
+      - "${XIRO_MACHINE_ID_FILE:-/etc/machine-id}:/host/machine-id:ro"
       - xiro_secrets:/secrets:ro
     env_file: .env
     environment:

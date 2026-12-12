@@ -42,9 +42,9 @@
 
 ### Requisitos
 
-- Un servidor **Linux** o un **NAS** x86_64 (amd64) con **Docker** y **Docker Compose** 2.20 o posterior
+- Un servidor **Linux**, un **NAS** o un **Mac**, con procesador AMD64 o ARM64 de 64 bits, **Docker** y **Docker Compose** 2.20 o posterior. En Mac, usa **Docker Desktop**.
 - Un **dominio** que apunte a él (a XiRo! hay que entrar por `https://`)
-- Acceso por SSH con `sudo` (o como root), y `curl` o `wget`
+- `curl` o `wget`. En el servidor o NAS, acceso por SSH con `sudo` o como root.
 
 ### Instalar con un comando
 
@@ -59,7 +59,7 @@ Solo pregunta el dominio. Lo demás lo decide él:
 | | |
 |---|---|
 | **HTTPS** | En un NAS Synology o QNAP, o si los puertos 80/443 ya están en uso: tu propio proxy inverso ([apartado siguiente](#si-usas-tu-propio-proxy-inverso)). Si no, el contenedor `caddy` consigue el certificado él solo (puertos **80** y **443** abiertos en el router) |
-| **Carpeta** | `/volume1/docker/xiro` (Synology), `/share/Container/xiro` (QNAP) o `/opt/xiro` |
+| **Carpeta** | `/volume1/docker/xiro` (Synology), `/share/Container/xiro` (QNAP), `/Users/Shared/xiro` (Mac) o `/opt/xiro` |
 | **Antes de instalar** | Comprueba Docker, Compose, la arquitectura, la memoria, el disco, los puertos y que el dominio resuelva |
 | **Al arrancar** | Espera a que todo responda; si algo falla, enseña el estado y los logs de cada servicio |
 
@@ -90,7 +90,8 @@ Se puede repetir sin miedo: nunca toca el `.env` ni los datos; solo repara o act
 | Sin preguntas (scripts, Ansible, cloud-init) | `… \| sudo sh -s -- --domain quiz.example.com --yes` |
 | Container Manager (Synology), Container Station (QNAP) o Portainer | [A mano, sin el instalador](#a-mano-sin-el-instalador): dos descargas, las carpetas y crear el proyecto desde esa carpeta |
 | Un servidor que no llega a GitHub | Lleva `docker-compose.deploy.yml` y `.env.example` por cualquier medio y sigue [A mano, sin el instalador](#a-mano-sin-el-instalador). Las imágenes siguen viniendo de Docker Hub |
-| Mac, Windows o un equipo ARM (Raspberry Pi, Mac con Apple Silicon) | El instalador no los admite: las imágenes publicadas son x86_64. Para probar XiRo! en tu equipo, [instala desde el código fuente](#instalar-desde-el-codigo-fuente) |
+| Mac con Apple Silicon o Intel | Arranca Docker Desktop. En Terminal, ejecuta el comando de arriba sustituyendo `sudo sh` por `sh`. Docker descarga la variante de tu procesador. |
+| Windows | Para probar XiRo! en tu equipo, [instala desde el código fuente](#instalar-desde-el-codigo-fuente). |
 
 ### Si usas tu propio proxy inverso
 
