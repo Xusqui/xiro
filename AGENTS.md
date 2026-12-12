@@ -94,7 +94,7 @@ public/          # Static frontend: vanilla JS, hand-written CSS in public/css/ 
   js/presenter/  # Presenter client
   js/admin/      # Admin panel
   js/tv/         # TV/spectator view
-  ppt-addin/     # PowerPoint Office Add-in
+  ppt-addin/     # PowerPoint Office Add-in — DEPRECATED (2026-12-12), to be deleted: do not extend; removal list in its README
 ```
 
 ### Question types and content types

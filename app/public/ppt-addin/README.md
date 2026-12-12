@@ -1,5 +1,20 @@
 # XiRo! — Add-in para PowerPoint
 
+> ⚠️ **OBSOLETO (deprecated) desde el 12-12-2026.** Se va a eliminar: no añadir funciones ni corregir errores.
+
+## Qué borrar con él
+
+- `app/public/ppt-addin/` y `app/public/ppt-redirect.html`.
+- `app/routes/addin-log.routes.js` y sus dos líneas en `app/index.js`.
+- `app/routes/game.routes.js`: `/api/presenter-game-info/:pin` y `/api/presenter-game-questions/:pin`.
+- `app/routes/results.routes.js`: `/api/results/:pin/ranking.json`, `publicRankingLimiter` y `toPublicRanking`; en `services/db/game-session.service.js`, `getLastRankingByPin`.
+- `app/middlewares/security.js`: `https://appsforoffice.microsoft.com` y el hash de `ppt-redirect.html`; esa página también está en `app/scripts/check-csp-inline-hashes.js`.
+- Traducciones `language_*_ppt_taskpane.json` y `language_*_ppt_redirect.json`, sus líneas en cada `language_*.json` y las dos condiciones `/ppt-addin/` de `i18n-core.js` e `i18n-ui.js`.
+- La mención en `legal/privacidad.html`, `legal/en/privacy.html`, `AGENTS.md` y `CLAUDE.md`.
+- Los tests de todo lo anterior.
+
+**No borrar:** `/api/presenter-pins`, `/api/quizzes/validate/:pin`, `/api/qr` y el esquema `presenterPinParams`, que también usa el resto de XiRo!.
+
 **Versión:** 3.0.0  
 **Plataforma:** Office 365 Desktop (Mac y Windows) / PowerPoint Online  
 **Requisitos de API:** PowerPointApi 1.4+, DocumentEvents 1.1+

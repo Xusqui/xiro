@@ -282,7 +282,10 @@ function toPublicRanking(session) {
     return ranking.map(({ name, nickname, pts, score }) => ({ name, nickname, pts, score }));
 }
 
-/** Podio del complemento de PowerPoint, que puede usarse sin iniciar sesión en el panel. */
+/**
+ * Podio del complemento de PowerPoint, que puede usarse sin iniciar sesión en el panel.
+ * @deprecated Solo lo usa el complemento, que está obsoleto: se borra con él.
+ */
 router.get('/api/results/:pin/ranking.json', publicRankingLimiter, async (req, res, next) => {
     try {
         const session = await loadByPin(req, res, getLastRankingByPin);

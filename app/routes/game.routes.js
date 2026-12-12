@@ -47,7 +47,8 @@ router.get('/api/all-games', authenticateAdmin, async (req, res) => {
 
 /**
  * GET /api/presenter-game-info/:pin
- * Endpoint PÚBLICO para el add-in PowerPoint.
+ * @deprecated Se hizo para el complemento de PowerPoint (obsoleto); hoy no lo llama nadie.
+ * Endpoint PÚBLICO.
  * Devuelve nombre, tipo y número de preguntas de un juego visible al presentador.
  */
 const { pool } = require('../config/database');
@@ -115,7 +116,8 @@ router.get('/api/presenter-game-info/:pin', validateParams(schemas.presenterPinP
 
 /**
  * GET /api/presenter-game-questions/:pin
- * Endpoint PÚBLICO para el add-in PowerPoint.
+ * @deprecated Se hizo para el complemento de PowerPoint (obsoleto); hoy no lo llama nadie.
+ * Endpoint PÚBLICO.
  * Devuelve las preguntas (sin respuestas correctas) para pre-popular las diapositivas
  * en modo edición antes de iniciar la presentación.
  */

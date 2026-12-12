@@ -1,5 +1,6 @@
 /**
  * @fileoverview Endpoint de logs del Add-in de PowerPoint
+ * @deprecated El complemento está obsoleto: este fichero se borra con él (ver public/ppt-addin/README.md).
  *
  * POST /api/addin-log  → escribe una entrada en el logger del servidor
  *   Body: { level, module, message, data? }
