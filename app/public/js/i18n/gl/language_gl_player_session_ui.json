@@ -11,6 +11,8 @@
     "player.session_ui.connecting": "CONECTANDO...",
     "player.session_ui.connecting_wait": "Agarda un momento",
     "player.session_ui.reconnected": "RECONECTADO!",
+    "player.session_ui.retry_countdown": "Seguinte intento en {seconds} s",
+    "player.session_ui.retry_attempting": "Tentando reconectar…",
     "player.session_ui.team_label": "EQUIPO: {teamName}",
     "player.session_ui.waiting_game_start": "AGARDANDO O INICIO DO XOGO...",
     "player.session_ui.game_will_start": "A PARTIDA COMEZARÁ CANDO O PRESENTADOR INICIE O XOGO",

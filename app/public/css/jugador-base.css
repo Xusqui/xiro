@@ -174,6 +174,16 @@
     }
 }
 
+/* ===== SAFE AREA =====
+   viewport-fit=cover lleva la página bajo la muesca y la barra de inicio (webapp instalada y
+   Safari con la barra tintada); el contenido no debe quedar debajo. Sustituye al p-4 del body. */
+.player-safe-area {
+    padding-top: max(1rem, env(safe-area-inset-top));
+    padding-right: max(1rem, env(safe-area-inset-right));
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+    padding-left: max(1rem, env(safe-area-inset-left));
+}
+
 /* ===== CONTAINERS ===== */
 .app-container {
     min-height: 100vh;

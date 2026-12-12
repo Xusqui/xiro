@@ -59,25 +59,36 @@
     overflow-wrap: anywhere;
 }
 
-/* Carril indeterminado: el tramo verde recorre la pista mientras se reintenta */
-.rc-lane {
-    position: relative;
-    height: 10px;
+/* Cuenta atrás al siguiente intento: la barra se llena una vez en el retraso real de socket.io
+   y vuelve a cero al reintentar (ancho y transición los pone player-retry-countdown.js) */
+.rc-countdown {
     margin: 0.5rem auto 1rem;
+}
+
+.rc-countdown-track {
     max-width: 12rem;
+    height: 10px;
+    margin: 0 auto;
     overflow: hidden;
     border-radius: 9999px;
     background: #f1f5f9;
 }
 
-.rc-lane::before {
-    position: absolute;
-    inset: 0 auto 0 0;
-    width: 40%;
+.rc-countdown-fill {
+    display: block;
+    width: 0;
+    height: 100%;
     border-radius: inherit;
     background: linear-gradient(90deg, #8ab817, #557400);
-    content: '';
-    animation: rc-lane 1.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+.rc-countdown-text {
+    min-height: 1.2em; /* reserva la línea antes del primer intento: el texto no empuja la tarjeta */
+    margin: 0.4rem 0 0;
+    color: #475569;
+    font-size: 0.875rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
 }
 
 .rc-status {
@@ -118,16 +129,6 @@
 @keyframes rc-rise {
     from {
         transform: translateY(18px);
-    }
-}
-
-@keyframes rc-lane {
-    from {
-        transform: translateX(-100%);
-    }
-
-    to {
-        transform: translateX(250%);
     }
 }
 
@@ -179,23 +180,10 @@
     }
 }
 
-@keyframes rc-lane-breathe {
-    from {
-        opacity: 0.35;
-    }
-}
-
 @media (prefers-reduced-motion: reduce) {
     .rc-card,
-    .rc-mascot,
-    .rc-lane::before {
+    .rc-mascot {
         animation: none;
-    }
-
-    /* Sin desplazamiento, el carril entero respira: sigue diciendo «trabajando» sin parecer atascado */
-    .rc-lane::before {
-        width: 100%;
-        animation: rc-lane-breathe 1.2s ease-in-out infinite alternate;
     }
 }
 

@@ -41,3 +41,9 @@
 .border-b-orange-500{border-bottom-color:#f97316}
 .border-b-red-500{border-bottom-color:#ef4444}
 .border-b-pink-700{border-bottom-color:#be185d}
+/* Fondo del jugador en partida (jugador.html y juego-concluido.html): verde del logo oscurecido */
+.player-field{background-color:#344901;background-image:linear-gradient(160deg,#445e02,#283801)}
+/* Entrada del jugador sobre el fondo verde: campos y spinner en verde de acción (camaleon) */
+.focus\:border-camaleon-600:focus{border-color:#557400}
+.border-camaleon-200{border-color:#c9e898}
+.border-t-camaleon-600{border-top-color:#557400}

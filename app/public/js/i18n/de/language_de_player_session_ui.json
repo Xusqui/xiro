@@ -11,6 +11,8 @@
     "player.session_ui.connecting": "VERBINDEN...",
     "player.session_ui.connecting_wait": "Bitte warte einen Moment",
     "player.session_ui.reconnected": "VERBUNDEN!",
+    "player.session_ui.retry_countdown": "Nächster Versuch in {seconds} s",
+    "player.session_ui.retry_attempting": "Verbindung wird wiederhergestellt…",
     "player.session_ui.team_label": "TEAM: {teamName}",
     "player.session_ui.waiting_game_start": "WARTEN AUF DEN SPIELSTART...",
     "player.session_ui.game_will_start": "DAS SPIEL BEGINNT, WENN DER MODERATOR ES STARTET",

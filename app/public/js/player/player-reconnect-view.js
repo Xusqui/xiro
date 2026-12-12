@@ -16,6 +16,15 @@ const MASCOT_BY_STATE = Object.freeze({
 
 const FALLBACK_STATE = 'offline';
 
+/** Estados en los que socket.io reintenta solo: muestran cuánto falta para el siguiente intento. */
+const STATES_WITH_RETRY_COUNTDOWN = Object.freeze(['offline', 'server']);
+
+/** Barra y texto vacíos: los rellena player-retry-countdown.js con el retraso real de cada intento. */
+const RETRY_COUNTDOWN_HTML = `<div class="rc-countdown" aria-hidden="true">
+                    <div class="rc-countdown-track"><span class="rc-countdown-fill"></span></div>
+                    <p class="rc-countdown-text"></p>
+                </div>`;
+
 /** Los identificadores de acción son literales de player-main.js; nada más entra en el atributo. */
 const ACTION_ID_PATTERN = /^[a-z][a-z-]{0,39}$/;
 
@@ -49,7 +58,9 @@ function actionButton(action) {
 
 /**
  * HTML de la pantalla de reconexión. Todos los textos llegan ya traducidos y se escapan aquí.
- * Con acción, la espera depende del jugador: se quita el carril de progreso y se pinta el botón.
+ * Sin conexión o con el servidor reiniciando, socket.io reintenta solo: cuenta atrás al siguiente
+ * intento. Con acción, la espera depende del jugador: botón y ninguna cuenta atrás. En la recarga
+ * se espera al presentador, no a un intento: solo el camaleón.
  * @param {object} options
  * @param {'resuming'|'offline'|'server'|'retry'} options.state - Qué ha pasado
  * @param {string} options.title - Titular
@@ -62,14 +73,15 @@ function actionButton(action) {
 export function reconnectScreenHtml({ state, title, status = '', nickname = '', note = '', action }) {
     const screenState = knownState(state);
     const button = actionButton(action);
-    const lane = button ? '' : '<div class="rc-lane" aria-hidden="true"></div>';
+    const hasRetryCountdown = !button && STATES_WITH_RETRY_COUNTDOWN.includes(screenState);
+    const countdown = hasRetryCountdown ? RETRY_COUNTDOWN_HTML : '';
     return `
         <section class="rc rc--${screenState}" role="alert">
             <div class="rc-card">
                 <img class="rc-mascot" src="/images/chamaleon/${MASCOT_BY_STATE[screenState]}" alt="" width="168" height="168">
                 <h2 class="rc-title">${escapeHtml(title)}</h2>
                 ${optionalLine('rc-who', escapeHtml(nickname))}
-                ${lane}
+                ${countdown}
                 ${optionalLine('rc-status', escapeHtml(status))}
                 ${optionalLine('rc-note', escapeHtml(note))}
                 ${button}

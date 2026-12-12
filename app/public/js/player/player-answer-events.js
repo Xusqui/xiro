@@ -21,6 +21,7 @@ import { isTeamFillBlanks } from './player-fillblanks-team.js?v=20260922172926';
 import { enviarRespuestaHotspot } from './player-answer-hotspot.js?v=20261121150000';
 import { enviarRespuestaTriangle } from './player-answer-triangle.js?v=20261207120000';
 import { buildAnswerResultHTML } from './player-answer-result.js?v=20261119180000';
+import { teamRosterHtml } from './player-team-roster-view.js?v=20261212120000';
 import {
     appendCorrectAnswerToResult,
     rememberReveal,
@@ -175,6 +176,10 @@ function onRevealAnswer(data) {
 /** Modo equipos: respuesta enviada, a la espera del resto del equipo. */
 function onAnswerPending(data) {
     console.log('⏳ Esperando al equipo:', data);
+    // Llega una actualización por cada compañero que responde: comparar con la fila en pantalla
+    // para animar solo los recién llegados. En una pregunta nueva no hay fila y no se anima nada.
+    const rosterOnScreen = document.querySelector('.team-roster');
+    const previousAnswered = rosterOnScreen ? rosterOnScreen.getAttribute('data-answered') : undefined;
 
     document.body.innerHTML = _tHtml(`
         <div class="team-waiting-container">
@@ -195,11 +200,7 @@ function onAnswerPending(data) {
                 </div>
                 <p class="team-waiting-subtext">${_t('player.answer.players_answered', null, 'jugadores han respondido')}</p>
             </div>
-            <div class="loading-dots">
-                <div class="dot"></div>
-                <div class="dot"></div>
-                <div class="dot"></div>
-            </div>
+            ${teamRosterHtml({ answered: data.answered, total: data.total, previousAnswered })}
         </div>
     `);
 }

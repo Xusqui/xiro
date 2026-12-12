@@ -6,6 +6,7 @@
 import { socket, playerId } from './player-socket-config.js?v=20260922172926';
 import { mostrarModalMensaje } from '../shared/modal.js?v=20260922172926';
 import { reconnectScreenHtml } from './player-reconnect-view.js?v=20261207120000';
+import { watchRetryCountdown } from './player-retry-countdown.js?v=20261212120000';
 import {
     activarWakeLock,
     setupWakeLockVisibilityHandlers,
@@ -40,6 +41,11 @@ export function removeDisconnectOverlay() {
  * @param {Function} enviarPendiente - Función para reenviar respuestas pendientes
  */
 export function registerConnectionEvents(enviarPendiente) {
+    // Barra de «Sin conexión» / «Servidor reiniciando»: cuánto falta para el siguiente intento real
+    if (!watchRetryCountdown(socket.io)) {
+        console.warn('[player-connection] socket.io sin backoff: la cuenta atrás de reconexión queda vacía');
+    }
+
     const handleConnect = async () => {
         console.log('✅ Socket conectado:', socket.id);
         removeDisconnectOverlay();

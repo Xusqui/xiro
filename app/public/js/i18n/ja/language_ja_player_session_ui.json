@@ -11,6 +11,8 @@
     "player.session_ui.connecting": "接続中...",
     "player.session_ui.connecting_wait": "少々お待ちください",
     "player.session_ui.reconnected": "再接続しました！",
+    "player.session_ui.retry_countdown": "{seconds} 秒後に再試行します",
+    "player.session_ui.retry_attempting": "再接続しています…",
     "player.session_ui.team_label": "チーム: {teamName}",
     "player.session_ui.waiting_game_start": "ゲーム開始を待っています...",
     "player.session_ui.game_will_start": "進行役がゲームを開始するとゲームが始まります",

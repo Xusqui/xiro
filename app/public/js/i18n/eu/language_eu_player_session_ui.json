@@ -11,6 +11,8 @@
     "player.session_ui.connecting": "KONEKTATZEN...",
     "player.session_ui.connecting_wait": "Itxaron une bat",
     "player.session_ui.reconnected": "BERKONEKTATUTA!",
+    "player.session_ui.retry_countdown": "Hurrengo saiakera {seconds} s barru",
+    "player.session_ui.retry_attempting": "Berriro konektatzen saiatzen…",
     "player.session_ui.team_label": "TALDEA: {teamName}",
     "player.session_ui.waiting_game_start": "JOKOAREN HASIERA ITXAROTEN...",
     "player.session_ui.game_will_start": "PARTIDA AURKEZLEAK JOKOA HASTEN DUENEAN HASIKO DA",

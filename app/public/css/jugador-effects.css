@@ -254,38 +254,45 @@
     color: rgba(255, 255, 255, 0.7);
 }
 
-.loading-dots {
+/* Un círculo por compañero: quieto hasta que alguien responde; solo el recién llegado rebota */
+.team-roster {
     display: flex;
+    flex-wrap: wrap;
     gap: 0.5rem;
     justify-content: center;
+    max-width: 20rem;
+    margin-top: 1.25rem;
 }
 
-.loading-dots .dot {
-    width: 0.75rem;
-    height: 0.75rem;
-    background-color: white;
+.team-roster-seat {
+    display: grid;
+    place-items: center;
+    width: 2.125rem;
+    height: 2.125rem;
+    border: 3px solid rgba(255, 255, 255, 0.45);
     border-radius: 50%;
-    animation: dotPulse 1.4s infinite ease-in-out both;
+    color: white;
+    font-size: 0.875rem;
 }
 
-.loading-dots .dot:nth-child(1) {
-    animation-delay: -0.32s;
+.team-roster-seat.is-answered {
+    background-color: #22c55e;
+    border-color: #22c55e;
 }
 
-.loading-dots .dot:nth-child(2) {
-    animation-delay: -0.16s;
+.team-roster-seat.is-new {
+    animation: team-roster-fill 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-@keyframes dotPulse {
-
-    0%,
-    80%,
-    100% {
-        transform: scale(0);
+@keyframes team-roster-fill {
+    from {
+        transform: scale(0.6);
     }
+}
 
-    40% {
-        transform: scale(1);
+@media (prefers-reduced-motion: reduce) {
+    .team-roster-seat.is-new {
+        animation: none;
     }
 }
 

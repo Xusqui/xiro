@@ -3,10 +3,16 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#445e02">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="XiRo!">
     <meta name="xiro-i18n-sections" content="common,player">
     <title>XiRo! - Jugador</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="stylesheet" href="/css/common.css?v=20260922172926">
     <link rel="stylesheet" href="/css/output-player.css?v=20260922172926">
     <link rel="stylesheet" href="/css/jugador-base.css?v=20260922172926">
@@ -113,7 +119,7 @@
     <script defer src="/js/i18n/i18n-ui.js?v=20260922172926"></script>
 </head>
 
-<body class="bg-plum-700 h-dvh flex flex-col items-center justify-center font-sans text-white overflow-hidden p-4">
+<body class="player-field h-dvh flex flex-col items-center justify-center font-sans text-white overflow-hidden p-4 player-safe-area">
 
     <a href="#main-container" class="skip-link" data-i18n="common.skip_link">Saltar al contenido</a>
     <div id="main-container" role="main" class="w-full max-w-sm text-center">
@@ -125,13 +131,13 @@
                 <p class="text-sm text-slate-500 mb-3" data-i18n="player.session.hint">...</p>
                 <input type="text" id="session-input" placeholder="XXXXXX-XXXX" autofocus aria-label="ID de sesión"
                     data-i18n-aria-label="player.session.label" data-i18n-placeholder="player.session.placeholder"
-                    class="w-full p-4 mb-6 border-4 border-gray-100 rounded-2xl font-black text-xl text-center focus:border-plum-500 outline-none uppercase">
+                    class="w-full p-4 mb-6 border-4 border-gray-100 rounded-2xl font-black text-xl text-center focus:border-camaleon-600 outline-none uppercase">
                 <button data-player-action="validar-session" data-i18n="player.session.submit"
-                    class="btn-glass-3d w-full bg-plum-600 hover:bg-plum-700 text-white p-4 rounded-2xl font-black text-xl">...</button>
+                    class="btn-glass-3d w-full bg-camaleon-600 hover:bg-camaleon-700 text-white p-4 rounded-2xl font-black text-xl">...</button>
             </div>
             <div id="step-loading" class="hidden">
                 <div class="flex flex-col items-center gap-4 py-4">
-                    <div class="w-10 h-10 border-4 border-plum-200 border-t-plum-600 rounded-full animate-spin">
+                    <div class="w-10 h-10 border-4 border-camaleon-200 border-t-camaleon-600 rounded-full animate-spin">
                     </div>
                     <p class="text-slate-600 font-bold text-sm" data-i18n="player.loading">...</p>
                 </div>
@@ -140,12 +146,12 @@
                 <h2 class="text-slate-500 font-bold mb-2 uppercase text-sm" data-i18n="player.nickname.label">...</h2>
                 <input type="text" id="nickname-input" placeholder="APODO" maxlength="15" aria-label="¿Tu apodo?"
                     data-i18n-aria-label="player.nickname.label" data-i18n-placeholder="player.nickname.placeholder"
-                    class="w-full p-4 mb-6 border-4 border-gray-100 rounded-2xl font-black text-2xl text-center focus:border-plum-500 outline-none uppercase">
+                    class="w-full p-4 mb-6 border-4 border-gray-100 rounded-2xl font-black text-2xl text-center focus:border-camaleon-600 outline-none uppercase">
                 <p class="text-xs text-slate-500 mb-4" data-i18n="player.nickname.notice">Usa un apodo. No hace falta tu
                     nombre ni ningún dato que te identifique.</p>
                 <div id="avatar-picker" class="avp" hidden></div>
                 <button data-player-action="join-lobby" data-i18n="player.nickname.submit"
-                    class="w-full bg-green-600 text-white p-4 rounded-2xl font-black text-xl">...</button>
+                    class="btn-glass-3d w-full bg-camaleon-600 hover:bg-camaleon-700 text-white p-4 rounded-2xl font-black text-xl">...</button>
             </div>
             <p class="text-xs text-slate-500 mt-4" data-legal-links></p>
         </div>

@@ -19,7 +19,7 @@ function getGameArea() {
 }
 
 const BODY_CLASSES =
-    'bg-plum-700 h-dvh flex flex-col items-center justify-center font-sans text-white overflow-hidden p-4';
+    'player-field h-dvh flex flex-col items-center justify-center font-sans text-white overflow-hidden p-4 player-safe-area';
 
 function showScreen(html) {
     document.body.style.background = ''; // garantiza que no quede ningún inline bg residual
@@ -28,7 +28,7 @@ function showScreen(html) {
         area.innerHTML = _tHtml(html);
     } else {
         // answer-result (u otro módulo) reemplazó document.body.innerHTML borrando main-container.
-        // Recreamos el contenedor conservando el fondo morado del body.
+        // Recreamos el contenedor conservando el fondo verde del jugador (player-field).
         document.body.className = BODY_CLASSES;
         document.body.innerHTML = _tHtml(
             `<div id="main-container" class="w-full max-w-sm text-center h-full flex flex-col items-center justify-center">${html}</div>`

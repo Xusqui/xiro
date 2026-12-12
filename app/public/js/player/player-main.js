@@ -34,6 +34,7 @@ import { registerTrivialPlayerSocketHandlers } from './player-trivial-socket.js?
 import { registerReactionEvents } from './player-reactions.js?v=20261030180000';
 import { registerPlayerTimer } from './player-timer.js?v=20261121180000';
 import { registerPlayerHealth } from './player-health.js?v=20261201120000';
+import { requestPlayerFullscreen } from './player-fullscreen.js?v=20261212120000';
 
 if (window.XiroI18n && typeof window.XiroI18n.addSections === 'function') {
     void window.XiroI18n.addSections(['player'], { reload: false });
@@ -103,12 +104,16 @@ const PLAYER_CLICK_ACTIONS = {
     'trivial-category': withNumber('categoryIndex', i => callGlobal('trivialChooseCategoryPlayer', i))
 };
 
+// Botones de entrada: el toque es el gesto que la API de pantalla completa exige (Android).
+const FULLSCREEN_ENTRY_ACTIONS = new Set(['validar-session', 'validar-pin', 'join-lobby']);
+
 function setupPlayerActionDelegation() {
     document.addEventListener('click', event => {
         const actionElement = event.target.closest('[data-player-action]');
         if (!actionElement) return;
 
         const action = actionElement.dataset.playerAction;
+        if (FULLSCREEN_ENTRY_ACTIONS.has(action)) requestPlayerFullscreen();
         if (Object.hasOwn(PLAYER_CLICK_ACTIONS, action)) PLAYER_CLICK_ACTIONS[action](actionElement);
     });
 }
@@ -123,9 +128,11 @@ document.addEventListener('keydown', e => {
 
         if (step1 && !step1.classList.contains('hidden')) {
             // Si estamos en el paso 1 (ingreso de PIN), validar PIN
+            requestPlayerFullscreen();
             validarSession();
         } else if (step2 && !step2.classList.contains('hidden')) {
             // Si estamos en el paso 2 (ingreso de nombre), unirse al lobby
+            requestPlayerFullscreen();
             unirseAlLobby();
         }
     }

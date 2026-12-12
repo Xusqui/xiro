@@ -11,6 +11,8 @@
     "player.session_ui.connecting": "CONECTANDO...",
     "player.session_ui.connecting_wait": "Aguarda um momento",
     "player.session_ui.reconnected": "RECONNECTADO!",
+    "player.session_ui.retry_countdown": "Próxima tentativa em {seconds} s",
+    "player.session_ui.retry_attempting": "Tentando reconectar…",
     "player.session_ui.team_label": "EQUIPA: {teamName}",
     "player.session_ui.waiting_game_start": "AGUARDANDO O INÍCIO DO JOGO...",
     "player.session_ui.game_will_start": "O JOGO COMEÇARÁ QUANDO O APRESENTADOR INICIAR",

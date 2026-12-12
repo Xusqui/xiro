@@ -11,6 +11,8 @@
     "player.session_ui.connecting": "连接中...",
     "player.session_ui.connecting_wait": "请稍候",
     "player.session_ui.reconnected": "已重新连接！",
+    "player.session_ui.retry_countdown": "{seconds} 秒后重试",
+    "player.session_ui.retry_attempting": "正在尝试重新连接…",
     "player.session_ui.team_label": "队伍：{teamName}",
     "player.session_ui.waiting_game_start": "等待游戏开始...",
     "player.session_ui.game_will_start": "主持人开始游戏后将正式开始",
