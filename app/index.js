@@ -65,7 +65,6 @@ const resultsRoutes = require('./routes/results.routes');
 const contactRoutes = require('./routes/contact.routes');
 const legalInfoRoutes = require('./routes/legal-info.routes');
 const { startAdminTokenCleanup } = require('./services/db/admin-token-cleanup.service');
-const addinLogRoutes = require('./routes/addin-log.routes');
 
 // ===== SOCKETS =====
 const { initializeSocketIO } = require('./sockets/socket.manager');
@@ -186,7 +185,6 @@ app.use(uiSettingsRoutes);
 app.use(resultsRoutes);
 app.use(contactRoutes);
 app.use(legalInfoRoutes);
-app.use(addinLogRoutes);
 
 app.use(aiGeneratorRoutes);
 app.use(aiGeneratorConfigRoutes);

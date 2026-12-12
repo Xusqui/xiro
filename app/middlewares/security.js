@@ -66,7 +66,6 @@ function getAllowedCorsOrigins() {
 
 const BASE_SCRIPT_SRC = [
     "'self'",
-    'https://appsforoffice.microsoft.com',
     // Inline <script> blocks (hashes calculados sin whitespace strip)
     "'sha256-kFqSCZo0ilAnq5DWM22z6cLoTm9NnVlsj22FttxlMeY='", // presentador.html L55: playerId
     "'sha256-5BX3O2TUKJjWd+tx8lwWOsz5mcSyRjQHbccKr0d1rc8='", // presentador.html L79: loader timer
@@ -74,7 +73,6 @@ const BASE_SCRIPT_SRC = [
     // index.html: inline script moved to /js/core/index-init.js (served from 'self')
     "'sha256-crohukbLplnIHj8edMMOcYjlkk4PvtIugzYuH+gMzSQ='", // tv.html: playerId
     "'sha256-cxxpClMEX/wv6RWwz6Y1F0amAkNF0A1RcbfTz0sbqg0='", // juego-concluido.html / juego-finalizado-presentador.html
-    "'sha256-GN5mcXaPICRaVYTyha8rvCUnuZOH8P7yITutSD0PRK4='", // ppt-redirect.html
     "'sha256-ul/v0CisU7Zqw8SY+9SvXyoYEdITat4Z8gaRKnu25ak='", // fireworks-preview.html
     "'sha256-/bNMT1FX1R60pDTXWy84z5jdEX41AQQ9t5YR6nUppi0='", // xiro-results-viewer.html
 ];
@@ -131,7 +129,6 @@ const configureHelmet = () => {
                 directives: buildCspDirectives()
             },
             crossOriginEmbedderPolicy: false,
-            // cross-origin allows assets to be loaded by the add-in WebView
             crossOriginResourcePolicy: { policy: 'cross-origin' },
             frameguard: { action: 'sameorigin' },
             // cross-origin-opener-policy: same-origin no es necesario para esta app
@@ -148,13 +145,12 @@ const configureCORS = () => {
         origin: (origin, callback) => {
             const allowedOrigins = getAllowedCorsOrigins();
 
-            // Permitir requests sin origin (Postman, curl, mobile apps nativas,
-            // y PowerPoint Desktop cuyo WebView no envía origin)
+            // Permitir requests sin origin (Postman, curl, mobile apps nativas)
             if (!origin) {
                 return callback(null, true);
             }
 
-            // Verificar lista explícita o dominio del add-in de PowerPoint
+            // Verificar lista explícita
             if (allowedOrigins.includes(origin)) {
                 callback(null, true);
             } else {

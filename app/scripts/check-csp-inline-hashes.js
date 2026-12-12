@@ -8,7 +8,6 @@ const files = [
     'public/contact.html',
     'public/juego-concluido.html',
     'public/juego-finalizado-presentador.html',
-    'public/ppt-redirect.html',
     'public/health.html',
     'public/fireworks-preview.html',
     'public/xiro-results-viewer.html',

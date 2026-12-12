@@ -481,7 +481,6 @@
     function createSwitcher() {
         if (!document.body || document.getElementById('xiro-lang-switcher')) return;
         if (document.body.dataset.i18nSwitcher === 'off') return;
-        if (global.location.pathname.startsWith('/ppt-addin/')) return;
 
         const wrapper = document.createElement('div');
         wrapper.id = 'xiro-lang-switcher';

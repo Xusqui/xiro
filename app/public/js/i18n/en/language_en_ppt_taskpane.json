@@ -1,9 +1,0 @@
-{
-  "keys": {
-    "ppt_taskpane.page.title": "XiRo!",
-    "ppt_taskpane.header.title": "XiRo!",
-    "ppt_taskpane.status.inactive": "IDLE",
-    "ppt_taskpane.actions.session_state": "Session status",
-    "ppt_taskpane.status.starting": "Starting…"
-  }
-}

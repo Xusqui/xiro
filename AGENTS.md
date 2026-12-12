@@ -94,7 +94,6 @@ public/          # Static frontend: vanilla JS, hand-written CSS in public/css/ 
   js/presenter/  # Presenter client
   js/admin/      # Admin panel
   js/tv/         # TV/spectator view
-  ppt-addin/     # PowerPoint Office Add-in — DEPRECATED (2026-12-12), to be deleted: do not extend; removal list in its README
 ```
 
 ### Question types and content types
@@ -182,8 +181,6 @@ Extended pattern docs in `docs/`:
 - `CSS_GUIDE.md` — frontend CSS workflow
 - `MANUAL_MANTENIMIENTO_RAPIDO.md` — quick operational runbook
 - Feature docs (question types, slides, AI slides, reactions, avatars, navigation, updates, metrics, podium, music): see *Feature docs* under Architecture
-
-`xiro-chrome-extension/` — companion Chrome extension (separate project, own README).
 
 ## graphify
 

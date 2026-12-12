@@ -4,15 +4,12 @@
  *
  * GET /api/results/:pin/export.csv   → CSV de la última partida (solo administradores)
  * GET /api/results/:pin/export.json  → JSON equivalente (solo administradores)
- * GET /api/results/:pin/ranking.json → podio público: solo apodo y puntos, como lo ven los jugadores
  */
 
 const express = require('express');
-const rateLimit = require('express-rate-limit');
 const router = express.Router();
 const {
     getLastGameSessionByPin,
-    getLastRankingByPin,
     getGameSessionById,
     getGameSessionByShareToken,
     listRecentGameSessions,
@@ -133,13 +130,13 @@ function loadSessionById(req, res) {
     return id ? findSessionById(id, res) : Promise.resolve(null);
 }
 
-async function loadByPin(req, res, findByPin) {
+async function loadSessionByPin(req, res) {
     const pin = String(req.params.pin).toUpperCase().trim();
     if (!pin || pin.length < 3 || pin.length > 20) {
         res.status(400).json({ error: 'PIN inválido', code: 'PIN_INVALID' });
         return null;
     }
-    const session = await findByPin(pin);
+    const session = await getLastGameSessionByPin(pin);
     if (!session) {
         res.status(404).json({
             error: `No hay resultados guardados para el PIN ${pin}`,
@@ -150,8 +147,6 @@ async function loadByPin(req, res, findByPin) {
     }
     return session;
 }
-
-const loadSessionByPin = (req, res) => loadByPin(req, res, getLastGameSessionByPin);
 
 async function loadSessionByShareToken(req, res) {
     const shareToken = req.params.shareToken;
@@ -266,34 +261,6 @@ router.get('/api/results/session/:id/export-logs', authenticateAdmin, authorizeA
 registerExportRoutes('/api/results/:pin', [authenticateAdmin, authorizeAdmin], loadSessionByPin, (req, session) =>
     logger.info('Game session exported', { pin: session.pin, sessionId: session.id })
 );
-
-// El ID de sesión tiene pocas combinaciones: se limita para que no se puedan recorrer
-const publicRankingLimiter = rateLimit({
-    windowMs: 60 * 1000,
-    max: 30,
-    message: { error: 'Demasiadas peticiones. Inténtalo de nuevo en un minuto.', code: 'RANKING_RATE_LIMITED' },
-    standardHeaders: true,
-    legacyHeaders: false
-});
-
-// Lista blanca de campos: lo que se añada al ranking no se publica por omisión
-function toPublicRanking(session) {
-    const ranking = Array.isArray(session.final_ranking) ? session.final_ranking : [];
-    return ranking.map(({ name, nickname, pts, score }) => ({ name, nickname, pts, score }));
-}
-
-/**
- * Podio del complemento de PowerPoint, que puede usarse sin iniciar sesión en el panel.
- * @deprecated Solo lo usa el complemento, que está obsoleto: se borra con él.
- */
-router.get('/api/results/:pin/ranking.json', publicRankingLimiter, async (req, res, next) => {
-    try {
-        const session = await loadByPin(req, res, getLastRankingByPin);
-        if (session) res.json({ final_ranking: toPublicRanking(session) });
-    } catch (err) {
-        next(err);
-    }
-});
 
 // Rutas públicas compartidas (sin auth — acceso mediante share_token UUID no adivinable)
 registerExportRoutes('/api/results/shared/:shareToken', [], loadSessionByShareToken);

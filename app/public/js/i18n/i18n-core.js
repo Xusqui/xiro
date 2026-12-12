@@ -149,10 +149,6 @@
             sections.add('error_pages');
         }
 
-        if (normalized.includes('/ppt-addin/taskpane.html')) {
-            sections.add('ppt_taskpane');
-        }
-
         if (section.startsWith('manual')) {
             sections.add('manual_shells');
         }
