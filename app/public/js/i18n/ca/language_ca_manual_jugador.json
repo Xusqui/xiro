@@ -11,7 +11,7 @@
     "manual_player.join.s1.title": "Vés a xiro.pro",
     "manual_player.join.s1.text": "<p>Obre el navegador al teu mòbil o tauleta i vés a <strong>xiro.pro</strong>.</p><p>També pots escanejar el <strong>codi QR</strong> a la pantalla.</p>",
     "manual_player.join.s2.title": "Introdueix l'ID de sessió",
-    "manual_player.join.s2.text": "<p>Prem «Jugador» i introdueix el codi PIN que apareix a la pantalla del presentador (ex: XXXXXX-XXXX).</p>",
+    "manual_player.join.s2.text": "<p>Prem «Jugador» i introdueix el codi PIN que apareix a la pantalla del presentador (ex: XXXXXX-XXXX).</p><p><strong>iPhone</strong> · Obre la pàgina del jugador al Safari. Toca <strong>Compartir</strong> i tria <strong>Afegir a la pantalla d’inici</strong>. Si apareix l’opció <strong>Obrir com a app web</strong>, activa-la. Toca <strong>Afegir</strong> per obrir XiRo! des de la pantalla d’inici del teu iPhone.</p>",
     "manual_player.join.s3.title": "Tria el teu àlies",
     "manual_player.join.s3.text": "<p>Escriu el teu àlies (màx. 15 caràcters). Apareixerà al rànquing final.</p>",
     "manual_player.join.s4.title": "Selecciona equip",

@@ -11,7 +11,7 @@
     "manual_player.join.s1.title": "Allez sur xiro.pro",
     "manual_player.join.s1.text": "<p>Ouvrez le navigateur sur votre téléphone ou tablette et allez sur <strong>xiro.pro</strong>.</p><p>Vous pouvez aussi scanner le <strong>code QR</strong> à l'écran.</p>",
     "manual_player.join.s2.title": "Entrez l'ID de session",
-    "manual_player.join.s2.text": "<p>Appuyez sur «Joueur» et entrez le code PIN affiché sur l'écran du présentateur (ex : XXXXXX-XXXX).</p>",
+    "manual_player.join.s2.text": "<p>Appuyez sur «Joueur» et entrez le code PIN affiché sur l'écran du présentateur (ex : XXXXXX-XXXX).</p><p><strong>iPhone</strong> · Ouvrez la page du joueur dans Safari. Touchez <strong>Partager</strong>, puis <strong>Sur l’écran d’accueil</strong>. Si l’option <strong>Ouvrir comme app web</strong> est proposée, activez-la. Touchez <strong>Ajouter</strong> pour pouvoir ouvrir XiRo! depuis l’écran d’accueil.</p>",
     "manual_player.join.s3.title": "Choisissez votre pseudo",
     "manual_player.join.s3.text": "<p>Tapez votre pseudo (max. 15 caractères). Il apparaîtra dans le classement final.</p>",
     "manual_player.join.s4.title": "Choisissez une équipe",

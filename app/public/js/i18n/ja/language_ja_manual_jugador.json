@@ -11,7 +11,7 @@
     "manual_player.join.s1.title": "xiro.pro にアクセス",
     "manual_player.join.s1.text": "<p>スマートフォンまたはタブレットでブラウザを開き、<strong>xiro.pro</strong> にアクセスします。</p><p>画面の<strong>QRコード</strong>をスキャンすることもできます。</p>",
     "manual_player.join.s2.title": "セッション ID を入力",
-    "manual_player.join.s2.text": "<p>「プレイヤー」をタップし、プレゼンターの画面に表示されている PIN コードを入力します（例：XXXXXX-XXXX）。</p>",
+    "manual_player.join.s2.text": "<p>「プレイヤー」をタップし、プレゼンターの画面に表示されている PIN コードを入力します（例：XXXXXX-XXXX）。</p><p><strong>iPhone</strong>の場合：Safariでプレイヤーページを開きます。<strong>共有</strong>をタップして、<strong>ホーム画面に追加</strong>を選びます。<strong>ウェブアプリとして開く</strong>が表示されたらオンにします。<strong>追加</strong>をタップすると、ホーム画面からXiRo!を開けます。</p>",
     "manual_player.join.s3.title": "ニックネームを選ぶ",
     "manual_player.join.s3.text": "<p>ニックネームを入力します（最大 15 文字）。最終ランキングに表示されます。</p>",
     "manual_player.join.s4.title": "チームを選ぶ",

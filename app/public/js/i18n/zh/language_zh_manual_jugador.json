@@ -11,7 +11,7 @@
     "manual_player.join.s1.title": "访问 xiro.pro",
     "manual_player.join.s1.text": "<p>在手机或平板上打开浏览器，访问 <strong>xiro.pro</strong>。</p><p>您也可以扫描屏幕上的 <strong>QR 码</strong>。</p>",
     "manual_player.join.s2.title": "输入会话 ID",
-    "manual_player.join.s2.text": "<p>点击「玩家」，输入主持人屏幕上显示的 PIN 码（例如：XXXXXX-XXXX）。</p>",
+    "manual_player.join.s2.text": "<p>点击「玩家」，输入主持人屏幕上显示的 PIN 码（例如：XXXXXX-XXXX）。</p><p><strong>iPhone</strong>：在 Safari 浏览器中打开玩家页面。轻点<strong>共享</strong>，然后选择<strong>添加到主屏幕</strong>。如果看到<strong>作为网页 App 打开</strong>，请将它打开。轻点<strong>添加</strong>后，即可从主屏幕打开 XiRo!。</p>",
     "manual_player.join.s3.title": "选择您的昵称",
     "manual_player.join.s3.text": "<p>输入您的昵称（最多 15 个字符）。它将出现在最终排名中。</p>",
     "manual_player.join.s4.title": "选择队伍",

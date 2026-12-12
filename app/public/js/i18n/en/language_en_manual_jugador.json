@@ -11,7 +11,7 @@
     "manual_player.join.s1.title": "Go to xiro.pro",
     "manual_player.join.s1.text": "<p>Open the browser on your phone or tablet and go to <strong>xiro.pro</strong>.</p><p>You can also scan the <strong>QR code</strong> on screen.</p>",
     "manual_player.join.s2.title": "Enter the Session ID",
-    "manual_player.join.s2.text": "<p>Tap «Player» and enter the PIN code shown on the presenter's screen (e.g. XXXXXX-XXXX).</p>",
+    "manual_player.join.s2.text": "<p>Tap «Player» and enter the PIN code shown on the presenter's screen (e.g. XXXXXX-XXXX).</p><p><strong>iPhone</strong> · Open the player page in Safari. Tap <strong>Share</strong> and choose <strong>Add to Home Screen</strong>. If you see <strong>Open as Web App</strong>, turn it on. Tap <strong>Add</strong> to open XiRo! from your Home Screen.</p>",
     "manual_player.join.s3.title": "Choose your nickname",
     "manual_player.join.s3.text": "<p>Type your nickname (max. 15 characters). It will appear in the final ranking.</p>",
     "manual_player.join.s4.title": "Select a team",

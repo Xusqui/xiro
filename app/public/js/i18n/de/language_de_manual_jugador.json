@@ -11,7 +11,7 @@
     "manual_player.join.s1.title": "Gehe zu xiro.pro",
     "manual_player.join.s1.text": "<p>Öffne den Browser auf deinem Handy oder Tablet und gehe zu <strong>xiro.pro</strong>.</p><p>Du kannst auch den <strong>QR-Code</strong> auf dem Bildschirm scannen.</p>",
     "manual_player.join.s2.title": "Sitzungs-ID eingeben",
-    "manual_player.join.s2.text": "<p>Tippe auf «Spieler» und gib den PIN-Code ein, der auf dem Bildschirm des Präsentators angezeigt wird (z.B. XXXXXX-XXXX).</p>",
+    "manual_player.join.s2.text": "<p>Tippe auf «Spieler» und gib den PIN-Code ein, der auf dem Bildschirm des Präsentators angezeigt wird (z.B. XXXXXX-XXXX).</p><p><strong>iPhone</strong> · Öffne die Spielerseite in Safari. Tippe auf <strong>Teilen</strong> und wähle <strong>Zu Home-Bildschirm hinzufügen</strong>. Aktiviere <strong>Als Web-App öffnen</strong>, falls die Option angezeigt wird. Tippe auf <strong>Hinzufügen</strong>, um XiRo! direkt vom Home-Bildschirm zu öffnen.</p>",
     "manual_player.join.s3.title": "Wähle deinen Spitznamen",
     "manual_player.join.s3.text": "<p>Gib deinen Spitznamen ein (max. 15 Zeichen). Er erscheint im Abschlussranking.</p>",
     "manual_player.join.s4.title": "Team auswählen",
