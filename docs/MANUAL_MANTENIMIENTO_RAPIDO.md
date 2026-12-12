@@ -198,6 +198,16 @@ watch -n 5 'curl -s http://localhost:3000/api/metrics | jq'
 watch -n 2 'curl -s http://localhost:3000/api/metrics | jq .players.active_now'
 ```
 
+### Encontrar lo que va lento
+
+Las peticiones y consultas de 500 ms o más quedan en el log como `Petición lenta` y `Consulta lenta`. Con el `traceId` de una petición se ven sus consultas:
+
+```bash
+grep -aE "Petición lenta|Consulta lenta" logs/pm2-out.log | tail -20
+```
+
+La velocidad que ven los usuarios está en el panel: Configuración → Servidor → Salud del servidor → Dispositivos. Para medir las páginas con un móvil y 4G lento simulados, ver `docs/PERFORMANCE.md`.
+
 ### Comando de Diagnóstico Rápido
 ```bash
 #!/bin/bash

@@ -1,7 +1,7 @@
 /**
  * @fileoverview «Salud del servidor»: pestañas Resumen / Dispositivos / Registros (patrón WAI-ARIA
  * tabs, con flechas), la carga bajo demanda de Dispositivos (vistas de health-devices*-view.js) y los
- * filtros de los logs. Requiere server-health.js y server-health-logs.js.
+ * filtros de los logs. Requiere server-health.js, server-health-page-speed.js y server-health-logs.js.
  */
 
 const _XSH_TABS = [
@@ -47,7 +47,9 @@ function _xshTabPanelHtml(id) {
         `${_xshSelect('data-xsh-devices-browser', _t('health.devices.filter.browser_label'), [['', _t('health.devices.filter.all_browsers')]])}</div>` +
         `<p class="xsh-note">${escapeHtml(_t('health.devices.legend'))}</p><div data-xsh-slot="devices"></div>` +
         `<h4 class="xsh-subhead">${escapeHtml(_t('health.devices.perf.title'))}</h4><p class="xsh-note">${escapeHtml(_t('health.devices.perf.legend'))}</p>` +
-        `<div data-xsh-slot="devices-perf"></div></section>`;
+        `<div data-xsh-slot="devices-perf"></div>` +
+        `<h4 class="xsh-subhead">${escapeHtml(_t('health.speed.title'))}</h4><p class="xsh-note">${escapeHtml(_t('health.speed.legend'))}</p>` +
+        `<div data-xsh-slot="page-speed"></div></section>`;
 }
 
 function _xshPaintErrorBadge() {
@@ -95,6 +97,7 @@ function _xshFillDeviceSelect(select, options) {
 
 /** Pide el informe de dispositivos del periodo elegido; una respuesta tardía de otro periodo se descarta. */
 async function _xshLoadDevices() {
+    void _xshLoadPageSpeed(_xshDevices.period);
     const requestId = ++_xshDevices.requestId;
     _xshSlot('devices').innerHTML = '<div class="xsh-skeleton xsh-skeleton--table"></div>';
     try {

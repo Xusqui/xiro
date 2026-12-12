@@ -193,43 +193,38 @@ async function cloneQuestion(client, question, newBankId) {
     return newQuestionResult.rows[0].id;
 }
 
-async function cloneQuestionOptions(client, sourceQuestionId, targetQuestionId) {
-    const optionsResult = await client.query(
-        `SELECT option_text, is_correct, justification, order_index, match_value, option_image_url
-         FROM options
-         WHERE question_id = $1
-         ORDER BY COALESCE(order_index, id)`,
-        [sourceQuestionId]
+/**
+ * Copia las opciones de todas las preguntas en una sola consulta, sin traerlas al servidor.
+ * @param {Object} client - Cliente pg de la transacción
+ * @param {number[]} sourceQuestionIds - Preguntas originales
+ * @param {number[]} targetQuestionIds - Sus copias, en el mismo orden
+ */
+async function cloneOptions(client, sourceQuestionIds, targetQuestionIds) {
+    await client.query(
+        `INSERT INTO options
+         (question_id, option_text, is_correct, justification, order_index, match_value, option_image_url)
+         SELECT copied.target_id, COALESCE(o.option_text, ''), o.is_correct, o.justification, o.order_index,
+                o.match_value, NULLIF(o.option_image_url, '')
+         FROM unnest($1::int[], $2::int[]) AS copied(source_id, target_id)
+         JOIN options o ON o.question_id = copied.source_id
+         ORDER BY copied.target_id, COALESCE(o.order_index, o.id)`,
+        [sourceQuestionIds, targetQuestionIds]
     );
-
-    for (const option of optionsResult.rows) {
-        await client.query(
-            `INSERT INTO options
-             (question_id, option_text, is_correct, justification, order_index, match_value, option_image_url)
-             VALUES ($1, $2, $3, $4, $5, $6, $7)`,
-            [
-                targetQuestionId,
-                option.option_text || '',
-                option.is_correct,
-                option.justification,
-                option.order_index,
-                option.match_value,
-                option.option_image_url || null
-            ]
-        );
-    }
 }
 
 async function copyQuestionsToMergedBank(client, questions, newBankId) {
-    let totalQuestions = 0;
-
+    const newQuestionIds = [];
     for (const question of questions) {
-        const newQuestionId = await cloneQuestion(client, question, newBankId);
-        await cloneQuestionOptions(client, question.id, newQuestionId);
-        totalQuestions++;
+        newQuestionIds.push(await cloneQuestion(client, question, newBankId));
     }
-
-    return totalQuestions;
+    if (questions.length) {
+        await cloneOptions(
+            client,
+            questions.map(question => question.id),
+            newQuestionIds
+        );
+    }
+    return questions.length;
 }
 
 function buildMergeSuccessResponse({ newBankId, pin, totalQuestions, bankIds, bankNames, newName }) {

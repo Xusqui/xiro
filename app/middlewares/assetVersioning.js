@@ -23,6 +23,9 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const { svgRefs, versionSvgRefs } = require('./svgAssetRefs');
+const { injectModulePreloads, staticImportPaths } = require('./modulePreload');
+const { createScriptBundles, isStrictScript } = require('./scriptBundles');
+const { createI18nBundles } = require('./i18nBundles');
 
 const PUBLIC_DIR = path.join(__dirname, '..', 'public');
 
@@ -99,8 +102,13 @@ function getFileInfo(absPath) {
             return cached;
         }
         const buffer = fs.readFileSync(absPath);
-        const imports = /\.(js|css)$/.test(absPath) ? parseDeps(buffer.toString('utf8'), absPath) : [];
-        const info = { mtimeMs: stat.mtimeMs, hash: sha1(buffer), imports };
+        const text = /\.(js|css)$/.test(absPath) ? buffer.toString('utf8') : '';
+        const info = {
+            mtimeMs: stat.mtimeMs,
+            hash: sha1(buffer),
+            imports: parseDeps(text, absPath),
+            isStrict: isStrictScript(text)
+        };
         fileInfoCache.set(absPath, info);
         return info;
     } catch {
@@ -210,13 +218,57 @@ function versionJsImports(content, baseDir) {
     });
 }
 
+/** Ficheros que un módulo importa de forma estática; se relee solo cuando cambia. */
+function staticImportsOf(absPath) {
+    const info = getFileInfo(absPath);
+    if (!info) return [];
+    if (!info.staticImports) {
+        const baseDir = path.dirname(absPath);
+        info.staticImports = staticImportPaths(fs.readFileSync(absPath, 'utf8'))
+            .map(assetPath => resolveAssetAbsPath(baseDir, assetPath))
+            .filter(Boolean);
+    }
+    return info.staticImports;
+}
+
+function versionedUrlFor(absPath) {
+    const hash = hashFor(absPath.slice(PUBLIC_DIR.length), PUBLIC_DIR);
+    return hash && `${absPath.slice(PUBLIC_DIR.length).split(path.sep).join('/')}?v=${hash}`;
+}
+
+const scriptBundles = createScriptBundles({
+    publicDir: PUBLIC_DIR,
+    describeScript(src) {
+        const file = resolveAssetAbsPath(PUBLIC_DIR, src);
+        const info = file && getFileInfo(file);
+        return { exists: Boolean(info), isStrict: Boolean(info?.isStrict) };
+    },
+    versionOf: srcs => sha1(srcs.map(src => `${src}:${hashFor(src, PUBLIC_DIR)}`).join('\n')),
+    async readScript(src) {
+        const file = resolveAssetAbsPath(PUBLIC_DIR, src);
+        const code = await fs.promises.readFile(file, 'utf8');
+        return versionFile('js', file, code) ?? code;
+    }
+});
+
+const i18nBundles = createI18nBundles({ i18nDir: I18N_DIR, getVersion: getI18nJsonHash });
+
+function versionHtml(content, absFile) {
+    const baseDir = path.dirname(absFile);
+    return injectModulePreloads(versionHtmlExternalRefs(scriptBundles.rewritePage(content, absFile), baseDir), {
+        resolveEntry: src => resolveAssetAbsPath(baseDir, src),
+        staticImportsOf,
+        urlFor: versionedUrlFor
+    });
+}
+
 const CONTENT_TYPES = { html: 'html', js: 'application/javascript', css: 'css' };
 
 // Contenido versionado de un .html/.js/.css, o null si no hay nada que reescribir.
 function versionFile(kind, absFile, content) {
     const baseDir = path.dirname(absFile);
     const hashFromHere = assetPath => hashFor(assetPath, baseDir);
-    if (kind === 'html') return versionHtmlExternalRefs(content, baseDir);
+    if (kind === 'html') return versionHtml(content, absFile);
     if (kind === 'css') return svgRefs(content, absFile).length ? versionSvgRefs(content, absFile, hashFromHere) : null;
 
     const isI18nCore = absFile === I18N_CORE;
@@ -245,9 +297,14 @@ function versionFile(kind, absFile, content) {
 function cacheControlFor(kind, req, absFile) {
     if (kind === 'html') return 'no-cache';
     const requested = req.query && req.query.v;
-    const own = hashFor('/' + path.relative(PUBLIC_DIR, absFile).split(path.sep).join('/'), PUBLIC_DIR);
-    if (requested && requested !== own) return 'no-cache';
+    if (requested && !isCurrentVersion(req, absFile)) return 'no-cache';
     return 'public, max-age=31536000, immutable';
+}
+
+function isCurrentVersion(req, absFile) {
+    const requested = req.query && req.query.v;
+    const own = hashFor('/' + path.relative(PUBLIC_DIR, absFile).split(path.sep).join('/'), PUBLIC_DIR);
+    return Boolean(requested) && requested === own;
 }
 
 /**
@@ -260,6 +317,13 @@ function cacheControlFor(kind, req, absFile) {
 function assetVersioningMiddleware(req, res, next) {
     if (req.method !== 'GET' && req.method !== 'HEAD') {
         return next();
+    }
+
+    if (req.path.startsWith('/js/bundles/')) {
+        return scriptBundles.serve(req, res, next);
+    }
+    if (req.path.startsWith('/js/i18n/bundles/')) {
+        return i18nBundles.serve(req, res, next);
     }
 
     const reqPath = req.path === '/' ? '/index.html' : req.path;
@@ -276,6 +340,8 @@ function assetVersioningMiddleware(req, res, next) {
     fs.readFile(absFile, 'utf8', (err, content) => {
         // No existe / no legible, o nada que reescribir: static lo sirve (o devuelve 404)
         const versioned = err ? null : versionFile(kind, absFile, content);
+        // Lo lee compressedAssetCache: solo se guarda lo que corresponde a su ?v=
+        res.locals.isCurrentAssetVersion = !err && kind !== 'html' && isCurrentVersion(req, absFile);
         if (versioned === null) {
             return next();
         }

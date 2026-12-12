@@ -9,7 +9,7 @@
     "manual_admin.tools.salud.overview": "Onglet « Résumé »",
     "manual_admin.tools.salud.overview_desc": "Services, processus (CPU, boucle d'événements, mémoire), base de données, parties et joueurs, cache, sockets et salles, workers et minuteurs, courbes d'évolution depuis l'ouverture de la section et erreurs récentes.",
     "manual_admin.tools.salud.devices": "Onglet « Appareils »",
-    "manual_admin.tools.salud.devices_desc": "Avec quels systèmes, navigateurs et types d'appareil les joueurs se connectent sur les dernières 24 heures, 7 jours ou 30 jours, avec des filtres par système et navigateur. Ni les pseudos ni l'identifiant complet du navigateur ne sont enregistrés.",
+    "manual_admin.tools.salud.devices_desc": "Avec quels systèmes, navigateurs et types d'appareil les joueurs se connectent sur les dernières 24 heures, 7 jours ou 30 jours, avec des filtres par système et navigateur. Ni les pseudos ni l'identifiant complet du navigateur ne sont enregistrés. Affiche aussi la vitesse de chargement de chaque page dans les navigateurs des utilisateurs : le pourcentage de visites où elle était bonne, en rouge sous 75 %.",
     "manual_admin.tools.salud.logs": "Onglet « Journaux »",
     "manual_admin.tools.salud.logs_desc": "Journaux du serveur en direct, filtrables par niveau (erreurs, avertissements, informations, HTTP, débogage) et par texte, appareil ou salle."
   }

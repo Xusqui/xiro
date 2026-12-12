@@ -9,7 +9,7 @@
     "manual_admin.tools.salud.overview": "Pestaña «Resumen»",
     "manual_admin.tools.salud.overview_desc": "Servicios, proceso (CPU, bucle de eventos, memoria), base de datos, partidas y jugadores, caché, sockets y salas, workers y temporizadores, gráficas de evolución desde que abriste la sección y errores recientes.",
     "manual_admin.tools.salud.devices": "Pestaña «Dispositivos»",
-    "manual_admin.tools.salud.devices_desc": "Con qué sistemas, navegadores y tipos de dispositivo se conectan los jugadores en las últimas 24 horas, 7 días o 30 días, con filtros por sistema y navegador. No se guardan apodos ni el identificador completo del navegador.",
+    "manual_admin.tools.salud.devices_desc": "Con qué sistemas, navegadores y tipos de dispositivo se conectan los jugadores en las últimas 24 horas, 7 días o 30 días, con filtros por sistema y navegador. No se guardan apodos ni el identificador completo del navegador. También muestra la velocidad de carga de cada página en los navegadores de los usuarios: el porcentaje de visitas en que fue buena, en rojo si no llega al 75 %.",
     "manual_admin.tools.salud.logs": "Pestaña «Registros»",
     "manual_admin.tools.salud.logs_desc": "Registros del servidor en vivo, filtrables por nivel (errores, avisos, información, HTTP, depuración) y por texto, dispositivo o sala."
   }

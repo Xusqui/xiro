@@ -9,7 +9,7 @@
     "manual_admin.tools.salud.overview": "“概览”选项卡",
     "manual_admin.tools.salud.overview_desc": "服务、进程（CPU、事件循环、内存）、数据库、游戏和玩家、缓存、套接字和房间、工作进程和计时器、打开该部分以来的趋势图以及最近的错误。",
     "manual_admin.tools.salud.devices": "“设备”选项卡",
-    "manual_admin.tools.salud.devices_desc": "显示过去 24 小时、7 天或 30 天内玩家使用的系统、浏览器和设备类型，可按系统和浏览器筛选。不会保存昵称或完整的浏览器标识。",
+    "manual_admin.tools.salud.devices_desc": "显示过去 24 小时、7 天或 30 天内玩家使用的系统、浏览器和设备类型，可按系统和浏览器筛选。不会保存昵称或完整的浏览器标识。还会显示各页面在用户浏览器中的加载速度：速度良好的访问所占百分比，低于 75% 时显示为红色。",
     "manual_admin.tools.salud.logs": "“日志”选项卡",
     "manual_admin.tools.salud.logs_desc": "实时服务器日志，可按级别（错误、警告、信息、HTTP、调试）以及文本、设备或房间筛选。"
   }

@@ -18,8 +18,8 @@ function mostrarTodosTrivial() {
 async function renderVistaTrivial() {
     clearUnsavedChangesGuard();
     activeView = 'trivial'; // También al volver del editor sin pasar por mostrarVista
-    const res = await fetchWithAuth('/api/trivial-games');
-    const games = await res.json();
+    const games = await cargarListaDeVista('trivial', '/api/trivial-games');
+    if (!games) return;
     const area = document.getElementById('editorArea');
 
     area.innerHTML = _tHtml(`

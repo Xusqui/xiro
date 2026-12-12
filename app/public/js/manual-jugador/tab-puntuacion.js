@@ -8,7 +8,7 @@ export function getTabPuntuacionHTML() {
             title: _t('manual_player.score.exact.title'),
             text: _t('manual_player.score.exact.text'),
             placeholderId: 'img-score-green',
-            imgSrc: './images/manual/img-score-green.jpg',
+            imgSrc: './images/manual/img-score-green.webp',
             mascotImg: 'party.svg'
         },
         {
@@ -17,7 +17,7 @@ export function getTabPuntuacionHTML() {
             title: _t('manual_player.score.approx.title'),
             text: _t('manual_player.score.approx.text'),
             placeholderId: 'img-score-yellow',
-            imgSrc: './images/manual/img-score-yellow.jpg',
+            imgSrc: './images/manual/img-score-yellow.webp',
             mascotImg: 'thinking.svg'
         },
         {
@@ -26,7 +26,7 @@ export function getTabPuntuacionHTML() {
             title: _t('manual_player.score.fail.title'),
             text: _t('manual_player.score.fail.text'),
             placeholderId: 'img-score-red',
-            imgSrc: './images/manual/img-score-red.jpg',
+            imgSrc: './images/manual/img-score-red.webp',
             mascotImg: 'angry.svg'
         }
     ];
@@ -38,7 +38,7 @@ export function getTabPuntuacionHTML() {
             title: _t('manual_player.score.streak.title'),
             text: _t('manual_player.score.streak.text'),
             placeholderId: 'img-score-streak',
-            imgSrc: './images/manual/img-score-streak.jpg',
+            imgSrc: './images/manual/img-score-streak.webp',
             mascotImg: 'cool.svg',
             isSmall: true
         },
@@ -48,7 +48,7 @@ export function getTabPuntuacionHTML() {
             title: _t('manual_player.score.double.title'),
             text: _t('manual_player.score.double.text'),
             placeholderId: 'img-score-double',
-            imgSrc: './images/manual/img-score-double.jpg',
+            imgSrc: './images/manual/img-score-double.webp',
             mascotImg: 'love.svg',
             isSmall: true
         }

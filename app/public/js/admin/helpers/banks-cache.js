@@ -7,6 +7,15 @@
 let banksCache = null;
 let banksCacheTimestamp = null;
 const CACHE_DURATION = 60000; // 60 segundos
+let banksRequest = null; // Petición en curso: quien llegue mientras tanto espera la misma
+
+async function _requestBanks() {
+    const res = await fetchWithAuth('/api/banks?includeCount=true');
+    const banks = await res.json();
+    banksCache = banks;
+    banksCacheTimestamp = Date.now();
+    return banks;
+}
 
 /**
  * Obtiene todos los bancos con conteo de preguntas (con caché)
@@ -21,15 +30,13 @@ async function getAllBanksWithCounts(forceRefresh = false) {
         return banksCache;
     }
 
-    // Cargar desde servidor
-    const res = await fetchWithAuth('/api/banks?includeCount=true');
-    const banks = await res.json();
+    if (!forceRefresh && banksRequest) return await banksRequest;
 
-    // Actualizar caché
-    banksCache = banks;
-    banksCacheTimestamp = now;
-
-    return banks;
+    const request = _requestBanks().finally(() => {
+        if (banksRequest === request) banksRequest = null;
+    });
+    banksRequest = request;
+    return await request;
 }
 
 /**

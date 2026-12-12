@@ -8,7 +8,7 @@ export function getTabResponderHTML() {
             title: _t('manual_player.answer.quiz.title'),
             text: _t('manual_player.answer.quiz.text'),
             placeholderId: 'img-quiz',
-            imgSrc: './images/manual/img-quiz.jpg',
+            imgSrc: './images/manual/img-quiz.webp',
             mascotImg: 'thinking.svg'
         },
         {
@@ -17,7 +17,7 @@ export function getTabResponderHTML() {
             title: _t('manual_player.answer.quiz_img.title'),
             text: _t('manual_player.answer.quiz_img.text'),
             placeholderId: 'img-quiz-img',
-            imgSrc: './images/manual/img-quiz-img.jpg',
+            imgSrc: './images/manual/img-quiz-img.webp',
             mascotImg: 'hello.svg'
         },
         {
@@ -26,7 +26,7 @@ export function getTabResponderHTML() {
             title: _t('manual_player.answer.quiz_music.title'),
             text: _t('manual_player.answer.quiz_music.text'),
             placeholderId: 'img-quiz-music',
-            imgSrc: './images/manual/img-quiz-music.jpg',
+            imgSrc: './images/manual/img-quiz-music.webp',
             mascotImg: 'party.svg'
         },
         {
@@ -35,7 +35,7 @@ export function getTabResponderHTML() {
             title: _t('manual_player.answer.survey.title'),
             text: _t('manual_player.answer.survey.text'),
             placeholderId: 'img-survey',
-            imgSrc: './images/manual/img-survey.jpg',
+            imgSrc: './images/manual/img-survey.webp',
             mascotImg: 'cool.svg'
         },
         {
@@ -44,7 +44,7 @@ export function getTabResponderHTML() {
             title: _t('manual_player.answer.multiple.title'),
             text: _t('manual_player.answer.multiple.text'),
             placeholderId: 'img-multiple',
-            imgSrc: './images/manual/img-multiple.jpg',
+            imgSrc: './images/manual/img-multiple.webp',
             mascotImg: 'disguise.svg'
         },
         {
@@ -53,7 +53,7 @@ export function getTabResponderHTML() {
             title: _t('manual_player.answer.survey_multiple.title'),
             text: _t('manual_player.answer.survey_multiple.text'),
             placeholderId: 'img-survey-multiple',
-            imgSrc: './images/manual/img-survey-multiple.jpg',
+            imgSrc: './images/manual/img-survey-multiple.webp',
             mascotImg: 'cool.svg'
         },
         {
@@ -62,7 +62,7 @@ export function getTabResponderHTML() {
             title: _t('manual_player.answer.word_cloud.title'),
             text: _t('manual_player.answer.word_cloud.text'),
             placeholderId: 'img-word-cloud',
-            imgSrc: './images/manual/img-word-cloud.jpg',
+            imgSrc: './images/manual/img-word-cloud.webp',
             mascotImg: 'cool.svg'
         },
         {
@@ -71,7 +71,7 @@ export function getTabResponderHTML() {
             title: _t('manual_player.answer.numeric.title'),
             text: _t('manual_player.answer.numeric.text'),
             placeholderId: 'img-numeric',
-            imgSrc: './images/manual/img-numeric.jpg',
+            imgSrc: './images/manual/img-numeric.webp',
             mascotImg: 'nerd.svg'
         },
         {
@@ -80,7 +80,7 @@ export function getTabResponderHTML() {
             title: _t('manual_player.answer.order.title'),
             text: _t('manual_player.answer.order.text'),
             placeholderId: 'img-order',
-            imgSrc: './images/manual/img-order.jpg',
+            imgSrc: './images/manual/img-order.webp',
             mascotImg: 'worker.svg'
         },
         {
@@ -89,7 +89,7 @@ export function getTabResponderHTML() {
             title: _t('manual_player.answer.scramble.title'),
             text: _t('manual_player.answer.scramble.text'),
             placeholderId: 'img-scramble',
-            imgSrc: './images/manual/img-scramble.jpg',
+            imgSrc: './images/manual/img-scramble.webp',
             mascotImg: 'angry.svg'
         },
         {
@@ -98,7 +98,7 @@ export function getTabResponderHTML() {
             title: _t('manual_player.answer.matching.title'),
             text: _t('manual_player.answer.matching.text'),
             placeholderId: 'img-matching',
-            imgSrc: './images/manual/img-matching.jpg',
+            imgSrc: './images/manual/img-matching.webp',
             mascotImg: 'cooking.svg'
         },
         {
@@ -107,7 +107,7 @@ export function getTabResponderHTML() {
             title: _t('manual_player.answer.word_search.title'),
             text: _t('manual_player.answer.word_search.text'),
             placeholderId: 'img-word-search',
-            imgSrc: './images/manual/img-word-search.jpg',
+            imgSrc: './images/manual/img-word-search.webp',
             mascotImg: 'searching.svg'
         },
         {
@@ -116,7 +116,7 @@ export function getTabResponderHTML() {
             title: _t('manual_player.answer.fill_blanks.title'),
             text: _t('manual_player.answer.fill_blanks.text'),
             placeholderId: 'img-fill-blanks',
-            imgSrc: './images/manual/img-fill-blanks.jpg',
+            imgSrc: './images/manual/img-fill-blanks.webp',
             mascotImg: 'detective.svg'
         },
         {
@@ -125,7 +125,7 @@ export function getTabResponderHTML() {
             title: _t('manual_player.answer.hotspot.title'),
             text: _t('manual_player.answer.hotspot.text'),
             placeholderId: 'img-hotspot',
-            imgSrc: './images/manual/img-hotspot.jpg',
+            imgSrc: './images/manual/img-hotspot.webp',
             mascotImg: 'pointing.svg'
         },
         {
@@ -134,7 +134,7 @@ export function getTabResponderHTML() {
             title: _t('manual_player.answer.triangle.title'),
             text: _t('manual_player.answer.triangle.text'),
             placeholderId: 'img-triangle',
-            imgSrc: './images/manual/img-triangle.jpg',
+            imgSrc: './images/manual/img-triangle.webp',
             mascotImg: 'detective.svg'
         }
     ];

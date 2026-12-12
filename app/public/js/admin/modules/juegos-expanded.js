@@ -17,8 +17,8 @@ async function renderVistaJuegos() {
     clearUnsavedChangesGuard();
     activeView = 'juegos'; // También al volver del editor sin pasar por mostrarVista
 
-    const res = await fetchWithAuth('/api/games');
-    const juegos = await res.json();
+    const juegos = await cargarListaDeVista('juegos', '/api/games');
+    if (!juegos) return;
 
     const area = document.getElementById('editorArea');
     area.innerHTML = _tHtml(`
@@ -128,6 +128,8 @@ function prepararNuevoJuego() {
 
 async function cargarEditorJuego(id) {
     activeView = null; // Salir de la vista de grid
+    // Se adelanta: renderEditorJuego espera esta misma petición, y es allí donde se trata su error
+    getAllBanksWithCounts().catch(() => {});
     const res = await fetchWithAuth(`/api/games/${id}`);
     const data = await res.json();
 

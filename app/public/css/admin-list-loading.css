@@ -1,0 +1,38 @@
+/* Listas del panel (bancos, mezclas, personalizados, Trivial): esqueleto de carga y listas largas.
+   Lo pinta js/admin/modules/list-loading.js. */
+
+.lista-esqueleto__titulo,
+.lista-esqueleto__tarjeta {
+    border-radius: 16px;
+    background: #e2e8f0;
+    animation: lista-esqueleto-pulso 1.4s ease-in-out infinite;
+}
+
+.lista-esqueleto__titulo {
+    width: min(420px, 70%);
+    height: 80px;
+    margin-bottom: 32px;
+}
+
+.lista-esqueleto__tarjeta {
+    height: 196px;
+}
+
+@keyframes lista-esqueleto-pulso {
+    50% {
+        opacity: 0.5;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lista-esqueleto__titulo,
+    .lista-esqueleto__tarjeta {
+        animation: none;
+    }
+}
+
+/* Con cientos de tarjetas, el navegador solo calcula las que están cerca de la pantalla */
+[data-lista-busqueda] {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 196px;
+}

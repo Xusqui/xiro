@@ -393,30 +393,32 @@ async function syncExistingBankQuestions(client, bankId, questions, keepIds = []
     const existingQuestionsRes = await client.query('SELECT id FROM questions WHERE bank_id = $1', [bankId]);
     const existingQuestionIds = existingQuestionsRes.rows.map(r => r.id);
     const existingQuestionIdSet = new Set(existingQuestionIds);
-    const processedQuestionIds = new Set();
+    const optionsByQuestionId = new Map();
+    const updatedQuestionIds = [];
 
     for (const question of questions) {
-        const isExisting = Boolean(question.id) && existingQuestionIdSet.has(question.id);
-        let questionId;
-
-        if (isExisting) {
+        if (question.id && existingQuestionIdSet.has(question.id)) {
             await updateExistingQuestion(client, question);
-            questionId = question.id;
-            await client.query('DELETE FROM options WHERE question_id = $1', [questionId]);
+            updatedQuestionIds.push(question.id);
+            optionsByQuestionId.set(question.id, question.options);
         } else {
-            questionId = await insertQuestion(client, bankId, question);
+            optionsByQuestionId.set(await insertQuestion(client, bankId, question), question.options);
         }
+    }
 
-        processedQuestionIds.add(questionId);
-        await batchInsertOptions(client, questionId, question.options);
+    await deleteByIds(client, 'DELETE FROM options WHERE question_id = ANY($1::int[])', updatedQuestionIds);
+    for (const [questionId, options] of optionsByQuestionId) {
+        await batchInsertOptions(client, questionId, options);
     }
 
     const keepIdSet = new Set(keepIds);
-    for (const existingId of existingQuestionIds) {
-        if (!processedQuestionIds.has(existingId) && !keepIdSet.has(existingId)) {
-            await client.query('DELETE FROM questions WHERE id = $1', [existingId]);
-        }
-    }
+    const removedQuestionIds = existingQuestionIds.filter(id => !optionsByQuestionId.has(id) && !keepIdSet.has(id));
+    await deleteByIds(client, 'DELETE FROM questions WHERE id = ANY($1::int[])', removedQuestionIds);
+}
+
+/** Un solo viaje a la base de datos para toda la lista; ninguno si está vacía. */
+async function deleteByIds(client, sql, ids) {
+    if (ids.length) await client.query(sql, [ids]);
 }
 
 /** Inserta las preguntas en orden y devuelve sus ids nuevos, en el mismo orden. */

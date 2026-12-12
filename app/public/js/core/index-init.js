@@ -2,6 +2,8 @@
 (function () {
     'use strict';
 
+    var UI_SETTINGS_POLL_MS = 30000;
+
     // Chrome 38 / WebOS 3.5 (TVs antiguas objetivo, ver README) no soportan CSS
     // Grid ni backdrop-filter; los usamos como proxy de "dispositivo antiguo".
     function _isOldDevice() {
@@ -42,11 +44,14 @@
     }
 
     _pollUiSettings();
-    setInterval(_pollUiSettings, 3000);
+    setInterval(function () {
+        if (!document.hidden) _pollUiSettings();
+    }, UI_SETTINGS_POLL_MS);
 
     // Ambient background gradient is a nonessential loop; stop it while the tab is hidden.
     document.addEventListener('visibilitychange', function () {
         document.documentElement.classList.toggle('xiro-tab-hidden', document.hidden);
+        if (!document.hidden) _pollUiSettings();
     });
 
     if (typeof setupSmartPrefetch === 'function') {

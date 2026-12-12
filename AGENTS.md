@@ -119,6 +119,7 @@ Read the feature's doc before touching it. Rules that apply outside the feature 
 - `docs/XIRO_SKILL.md` — skill `/xiro` de Codex (genera `.xiroslide`): copia en `skills/xiro/`, instalación con `skills/install.sh`. Si cambia el formato de diapositivas libres: `sync-xiro.mjs` + `selftest --xiro app` + reinstalar.
 - `docs/SECRETS.md` — passwords and keys generated on first start (volume `xiro_secrets`, `*_FILE` variables, never rotated, `.env` values adopted). Never put secrets back in `.env.example`; a direct env var always beats its `_FILE`.
 - `docs/UPDATES.md` — one-click updates through `updater` container (`UPDATER_TOKEN`, rollback by re-tagging).
+- `docs/PERFORMANCE.md` — page loading (script and i18n bundles built when serving, precompressed cache, module preload), admin list loading (`cargarListaDeVista`), CPU-heavy work in a thread (`document-thread.js`), slow-request/query log (≥ 500 ms), real-user speed (`page-speed.js` → «Salud del servidor», ES5, sent once on leaving, anonymous ratings only) and page budgets (`scripts/measure-page-load.js`). `tv.html` and `index.html` are never bundled.
 - `docs/METRICS.md` — `/metrics` only when `METRICS_PORT` set, internal network. No Prometheus/Grafana stack; never expose `/metrics` through Caddy or a published port; never a label whose values come from the client.
 - `docs/PODIUM_3D.md` — three.js 3D podium, presenter only, loaded with `import()`; classic rows on any failure.
 - `docs/PLAYER_TIMER.md` — informative timer pill on player phones; presenter countdown is the source of truth (`presenter-timer-sync` anchors in server time, `clock-sync` offset). Never decides question closing.
@@ -203,6 +204,9 @@ Rules:
 - Before adding cache, decide invalidation. Per-worker caches must broadcast on `cache-invalidate` (see *Global state vs Redis*); shared state goes in Redis.
 - Every outgoing request has timeout (e.g. image downloads: 10 s).
 - Measure before optimizing; don't optimize on intuition.
+- Never run long CPU work on the main thread: it freezes every live game of that worker. Use `worker_threads` like `ai-generator/markdown/document-thread.js`.
+- Independent requests and queries go in parallel; admin lists load through `cargarListaDeVista()` (skeleton, retry, stale answers dropped).
+- After changing what a page loads, check its budget: `scripts/measure-page-load.js` (`docs/PERFORMANCE.md`).
 
 ## Security rules
 

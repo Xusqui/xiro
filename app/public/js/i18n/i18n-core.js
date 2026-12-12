@@ -260,8 +260,33 @@
         return `/js/i18n/${includePath.replace(/^\/+/, '')}`;
     }
 
+    /** Diccionario de la página ya mezclado por el servidor, o null si no se pudo leer. */
+    async function fetchBundledDictionary(code, sections) {
+        const sectionList = Array.from(sections).sort().join(',');
+        try {
+            return await fetchJson(`/js/i18n/bundles/${code}/${sectionList}.json`);
+        } catch (error) {
+            console.warn('[i18n] bundle skipped', error?.message || error);
+            return null;
+        }
+    }
+
     async function loadDictionary(language) {
         const code = normalizeLanguage(language);
+        const sections = resolveActiveSections(global.location.pathname);
+        const pageCacheKey = getPageCacheKey(code, sections);
+        if (pageDictionaryCache.has(pageCacheKey)) {
+            return pageDictionaryCache.get(pageCacheKey);
+        }
+
+        const dictionary =
+            (await fetchBundledDictionary(code, sections)) || (await loadDictionaryPieces(code, sections));
+        pageDictionaryCache.set(pageCacheKey, dictionary);
+        return dictionary;
+    }
+
+    /** Camino de reserva: la raíz y cada una de sus partes por separado. */
+    async function loadDictionaryPieces(code, sections) {
         let root = rootDictionaryCache.get(code);
         if (!root) {
             root = await fetchJson(`/js/i18n/${code}/language_${code}.json`);
@@ -271,13 +296,7 @@
         const merged = { keys: {}, literals: {}, patterns: [] };
 
         const includes = Array.isArray(root.includes) ? root.includes : [];
-        const sections = resolveActiveSections(global.location.pathname);
         const { selected } = selectIncludesForPage(includes, code, sections);
-        const pageCacheKey = getPageCacheKey(code, sections);
-
-        if (pageDictionaryCache.has(pageCacheKey)) {
-            return pageDictionaryCache.get(pageCacheKey);
-        }
 
         const includeParts = await Promise.all(
             selected.map(async includePath => {
@@ -296,7 +315,6 @@
         includeParts.forEach(part => mergeDictionary(merged, part));
 
         mergeDictionary(merged, root);
-        pageDictionaryCache.set(pageCacheKey, merged);
         return merged;
     }
 

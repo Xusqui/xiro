@@ -17,8 +17,8 @@ async function renderVistaPersonalizados() {
     clearUnsavedChangesGuard();
     activeView = 'personalizados'; // También al volver del editor sin pasar por mostrarVista
 
-    const res = await fetchWithAuth('/api/custom-games');
-    const personalizados = await res.json();
+    const personalizados = await cargarListaDeVista('personalizados', '/api/custom-games');
+    if (!personalizados) return;
 
     const area = document.getElementById('editorArea');
     area.innerHTML = _tHtml(`
@@ -129,7 +129,7 @@ function prepararNuevoJuegoPersonalizado() {
     currentCustomGameQuestions = [];
     window.XiroCanvasEditor.gameTheme.load(null);
     activeView = null; // Salir de la vista de grid
-    renderEditorJuegoPersonalizado({ name: '', pin: '', id: null }, []);
+    renderEditorJuegoPersonalizado({ name: '', pin: '', id: null });
 }
 
 // ===== CARGAR EDITOR JUEGO PERSONALIZADO =====
@@ -137,6 +137,9 @@ function prepararNuevoJuegoPersonalizado() {
 async function cargarEditorJuegoPersonalizado(id) {
     try {
         activeView = null; // Salir de la vista de grid
+        const banksRequest = _fetchCustomEditorBanks();
+        // Su error se trata al esperarla; esto solo evita el aviso suelto si antes falla el juego
+        banksRequest.catch(() => {});
         const res = await fetchWithAuth(`/api/custom-games/${id}`);
 
         if (!res.ok) {
@@ -178,7 +181,7 @@ async function cargarEditorJuegoPersonalizado(id) {
             url_recurso: q.url_recurso
         }));
         window.XiroCanvasEditor.gameTheme.load(data.game.slide_theme);
-        await renderEditorJuegoPersonalizado(data.game, data.questions);
+        await renderEditorJuegoPersonalizado(data.game, banksRequest);
     } catch (err) {
         console.error('Error cargando juego personalizado:', err);
         mostrarModalError(
@@ -241,11 +244,15 @@ function _customGameHeaderConfig(game) {
 
 // ===== RENDERIZAR EDITOR PERSONALIZADO =====
 
-async function renderEditorJuegoPersonalizado(game) {
+async function _fetchCustomEditorBanks() {
+    const res = await fetchWithAuth('/api/banks');
+    return res.json();
+}
+
+async function renderEditorJuegoPersonalizado(game, banksRequest = _fetchCustomEditorBanks()) {
     // Otro juego: la posición pendiente y la propuesta del menú «+» no se arrastran
     XiroCustomInsert.state.reset();
-    const resBanks = await fetchWithAuth('/api/banks');
-    const allBanks = await resBanks.json();
+    const allBanks = await banksRequest;
 
     const area = document.getElementById('editorArea');
     area.innerHTML = _tHtml(`

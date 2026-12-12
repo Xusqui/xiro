@@ -80,6 +80,22 @@
     "health.devices.perf.col.ack": "Confirmació de resposta",
     "health.devices.perf.col.delivery": "Arribada de la pregunta",
     "health.devices.perf.col.render": "Dibuix de la pregunta",
-    "health.devices.perf.col.longTasks": "Bloquejos"
+    "health.devices.perf.col.longTasks": "Bloquejos",
+    "health.speed.title": "Velocitat de càrrega de les pàgines",
+    "health.speed.legend": "La mesura el navegador de cada usuari i l'envia un cop, en sortir de la pàgina. Percentatge de visites en què va ser bona; entre parèntesis, les visites mesurades. En vermell: menys del 75 % amb almenys 20 visites. Alguns navegadors no mesuren totes les columnes.",
+    "health.speed.empty": "Encara no hi ha mesures de velocitat",
+    "health.speed.error": "No s'han pogut carregar les mesures de velocitat",
+    "health.speed.col.page": "Pàgina",
+    "health.speed.col.ready": "A punt per usar",
+    "health.speed.col.fcp": "Primer contingut",
+    "health.speed.col.lcp": "Contingut principal",
+    "health.speed.col.ttfb": "Resposta del servidor",
+    "health.speed.col.inp": "Resposta en tocar",
+    "health.speed.col.cls": "Sense salts",
+    "health.speed.page.inicio": "Inici",
+    "health.speed.page.jugador": "Jugador",
+    "health.speed.page.presentador": "Presentador",
+    "health.speed.page.admin": "Administració",
+    "health.speed.page.standalone": "Mode Autònom"
   }
 }

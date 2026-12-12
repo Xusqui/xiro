@@ -161,6 +161,27 @@ async function saveGameSession(params) {
 }
 
 /**
+ * Ranking de la sesión más reciente de un PIN, sin leer las respuestas de los jugadores.
+ * @param {string} pin
+ * @returns {Promise<{final_ranking: Array}|null>}
+ */
+async function getLastRankingByPin(pin) {
+    try {
+        const result = await pool.query(
+            `SELECT final_ranking FROM game_sessions
+             WHERE pin = $1
+             ORDER BY played_at DESC
+             LIMIT 1`,
+            [String(pin).toUpperCase()]
+        );
+        return result.rows[0] || null;
+    } catch (error) {
+        logger.error('Failed to get last ranking', { pin, error: error.message });
+        return null;
+    }
+}
+
+/**
  * Devuelve la sesión más reciente para un PIN dado.
  * @param {string} pin
  * @returns {Promise<Object|null>}
@@ -279,6 +300,7 @@ async function getGameSessionByShareToken(shareToken) {
 module.exports = {
     saveGameSession,
     getLastGameSessionByPin,
+    getLastRankingByPin,
     getGameSessionById,
     getGameSessionByShareToken,
     listRecentGameSessions,

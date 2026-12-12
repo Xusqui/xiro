@@ -55,11 +55,16 @@ const uploadPersonalizationImage = multer({
     limits: { fileSize: MAX_PERSONALIZATION_IMAGE_BYTES }
 });
 
+// Al abrir una página la piden varios scripts casi a la vez: el navegador reutiliza la primera
+// respuesta. El panel del admin la pide con no-store para ver siempre lo último guardado.
+const UI_SETTINGS_CACHE_CONTROL = 'private, max-age=10';
+
 /** Público — index.html lo consume para aplicar visibilidad */
 router.get('/api/ui-settings', (req, res) => {
     const settings = uiSettings.getAll();
     // Tiempo por defecto de las preguntas nuevas en el editor de bancos (Config → Partidas)
     settings.questionTimeLimit = runtimeConfig.get('QUESTION_TIME_LIMIT');
+    res.setHeader('Cache-Control', UI_SETTINGS_CACHE_CONTROL);
     res.json(settings);
 });
 

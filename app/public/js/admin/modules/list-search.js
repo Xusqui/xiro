@@ -45,7 +45,7 @@ function htmlBuscadorLista(vista) {
                 aria-label="${etiqueta}" placeholder="${etiqueta}"
                 class="w-full pl-12 pr-5 py-3 rounded-full text-lg text-slate-900 bg-white border-2 border-slate-200 outline-none focus:border-plum-500 focus:ring-2 focus:ring-plum-200">
         </div>
-        <p data-lista-busqueda-aviso role="status" class="text-center text-lg text-slate-500"></p>`;
+        <p data-lista-busqueda-aviso="${vista}" role="status" class="text-center text-lg text-slate-500"></p>`;
 }
 
 function _actualizarAvisoBusquedaLista(terminoEscrito, hayVisibles) {

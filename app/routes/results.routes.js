@@ -12,6 +12,7 @@ const rateLimit = require('express-rate-limit');
 const router = express.Router();
 const {
     getLastGameSessionByPin,
+    getLastRankingByPin,
     getGameSessionById,
     getGameSessionByShareToken,
     listRecentGameSessions,
@@ -132,13 +133,13 @@ function loadSessionById(req, res) {
     return id ? findSessionById(id, res) : Promise.resolve(null);
 }
 
-async function loadSessionByPin(req, res) {
+async function loadByPin(req, res, findByPin) {
     const pin = String(req.params.pin).toUpperCase().trim();
     if (!pin || pin.length < 3 || pin.length > 20) {
         res.status(400).json({ error: 'PIN inválido', code: 'PIN_INVALID' });
         return null;
     }
-    const session = await getLastGameSessionByPin(pin);
+    const session = await findByPin(pin);
     if (!session) {
         res.status(404).json({
             error: `No hay resultados guardados para el PIN ${pin}`,
@@ -149,6 +150,8 @@ async function loadSessionByPin(req, res) {
     }
     return session;
 }
+
+const loadSessionByPin = (req, res) => loadByPin(req, res, getLastGameSessionByPin);
 
 async function loadSessionByShareToken(req, res) {
     const shareToken = req.params.shareToken;
@@ -282,7 +285,7 @@ function toPublicRanking(session) {
 /** Podio del complemento de PowerPoint, que puede usarse sin iniciar sesión en el panel. */
 router.get('/api/results/:pin/ranking.json', publicRankingLimiter, async (req, res, next) => {
     try {
-        const session = await loadSessionByPin(req, res);
+        const session = await loadByPin(req, res, getLastRankingByPin);
         if (session) res.json({ final_ranking: toPublicRanking(session) });
     } catch (err) {
         next(err);

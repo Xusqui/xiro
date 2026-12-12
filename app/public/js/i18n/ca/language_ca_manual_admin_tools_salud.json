@@ -9,7 +9,7 @@
     "manual_admin.tools.salud.overview": "Pestanya «Resum»",
     "manual_admin.tools.salud.overview_desc": "Serveis, procés (CPU, bucle d'esdeveniments, memòria), base de dades, partides i jugadors, memòria cau, sockets i sales, workers i temporitzadors, gràfiques d'evolució des que vas obrir la secció i errors recents.",
     "manual_admin.tools.salud.devices": "Pestanya «Dispositius»",
-    "manual_admin.tools.salud.devices_desc": "Amb quins sistemes, navegadors i tipus de dispositiu es connecten els jugadors les últimes 24 hores, 7 dies o 30 dies, amb filtres per sistema i navegador. No es desen àlies ni l'identificador complet del navegador.",
+    "manual_admin.tools.salud.devices_desc": "Amb quins sistemes, navegadors i tipus de dispositiu es connecten els jugadors les últimes 24 hores, 7 dies o 30 dies, amb filtres per sistema i navegador. No es desen àlies ni l'identificador complet del navegador. També mostra la velocitat de càrrega de cada pàgina als navegadors dels usuaris: el percentatge de visites en què va ser bona, en vermell si no arriba al 75 %.",
     "manual_admin.tools.salud.logs": "Pestanya «Registres»",
     "manual_admin.tools.salud.logs_desc": "Registres del servidor en directe, filtrables per nivell (errors, avisos, informació, HTTP, depuració) i per text, dispositiu o sala."
   }

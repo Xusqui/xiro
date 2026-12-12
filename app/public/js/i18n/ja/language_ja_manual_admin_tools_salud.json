@@ -9,7 +9,7 @@
     "manual_admin.tools.salud.overview": "「概要」タブ",
     "manual_admin.tools.salud.overview_desc": "サービス、プロセス（CPU、イベントループ、メモリ）、データベース、ゲームとプレイヤー、キャッシュ、ソケットとルーム、ワーカーとタイマー、セクションを開いてからの推移グラフ、最近のエラー。",
     "manual_admin.tools.salud.devices": "「デバイス」タブ",
-    "manual_admin.tools.salud.devices_desc": "過去24時間、7日間、30日間に、プレイヤーがどのOS、ブラウザー、デバイスの種類で接続したかを、OSとブラウザーで絞り込んで表示します。ニックネームやブラウザーの完全な識別子は保存されません。",
+    "manual_admin.tools.salud.devices_desc": "過去24時間、7日間、30日間に、プレイヤーがどのOS、ブラウザー、デバイスの種類で接続したかを、OSとブラウザーで絞り込んで表示します。ニックネームやブラウザーの完全な識別子は保存されません。ユーザーのブラウザでの各ページの読み込み速度も表示します。良好だった訪問の割合で、75%未満は赤色になります。",
     "manual_admin.tools.salud.logs": "「ログ」タブ",
     "manual_admin.tools.salud.logs_desc": "サーバーのリアルタイムのログです。レベル（エラー、警告、情報、HTTP、デバッグ）や、テキスト、デバイス、ルームで絞り込めます。"
   }

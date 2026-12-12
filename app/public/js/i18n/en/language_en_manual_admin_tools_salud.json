@@ -9,7 +9,7 @@
     "manual_admin.tools.salud.overview": "«Overview» tab",
     "manual_admin.tools.salud.overview_desc": "Services, process (CPU, event loop, memory), database, games and players, cache, sockets and rooms, workers and timers, trend charts since you opened the section and recent errors.",
     "manual_admin.tools.salud.devices": "«Devices» tab",
-    "manual_admin.tools.salud.devices_desc": "Which systems, browsers and device types players connect with over the last 24 hours, 7 days or 30 days, with filters by system and browser. Nicknames and the full browser identifier are never stored.",
+    "manual_admin.tools.salud.devices_desc": "Which systems, browsers and device types players connect with over the last 24 hours, 7 days or 30 days, with filters by system and browser. Nicknames and the full browser identifier are never stored. It also shows how fast each page loads in users' browsers: the percentage of visits where it was good, in red when below 75%.",
     "manual_admin.tools.salud.logs": "«Logs» tab",
     "manual_admin.tools.salud.logs_desc": "Live server logs, filtered by level (errors, warnings, info, HTTP, debug) and by text, device or room."
   }

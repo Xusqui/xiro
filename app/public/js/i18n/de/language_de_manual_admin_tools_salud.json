@@ -9,7 +9,7 @@
     "manual_admin.tools.salud.overview": "Reiter „Übersicht“",
     "manual_admin.tools.salud.overview_desc": "Dienste, Prozess (CPU, Event-Loop, Speicher), Datenbank, Spiele und Spieler, Cache, Sockets und Räume, Worker und Timer, Verlaufsdiagramme seit dem Öffnen des Bereichs und aktuelle Fehler.",
     "manual_admin.tools.salud.devices": "Reiter „Geräte“",
-    "manual_admin.tools.salud.devices_desc": "Mit welchen Systemen, Browsern und Gerätetypen sich die Spieler in den letzten 24 Stunden, 7 Tagen oder 30 Tagen verbinden, mit Filtern nach System und Browser. Spitznamen und die vollständige Browserkennung werden nie gespeichert.",
+    "manual_admin.tools.salud.devices_desc": "Mit welchen Systemen, Browsern und Gerätetypen sich die Spieler in den letzten 24 Stunden, 7 Tagen oder 30 Tagen verbinden, mit Filtern nach System und Browser. Spitznamen und die vollständige Browserkennung werden nie gespeichert. Zeigt außerdem, wie schnell jede Seite in den Browsern der Nutzer lädt: den Anteil der Besuche mit gutem Wert, rot unter 75 %.",
     "manual_admin.tools.salud.logs": "Reiter „Protokolle“",
     "manual_admin.tools.salud.logs_desc": "Live-Protokolle des Servers, filterbar nach Stufe (Fehler, Warnungen, Info, HTTP, Debug) und nach Text, Gerät oder Raum."
   }

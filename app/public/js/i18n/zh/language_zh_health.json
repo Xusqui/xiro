@@ -80,6 +80,22 @@
     "health.devices.perf.col.ack": "答案确认",
     "health.devices.perf.col.delivery": "题目到达",
     "health.devices.perf.col.render": "题目绘制",
-    "health.devices.perf.col.longTasks": "卡顿"
+    "health.devices.perf.col.longTasks": "卡顿",
+    "health.speed.title": "页面加载速度",
+    "health.speed.legend": "由每位用户的浏览器测量，离开页面时发送一次。显示速度良好的访问所占百分比；括号内为已测量的访问次数。红色：至少 20 次访问且低于 75%。部分浏览器无法测量所有列。",
+    "health.speed.empty": "还没有速度测量数据",
+    "health.speed.error": "无法加载速度测量数据",
+    "health.speed.col.page": "页面",
+    "health.speed.col.ready": "可以使用",
+    "health.speed.col.fcp": "首个内容",
+    "health.speed.col.lcp": "主要内容",
+    "health.speed.col.ttfb": "服务器响应",
+    "health.speed.col.inp": "点击响应",
+    "health.speed.col.cls": "无布局跳动",
+    "health.speed.page.inicio": "首页",
+    "health.speed.page.jugador": "玩家",
+    "health.speed.page.presentador": "主持人",
+    "health.speed.page.admin": "管理",
+    "health.speed.page.standalone": "单人模式"
   }
 }

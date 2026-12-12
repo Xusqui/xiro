@@ -9,7 +9,7 @@
     "manual_admin.tools.salud.overview": "Lapela «Resumo»",
     "manual_admin.tools.salud.overview_desc": "Servizos, proceso (CPU, bucle de eventos, memoria), base de datos, partidas e xogadores, caché, sockets e salas, workers e temporizadores, gráficas de evolución desde que abriches a sección e erros recentes.",
     "manual_admin.tools.salud.devices": "Lapela «Dispositivos»",
-    "manual_admin.tools.salud.devices_desc": "Con que sistemas, navegadores e tipos de dispositivo se conectan os xogadores nas últimas 24 horas, 7 días ou 30 días, con filtros por sistema e navegador. Non se gardan alcumes nin o identificador completo do navegador.",
+    "manual_admin.tools.salud.devices_desc": "Con que sistemas, navegadores e tipos de dispositivo se conectan os xogadores nas últimas 24 horas, 7 días ou 30 días, con filtros por sistema e navegador. Non se gardan alcumes nin o identificador completo do navegador. Tamén mostra a velocidade de carga de cada páxina nos navegadores dos usuarios: a porcentaxe de visitas en que foi boa, en vermello se non chega ao 75 %.",
     "manual_admin.tools.salud.logs": "Lapela «Rexistros»",
     "manual_admin.tools.salud.logs_desc": "Rexistros do servidor en directo, filtrables por nivel (erros, avisos, información, HTTP, depuración) e por texto, dispositivo ou sala."
   }

@@ -12,6 +12,7 @@ const { CircuitBreakerService } = require('./CircuitBreakerService');
 const { isInfrastructureError } = require('./pg-error-classifier');
 const logger = require('../../config/logger');
 const { dbQueryDuration, timeAsync } = require('../observability/metrics-registry');
+const { watchQuery } = require('../observability/slow-operations');
 
 /**
  * Wrapper del pool de PostgreSQL con Circuit Breaker
@@ -91,7 +92,7 @@ class DatabaseCircuitBreaker {
 
         return timeAsync(dbQueryDuration, { kind: isRead ? 'read' : 'write' }, () =>
             circuit.execute(
-                () => this.pool.query(textOrConfig, values),
+                () => watchQuery(text, () => this.pool.query(textOrConfig, values)),
                 null // Sin fallback, dejar que propague el error
             )
         );

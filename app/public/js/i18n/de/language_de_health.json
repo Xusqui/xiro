@@ -80,6 +80,22 @@
     "health.devices.perf.col.ack": "Antwortbestätigung",
     "health.devices.perf.col.delivery": "Ankunft der Frage",
     "health.devices.perf.col.render": "Darstellung der Frage",
-    "health.devices.perf.col.longTasks": "Hänger"
+    "health.devices.perf.col.longTasks": "Hänger",
+    "health.speed.title": "Ladegeschwindigkeit der Seiten",
+    "health.speed.legend": "Wird vom Browser jedes Nutzers gemessen und einmal beim Verlassen der Seite gesendet. Anteil der Besuche mit gutem Wert; in Klammern die gemessenen Besuche. Rot: unter 75 % bei mindestens 20 Besuchen. Manche Browser messen nicht alle Spalten.",
+    "health.speed.empty": "Noch keine Geschwindigkeitsmessungen",
+    "health.speed.error": "Geschwindigkeitsmessungen konnten nicht geladen werden",
+    "health.speed.col.page": "Seite",
+    "health.speed.col.ready": "Einsatzbereit",
+    "health.speed.col.fcp": "Erster Inhalt",
+    "health.speed.col.lcp": "Hauptinhalt",
+    "health.speed.col.ttfb": "Serverantwort",
+    "health.speed.col.inp": "Reaktion auf Tippen",
+    "health.speed.col.cls": "Ohne Sprünge",
+    "health.speed.page.inicio": "Startseite",
+    "health.speed.page.jugador": "Spieler",
+    "health.speed.page.presentador": "Moderator",
+    "health.speed.page.admin": "Verwaltung",
+    "health.speed.page.standalone": "Solospiel-Modus"
   }
 }

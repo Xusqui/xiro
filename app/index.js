@@ -27,6 +27,8 @@ const maintenanceMiddleware = require('./middlewares/maintenanceMode');
 const tvAccessGuard = require('./middlewares/tvAccessGuard');
 const standaloneAccessGuard = require('./middlewares/standaloneAccessGuard');
 const assetVersioningMiddleware = require('./middlewares/assetVersioning');
+const { createCompressedAssetCache } = require('./middlewares/compressedAssetCache');
+const { staticCacheControl } = require('./middlewares/staticCacheControl');
 const { uploadsSvgPolicy } = require('./middlewares/uploadsSvgPolicy');
 const metricsMiddleware = require('./middlewares/metrics.middleware');
 const { traceMiddleware } = require('./infrastructure/observability/trace-context');
@@ -41,6 +43,7 @@ const aiGeneratorCanvasRoutes = require('./ai-generator/canvas-slides/routes');
 const aiGeneratorMusicSongRoutes = require('./ai-generator/music-song/routes');
 const healthRoutes = require('./routes/health.routes');
 const deviceStatsRoutes = require('./routes/device-stats.routes');
+const pageSpeedRoutes = require('./routes/page-speed.routes');
 const adminRoutes = require('./routes/admin.routes');
 const adminRemoteRoutes = require('./routes/admin.remote.routes');
 const adminPasswordResetRoutes = require('./routes/admin-password-reset.routes');
@@ -115,6 +118,9 @@ app.use((_req, res, next) => {
 // ===== MIDDLEWARES DE EXPRESS =====
 app.use(metricsMiddleware); // Registrar métricas de requests
 
+// Los .js y .css versionados ya comprimidos salen de memoria (va delante de compression)
+app.use(createCompressedAssetCache().middleware);
+
 // Compresión Gzip/Brotli para reducir ancho de banda del NAS
 // Las rutas /api/ quedan excluidas para mitigar el ataque BREACH
 app.use(
@@ -146,11 +152,8 @@ app.use(
     express.static('public', {
         maxAge: '1d',
         setHeaders: (res, filePath) => {
-            if (filePath.endsWith('.html')) {
-                res.setHeader('Cache-Control', 'no-cache');
-            } else if (filePath.endsWith('.js') || filePath.endsWith('.css')) {
-                res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
-            }
+            const cacheControl = staticCacheControl(filePath, res.req.query.v);
+            if (cacheControl) res.setHeader('Cache-Control', cacheControl);
         }
     })
 );
@@ -163,6 +166,7 @@ app.use(maintenanceMiddleware);
 // ===== REGISTRAR RUTAS =====
 app.use(healthRoutes);
 app.use(deviceStatsRoutes);
+app.use(pageSpeedRoutes);
 app.use(adminRoutes);
 app.use(adminRemoteRoutes);
 app.use(adminPasswordResetRoutes);

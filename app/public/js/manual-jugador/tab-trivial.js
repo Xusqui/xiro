@@ -9,7 +9,7 @@ export function getTabTrivialHTML() {
             title: _t('manual_player.trivial.s1.title'),
             text: _t('manual_player.trivial.s1.text'),
             placeholderId: 'img-trivial-dice',
-            imgSrc: './images/manual/img-trivial-dice.jpg',
+            imgSrc: './images/manual/img-trivial-dice.webp',
             mascotImg: 'gaming.svg',
             isSmall: true
         },
@@ -20,7 +20,7 @@ export function getTabTrivialHTML() {
             title: _t('manual_player.trivial.s2.title'),
             text: _t('manual_player.trivial.s2.text'),
             placeholderId: 'img-trivial-board',
-            imgSrc: './images/manual/img-trivial-board.jpg',
+            imgSrc: './images/manual/img-trivial-board.webp',
             mascotImg: 'searching.svg',
             isSmall: true
         },
@@ -31,7 +31,7 @@ export function getTabTrivialHTML() {
             title: _t('manual_player.trivial.s3.title'),
             text: _t('manual_player.trivial.s3.text'),
             placeholderId: 'img-trivial-q',
-            imgSrc: './images/manual/img-quiz.jpg',
+            imgSrc: './images/manual/img-quiz.webp',
             mascotImg: 'thinking.svg',
             isSmall: true
         }

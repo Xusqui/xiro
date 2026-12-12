@@ -80,6 +80,22 @@
     "health.devices.perf.col.ack": "Answer confirmation",
     "health.devices.perf.col.delivery": "Question arrival",
     "health.devices.perf.col.render": "Question drawing",
-    "health.devices.perf.col.longTasks": "Freezes"
+    "health.devices.perf.col.longTasks": "Freezes",
+    "health.speed.title": "Page loading speed",
+    "health.speed.legend": "Measured by each user's browser and sent once, when leaving the page. Percentage of visits where it was good; measured visits in brackets. In red: below 75% with at least 20 visits. Some browsers do not measure every column.",
+    "health.speed.empty": "No speed measurements yet",
+    "health.speed.error": "Could not load the speed measurements",
+    "health.speed.col.page": "Page",
+    "health.speed.col.ready": "Ready to use",
+    "health.speed.col.fcp": "First content",
+    "health.speed.col.lcp": "Main content",
+    "health.speed.col.ttfb": "Server response",
+    "health.speed.col.inp": "Response to taps",
+    "health.speed.col.cls": "No layout jumps",
+    "health.speed.page.inicio": "Home",
+    "health.speed.page.jugador": "Player",
+    "health.speed.page.presentador": "Presenter",
+    "health.speed.page.admin": "Administration",
+    "health.speed.page.standalone": "Solitary Mode"
   }
 }

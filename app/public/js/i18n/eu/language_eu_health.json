@@ -80,6 +80,22 @@
     "health.devices.perf.col.ack": "Erantzunaren berrespena",
     "health.devices.perf.col.delivery": "Galderaren iritsiera",
     "health.devices.perf.col.render": "Galderaren marrazketa",
-    "health.devices.perf.col.longTasks": "Blokeoak"
+    "health.devices.perf.col.longTasks": "Blokeoak",
+    "health.speed.title": "Orrien karga-abiadura",
+    "health.speed.legend": "Erabiltzaile bakoitzaren nabigatzaileak neurtzen du eta behin bidaltzen du, orritik irtetean. Abiadura ona izan duten bisiten ehunekoa; parentesi artean, neurtutako bisitak. Gorriz: % 75 baino gutxiago, gutxienez 20 bisitarekin. Nabigatzaile batzuek ez dituzte zutabe guztiak neurtzen.",
+    "health.speed.empty": "Oraindik ez dago abiadura-neurketarik",
+    "health.speed.error": "Ezin izan dira abiadura-neurketak kargatu",
+    "health.speed.col.page": "Orria",
+    "health.speed.col.ready": "Erabiltzeko prest",
+    "health.speed.col.fcp": "Lehen edukia",
+    "health.speed.col.lcp": "Eduki nagusia",
+    "health.speed.col.ttfb": "Zerbitzariaren erantzuna",
+    "health.speed.col.inp": "Ukitzearen erantzuna",
+    "health.speed.col.cls": "Jauzirik gabe",
+    "health.speed.page.inicio": "Hasiera",
+    "health.speed.page.jugador": "Jokalari",
+    "health.speed.page.presentador": "Aurkezlea",
+    "health.speed.page.admin": "Administrazioa",
+    "health.speed.page.standalone": "Modu Autonomoa"
   }
 }

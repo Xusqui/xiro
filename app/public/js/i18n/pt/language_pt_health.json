@@ -80,6 +80,22 @@
     "health.devices.perf.col.ack": "Confirmação da resposta",
     "health.devices.perf.col.delivery": "Chegada da pergunta",
     "health.devices.perf.col.render": "Desenho da pergunta",
-    "health.devices.perf.col.longTasks": "Bloqueios"
+    "health.devices.perf.col.longTasks": "Bloqueios",
+    "health.speed.title": "Velocidade de carregamento das páginas",
+    "health.speed.legend": "Medida pelo navegador de cada usuário e enviada uma única vez, ao sair da página. Porcentagem de visitas em que foi boa; entre parênteses, as visitas medidas. Em vermelho: menos de 75 % com pelo menos 20 visitas. Alguns navegadores não medem todas as colunas.",
+    "health.speed.empty": "Ainda não há medições de velocidade",
+    "health.speed.error": "Não foi possível carregar as medições de velocidade",
+    "health.speed.col.page": "Página",
+    "health.speed.col.ready": "Pronta para usar",
+    "health.speed.col.fcp": "Primeiro conteúdo",
+    "health.speed.col.lcp": "Conteúdo principal",
+    "health.speed.col.ttfb": "Resposta do servidor",
+    "health.speed.col.inp": "Resposta ao toque",
+    "health.speed.col.cls": "Sem saltos",
+    "health.speed.page.inicio": "Início",
+    "health.speed.page.jugador": "Jogador",
+    "health.speed.page.presentador": "Apresentador",
+    "health.speed.page.admin": "Administração",
+    "health.speed.page.standalone": "Modo Solitário"
   }
 }

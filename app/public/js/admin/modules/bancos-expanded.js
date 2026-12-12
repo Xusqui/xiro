@@ -17,8 +17,8 @@ async function renderVistaBancos() {
     clearUnsavedChangesGuard();
     activeView = 'bancos'; // También al volver del editor sin pasar por mostrarVista
 
-    const res = await fetchWithAuth('/api/banks?includeCount=true');
-    const bancos = await res.json();
+    const bancos = await cargarListaDeVista('bancos', '/api/banks?includeCount=true');
+    if (!bancos) return;
 
     const area = document.getElementById('editorArea');
     area.innerHTML = _tHtml(`

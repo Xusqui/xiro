@@ -5,7 +5,7 @@ export function renderCard({ color, icon, step, title, text, placeholderId, imgS
         : 'flex-col lg:flex-row items-center justify-between';
 
     const imageContent = imgSrc
-        ? `<img src="${imgSrc}" alt="${title}" class="img-zoom-hover h-40 sm:h-56 w-auto rounded-xl border-2 border-slate-200 shadow-md bg-white">`
+        ? `<img loading="lazy" decoding="async" src="${imgSrc}" alt="${title}" class="img-zoom-hover h-40 sm:h-56 w-auto rounded-xl border-2 border-slate-200 shadow-md bg-white">`
         : `<div id="${placeholderId}" class="h-40 sm:h-56 bg-slate-200 border-2 border-dashed border-slate-400 rounded-xl flex items-center justify-center text-slate-400 font-bold shadow-inner" style="aspect-ratio: 9/16;">
             <div class="text-center p-2">
                 <i class="fas fa-camera text-2xl mb-2 block"></i>
@@ -37,7 +37,7 @@ export function renderCard({ color, icon, step, title, text, placeholderId, imgS
 
 export function renderSmallVerticalCard({ color, icon, title, text, placeholderId, imgSrc, mascotImg }) {
     const imageContent = imgSrc
-        ? `<img src="${imgSrc}" alt="${title}" class="img-zoom-hover small h-32 sm:h-40 w-auto rounded-lg border-2 border-slate-200 shadow-md bg-white">`
+        ? `<img loading="lazy" decoding="async" src="${imgSrc}" alt="${title}" class="img-zoom-hover small h-32 sm:h-40 w-auto rounded-lg border-2 border-slate-200 shadow-md bg-white">`
         : `<div id="${placeholderId}" class="h-32 sm:h-40 bg-slate-200 border-2 border-dashed border-slate-400 rounded-lg flex items-center justify-center text-slate-400 shadow-inner" style="aspect-ratio: 9/16;">
             <div class="text-center text-[10px] leading-tight font-bold p-1">
                 <i class="fas fa-image block mb-1 text-base"></i>

@@ -136,7 +136,7 @@ function renderConfigPanel() {
     const _h = { Authorization: 'Bearer ' + getAuthToken() };
     Promise.all([
         fetch('/api/admin/config', { headers: _h }).then(r => r.json()),
-        fetch('/api/ui-settings').then(r => r.json())
+        fetch('/api/ui-settings', { cache: 'no-store' }).then(r => r.json())
     ])
         .then(([cfgData, uiData]) => {
             const area = document.getElementById('config-form-area');

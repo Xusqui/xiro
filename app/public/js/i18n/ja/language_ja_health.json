@@ -80,6 +80,22 @@
     "health.devices.perf.col.ack": "回答の確認",
     "health.devices.perf.col.delivery": "質問の到着",
     "health.devices.perf.col.render": "質問の描画",
-    "health.devices.perf.col.longTasks": "フリーズ"
+    "health.devices.perf.col.longTasks": "フリーズ",
+    "health.speed.title": "ページの読み込み速度",
+    "health.speed.legend": "各ユーザーのブラウザが測定し、ページを離れるときに一度だけ送信します。良好だった訪問の割合。括弧内は測定した訪問数。赤色：20回以上の訪問で75%未満。一部のブラウザは測定できない列があります。",
+    "health.speed.empty": "速度の測定データはまだありません",
+    "health.speed.error": "速度の測定データを読み込めませんでした",
+    "health.speed.col.page": "ページ",
+    "health.speed.col.ready": "使用可能になるまで",
+    "health.speed.col.fcp": "最初のコンテンツ",
+    "health.speed.col.lcp": "メインコンテンツ",
+    "health.speed.col.ttfb": "サーバーの応答",
+    "health.speed.col.inp": "タップへの反応",
+    "health.speed.col.cls": "レイアウトのずれなし",
+    "health.speed.page.inicio": "ホーム",
+    "health.speed.page.jugador": "プレーヤー",
+    "health.speed.page.presentador": "プレゼンター",
+    "health.speed.page.admin": "管理",
+    "health.speed.page.standalone": "ソロモード"
   }
 }

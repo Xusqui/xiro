@@ -12,8 +12,7 @@ const express = require('express');
 const multer = require('multer');
 const { authenticateAdmin } = require('../middlewares/auth');
 const { handleRouteError } = require('../routes/helpers/RouteErrorHandler');
-const { extractText } = require('./document-parser');
-const { documentToMarkdown } = require('./markdown');
+const { convertDocumentInThread } = require('./markdown/document-thread');
 const { generateBank } = require('./controller');
 const { checkAIStatus } = require('./ai-client');
 const logger = require('../config/logger');
@@ -118,8 +117,7 @@ router.post('/api/ai-generator/upload', authenticateAdmin, documentUpload.single
         if (!req.file) {
             return res.status(400).json({ error: 'No se proporcionó ningún documento', code: 'NO_DOCUMENT_PROVIDED' });
         }
-        const result = await documentToMarkdown(req.file, {
-            legacyExtract: extractText,
+        const result = await convertDocumentInThread(req.file, {
             onFallback: err =>
                 logger.warn('[ai-generator] Conversor Markdown falló, se usa el extractor de texto', {
                     file: fileLabel(req.file),

@@ -9,7 +9,7 @@ export function getTabUnirseHTML() {
             title: _t('manual_player.join.s1.title'),
             text: _t('manual_player.join.s1.text'),
             placeholderId: 'img-login-qr',
-            imgSrc: './images/manual/img-login-qr.jpg',
+            imgSrc: './images/manual/img-login-qr.webp',
             mascotImg: 'hello.svg',
             isSmall: true
         },
@@ -20,7 +20,7 @@ export function getTabUnirseHTML() {
             title: _t('manual_player.join.s2.title'),
             text: _t('manual_player.join.s2.text'),
             placeholderId: 'img-login-pin',
-            imgSrc: './images/manual/img-login-pin.jpg',
+            imgSrc: './images/manual/img-login-pin.webp',
             mascotImg: 'searching.svg',
             isSmall: true
         },
@@ -31,7 +31,7 @@ export function getTabUnirseHTML() {
             title: _t('manual_player.join.s3.title'),
             text: _t('manual_player.join.s3.text'),
             placeholderId: 'img-login-nick',
-            imgSrc: './images/manual/img-login-nick.jpg',
+            imgSrc: './images/manual/img-login-nick.webp',
             mascotImg: 'disguise.svg',
             isSmall: true
         },
@@ -42,7 +42,7 @@ export function getTabUnirseHTML() {
             title: _t('manual_player.join.s4.title'),
             text: _t('manual_player.join.s4.text'),
             placeholderId: 'img-login-team',
-            imgSrc: './images/manual/img-login-team.jpg',
+            imgSrc: './images/manual/img-login-team.webp',
             mascotImg: 'cool.svg',
             isSmall: true
         },
@@ -53,7 +53,7 @@ export function getTabUnirseHTML() {
             title: _t('manual_player.join.s5.title'),
             text: _t('manual_player.join.s5.text'),
             placeholderId: 'img-login-wait',
-            imgSrc: './images/manual/img-login-wait.jpg',
+            imgSrc: './images/manual/img-login-wait.webp',
             mascotImg: 'gaming.svg',
             isSmall: true
         }
