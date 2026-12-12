@@ -2,6 +2,10 @@
 
 ## 3.22.x
 
+### 3.22.2 — 2026-12-12 · `v3.22.2`
+- **docs(player):** explica cómo instalar XiRo! en iPhone
+- **images:** Preparación para crear imágenes para procesadores ARM64 y AMD64
+
 ### 3.22.1 — 2026-12-12 · `v3.22.1`
 - **docs:** complemento de PowerPoint marcado como obsoleto
 - **chore:** eliminar el complemento de PowerPoint
