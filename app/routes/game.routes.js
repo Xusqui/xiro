@@ -4,9 +4,6 @@
  */
 
 const express = require('express');
-const { authenticateAdmin } = require('../middlewares/auth');
-const dbService = require('../services/db.service');
-const { handleRouteError } = require('./helpers/RouteErrorHandler');
 const router = express.Router();
 
 // Importar sub-routers por dominio
@@ -25,23 +22,5 @@ router.use(require('./launch-unlock.routes'));
 router.use(require('./bank-package-cipher.routes'));
 router.use(require('./pins.routes'));
 router.use(require('./quizzes.routes'));
-
-/**
- * GET /api/all-games
- * Devuelve los tres tipos de juego en una sola llamada.
- * Requiere JWT de admin o editor.
- */
-router.get('/api/all-games', authenticateAdmin, async (req, res) => {
-    try {
-        const [banks, custom, trivial] = await Promise.all([
-            dbService.getAllGames(),
-            dbService.getAllCustomGames(),
-            dbService.getAllTrivialGames()
-        ]);
-        res.json({ banks, custom, trivial });
-    } catch (err) {
-        handleRouteError(err, res);
-    }
-});
 
 module.exports = router;
