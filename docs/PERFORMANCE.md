@@ -1,6 +1,6 @@
 # Rendimiento
 
-Qué hace XiRo! para cargar rápido, cómo se comprueba y qué no hay que romper. Todo es automático: ningún fichero se genera a mano ni hay paso de compilación.
+Qué hace XiRo! para cargar rápido, cómo se comprueba y qué no hay que romper. Todo es automático: ningún fichero se genera a mano y lo que se agrupa se compone al servirlo.
 
 ## Carga de las páginas
 
@@ -9,7 +9,8 @@ Qué hace XiRo! para cargar rápido, cómo se comprueba y qué no hay que romper
 | `assetVersioning.js` | Pone `?v=<hash del contenido>` a cada JS, CSS y JSON de textos. Cambia el fichero, cambia la dirección. |
 | `staticCacheControl.js` | Un año de caché para lo que lleva versión y para las subidas con nombre único; el HTML, sin caché. |
 | `compressedAssetCache.js` + `compressedAssetStore.js` | Brotli al máximo (o gzip sin HTTPS) una sola vez por fichero y en memoria. Mientras se prepara, responde `compression` como siempre. |
-| `modulePreload.js` | Anuncia en el HTML los módulos ES que la página va a importar, para no descubrirlos en cascada. |
+| `moduleBundles.js` + `moduleBundler.js` | Junta con esbuild los módulos ES de jugador y presentador en `/js/bundles/modules/<entrada>.js`; la música y el podio 3D, que se cargan bajo demanda, en su propio fichero. |
+| `modulePreload.js` | Reserva de lo anterior: si los módulos van sueltos, los anuncia en el HTML para no descubrirlos en cascada. |
 | `scriptBundles.js` | Junta en `/js/bundles/<página>-<n>.js` los scripts clásicos seguidos de admin, presentador, jugador y standalone. |
 | `i18nBundles.js` | Junta los textos de un idioma en `/js/i18n/bundles/<idioma>/<secciones>.json`. Si falla, `i18n-core.js` pide las piezas sueltas. |
 
@@ -19,6 +20,15 @@ Reglas:
 - Dentro de un grupo solo van scripts **seguidos**, con el mismo `defer` y el mismo modo estricto, y con solo comentarios en medio. Un `<script>` inline o un módulo parte el grupo.
 - En un error del navegador, el comentario `/* js/….js */` dentro del grupo dice de qué fichero es.
 - `tv.html` e `index.html` quedan fuera a propósito (televisores antiguos): una sola línea que no entiendan dejaría en blanco todo el grupo.
+
+### Módulos ES agrupados
+
+- Se ejecuta lo mismo que suelto: mismo orden, un solo estado por módulo y las mismas variables globales. Solo se quitan espacios y comentarios; los nombres de las funciones no cambian, así que los errores del navegador se siguen entendiendo.
+- Un `import` nuevo entra solo. Una pieza grande que se cargue con `import()` y merezca fichero propio se añade a `MODULE_BUNDLE_ENTRIES` (`assetVersioning.js`); las pequeñas quedan dentro del fichero que las pide.
+- Un módulo compartido entre dos ficheros se ejecuta dos veces, así que **no puede guardar estado**. `moduleBundles.pages.test.js` falla si aparece uno nuevo en esa lista.
+- `vendor/` queda fuera: ya viene minificado y conserva su licencia.
+- Cada proceso compone el fichero una vez por versión, en memoria, con un proceso aparte que se cierra al acabar. Si esbuild falta, falla o tarda más de 10 s, la página carga los módulos sueltos y queda un aviso en el log: «esbuild no está disponible» o «No se pudieron juntar los módulos».
+- esbuild va en `dependencies`, no en `devDependencies`: se usa en el servidor. Tras actualizar el código hace falta `./manage.sh update` (reconstruye la imagen); con un simple `restart` la web funciona, pero con los módulos sueltos.
 
 ## Panel de administración
 
@@ -59,13 +69,13 @@ Reglas:
 CHROME_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" node scripts/measure-page-load.js https://mi-servidor
 ```
 
-Los límites valen para HTTPS (HTTP/2). Por HTTP sin cifrar el navegador baja los ficheros de seis en seis y todo tarda más.
+Los límites valen para HTTPS (HTTP/2). Por HTTP sin cifrar el navegador baja los ficheros de seis en seis y todo tarda más: con la misma simulación, el jugador tarda 4,5 s (13,2 s con los módulos sueltos) y el presentador 6,5 s (14,4 s).
 
 Medianas de 3 cargas, en local, con esa simulación (12-12-2026):
 
 | Página | Peticiones | KB | Lista para usar |
 |---|---|---|---|
-| Jugador | 208 → 134 | 425 → 325 | 6,9 → 3,8 s |
-| Presentador | 274 → 141 | 813 → 606 | 7,9 → 5,4 s |
+| Jugador | 208 → 44 | 425 → 216 | 6,9 → 2,7 s |
+| Presentador | 274 → 56 | 813 → 497 | 7,9 → 4,3 s |
 | Administración | 297 → 73 | 963 → 695 | 6,0 → 5,2 s (primer contenido: 6,0 → 2,4 s) |
 | Modo Solitario | 102 → 46 | 403 → 322 | 3,7 → 3,3 s |

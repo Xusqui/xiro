@@ -73,10 +73,24 @@ const PRESENTER_GAME_QUERIES = [
     },
     {
         type: 'trivial',
+        // Un Trivial no tiene preguntas propias: salen de los orígenes de sus categorías, que pueden
+        // compartirlas. Mismo criterio que getTrivialCategoryQuestion (trivial.service.js).
         sql: `SELECT tg.id, tg.name, 'trivial' AS type,
-                    COUNT(tq.id) AS question_count
+                    COUNT(DISTINCT q.id) AS question_count
              FROM trivial_games tg
-             LEFT JOIN trivial_questions tq ON tq.trivial_game_id = tg.id
+             LEFT JOIN trivial_categories tc ON tc.trivial_id = tg.id
+             LEFT JOIN game_banks gb ON tc.source_type = 'game' AND gb.game_id = tc.source_id
+             LEFT JOIN custom_game_questions cgq ON tc.source_type = 'custom_game'
+                    AND cgq.custom_game_id = tc.source_id AND cgq.slide_type = 'question'
+             LEFT JOIN questions q ON (
+                        q.id = cgq.question_id
+                        OR q.bank_id = CASE
+                            WHEN tc.source_type = 'game' THEN gb.bank_id
+                            WHEN tc.source_type = 'custom_game' THEN NULL
+                            ELSE COALESCE(tc.source_id, tc.bank_id)
+                        END
+                    )
+                    AND q.question_type <> 'survey_multiple' AND q.question_type <> 'word_cloud'
              WHERE tg.pin = $1 AND tg.visible_to_presenter = true
              GROUP BY tg.id`
     }

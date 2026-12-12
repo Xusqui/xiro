@@ -9,8 +9,8 @@
 
 const PAGE_BUDGETS = Object.freeze({
     'index.html': { requests: 52, transferKb: 265, readyMs: 2800 },
-    'jugador.html': { requests: 150, transferKb: 370, readyMs: 4500 },
-    'presentador.html': { requests: 158, transferKb: 680, readyMs: 6300 },
+    'jugador.html': { requests: 50, transferKb: 250, readyMs: 3200 },
+    'presentador.html': { requests: 64, transferKb: 570, readyMs: 5000 },
     'admin.html': { requests: 82, transferKb: 770, readyMs: 6000 },
     'standalone.html': { requests: 54, transferKb: 370, readyMs: 3900 }
 });

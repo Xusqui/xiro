@@ -26,8 +26,18 @@ const { svgRefs, versionSvgRefs } = require('./svgAssetRefs');
 const { injectModulePreloads, staticImportPaths } = require('./modulePreload');
 const { createScriptBundles, isStrictScript } = require('./scriptBundles');
 const { createI18nBundles } = require('./i18nBundles');
+const { createModuleBundles } = require('./moduleBundles');
 
 const PUBLIC_DIR = path.join(__dirname, '..', 'public');
+
+// Módulos que se sirven en un solo fichero: las dos páginas de la partida y lo que cargan bajo demanda.
+// Un módulo compartido por dos de ellos se ejecuta dos veces: no puede guardar estado.
+const MODULE_BUNDLE_ENTRIES = [
+    '/js/player/player-main.js',
+    '/js/presenter/presenter-main.js',
+    '/js/audio/music-engine.js',
+    '/js/presenter/podium3d/podium3d-runtime.js'
+];
 
 const JS_REGEX = /src="(?!https?:\/\/)([^"]+\.js)(?:\?v=[a-zA-Z0-9_-]+)?"/g;
 const CSS_REGEX = /href="(?!https?:\/\/)([^"]+\.css)(?:\?v=[a-zA-Z0-9_-]+)?"/g;
@@ -236,6 +246,12 @@ function versionedUrlFor(absPath) {
     return hash && `${absPath.slice(PUBLIC_DIR.length).split(path.sep).join('/')}?v=${hash}`;
 }
 
+/** Código de un .js tal como se sirve suelto, con sus referencias versionadas. */
+async function readVersionedScript(absFile) {
+    const code = await fs.promises.readFile(absFile, 'utf8');
+    return versionFile('js', absFile, code) ?? code;
+}
+
 const scriptBundles = createScriptBundles({
     publicDir: PUBLIC_DIR,
     describeScript(src) {
@@ -244,18 +260,23 @@ const scriptBundles = createScriptBundles({
         return { exists: Boolean(info), isStrict: Boolean(info?.isStrict) };
     },
     versionOf: srcs => sha1(srcs.map(src => `${src}:${hashFor(src, PUBLIC_DIR)}`).join('\n')),
-    async readScript(src) {
-        const file = resolveAssetAbsPath(PUBLIC_DIR, src);
-        const code = await fs.promises.readFile(file, 'utf8');
-        return versionFile('js', file, code) ?? code;
-    }
+    readScript: src => readVersionedScript(resolveAssetAbsPath(PUBLIC_DIR, src))
+});
+
+const moduleBundles = createModuleBundles({
+    publicDir: PUBLIC_DIR,
+    entries: MODULE_BUNDLE_ENTRIES,
+    versionOf: src => hashFor(src, PUBLIC_DIR),
+    readModule: readVersionedScript,
+    loadEsbuild: () => require('esbuild')
 });
 
 const i18nBundles = createI18nBundles({ i18nDir: I18N_DIR, getVersion: getI18nJsonHash });
 
 function versionHtml(content, absFile) {
     const baseDir = path.dirname(absFile);
-    return injectModulePreloads(versionHtmlExternalRefs(scriptBundles.rewritePage(content, absFile), baseDir), {
+    const bundledPage = moduleBundles.rewritePage(scriptBundles.rewritePage(content, absFile));
+    return injectModulePreloads(versionHtmlExternalRefs(bundledPage, baseDir), {
         resolveEntry: src => resolveAssetAbsPath(baseDir, src),
         staticImportsOf,
         urlFor: versionedUrlFor
@@ -319,6 +340,9 @@ function assetVersioningMiddleware(req, res, next) {
         return next();
     }
 
+    if (req.path.startsWith('/js/bundles/modules/')) {
+        return moduleBundles.serve(req, res, next);
+    }
     if (req.path.startsWith('/js/bundles/')) {
         return scriptBundles.serve(req, res, next);
     }
