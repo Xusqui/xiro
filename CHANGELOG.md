@@ -1,5 +1,23 @@
 # Historial de versiones de XiRo!
 
+## 3.22.x
+
+### 3.22.0 — 2026-12-12 · `v3.22.0`
+- **perf:** carga agrupada, listas con esqueleto y velocidad de usuarios reales
+  - Scripts y textos agrupados al servir, Brotli precomprimido y precarga de módulos
+  - Imágenes del manual en WebP y SVG del camaleón aligerados
+  - Guardado y fusión de bancos con consultas en lote
+  - Conversión de documentos en un hilo aparte
+  - Registro de peticiones y consultas lentas
+  - Velocidad de las páginas en «Salud del servidor» y presupuestos de carga
+- **perf:** módulos del jugador y del presentador en un solo fichero
+  - esbuild junta los módulos ES al servirlos, con vuelta a los sueltos si falla
+  - Música y podio 3D en su propio fichero, bajo demanda
+  - Presupuestos de carga ajustados
+  - fix: presenter-game-info contaba las preguntas del Trivial en una tabla inexistente
+
+---
+
 ## 3.21.x
 
 ### 3.21.5 — 2026-12-12 · `v3.21.5`
