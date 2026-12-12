@@ -2,6 +2,9 @@
 
 ## 3.22.x
 
+### 3.22.3 — 2026-12-12 · `v3.22.3`
+- **fix(install):** admitir ARM64 y Docker Desktop en macOS
+
 ### 3.22.2 — 2026-12-12 · `v3.22.2`
 - **docs(player):** explica cómo instalar XiRo! en iPhone
 - **images:** Preparación para crear imágenes para procesadores ARM64 y AMD64
