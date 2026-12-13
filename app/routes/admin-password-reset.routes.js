@@ -10,7 +10,10 @@ const logger = require('../config/logger');
 const { SERVER_HOST } = require('../config/constants');
 const adminUserService = require('../services/db/admin-user.service');
 const passwordResetTokenService = require('../services/db/admin-password-reset-token.service');
-const { sendAdminPasswordResetEmail } = require('../services/auth/admin-registration-email.service');
+const {
+    assertSmtpConfigured,
+    sendAdminPasswordResetEmail
+} = require('../services/auth/admin-registration-email.service');
 const { hashPassword } = require('../services/auth/password-hasher');
 
 const router = express.Router();
@@ -41,9 +44,29 @@ const GENERIC_REQUEST_MESSAGE =
     'Si el correo existe en nuestro sistema, recibirás un enlace para restablecer tu contraseña.';
 
 /**
+ * Crea el enlace de un solo uso y lo envía. Nunca rechaza: se ejecuta con la respuesta ya enviada, así que un fallo
+ * solo puede quedar en el log.
+ * @param {{id: number, username: string, email: string}} user - Cuenta que pide el enlace
+ * @param {string} ip - IP del cliente, para el log
+ * @returns {Promise<void>}
+ */
+async function sendResetLink(user, ip) {
+    try {
+        const pending = await passwordResetTokenService.createPendingPasswordReset({ userId: user.id });
+        const resetUrl = `${resolvePublicBaseUrl()}/admin.html?reset_token=${encodeURIComponent(pending.token)}`;
+
+        await sendAdminPasswordResetEmail({ to: user.email, username: user.username, resetUrl });
+
+        logger.auth('Admin panel password reset requested', { userId: user.id, ip });
+    } catch (error) {
+        logger.error('Admin password reset email failed', { userId: user.id, error: error.message, ip });
+    }
+}
+
+/**
  * Solicita el restablecimiento de contraseña (requiere confirmación por email).
- * Responde siempre el mismo mensaje genérico exista o no la cuenta, para no
- * permitir enumeración de usuarios por email.
+ * Responde siempre lo mismo y sin esperar al correo, exista o no la cuenta: ni el
+ * mensaje ni el tiempo de respuesta revelan qué correos están registrados.
  */
 router.post(
     '/api/admin-password-reset/request',
@@ -53,26 +76,10 @@ router.post(
         const { email } = req.body;
 
         try {
+            assertSmtpConfigured(); // antes de buscar la cuenta, para que el error no dependa de si existe
             const user = await adminUserService.getActiveUserByEmail(email);
 
-            if (user) {
-                const pending = await passwordResetTokenService.createPendingPasswordReset({
-                    userId: user.id
-                });
-
-                const resetUrl = `${resolvePublicBaseUrl()}/admin.html?reset_token=${encodeURIComponent(pending.token)}`;
-
-                await sendAdminPasswordResetEmail({
-                    to: user.email,
-                    username: user.username,
-                    resetUrl
-                });
-
-                logger.auth('Admin panel password reset requested', {
-                    userId: user.id,
-                    ip: req.ip
-                });
-            }
+            if (user) void sendResetLink(user, req.ip);
 
             return res.status(202).json({
                 success: true,

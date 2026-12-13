@@ -5,6 +5,9 @@
 const nodemailer = require('nodemailer');
 const runtimeConfig = require('../../config/runtime-config');
 
+// Sin esto, nodemailer espera hasta 2 min a que el servidor conecte y 10 min si deja de responder
+const SMTP_TIMEOUTS_MS = { connectionTimeout: 10_000, greetingTimeout: 10_000, socketTimeout: 20_000 };
+
 function getSmtpConfig() {
     const host = runtimeConfig.get('SMTP_HOST');
     const port = runtimeConfig.get('SMTP_PORT');
@@ -24,8 +27,18 @@ function getSmtpConfig() {
         port,
         secure,
         auth: { user, pass },
-        from
+        from,
+        ...SMTP_TIMEOUTS_MS
     };
+}
+
+/**
+ * Comprueba que se puede enviar correo, sin conectar con el servidor.
+ * @returns {void}
+ * @throws {Error} code 'SMTP_NOT_CONFIGURED' si falta el servidor, el usuario o la contraseña
+ */
+function assertSmtpConfigured() {
+    getSmtpConfig();
 }
 
 function getBaseUrl() {
@@ -300,6 +313,7 @@ async function sendAdminPasswordResetEmail({ to, username, resetUrl }) {
 }
 
 module.exports = {
+    assertSmtpConfigured,
     sendAdminRegistrationConfirmationEmail,
     sendAdminEmailChangeConfirmationEmail,
     sendAdminEmailChangeAlertEmail,
