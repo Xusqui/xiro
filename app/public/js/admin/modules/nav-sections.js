@@ -215,19 +215,11 @@ async function _renderAdminHomeLicense() {
         </span>`);
 }
 
-function _adminHomeLiveRow(session, playersLabel) {
-    const question = (session.currentIndex || 0) + 1;
-    const total = session.totalQuestions || 0;
-    const where =
-        session.state === 'lobby'
-            ? _t('admin.home.lobby', null, 'En sala')
-            : _t('admin.home.question_of', { n: question, total }, 'Pregunta {n} de {total}')
-                .replace('{n}', question)
-                .replace('{total}', total);
+function _adminHomeLiveRow(session) {
     return `<li class="admin-home-live-row px-5 py-3 flex items-center justify-between gap-4 text-sm">
                 <span class="font-mono font-bold text-slate-700">${escapeHtml(session.sessionId || session.pin || '')}</span>
-                <span class="text-slate-500">${where}</span>
-                <span class="text-slate-500 whitespace-nowrap">${session.playerCount || 0} ${playersLabel.toLowerCase()}</span>
+                <span class="text-slate-500">${liveSessionProgressText(session)}</span>
+                <span class="text-slate-500 whitespace-nowrap">${liveSessionPlayersText(session)}</span>
                 <a href="${remoteControlUrl(session.sessionId)}"
                     class="admin-home-control bg-camaleon-600 hover:bg-camaleon-700 text-white font-bold px-3 py-1.5 rounded-lg transition whitespace-nowrap">
                     <i class="fas fa-mobile-alt mr-1" aria-hidden="true"></i>${_t('admin.remote.control', null, 'Controlar')}
@@ -240,11 +232,10 @@ async function _renderAdminHomeLive() {
     // Solo administradores: para un editor responde 403 y el bloque no aparece
     const data = await _adminHomeFetch('/api/admin/active-sessions', true);
     if (!box || !data || !Array.isArray(data.sessions)) return;
-    const playersLabel = _t('admin.history.col_players', null, 'Jugadores');
     const body =
         data.sessions.length === 0
             ? `<p class="px-5 py-6 text-sm text-slate-400">${_t('admin.home.live_empty', null, 'No hay ninguna partida en curso')}</p>`
-            : `<ul class="admin-home-list">${data.sessions.map(s => _adminHomeLiveRow(s, playersLabel)).join('')}</ul>`;
+            : `<ul class="admin-home-list">${data.sessions.map(_adminHomeLiveRow).join('')}</ul>`;
     // En móvil, con partidas en marcha, este bloque sube al principio (admin-mobile.css)
     box.toggleAttribute('data-has-live', data.sessions.length > 0);
     box.innerHTML = _tHtml(_adminHomePanel(_t('admin.home.live_title', null, 'Partidas en curso'), body));

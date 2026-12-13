@@ -21,6 +21,29 @@ function remoteControlUrl(sessionId) {
     return `/presentador.html?session_id=${encodeURIComponent(sessionId)}&remote=true`;
 }
 
+/**
+ * Número de jugadores con su palabra en singular o plural.
+ * @param {{playerCount?: number}} session
+ * @returns {string}
+ */
+function liveSessionPlayersText(session) {
+    const playerCount = Number(session.playerCount) || 0;
+    return playerCount === 1
+        ? _t('admin.home.players_one', null, '1 jugador')
+        : _t('admin.home.players_many', { n: playerCount }, '{n} jugadores');
+}
+
+/**
+ * Por dónde va la partida: en sala o en qué pregunta.
+ * @param {{state: string, currentIndex?: number, totalQuestions?: number}} session
+ * @returns {string}
+ */
+function liveSessionProgressText(session) {
+    if (session.state === 'lobby') return _t('admin.home.lobby', null, 'En sala');
+    const position = { n: (session.currentIndex || 0) + 1, total: session.totalQuestions || 0 };
+    return _t('admin.home.question_of', position, 'Pregunta {n} de {total}');
+}
+
 async function renderVistaRemote() {
     const area = document.getElementById('editorArea');
     if (!area) return;
@@ -33,22 +56,22 @@ async function renderVistaRemote() {
             <div>
                 <h2 class="text-2xl font-bold text-slate-800 flex items-center gap-2">
                     <i class="fas fa-satellite-dish text-green-600"></i>
-                    Juegos en Curso
+                    ${_t('admin.remote.title', null, 'Juegos en curso')}
                 </h2>
                 <p class="text-slate-500 text-sm mt-1">
-                    Abre "Controlar" en tu móvil para usar el mando a distancia
+                    ${_t('admin.remote.subtitle', null, 'Abre "Controlar" en tu móvil para usar el mando a distancia')}
                 </p>
             </div>
             <button data-admin-action="reload-remote-sessions"
                 class="bg-slate-200 hover:bg-slate-300 text-slate-700 px-4 py-2 rounded-lg
                        font-bold text-sm flex items-center gap-2 transition">
-                <i class="fas fa-sync-alt"></i> Actualizar
+                <i class="fas fa-sync-alt"></i> ${_t('admin.common.refresh', null, 'Actualizar')}
             </button>
         </div>
         <div id="remote-sessions-list">
             <div class="text-slate-400 text-center py-12">
                 <i class="fas fa-spinner fa-spin text-3xl mb-3 block"></i>
-                <p>Cargando sesiones activas...</p>
+                <p>${_t('admin.remote.loading', null, 'Cargando sesiones activas...')}</p>
             </div>
         </div>
     </div>`);
@@ -86,7 +109,7 @@ async function cargarSesionesActivas() {
             l2.innerHTML = _tHtml(`
             <div class="text-red-500 text-center py-8">
                 <i class="fas fa-exclamation-triangle text-2xl mb-2 block"></i>
-                <p>Error al cargar sesiones: ${_escHtml(err.message)}</p>
+                <p>${_escHtml(_t('admin.remote.load_error', { error: err.message }, 'No se pudieron cargar las sesiones: {error}'))}</p>
             </div>`);
         }
     }
@@ -123,28 +146,24 @@ function renderSessionsList(sessions) {
 
     list.innerHTML = sessions
         .map(s => {
-            const stateLabel = s.state === 'lobby' ? 'En lobby' : `P ${s.currentIndex + 1}/${s.totalQuestions}`;
             const stateCss = s.state === 'lobby' ? 'bg-yellow-100 text-yellow-700' : 'bg-green-100 text-green-700';
             const url = remoteControlUrl(s.sessionId);
-            const players = `${s.playerCount} jugador${s.playerCount !== 1 ? 'es' : ''}`;
             const sessionIdEsc = _escHtml(s.sessionId);
 
             return `
         <div class="admin-remote-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5
                     flex items-center justify-between gap-4 mb-3">
             <div class="flex items-center gap-4">
-                <div class="admin-remote-card__pin w-14 h-14 bg-green-100 rounded-xl flex items-center
+                <div class="admin-remote-card__pin bg-green-100 text-green-700 font-black rounded-xl flex items-center
                             justify-center flex-shrink-0">
-                    <span class="text-green-700 font-black text-xl">
-                        ${_escHtml(s.pin)}
-                    </span>
+                    <span>${_escHtml(s.pin)}</span>
                 </div>
                 <div>
                     <p class="font-bold text-slate-800">PIN: ${_escHtml(s.pin)}</p>
-                    <p class="text-slate-500 text-sm">${_escHtml(players)}</p>
+                    <p class="text-slate-500 text-sm">${_escHtml(liveSessionPlayersText(s))}</p>
                     <span class="inline-block mt-1 px-2 py-0.5 rounded-full
                                  text-xs font-bold ${stateCss}">
-                        ${_escHtml(stateLabel)}
+                        ${_escHtml(liveSessionProgressText(s))}
                     </span>
                 </div>
             </div>
@@ -157,7 +176,7 @@ function renderSessionsList(sessions) {
                 <button data-admin-action="terminate-remote-session" data-session-id="${sessionIdEsc}"
                    class="bg-red-100 hover:bg-red-200 text-red-700 font-bold px-4 py-3
                           rounded-xl flex items-center gap-2 transition whitespace-nowrap">
-                    <i class="fas fa-times-circle"></i> Terminar
+                    <i class="fas fa-times-circle"></i> ${_t('admin.remote.end', null, 'Terminar')}
                 </button>
             </div>
         </div>`;
@@ -169,8 +188,14 @@ function renderSessionsList(sessions) {
 
 function terminarSesionAdmin(sessionId) {
     mostrarModalConfirmacion(
-        '⚠️ Terminar sesión',
-        `¿Terminar la sesión ${sessionId}? Se expulsará a todos los jugadores.`,
+        `⚠️ ${_t('admin.remote.end_title', null, 'Terminar sesión')}`,
+        _escHtml(
+            _t(
+                'admin.remote.end_confirm',
+                { id: sessionId },
+                '¿Terminar la sesión {id}? Se expulsará a todos los jugadores.'
+            )
+        ),
         async () => {
             try {
                 const token = getAuthToken();
@@ -192,14 +217,15 @@ function terminarSesionAdmin(sessionId) {
                 if (data.success) {
                     await cargarSesionesActivas();
                 } else {
+                    const error = data.error || _t('admin.tools.error_unknown', null, 'Error desconocido');
                     mostrarModalError(
                         _t('admin.common.error_title', null, '❌ Error'),
-                        `Error al terminar sesión: ${data.error || 'Error desconocido'}`,
+                        _escHtml(_t('admin.remote.end_error', { error }, 'No se pudo terminar la sesión: {error}')),
                         'error'
                     );
                 }
             } catch (err) {
-                mostrarModalError(_t('admin.common.error_title', null, '❌ Error'), err.message, 'error');
+                mostrarModalError(_t('admin.common.error_title', null, '❌ Error'), _escHtml(err.message), 'error');
             }
         }
     );

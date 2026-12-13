@@ -190,6 +190,32 @@
     border-top: 1px solid #f1f5f9;
 }
 
+/* Cada fila es su propia rejilla: anchos proporcionales, no según el texto, para que las
+   columnas coincidan entre filas. En móvil la recoloca admin-mobile-content.css */
+.admin-home-live-row {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 2fr) minmax(0, 1fr) auto;
+}
+
+.admin-home-live-row > :first-child {
+    overflow-wrap: anywhere;
+}
+
+/* Juegos en curso: cabe un PIN de 10 caracteres y el ancho fijo alinea las tarjetas entre sí */
+.admin-remote-card__pin {
+    box-sizing: border-box;
+    width: 8.5rem;
+    min-height: 3.5rem;
+    padding: 0.5rem;
+    line-height: 1.2;
+    text-align: center;
+}
+
+.admin-remote-card__pin > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
 /* Contraste AA del texto secundario sobre el fondo claro del panel. :where no suma
    especificidad, para que las variantes hover: de cada elemento sigan mandando. */
 :where(.admin-console) .text-slate-400 {

@@ -21,6 +21,8 @@
     "admin.home.live_empty": "Non hai ningunha partida en curso",
     "admin.home.lobby": "Na sala",
     "admin.home.question_of": "Pregunta {n} de {total}",
+    "admin.home.players_one": "1 xogador",
+    "admin.home.players_many": "{n} xogadores",
     "admin.home.recent_title": "Últimas partidas",
     "admin.home.see_all": "Ver o historial completo",
     "admin.home.license_ok": "Licenza activa",

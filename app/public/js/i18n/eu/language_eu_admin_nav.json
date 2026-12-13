@@ -21,6 +21,8 @@
     "admin.home.live_empty": "Ez dago abian dagoen partidarik",
     "admin.home.lobby": "Gelan",
     "admin.home.question_of": "{total}tik {n}. galdera",
+    "admin.home.players_one": "Jokalari 1",
+    "admin.home.players_many": "{n} jokalari",
     "admin.home.recent_title": "Azken partidak",
     "admin.home.see_all": "Ikusi historia osoa",
     "admin.home.license_ok": "Lizentzia aktibo",
