@@ -12,6 +12,9 @@ set -eu
 
 XIRO_RAW_BASE="${XIRO_RAW_BASE:-https://raw.githubusercontent.com/Xusqui/xiro}"
 MIN_COMPOSE_VERSION="2.20.0"
+# Las plantillas anteriores no usan XIRO_DOMAIN ni COMPOSE_PROFILES: este instalador no las sabe configurar
+MIN_XIRO_VERSION="3.21.0"
+BACKEND_IMAGE=xusqui/xiro-backend
 WAIT_TIMEOUT_SECONDS=300
 MIN_MEMORY_MB=1900
 MIN_DISK_MB=5000
@@ -160,6 +163,11 @@ create_data_folders() {
     for folder in $DATA_FOLDERS; do mkdir -p "$folder"; done
 }
 
+require_supported_version() {
+    printf '%s\n' "$1" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+[a-z]?$' || fail "«$1» no es una versión (algo como 3.22.5)."
+    version_at_least "$1" "$MIN_XIRO_VERSION" || fail "--version admite la $MIN_XIRO_VERSION o una posterior."
+}
+
 parse_args() {
     while [ $# -gt 0 ]; do
         case "$1" in
@@ -171,7 +179,11 @@ parse_args() {
         case "$1" in
             --domain) DOMAIN=$2 ;;
             --dir) INSTALL_DIR=$2 ;;
-            --version) XIRO_REF="v${2#v}" ;;
+            --version)
+                VERSION=${2#v}
+                require_supported_version "$VERSION"
+                XIRO_REF="v$VERSION"
+                ;;
             --mode) MODE=$2 ;;
         esac
         shift 2
@@ -226,7 +238,7 @@ ask_domain() {
 
 resolve_new_install() {
     [ -n "$DOMAIN" ] || ask_domain
-    normalized=$(normalize_domain "$DOMAIN") || fail "«$DOMAIN» no parece un dominio (algo como quiz.ejemplo.com)."
+    normalized=$(normalize_domain "$DOMAIN") || fail "«${DOMAIN}» no parece un dominio (algo como quiz.ejemplo.com)."
     DOMAIN=$normalized
     ports_busy=$(web_ports_busy)
     MODE=${MODE:-$(choose_mode "$1" "$ports_busy")}
@@ -245,6 +257,41 @@ resolve_settings() {
         IS_NEW_INSTALL=yes
         resolve_new_install "$nas"
     fi
+}
+
+# Versión de la imagen que usa la instalación, o nada si la imagen no está en este equipo
+installed_version() {
+    docker run --rm --pull never --network none --entrypoint node "$BACKEND_IMAGE:latest" \
+        -p 'require("/usr/src/app/package.json").version' 2>/dev/null || true
+}
+
+# Las migraciones de la base de datos solo van hacia delante: un XiRo! anterior no sabría leerla
+refuse_downgrade() {
+    [ "$IS_NEW_INSTALL" = no ] || return 0
+    current_version=$(installed_version)
+    if [ -z "$current_version" ]; then
+        warn "No se sabe qué versión había instalada. Si era posterior a la $VERSION, puede fallar con sus datos."
+        return 0
+    fi
+    version_at_least "$VERSION" "$current_version" ||
+        fail "Ya está instalada la $current_version: volver a la $VERSION puede fallar con los datos actuales."
+}
+
+# Se descarga antes de tocar la carpeta: si esa versión no existe, la instalación se queda como estaba
+fetch_requested_version() {
+    [ -n "$VERSION" ] || return 0
+    refuse_downgrade
+    say "Descargando XiRo! ${VERSION}…"
+    docker pull --quiet "$BACKEND_IMAGE:$VERSION" >/dev/null ||
+        fail "No se pudo descargar XiRo! $VERSION: puede que no exista o que no esté publicada para $architecture."
+}
+
+# Las plantillas piden :latest, así que se etiqueta así la versión pedida (el updater hace lo mismo para
+# volver atrás). El botón «Actualizar» descargará la última. backup y updater no se publican en cada
+# versión y usan siempre la última.
+use_requested_version() {
+    [ -n "$VERSION" ] || return 0
+    docker tag "$BACKEND_IMAGE:$VERSION" "$BACKEND_IMAGE:latest"
 }
 
 # El contenedor espera un identificador de 32 dígitos hexadecimales. macOS
@@ -342,6 +389,7 @@ remove_unused_caddy() {
 start_services() {
     say "Descargando imágenes (la primera vez tarda unos minutos)…"
     docker compose pull --quiet
+    use_requested_version
     remove_unused_caddy
     say "Arrancando XiRo! (espera a que todo responda, hasta $WAIT_TIMEOUT_SECONDS s)…"
     if ! docker compose up -d --wait --wait-timeout "$WAIT_TIMEOUT_SECONDS" --remove-orphans; then
@@ -355,6 +403,9 @@ print_summary() {
     domain=$(env_value XIRO_DOMAIN)
     say ""
     say "✓ XiRo! está en marcha en $INSTALL_DIR"
+    if [ -n "$VERSION" ]; then
+        say "  · Versión instalada: $VERSION. El botón «Actualizar», o este instalador sin --version, pone la última."
+    fi
     if ! uses_caddy .env; then
         say "  · Tu proxy inverso: HTTPS para $domain → http://127.0.0.1:$(env_value APP_PORT 3000), con WebSocket."
     fi
@@ -376,11 +427,12 @@ print_summary() {
 }
 
 main() {
-    DOMAIN="" INSTALL_DIR="" MODE="" ASSUME_YES=no XIRO_REF=main IS_NEW_INSTALL=yes
+    DOMAIN="" INSTALL_DIR="" MODE="" VERSION="" ASSUME_YES=no XIRO_REF=main IS_NEW_INSTALL=yes
     parse_args "$@"
     check_requirements
     resolve_settings
     check_resources
+    fetch_requested_version
     install_files
     check_free_app_port
     start_services

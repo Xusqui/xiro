@@ -70,12 +70,62 @@ Options go after `sudo sh -s --` (e.g. `… | sudo sh -s -- --domain quiz.exampl
 | `--domain quiz.example.com` | Don't ask for the domain |
 | `--mode caddy` or `--mode proxy` | Choose yourself how HTTPS is served. Also switches an existing installation: it updates `COMPOSE_PROFILES` in `.env` and, with `proxy`, removes the Caddy container |
 | `--dir /path` | Another installation folder |
-| `--version 3.20.1` | A specific version instead of the latest |
+| `--version 3.22.4` | A specific version instead of the latest: 3.21.0 or later (on ARM64, 3.22.2 or later). It never goes back to a version older than the installed one |
 | `--yes` | No questions (a new installation then needs `--domain`) |
+
+#### Examples
+
+**Without Caddy**, for example when you already have a reverse proxy on your network. Then set it up as explained in [If you use your own reverse proxy](#if-you-use-your-own-reverse-proxy):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Xusqui/xiro/main/install.sh | sudo sh -s -- --mode proxy
+```
+
+**With Caddy**, on a server with no other web server. The domain must already point to it and ports 80 and 443 must be open:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Xusqui/xiro/main/install.sh | sudo sh -s -- --domain quiz.example.com --mode caddy
+```
+
+**In another folder**, for example on the second volume of a Synology NAS:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Xusqui/xiro/main/install.sh | sudo sh -s -- --dir /volume2/docker/xiro --mode proxy
+```
+
+**With no questions at all** (scripts, Ansible, cloud-init):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Xusqui/xiro/main/install.sh | sudo sh -s -- --domain quiz.example.com --mode proxy --dir /srv/xiro --yes
+```
+
+**Switch an existing installation from Caddy to your own proxy.** It keeps your data and removes the Caddy container. If you installed in another folder, add the same `--dir` as then. To go back, use `--mode caddy`:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Xusqui/xiro/main/install.sh | sudo sh -s -- --mode proxy
+```
+
+**A specific version** instead of the latest. The **Update** button, or running the installer again without `--version`, moves it to the latest:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Xusqui/xiro/main/install.sh | sudo sh -s -- --version 3.22.4 --mode proxy
+```
+
+**On a Mac**, with Docker Desktop running and without `sudo`:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Xusqui/xiro/main/install.sh | sh -s -- --mode proxy
+```
+
+**Without `curl`**, only with `wget`:
+
+```bash
+wget -qO- https://raw.githubusercontent.com/Xusqui/xiro/main/install.sh | sudo sh -s -- --mode proxy
+```
 
 You can read it before running it, and there are other ways to launch it: see [Where to install from](#where-to-install-from).
 
-Running it again is safe: it never touches your data or `.env` (except `COMPOSE_PROFILES`, if you ask for another `--mode`); it only repairs or updates the template (the previous one is kept as `docker-compose.yml.anterior`).
+Running it again is safe: it never touches your data or `.env` (except `COMPOSE_PROFILES`, if you ask for another `--mode`); it repairs or updates the template (the previous one is kept as `docker-compose.yml.anterior`) and installs the latest version of XiRo!, unless you ask for another with `--version`.
 
 **You don't have to make up any password or key**: on first start XiRo! generates the database password, the Redis password, the access key (`JWT_SECRET`) and the key for the **Update** button (`UPDATER_TOKEN`) and stores them in the Docker volume `xiro_secrets`. Include that volume in your backups and never delete it with `docker compose down -v`: without it the database cannot be opened. Details in [docs/SECRETS.md](docs/SECRETS.md).
 
@@ -86,7 +136,7 @@ Running it again is safe: it never touches your data or `.env` (except `COMPOSE_
 | A Linux server or a NAS with internet access (Synology, QNAP, TerraMaster, UGREEN, a VPS…) | Over SSH, the command above |
 | You want to read the script first | `curl -fsSLO https://raw.githubusercontent.com/Xusqui/xiro/main/install.sh`, open it, then `sudo sh install.sh` |
 | The machine has no `curl`, only `wget` | `wget -qO- https://raw.githubusercontent.com/Xusqui/xiro/main/install.sh \| sudo sh` |
-| A specific version | `… \| sudo sh -s -- --version 3.20.1` |
+| A specific version | `… \| sudo sh -s -- --version 3.22.4` |
 | No questions (scripts, Ansible, cloud-init) | `… \| sudo sh -s -- --domain quiz.example.com --yes` |
 | Container Manager (Synology), Container Station (QNAP) or Portainer | [By hand, without the installer](#by-hand-without-the-installer): two downloads, the folders, and create the project from that folder |
 | A server that cannot reach GitHub | Bring `docker-compose.deploy.yml` and `.env.example` over by any means and follow [By hand, without the installer](#by-hand-without-the-installer). The images still come from Docker Hub |
