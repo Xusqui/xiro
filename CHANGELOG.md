@@ -2,6 +2,10 @@
 
 ## 3.22.x
 
+### 3.22.5 — 2026-12-13 · `v3.22.5`
+- **feat(install):** escuchar en la red local por defecto y aplicar --mode sobre una instalación existente
+- **feat(install):** no abrir el puerto a la red en equipos con IP pública
+
 ### 3.22.4 — 2026-12-12 · `v3.22.4`
 - **fix(install):** usar volúmenes de Docker Desktop en macOS
 
