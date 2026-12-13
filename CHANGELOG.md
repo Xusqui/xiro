@@ -2,6 +2,14 @@
 
 ## 3.22.x
 
+### 3.22.10 — 2026-12-13 · `v3.22.10`
+- **fix(admin):** Partidas en curso alineadas y Juegos en curso traducida, con insignias que no se desbordan
+- **feat(presenter):** el nombre del juego en grande y el PIN en pequeño en las tarjetas
+- **feat(tv):** el nombre del juego en grande y el PIN en pequeño en las tarjetas
+- **fix(auth):** el límite de intentos cuenta por persona también detrás de Cloudflare
+- **fix(auth):** los términos pendientes no gastan intentos y un usuario malformado no da error 500
+- **fix(auth):** recuperar contraseña responde sin esperar al correo ni revelar si la cuenta existe
+
 ### 3.22.9 — 2026-12-13 · `v3.22.9`
 - **feat(admin):** barajar o no las preguntas del banco y ajustes por secciones en los cuatro editores
 
