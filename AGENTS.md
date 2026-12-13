@@ -30,7 +30,7 @@ npm run test:watch              # watch mode
 npm run lint
 npm run lint:fix
 
-# DB migrations (run inside container or with DB accessible)
+# DB migrations (with DB accessible; the backend image has no npm: inside it use `node migrations/migrate.js up|status`)
 npm run migrate          # run pending migrations
 npm run migrate:status   # check migration state
 npm run migrate:create   # scaffold a new migration file
