@@ -93,6 +93,7 @@ build-image.sh
 DESIGN.md
 package-lock.json
 package.json
+!skills/xiro/scripts/lib/xiro/package.json
 app/package-lock.json
 app/package.json
 docker_images

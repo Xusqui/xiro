@@ -10,8 +10,8 @@
 (function (root) {
     'use strict';
 
-    const HTML_ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;', '`': '&#96;' };
-    const VIDEO_BOX =
+    var HTML_ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;', '`': '&#96;' };
+    var VIDEO_BOX =
         'background-color:#000;color:rgba(255,255,255,0.7);display:-webkit-box;display:-webkit-flex;display:flex;' +
         '-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;height:100%;';
 
@@ -49,7 +49,7 @@
     /** Gráfico con los datos de su tabla (fase E); sin el módulo, el hueco vacío. */
     function chartHtml(el, tablesById, options) {
         if (!charts()) return '';
-        const table = tablesById[el.props.source.tableId] || null;
+        var table = tablesById[el.props.source.tableId] || null;
         return charts().chartSvg(el, table, escapeText, options.labels);
     }
 
@@ -70,13 +70,13 @@
     /** Contenido del cuadro: tramos y listas (fase C); sin el módulo, el texto plano. */
     function textInner(p) {
         // eslint-disable-next-line no-undef -- require solo en Node/Jest (CommonJS)
-        const rich = isNode() ? require('./slide-canvas-richtext') : root.XiroSlideCanvasRichText;
+        var rich = isNode() ? require('./slide-canvas-richtext') : root.XiroSlideCanvasRichText;
         return rich ? rich.innerHtml(p, escapeText) : escapeText(p.text);
     }
 
     function textHtml(p) {
-        const m = model();
-        let style =
+        var m = model();
+        var style =
             'font-family:' +
             escapeText(m.FONTS[p.font] || m.FONTS.sans) +
             ';font-size:' +
@@ -110,7 +110,7 @@
     }
 
     function imageHtml(p) {
-        const src = safeUrl(p.src);
+        var src = safeUrl(p.src);
         if (!src) return '';
         return (
             '<img class="xsc-img" src="' +
@@ -129,18 +129,18 @@
 
     /** Rótulo del hueco del vídeo: dominio de origen, o el texto que pase quien pinta (labels). */
     function hostOf(url, labels) {
-        const l = labels || {};
+        var l = labels || {};
         if (String(url).indexOf('/uploads/') === 0) return l.localVideo || '';
-        const match = /^https?:\/\/([^/?#]+)/i.exec(String(url));
+        var match = /^https?:\/\/([^/?#]+)/i.exec(String(url));
         return match ? match[1] : l.video || '';
     }
 
     /** Hueco del vídeo: vacío en presentador/TV (el cliente monta el reproductor). */
     function videoHtml(el, index, options) {
-        const mode = options.mode;
-        let inner = '';
+        var mode = options.mode;
+        var inner = '';
         if (mode === 'player') {
-            const label = options.labels && options.labels.videoOnScreen ? options.labels.videoOnScreen : '';
+            var label = options.labels && options.labels.videoOnScreen ? options.labels.videoOnScreen : '';
             inner =
                 '<div class="xsc-video-label" style="' +
                 VIDEO_BOX +
@@ -159,7 +159,7 @@
     }
 
     function elementHtml(el, index, options, tablesById) {
-        let style =
+        var style =
             'left:' +
             el.x +
             'px;top:' +
@@ -174,7 +174,7 @@
         if (el.rotation)
             style += '-webkit-transform:rotate(' + el.rotation + 'deg);transform:rotate(' + el.rotation + 'deg);';
         if (styles()) style += styles().elementCss(el);
-        let inner = '';
+        var inner = '';
         if (el.type === 'text') inner = textHtml(el.props);
         else if (el.type === 'shape') inner = shapes().shapeSvg(el);
         else if (el.type === 'image') inner = imageHtml(el.props);
@@ -207,10 +207,10 @@
      * @returns {string}
      */
     function stageHtml(canvas, options) {
-        const m = model();
-        const opts = options || {};
-        const c = m.normalizeCanvas(canvas) || m.createCanvas();
-        let style =
+        var m = model();
+        var opts = options || {};
+        var c = m.normalizeCanvas(canvas) || m.createCanvas();
+        var style =
             'width:' +
             m.WIDTH +
             'px;height:' +
@@ -218,20 +218,20 @@
             'px;background-color:' +
             safeColor(c.background.color, m.DEFAULT_BACKGROUND) +
             ';';
-        const bgImage = safeUrl(c.background.image);
+        var bgImage = safeUrl(c.background.image);
         if (styles()) style += styles().backgroundCss(c.background, bgImage);
         else if (bgImage) style += 'background-image:url(&quot;' + bgImage + '&quot;);';
         // data-i18n-skip: la traducción automática del DOM no debe tocar los textos del autor
-        let html =
+        var html =
             '<div class="xsc-frame" data-xsc-frame="1" data-i18n-skip="true"><div class="xsc-stage" style="' +
             style +
             '">';
         // Fase E: las tablas, por id, para los gráficos; lo oculto solo se ve (atenuado) en el editor
-        const tablesById = {};
-        for (let t = 0; t < c.elements.length; t++) {
+        var tablesById = {};
+        for (var t = 0; t < c.elements.length; t++) {
             if (c.elements[t].type === 'table') tablesById[c.elements[t].id] = c.elements[t].props;
         }
-        for (let i = 0; i < c.elements.length; i++) {
+        for (var i = 0; i < c.elements.length; i++) {
             if (c.elements[i].hidden && opts.mode !== 'editor') continue;
             html += elementHtml(c.elements[i], i, opts, tablesById);
         }
@@ -240,11 +240,11 @@
 
     /** Escala y centra el escenario dentro del marco; devuelve la escala aplicada. */
     function fitStage(frame) {
-        const stage = frame ? frame.querySelector('.xsc-stage') : null;
-        const w = frame ? frame.clientWidth : 0;
-        const h = frame ? frame.clientHeight : 0;
+        var stage = frame ? frame.querySelector('.xsc-stage') : null;
+        var w = frame ? frame.clientWidth : 0;
+        var h = frame ? frame.clientHeight : 0;
         if (!stage || !w || !h) return 0;
-        const s = Math.min(w / 1920, h / 1080);
+        var s = Math.min(w / 1920, h / 1080);
         stage.style.webkitTransform = 'scale(' + s + ')';
         stage.style.transform = 'scale(' + s + ')';
         stage.style.left = (w - 1920 * s) / 2 + 'px';
@@ -256,13 +256,13 @@
     /** Reduce la letra de los textos con ajuste 'shrink' hasta que caben en su caja. */
     function fitText(rootEl) {
         if (!rootEl) return;
-        const boxes = rootEl.querySelectorAll('.xsc-el--text[data-fit="shrink"] .xsc-text');
-        for (let i = 0; i < boxes.length; i++) {
-            const text = boxes[i];
+        var boxes = rootEl.querySelectorAll('.xsc-el--text[data-fit="shrink"] .xsc-text');
+        for (var i = 0; i < boxes.length; i++) {
+            var text = boxes[i];
             // Se parte del tamaño elegido: al reajustar (fuentes ya cargadas) puede volver a crecer
-            let size = parseFloat(text.getAttribute('data-size')) || parseFloat(text.style.fontSize) || 64;
+            var size = parseFloat(text.getAttribute('data-size')) || parseFloat(text.style.fontSize) || 64;
             text.style.fontSize = size + 'px';
-            for (let n = 0; n < 200 && size > 8 && text.scrollHeight > text.clientHeight + 1; n++) {
+            for (var n = 0; n < 200 && size > 8 && text.scrollHeight > text.clientHeight + 1; n++) {
                 size = Math.max(8, size - 2);
                 text.style.fontSize = size + 'px';
             }
@@ -275,8 +275,8 @@
      */
     function mount(container, canvas, options) {
         container.innerHTML = stageHtml(canvas, options);
-        const frame = container.querySelector('.xsc-frame');
-        const handle = {
+        var frame = container.querySelector('.xsc-frame');
+        var handle = {
             frame: frame,
             stage: frame.querySelector('.xsc-stage'),
             scale: 0,
@@ -300,7 +300,7 @@
         return handle;
     }
 
-    const api = {
+    var api = {
         stageHtml: stageHtml,
         fitStage: fitStage,
         mount: mount,

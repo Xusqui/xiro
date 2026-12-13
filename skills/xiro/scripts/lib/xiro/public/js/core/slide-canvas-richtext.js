@@ -13,18 +13,18 @@
 (function (root) {
     'use strict';
 
-    const MAX_TEXT = 2000;
-    const MAX_RUNS = 300;
-    const MAX_INDENT = 8;
-    const MAX_SPACE = 200;
-    const FLAGS = ['bold', 'italic', 'underline', 'strike'];
-    const FORMAT_KEYS = FLAGS.concat(['color', 'font', 'size', 'script', 'highlight']);
-    const LISTS = ['bullet', 'number', 'alpha', 'roman'];
-    const ALIGNS = ['left', 'center', 'right', 'justify'];
-    const SCRIPTS = ['sup', 'sub'];
-    const PARA_STYLES = ['title', 'subtitle', 'quote'];
-    const LINE_HEIGHTS = [1, 1.15, 1.5, 2, 2.5, 3];
-    const COLOR_RE = /^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$/;
+    var MAX_TEXT = 2000;
+    var MAX_RUNS = 300;
+    var MAX_INDENT = 8;
+    var MAX_SPACE = 200;
+    var FLAGS = ['bold', 'italic', 'underline', 'strike'];
+    var FORMAT_KEYS = FLAGS.concat(['color', 'font', 'size', 'script', 'highlight']);
+    var LISTS = ['bullet', 'number', 'alpha', 'roman'];
+    var ALIGNS = ['left', 'center', 'right', 'justify'];
+    var SCRIPTS = ['sup', 'sub'];
+    var PARA_STYLES = ['title', 'subtitle', 'quote'];
+    var LINE_HEIGHTS = [1, 1.15, 1.5, 2, 2.5, 3];
+    var COLOR_RE = /^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$/;
 
     /** Módulo hermano: require en Node/Jest, global en el navegador (se busca al usarlo). */
     function dep(file, globalName) {
@@ -41,7 +41,7 @@
 
     /** Copia un color válido si difiere del cuadro; false si no es un color. */
     function copyColor(raw, base, run, key) {
-        const v = raw[key];
+        var v = raw[key];
         if (v === undefined || v === null) return true;
         if (typeof v !== 'string' || !COLOR_RE.test(v)) return false;
         if (v !== base[key]) run[key] = v;
@@ -49,23 +49,23 @@
     }
 
     function copyFontAndSize(raw, base, run) {
-        const fonts = dep('./slide-canvas-model', 'XiroSlideCanvas').FONTS;
+        var fonts = dep('./slide-canvas-model', 'XiroSlideCanvas').FONTS;
         if (
             typeof raw.font === 'string' &&
             Object.prototype.hasOwnProperty.call(fonts, raw.font) &&
             raw.font !== base.font
         )
             run.font = raw.font;
-        const size = clampInt(raw.size, 8, 400);
+        var size = clampInt(raw.size, 8, 400);
         if (size !== null && size !== base.size) run.size = size;
     }
 
     /** Tramo limpio con solo sus diferencias respecto a base, o null si no es válido. */
     function cleanRun(raw, base) {
         if (!raw || typeof raw !== 'object' || typeof raw.text !== 'string') return null;
-        const run = { text: raw.text.replace(/\r\n?/g, '\n') };
-        for (let i = 0; i < FLAGS.length; i++) {
-            const key = FLAGS[i];
+        var run = { text: raw.text.replace(/\r\n?/g, '\n') };
+        for (var i = 0; i < FLAGS.length; i++) {
+            var key = FLAGS[i];
             if (typeof raw[key] === 'boolean' && raw[key] !== !!base[key]) run[key] = raw[key];
         }
         if (!copyColor(raw, base, run, 'color') || !copyColor(raw, {}, run, 'highlight')) return null;
@@ -75,7 +75,7 @@
     }
 
     function sameFormat(a, b) {
-        for (let i = 0; i < FORMAT_KEYS.length; i++) if (a[FORMAT_KEYS[i]] !== b[FORMAT_KEYS[i]]) return false;
+        for (var i = 0; i < FORMAT_KEYS.length; i++) if (a[FORMAT_KEYS[i]] !== b[FORMAT_KEYS[i]]) return false;
         return true;
     }
 
@@ -85,14 +85,14 @@
 
     /** Une los tramos contiguos con el mismo formato, quita los vacíos y recorta el texto. */
     function compact(list) {
-        const out = [];
-        let room = MAX_TEXT;
-        for (let i = 0; i < list.length && room > 0; i++) {
-            const run = list[i];
+        var out = [];
+        var room = MAX_TEXT;
+        for (var i = 0; i < list.length && room > 0; i++) {
+            var run = list[i];
             run.text = run.text.slice(0, room);
             room -= run.text.length;
             if (!run.text) continue;
-            const last = out[out.length - 1];
+            var last = out[out.length - 1];
             if (last && sameFormat(last, run)) last.text += run.text;
             else out.push(run);
         }
@@ -100,9 +100,9 @@
     }
 
     function cleanList(raw, base) {
-        const list = [];
-        for (let i = 0; i < raw.length; i++) {
-            const run = cleanRun(raw[i], base);
+        var list = [];
+        for (var i = 0; i < raw.length; i++) {
+            var run = cleanRun(raw[i], base);
             if (!run) return null;
             list.push(run);
         }
@@ -117,9 +117,9 @@
      * @returns {Array<Object>|null} null si no es válido o si no queda ningún formato propio.
      */
     function normalizeRuns(raw, base) {
-        const runs = Array.isArray(raw) ? cleanList(raw, base || {}) : null;
+        var runs = Array.isArray(raw) ? cleanList(raw, base || {}) : null;
         if (!runs) return null;
-        for (let j = 0; j < runs.length; j++) if (hasOverrides(runs[j])) return runs;
+        for (var j = 0; j < runs.length; j++) if (hasOverrides(runs[j])) return runs;
         return null;
     }
 
@@ -129,14 +129,14 @@
      * @returns {string|null} null si no son tramos válidos.
      */
     function runsText(raw) {
-        const runs = Array.isArray(raw) ? cleanList(raw, {}) : null;
+        var runs = Array.isArray(raw) ? cleanList(raw, {}) : null;
         return runs ? textOf(runs) : null;
     }
 
     /** @returns {string} Texto plano de los tramos. */
     function textOf(runs) {
-        let text = '';
-        for (let i = 0; i < runs.length; i++) text += runs[i].text;
+        var text = '';
+        for (var i = 0; i < runs.length; i++) text += runs[i].text;
         return text;
     }
 
@@ -148,8 +148,8 @@
      */
     function stripOverride(runs, key) {
         return runs.map(function (run) {
-            const copy = {};
-            for (const k in run) if (k !== key) copy[k] = run[k];
+            var copy = {};
+            for (var k in run) if (k !== key) copy[k] = run[k];
             return copy;
         });
     }
@@ -165,7 +165,7 @@
     }
 
     function cleanPara(raw, base) {
-        const p = {};
+        var p = {};
         if (!raw || typeof raw !== 'object') return p;
         if (ALIGNS.indexOf(raw.align) >= 0 && raw.align !== base.align) p.align = raw.align;
         setIf(p, 'list', paraList(raw.list, base.list));
@@ -186,11 +186,11 @@
      */
     function normalizeParas(raw, text, base) {
         if (!Array.isArray(raw)) return null;
-        const count = String(text).split('\n').length;
-        const out = [];
-        let any = false;
-        for (let i = 0; i < count; i++) {
-            const para = cleanPara(raw[i], base || {});
+        var count = String(text).split('\n').length;
+        var out = [];
+        var any = false;
+        for (var i = 0; i < count; i++) {
+            var para = cleanPara(raw[i], base || {});
             if (Object.keys(para).length) any = true;
             out.push(para);
         }
@@ -199,11 +199,11 @@
 
     /** HTML del contenido (slide-canvas-richtext-html.js); sin ese módulo, el texto escapado. */
     function innerHtml(p, escape, options) {
-        const html = dep('./slide-canvas-richtext-html', 'XiroSlideCanvasRichTextHtml');
+        var html = dep('./slide-canvas-richtext-html', 'XiroSlideCanvasRichTextHtml');
         return html ? html.innerHtml(p, escape, options) : escape(p.text);
     }
 
-    const api = {
+    var api = {
         MAX_TEXT: MAX_TEXT,
         MAX_RUNS: MAX_RUNS,
         MAX_INDENT: MAX_INDENT,

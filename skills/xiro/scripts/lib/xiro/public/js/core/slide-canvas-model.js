@@ -11,16 +11,16 @@
 (function (root) {
     'use strict';
 
-    const WIDTH = 1920;
-    const HEIGHT = 1080;
-    const MIN_SIZE = 20;
-    const MAX_URL = 2048;
-    const MAX_TEXT = 2000;
-    const COLOR_RE = /^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$/;
-    const ID_RE = /^el_[a-z0-9]{4,16}$/;
-    const GROUP_ID_RE = /^g_[a-z0-9]{4,16}$/;
+    var WIDTH = 1920;
+    var HEIGHT = 1080;
+    var MIN_SIZE = 20;
+    var MAX_URL = 2048;
+    var MAX_TEXT = 2000;
+    var COLOR_RE = /^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$/;
+    var ID_RE = /^el_[a-z0-9]{4,16}$/;
+    var GROUP_ID_RE = /^g_[a-z0-9]{4,16}$/;
     // Familias de Google Fonts que carga css/slide-canvas.css en todas las pantallas
-    const FONTS = {
+    var FONTS = {
         sans: "'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif",
         serif: "'Merriweather', Georgia, 'Times New Roman', serif",
         display: "'Bebas Neue', Impact, 'Arial Narrow', sans-serif",
@@ -30,11 +30,11 @@
         elegant: "'Playfair Display', Georgia, serif",
         hand: "'Caveat', 'Comic Sans MS', cursive"
     };
-    const ELEMENT_TYPES = ['text', 'shape', 'image', 'video', 'table', 'chart'];
-    const SHAPES = ['rect', 'ellipse', 'line', 'arrow', 'path'];
-    const DEFAULT_BACKGROUND = '#1e1b2e';
+    var ELEMENT_TYPES = ['text', 'shape', 'image', 'video', 'table', 'chart'];
+    var SHAPES = ['rect', 'ellipse', 'line', 'arrow', 'path'];
+    var DEFAULT_BACKGROUND = '#1e1b2e';
     // Tamaño por defecto de cada clase de elemento (las figuras según su forma)
-    const DEFAULT_SIZE = {
+    var DEFAULT_SIZE = {
         text: [1200, 200],
         rect: [480, 300],
         ellipse: [400, 400],
@@ -79,11 +79,11 @@
     }
 
     function randomId(prefix, existingIds) {
-        const taken = existingIds || [];
-        let id;
+        var taken = existingIds || [];
+        var id;
         do {
             id = prefix;
-            for (let i = 0; i < 8; i++) id += Math.floor(Math.random() * 36).toString(36);
+            for (var i = 0; i < 8; i++) id += Math.floor(Math.random() * 36).toString(36);
         } while (taken.indexOf(id) >= 0);
         return id;
     }
@@ -123,14 +123,14 @@
      * formato; con tramos, el texto plano se rehace desde ellos para que nunca discrepen.
      */
     function richTextProps(p, out) {
-        const rich = dep('./slide-canvas-richtext', 'XiroSlideCanvasRichText');
+        var rich = dep('./slide-canvas-richtext', 'XiroSlideCanvasRichText');
         if (p.underline === true) out.underline = true;
         if (!rich) return out;
         if (rich.LISTS.indexOf(p.list) >= 0) out.list = p.list;
-        const plain = rich.runsText(p.runs);
+        var plain = rich.runsText(p.runs);
         if (plain === null) return parasProps(rich, p, out);
         out.text = plain;
-        const runs = rich.normalizeRuns(p.runs, out);
+        var runs = rich.normalizeRuns(p.runs, out);
         // Con tramos, el texto sale de ellos: el tope de tramos puede haber recortado el final
         if (runs) {
             out.runs = runs;
@@ -141,7 +141,7 @@
 
     /** Formato por párrafo, ajustado a las líneas del texto ya definitivo. */
     function parasProps(rich, p, out) {
-        const paras = rich.normalizeParas ? rich.normalizeParas(p.paras, out.text, out) : null;
+        var paras = rich.normalizeParas ? rich.normalizeParas(p.paras, out.text, out) : null;
         if (paras) out.paras = paras;
         return out;
     }
@@ -165,8 +165,8 @@
 
     /** Forma libre: trazado canónico y su viewBox, o null si el trazado no es válido. */
     function pathProps(p, out) {
-        const paths = dep('./slide-canvas-path', 'XiroSlideCanvasPath');
-        const d = paths ? paths.normalizePath(p.d) : null;
+        var paths = dep('./slide-canvas-path', 'XiroSlideCanvasPath');
+        var d = paths ? paths.normalizePath(p.d) : null;
         if (!d) return null;
         out.d = d;
         out.viewBox = paths.normalizeViewBox(p.viewBox) || [100, 100];
@@ -174,9 +174,9 @@
     }
 
     function shapeProps(p) {
-        const shape = pick(p.shape, SHAPES, 'rect');
-        const closed = shape === 'rect' || shape === 'ellipse' || shape === 'path';
-        const out = {
+        var shape = pick(p.shape, SHAPES, 'rect');
+        var closed = shape === 'rect' || shape === 'ellipse' || shape === 'path';
+        var out = {
             shape: shape,
             fill: color(p.fill === undefined ? (closed ? '#7c3aed' : null) : p.fill, closed ? '#7c3aed' : null, true),
             stroke: color(p.stroke === undefined ? '#ffffff' : p.stroke, '#ffffff', true),
@@ -196,16 +196,16 @@
         if (type === 'shape') return shapeProps(p);
         if (type === 'table') {
             // Sin el módulo (scripts desfasados) la tabla se omite en vez de pintarse mal
-            const table = dep('./slide-canvas-table', 'XiroSlideCanvasTable');
+            var table = dep('./slide-canvas-table', 'XiroSlideCanvasTable');
             return table ? table.normalizeTableProps(p) : null;
         }
         if (type === 'chart') {
-            const chart = dep('./slide-canvas-chart', 'XiroSlideCanvasChart');
+            var chart = dep('./slide-canvas-chart', 'XiroSlideCanvasChart');
             return chart ? chart.normalizeChartProps(p) : null;
         }
         if (type === 'image') {
             if (!isSafeMediaUrl(p.src)) return null;
-            const image = {
+            var image = {
                 src: p.src,
                 ratio: ratioOf(p.ratio),
                 lockRatio: bool(p.lockRatio, true),
@@ -222,9 +222,9 @@
     /** Elemento válido (coerciona y acota), o null si no se puede representar. */
     function normalizeElement(raw) {
         if (!raw || typeof raw !== 'object' || ELEMENT_TYPES.indexOf(raw.type) < 0) return null;
-        const props = propsFor(raw.type, raw.props && typeof raw.props === 'object' ? raw.props : {});
+        var props = propsFor(raw.type, raw.props && typeof raw.props === 'object' ? raw.props : {});
         if (!props) return null;
-        const el = {
+        var el = {
             id: typeof raw.id === 'string' && ID_RE.test(raw.id) ? raw.id : newId(),
             type: raw.type,
             x: num(raw.x, -WIDTH, WIDTH * 2, 0),
@@ -241,24 +241,24 @@
         if (typeof raw.groupId === 'string' && GROUP_ID_RE.test(raw.groupId)) el.groupId = raw.groupId;
         if (style()) style().normalizeElementStyle(raw, el);
         // Fase F: rol del elemento en el tema, solo si es válido para su tipo
-        const role = theme() ? theme().normalizeRole(raw.role, el.type) : null;
+        var role = theme() ? theme().normalizeRole(raw.role, el.type) : null;
         if (role) el.role = role;
         return el;
     }
 
     /** Elemento nuevo centrado con el tamaño por defecto de su clase. */
     function createElement(type, overrides) {
-        const o = overrides || {};
-        const props = {};
-        const src = o.props || {};
-        for (const key in src) {
+        var o = overrides || {};
+        var props = {};
+        var src = o.props || {};
+        for (var key in src) {
             if (Object.prototype.hasOwnProperty.call(src, key)) props[key] = src[key];
         }
-        const size = DEFAULT_SIZE[type === 'shape' ? pick(props.shape, SHAPES, 'rect') : type];
+        var size = DEFAULT_SIZE[type === 'shape' ? pick(props.shape, SHAPES, 'rect') : type];
         if (!size) return null;
-        const ratio = type === 'image' ? ratioOf(props.ratio) : null;
-        const w = typeof o.w === 'number' ? o.w : size[0];
-        const h = typeof o.h === 'number' ? o.h : ratio ? Math.round(w / ratio) : size[1];
+        var ratio = type === 'image' ? ratioOf(props.ratio) : null;
+        var w = typeof o.w === 'number' ? o.w : size[0];
+        var h = typeof o.h === 'number' ? o.h : ratio ? Math.round(w / ratio) : size[1];
         return normalizeElement({
             id: newId(o.existingIds),
             type: type,
@@ -278,25 +278,25 @@
     /** Lienzo válido o null; descarta elementos inválidos y reasigna ids repetidos. */
     function normalizeCanvas(raw) {
         if (!raw || typeof raw !== 'object') return null;
-        const bg = raw.background && typeof raw.background === 'object' ? raw.background : {};
-        const canvas = createCanvas();
+        var bg = raw.background && typeof raw.background === 'object' ? raw.background : {};
+        var canvas = createCanvas();
         canvas.background.color = color(bg.color, DEFAULT_BACKGROUND, false);
         canvas.background.image = isSafeMediaUrl(bg.image) ? bg.image : null;
-        const gradient = style() ? style().normalizeGradient(bg.gradient) : null;
+        var gradient = style() ? style().normalizeGradient(bg.gradient) : null;
         if (gradient) canvas.background.gradient = gradient;
-        const layout = theme() ? theme().normalizeLayout(raw.layout) : null;
+        var layout = theme() ? theme().normalizeLayout(raw.layout) : null;
         if (layout) canvas.layout = layout;
-        const list = Array.isArray(raw.elements) ? raw.elements : [];
-        const ids = [];
-        for (let i = 0; i < list.length && canvas.elements.length < api.MAX_ELEMENTS; i++) {
-            const el = normalizeElement(list[i]);
+        var list = Array.isArray(raw.elements) ? raw.elements : [];
+        var ids = [];
+        for (var i = 0; i < list.length && canvas.elements.length < api.MAX_ELEMENTS; i++) {
+            var el = normalizeElement(list[i]);
             if (!el) continue;
             if (ids.indexOf(el.id) >= 0) el.id = newId(ids);
             ids.push(el.id);
             canvas.elements.push(el);
         }
         // Fase E: un gráfico solo puede apuntar a una tabla de este mismo lienzo
-        const charts = dep('./slide-canvas-chart', 'XiroSlideCanvasChart');
+        var charts = dep('./slide-canvas-chart', 'XiroSlideCanvasChart');
         return charts ? charts.linkCharts(canvas) : canvas;
     }
 
@@ -306,14 +306,14 @@
 
     /** Imágenes (incluido el fondo) y vídeos que usa el lienzo, sin repetir. */
     function collectMediaRefs(canvas) {
-        const refs = { images: [], videos: [] };
+        var refs = { images: [], videos: [] };
         if (!canvas || typeof canvas !== 'object') return refs;
         if (canvas.background && isSafeMediaUrl(canvas.background.image))
             pushUnique(refs.images, canvas.background.image);
-        const list = Array.isArray(canvas.elements) ? canvas.elements : [];
-        for (let i = 0; i < list.length; i++) {
-            const el = list[i];
-            const p = el && el.props ? el.props : {};
+        var list = Array.isArray(canvas.elements) ? canvas.elements : [];
+        for (var i = 0; i < list.length; i++) {
+            var el = list[i];
+            var p = el && el.props ? el.props : {};
             if (el && el.type === 'image' && isSafeMediaUrl(p.src)) pushUnique(refs.images, p.src);
             if (el && el.type === 'video' && typeof p.url === 'string' && p.url) pushUnique(refs.videos, p.url);
         }
@@ -322,7 +322,7 @@
 
     /** Conversión sin pérdida de las diapositivas antiguas (slide-canvas-legacy.js). */
     function fromLegacySlide(slide) {
-        const legacy = dep('./slide-canvas-legacy', 'XiroSlideCanvasLegacy');
+        var legacy = dep('./slide-canvas-legacy', 'XiroSlideCanvasLegacy');
         return legacy ? legacy.fromLegacySlide(slide) : null;
     }
 
@@ -330,7 +330,7 @@
         return !!(q && q.slide_type === 'canvas');
     }
 
-    const api = {
+    var api = {
         WIDTH: WIDTH,
         HEIGHT: HEIGHT,
         VERSION: 1,

@@ -1,0 +1,228 @@
+{
+  "_estilo": "Taller de bicis: amarillo de señal, negro y el rojo del cuadro. Enseña todas las clases de elemento: diapositiva, instrucciones y preguntas con imagen dibujada.",
+  "game": {
+    "name": "Pon tu bici a punto",
+    "language": "es",
+    "cover": {
+      "slide": 1
+    },
+    "use_streaks": true,
+    "streak_threshold": 3
+  },
+  "items": [
+    {
+      "slide": {
+        "background": {
+          "color": "#f7c600"
+        },
+        "elements": [
+          {
+            "type": "image",
+            "x": 560,
+            "y": 250,
+            "w": 1360,
+            "h": 765,
+            "props": {
+              "svg": "<svg viewBox='0 0 1600 900'><circle cx='430' cy='640' r='190' fill='none' stroke='#141414' stroke-width='22'/><circle cx='430' cy='640' r='14' fill='#141414'/><circle cx='1170' cy='640' r='190' fill='none' stroke='#141414' stroke-width='22'/><circle cx='1170' cy='640' r='14' fill='#141414'/><g fill='none' stroke='#d8321f' stroke-width='26' stroke-linecap='round' stroke-linejoin='round'><path d='M430 640 L620 330 L1040 330 L760 640 Z'/><path d='M620 330 L760 640'/><path d='M1030 250 L1170 640'/></g><g fill='none' stroke='#141414' stroke-width='22' stroke-linecap='round'><path d='M620 330 L596 262'/><path d='M530 250 L670 250'/><path d='M1030 250 L1120 214'/></g><g fill='none' stroke='#141414'><path d='M430 596 L760 572 M430 684 L760 708' stroke-width='14' stroke-dasharray='20 8'/><circle cx='760' cy='640' r='68' stroke-width='16'/><circle cx='430' cy='640' r='44' stroke-width='14'/></g><path d='M760 640 L818 742 M786 748 L852 736' stroke='#141414' stroke-width='18' stroke-linecap='round' fill='none'/></svg>",
+              "alt": "Dibujo de una bicicleta roja"
+            }
+          },
+          {
+            "type": "text",
+            "x": 90,
+            "y": 70,
+            "w": 1300,
+            "h": 250,
+            "props": {
+              "text": "Pon tu bici a punto",
+              "color": "#141414",
+              "font": "condensed",
+              "size": 150,
+              "bold": true
+            }
+          },
+          {
+            "type": "text",
+            "x": 90,
+            "y": 700,
+            "w": 520,
+            "h": 250,
+            "props": {
+              "text": "Seis minutos de taller\nantes de salir\na la calle",
+              "color": "#141414",
+              "font": "sans",
+              "size": 48
+            }
+          }
+        ]
+      }
+    },
+    {
+      "howto": "hotspot"
+    },
+    {
+      "question": {
+        "question_text": "Toca la cadena de la bicicleta",
+        "type": "hotspot",
+        "time_limit": 25,
+        "url_recurso": {
+          "svg": "<svg viewBox='0 0 1600 900'><rect width='1600' height='900' fill='#ffffff'/><circle cx='430' cy='640' r='190' fill='none' stroke='#141414' stroke-width='22'/><circle cx='430' cy='640' r='14' fill='#141414'/><circle cx='1170' cy='640' r='190' fill='none' stroke='#141414' stroke-width='22'/><circle cx='1170' cy='640' r='14' fill='#141414'/><g fill='none' stroke='#d8321f' stroke-width='26' stroke-linecap='round' stroke-linejoin='round'><path d='M430 640 L620 330 L1040 330 L760 640 Z'/><path d='M620 330 L760 640'/><path d='M1030 250 L1170 640'/></g><g fill='none' stroke='#141414' stroke-width='22' stroke-linecap='round'><path d='M620 330 L596 262'/><path d='M530 250 L670 250'/><path d='M1030 250 L1120 214'/></g><g fill='none' stroke='#141414'><path d='M430 596 L760 572 M430 684 L760 708' stroke-width='14' stroke-dasharray='20 8'/><circle cx='760' cy='640' r='68' stroke-width='16'/><circle cx='430' cy='640' r='44' stroke-width='14'/></g><path d='M760 640 L818 742 M786 748 L852 736' stroke='#141414' stroke-width='18' stroke-linecap='round' fill='none'/></svg>"
+        },
+        "hotspot_area": {
+          "points": [
+            [
+              370,
+              580
+            ],
+            [
+              760,
+              556
+            ],
+            [
+              845,
+              640
+            ],
+            [
+              760,
+              724
+            ],
+            [
+              370,
+              700
+            ]
+          ]
+        },
+        "hotspot_tolerance": 5
+      }
+    },
+    {
+      "slide": {
+        "background": {
+          "color": "#141414"
+        },
+        "elements": [
+          {
+            "type": "text",
+            "x": 96,
+            "y": 60,
+            "w": 1728,
+            "h": 170,
+            "props": {
+              "text": "Tres cosas antes de salir",
+              "color": "#f7c600",
+              "font": "condensed",
+              "size": 104,
+              "bold": true
+            }
+          },
+          {
+            "type": "table",
+            "x": 96,
+            "y": 280,
+            "w": 1728,
+            "props": {
+              "columns": [
+                "Revisa",
+                "Cómo",
+                "Si falla"
+              ],
+              "rows": [
+                [
+                  "Ruedas",
+                  "Aprieta con el pulgar",
+                  "Hínchalas"
+                ],
+                [
+                  "Frenos",
+                  "Empuja frenando",
+                  "Tensa el cable"
+                ],
+                [
+                  "Cadena",
+                  "Pedalea hacia atrás",
+                  "Limpia y engrasa"
+                ]
+              ],
+              "size": 58,
+              "color": "#ffffff",
+              "headerFill": "#4a4a4a",
+              "borderColor": "#f7c600",
+              "borderWidth": 2
+            },
+            "h": 700
+          }
+        ]
+      }
+    },
+    {
+      "question": {
+        "question_text": "Empujas la bici con los frenos apretados y avanza. ¿Qué haces?",
+        "type": "quiz",
+        "time_limit": 20,
+        "options": [
+          {
+            "option_text": "Salir con cuidado",
+            "is_correct": false,
+            "justification": null
+          },
+          {
+            "option_text": "Tensar el cable del freno",
+            "is_correct": true,
+            "justification": "Con el freno apretado la rueda no debe girar: si gira, no sales hasta tensarlo."
+          },
+          {
+            "option_text": "Engrasar el disco o la llanta",
+            "is_correct": false,
+            "justification": null
+          },
+          {
+            "option_text": "Hinchar más las ruedas",
+            "is_correct": false,
+            "justification": null
+          }
+        ]
+      }
+    },
+    {
+      "question": {
+        "question_text": "Ordena el engrase de la cadena, de lo primero a lo último",
+        "type": "order",
+        "time_limit": 45,
+        "options": [
+          {
+            "option_text": "Echar una gota en cada eslabón",
+            "is_correct": false,
+            "justification": null,
+            "order_index": 1
+          },
+          {
+            "option_text": "Quitar el aceite sobrante con un trapo",
+            "is_correct": false,
+            "justification": null,
+            "order_index": 3
+          },
+          {
+            "option_text": "Limpiar la suciedad",
+            "is_correct": false,
+            "justification": null,
+            "order_index": 0
+          },
+          {
+            "option_text": "Girar los pedales unas vueltas",
+            "is_correct": false,
+            "justification": null,
+            "order_index": 2
+          }
+        ]
+      }
+    },
+    {
+      "question": {
+        "question_text": "¿Adónde irías hoy en bici?",
+        "type": "word_cloud",
+        "time_limit": 40,
+        "max_words": 2
+      }
+    }
+  ]
+}

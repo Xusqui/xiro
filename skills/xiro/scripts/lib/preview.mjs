@@ -264,7 +264,8 @@ export function findChrome() {
     return null;
 }
 
-function chrome(binary, profile, args) {
+/** Lanza Chrome sin ventana con un perfil temporal; los argumentos de args pisan a los de base. */
+export function runChrome(binary, profile, args) {
     const base = [
         '--headless=new',
         '--disable-gpu',
@@ -388,17 +389,17 @@ export function renderPreview({ html, outDir, slideCount, canvases }) {
     const profile = mkdtempSync(path.join(os.tmpdir(), 'xiroslide-chrome-'));
     try {
         const url = pathToFileURL(htmlPath).href;
-        const dump = chrome(binary, profile, ['--dump-dom', `${url}#report`]);
+        const dump = runChrome(binary, profile, ['--dump-dom', `${url}#report`]);
         const match = /<pre id="xiro-report">([A-Za-z0-9+/=]*)<\/pre>/.exec(dump.stdout || '');
         const report = match ? JSON.parse(Buffer.from(match[1], 'base64').toString('utf8')) : null;
         const pngs = [];
         const bgPngs = [];
         for (let i = 0; i < slideCount; i++) {
             const png = path.join(outDir, `slide-${i + 1}.png`);
-            chrome(binary, profile, [`--screenshot=${png}`, `${url}#slide=${i}`]);
+            runChrome(binary, profile, [`--screenshot=${png}`, `${url}#slide=${i}`]);
             if (existsSync(png)) pngs.push(png);
             const bg = path.join(profile, `bg-${i + 1}.png`);
-            if (report) chrome(binary, profile, [`--screenshot=${bg}`, `${url}#slide=${i}&notext`]);
+            if (report) runChrome(binary, profile, [`--screenshot=${bg}`, `${url}#slide=${i}&notext`]);
             bgPngs.push(existsSync(bg) ? bg : null);
         }
         const contrastResults = report ? measureContrast(report, bgPngs, canvases) : null;

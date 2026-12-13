@@ -36,7 +36,34 @@ export const VENDORED_FILES = [
     'services/slide-package/image-type.js',
     'services/slide-package/inline-images.js',
     'services/slide-package/remote-image.js',
-    'services/slide-package/public-address.js'
+    'services/slide-package/public-address.js',
+    // Juegos completos (.xirogame): formato, validador y todo lo que cargan sus esquemas
+    'public/js/core/game-package.js',
+    'public/js/core/question-types.js',
+    'public/js/core/fill-blanks-text.js',
+    'public/js/core/hotspot-area.js',
+    'public/js/core/triangle-recipe.js',
+    'public/js/core/word-search-shadow.js',
+    'config/languages.js',
+    'config/game-constants.js',
+    'domain/services/WordSearchService.js',
+    'application/validators/GamePackageValidator.js',
+    'application/validators/VideoSlideValidator.js',
+    'application/validators/HowToSlideValidator.js',
+    'application/validators/CanvasThemeValidator.js',
+    'application/validators/RandomPointsValidator.js',
+    'application/validators/WordSearchQuestionValidator.js',
+    'application/validators/FillBlanksQuestionValidator.js',
+    'application/validators/HotspotQuestionValidator.js',
+    'application/validators/TriangleQuestionValidator.js',
+    'validation/primitives.js',
+    'validation/questions.js',
+    'validation/launch-protection.js',
+    'validation/banks-games.js',
+    'services/audio-type.js',
+    'services/image-store.js',
+    'services/bank-media-store.js',
+    'services/game-package/import-media.js'
 ];
 
 // Familias de FONTS (slide-canvas-model.js); fonts.css de XiRo trae también las de la interfaz

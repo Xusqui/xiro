@@ -1,14 +1,19 @@
 ---
 name: xiro
-description: Diseña diapositivas libres para XiRo a partir de una descripción y las entrega como archivo .xiroslide (para «Importar archivo») y copiadas al portapapeles (para «Pegar»), con vista previa PNG comprobada. También revisa, previsualiza o modifica archivos .xiroslide exportados de XiRo. Si el usuario lo pide, crea bancos de preguntas (JSON formato 2, con el esquema de XiRo) listos para importar. Úsala siempre que el usuario diga «dile a /xiro…», «/xiro …», pida una diapositiva, lámina o slide para XiRo o para un juego personalizado de XiRo, mencione un .xiroslide, o pida preguntas, un banco de preguntas o un cuestionario para XiRo, aunque no nombre la skill.
-argument-hint: "[descripción de la diapositiva, diapositivas o preguntas]"
+description: Diseña diapositivas libres para XiRo a partir de una descripción y las entrega como archivo .xiroslide (para «Importar archivo») y copiadas al portapapeles (para «Pegar»), con vista previa PNG comprobada. También revisa, previsualiza o modifica archivos .xiroslide exportados de XiRo. También crea juegos personalizados completos (.xirogame, para «Importar juego»), con diapositivas, instrucciones y preguntas en su orden, y, si el usuario lo pide, bancos de preguntas (JSON formato 2, con el esquema de XiRo) listos para importar. Úsala siempre que el usuario diga «dile a /xiro…», «/xiro …», pida una diapositiva, lámina o slide para XiRo o para un juego personalizado de XiRo, mencione un .xiroslide o un .xirogame, pida un juego, una partida o un concurso para XiRo, o pida preguntas, un banco de preguntas o un cuestionario para XiRo, aunque no nombre la skill.
+argument-hint: "[descripción de la diapositiva, del juego completo o de las preguntas]"
 ---
 
-# /xiro: diapositivas libres y bancos de preguntas para XiRo
+# /xiro: diapositivas libres, juegos completos y bancos de preguntas para XiRo
 
 Petición: $ARGUMENTS
 
-**Qué se pide.** Si pide diapositivas, sigue esta guía. Si pide preguntas, un banco o un cuestionario, ve a «Bancos de preguntas» al final y no hagas diapositivas. Si pide ambas cosas, entrega las dos por separado. Sin petición expresa de preguntas, esta skill solo hace diapositivas.
+**Qué se pide.** 
+- **Diapositivas**: sigue esta guía.
+- **Un juego** (juego personalizado, partida, concurso, presentación con preguntas, «explica X y pregunta sobre ello»), o diapositivas y preguntas a la vez: ve a «Juegos completos». Sale un solo `.xirogame`.
+- **Solo preguntas**, un banco o un cuestionario: ve a «Bancos de preguntas» y no hagas diapositivas.
+
+Sin petición expresa de preguntas ni de un juego, esta skill solo hace diapositivas.
 
 Hay que entregar una o varias diapositivas libres (`slide_type: canvas`) bien diseñadas, en un `.xiroslide` que XiRo importe **sin avisos**, y además en el portapapeles. Todo pasa por la herramienta de la skill, que normaliza, valida y pinta con los módulos reales de XiRo (copiados en `scripts/lib/xiro/`, formatVersion 7: estilo, formas libres, texto tipo Word, tablas, gráficos, roles y patrones), así que la vista previa es la de XiRo.
 
@@ -20,6 +25,9 @@ node ~/.claude/skills/xiro/scripts/xiroslide.mjs check   <archivo.xiroslide> [--
 node ~/.claude/skills/xiro/scripts/xiroslide.mjs unpack  <archivo.xiroslide> [--dir DIR]   # .xiroslide → spec.json + assets/ para modificarlo
 node ~/.claude/skills/xiro/scripts/xiroslide.mjs copy    <archivo.xiroslide>               # copiar un .xiroslide al portapapeles
 node ~/.claude/skills/xiro/scripts/xiroslide.mjs preview <spec.json|archivo.xiroslide>     # solo vista previa
+node ~/.claude/skills/xiro/scripts/xiroslide.mjs game    <juego.json> [--out DIR|archivo.xirogame] [--no-preview] [--no-write]   # juego completo
+node ~/.claude/skills/xiro/scripts/xiroslide.mjs check   <archivo.xirogame>                # ¿lo importaría XiRo? Si no, dónde falla
+node ~/.claude/skills/xiro/scripts/xiroslide.mjs bank    <banco.json>                      # banco de preguntas
 ```
 
 Si la skill está en otra carpeta, usa la ruta base que indica Claude Code al cargarla. Escribe la ruta completa en cada orden: las variables de shell no pasan de una llamada a otra.
@@ -76,6 +84,19 @@ Una sola diapositiva se abre en el editor: pulsa «Aplicar» y guarda el juego. 
 - Atajos: `layout` + `role` sin caja coloca el elemento en el hueco del patrón; tabla con `columns` + `rows` y alto automático; gráfico con `props.data` (crea la tabla oculta). Pautas de patrones, tablas, gráficos y temas: `references/diseno.md` sección 5b.
 - Respeta los límites de XiRo: 50 elementos por diapositiva, 20 px mínimo por lado, las 8 fuentes de la lista, tablas de hasta 20 × 10 celdas, gráficos de hasta 24 categorías y 8 series (siempre vinculados por `id` a una tabla de la misma diapositiva). Si el diseño pide más, simplifícalo o reorganízalo.
 
+## Juegos completos
+
+Un `.xirogame` lleva un juego personalizado entero: ajustes, portada, diapositivas libres, instrucciones animadas y preguntas, en su orden y con todas sus imágenes y audios.
+
+1. Lee `references/juego.md` (formato), `references/banco.md` (reglas de cada tipo de pregunta) y, para las diapositivas, lo que pide el paso 2 del flujo de arriba: la dirección de arte también es obligatoria aquí.
+2. **Guion antes que diseño.** Decide el recorrido del juego: qué se cuenta, en qué orden y qué se pregunta después de contarlo. Cada pregunta repasa algo ya explicado o abre lo que viene; nada de bloques de 10 diapositivas seguidas sin preguntar. Varía los tipos de pregunta según el contenido. Los datos salen de lo que dé el usuario o de fuentes que hayas leído (archivos del repo, documentos): no inventes hechos, y apunta los que añadas tú para decírselo.
+3. Escribe `juego.json` en la carpeta de trabajo. Con más de 5 o 6 diapositivas es mejor generarlo con un script corto (Node o Python) que repita rejilla, paleta y estilos. Ejemplo completo: `examples/juegos/bici.json`.
+4. `node ~/.claude/skills/xiro/scripts/xiroslide.mjs game <carpeta>/juego.json`. Con `ERROR` no se genera nada: corrige y repite. El mensaje dice el elemento y el campo.
+5. **Revisa** como en el flujo de diapositivas: abre cada `slide-N.png`, corrige los AVISOS y pasa la revisión final de dirección de arte. Abre también cada `elemento-N-area.png`: el área de «Toca la imagen» va pintada en magenta y tiene que cubrir lo que pide la pregunta. Repasa la lista numerada que imprime la orden: es el orden del juego.
+6. Entrega: la ruta del `.xirogame`, cómo importarlo (panel → Juegos personalizados → «Importar juego»), el recorrido en pocas líneas, las decisiones de diseño y los datos que hayas añadido tú para que los revise. No se copia al portapapeles: XiRo importa el juego solo como archivo.
+
+XiRo crea el juego y un banco con sus preguntas (oculto al presentador), los dos con PIN nuevo. Guarda el `juego.json`: para cambiar algo se edita y se vuelve a construir. No hay `unpack` de `.xirogame`.
+
 ## Bancos de preguntas
 
 Solo si el usuario lo pide. Se genera un JSON de banco (formato 2) con la estructura de `references/banco-schema.json`, copia de `app/public/data/schema.json` de XiRo.
@@ -91,7 +112,7 @@ Reglas propias: no inventes hechos ni cifras, no rellenes `media` ni rutas de re
 
 ## Mantenimiento
 
-La skill no lleva una copia a mano de las reglas: usa los ficheros reales de XiRo copiados en `scripts/lib/xiro/`, con la misma estructura que en el repo (`origin.json` dice de qué versión y commit salieron). Son el modelo y sus módulos (`public/js/core/slide-canvas-*.js`, `slide-package.js`, `video-source.js`), el render y `css/slide-canvas.css`, los validadores Joi (`CanvasSlideValidator.js`, `CanvasTextSchema.js`, `CanvasTableSchema.js`, `SlidePackageValidator.js`), la importación (`services/slide-package/*`), las fuentes del lienzo y el build de navegador de joi. La lista está en `scripts/lib/vendor-files.mjs`.
+La skill no lleva una copia a mano de las reglas: usa los ficheros reales de XiRo copiados en `scripts/lib/xiro/`, con la misma estructura que en el repo (`origin.json` dice de qué versión y commit salieron). Son el modelo y sus módulos (`public/js/core/slide-canvas-*.js`, `slide-package.js`, `video-source.js`), el render y `css/slide-canvas.css`, los validadores Joi (`CanvasSlideValidator.js`, `CanvasTextSchema.js`, `CanvasTableSchema.js`, `SlidePackageValidator.js`), la importación (`services/slide-package/*`), el formato y el validador de los juegos completos (`game-package.js`, `GamePackageValidator.js`, `import-media.js` y los esquemas de preguntas que cargan), las fuentes del lienzo y el build de navegador de joi. La lista está en `scripts/lib/vendor-files.mjs`.
 
 Cuando XiRo cambie el formato:
 1. `node ~/.claude/skills/xiro/scripts/sync-xiro.mjs <ruta a la carpeta app de XiRo>` vuelve a copiar esos ficheros. Si XiRo añade un módulo nuevo que cargan los que ya están, añádelo a `vendor-files.mjs`.
@@ -99,6 +120,7 @@ Cuando XiRo cambie el formato:
 3. `node ~/.claude/skills/xiro/scripts/selftest.mjs --xiro <ruta a la carpeta app de XiRo>` comprueba:
    - que la copia es idéntica al repo;
    - que los ejemplos se construyen sin avisos, medidos en Chrome;
-   - que la simulación de importación da lo mismo que el importador real del repo, en más de 60 paquetes buenos y malos.
+   - que la simulación de importación da lo mismo que el importador real del repo, en más de 60 paquetes de diapositivas y 40 de juegos, buenos y malos;
+   - que cada tipo de pregunta, campo y tema de instrucciones de XiRo tiene su sitio en la skill (`lib/game-questions.mjs`, `lib/bank.mjs`).
 
    Copia los módulos a una carpeta temporal, así que no ejecuta nada dentro del repo.

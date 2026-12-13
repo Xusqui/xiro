@@ -115,6 +115,12 @@ function rootTag(text) {
     return m ? { tag: m[0], index: m.index } : null;
 }
 
+/** Atributo de la etiqueta <svg> raíz (no de un <svg> anidado), o null. */
+export function svgRootAttr(text, name) {
+    const root = rootTag(text);
+    return root ? attr(root.tag, name) : null;
+}
+
 function attr(tag, name) {
     const m = new RegExp('\\s' + name + '\\s*=\\s*(["\'])([\\s\\S]*?)\\1', 'i').exec(tag);
     return m ? m[2] : null;

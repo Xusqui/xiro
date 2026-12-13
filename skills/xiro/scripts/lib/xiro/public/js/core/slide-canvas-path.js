@@ -15,12 +15,12 @@
 (function (root) {
     'use strict';
 
-    const MAX_CHARS = 8000;
-    const MAX_COMMANDS = 1000;
-    const MAX_ABS = 1000000;
-    const ARGS = { M: 2, L: 2, H: 1, V: 1, C: 6, S: 4, Q: 4, T: 2, A: 7, Z: 0 };
-    const NUMBER_RE = /[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?/g;
-    const SEPARATOR_RE = /[\s,]/;
+    var MAX_CHARS = 8000;
+    var MAX_COMMANDS = 1000;
+    var MAX_ABS = 1000000;
+    var ARGS = { M: 2, L: 2, H: 1, V: 1, C: 6, S: 4, Q: 4, T: 2, A: 7, Z: 0 };
+    var NUMBER_RE = /[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?/g;
+    var SEPARATOR_RE = /[\s,]/;
 
     function skipSeparators(state) {
         while (state.pos < state.src.length && SEPARATOR_RE.test(state.src.charAt(state.pos))) state.pos++;
@@ -30,15 +30,15 @@
     function readArg(state, isFlag) {
         skipSeparators(state);
         if (isFlag) {
-            let ch = state.src.charAt(state.pos);
+            var ch = state.src.charAt(state.pos);
             if (ch !== '0' && ch !== '1') return null;
             state.pos++;
             return Number(ch);
         }
         NUMBER_RE.lastIndex = state.pos;
-        let match = NUMBER_RE.exec(state.src);
+        var match = NUMBER_RE.exec(state.src);
         if (!match || match.index !== state.pos) return null;
-        let value = Number(match[0]);
+        var value = Number(match[0]);
         if (!isFinite(value) || Math.abs(value) > MAX_ABS) return null;
         state.pos += match[0].length;
         return value;
@@ -46,10 +46,10 @@
 
     /** Un grupo de argumentos del comando; null si no empieza otro grupo, false si está mal. */
     function readGroup(state, upper) {
-        let args = [];
-        for (let k = 0; k < ARGS[upper]; k++) {
-            let start = state.pos;
-            let value = readArg(state, upper === 'A' && (k === 3 || k === 4));
+        var args = [];
+        for (var k = 0; k < ARGS[upper]; k++) {
+            var start = state.pos;
+            var value = readArg(state, upper === 'A' && (k === 3 || k === 4));
             if (value === null) {
                 state.pos = start;
                 return k === 0 ? null : false;
@@ -61,8 +61,8 @@
 
     /** Argumentos del comando (uno o más grupos), o null si el número no cuadra. */
     function readArgs(state, upper) {
-        let args = [];
-        let group = readGroup(state, upper);
+        var args = [];
+        var group = readGroup(state, upper);
         while (group) {
             args = args.concat(group);
             state.groups++;
@@ -78,15 +78,15 @@
      */
     function parsePath(d) {
         if (typeof d !== 'string' || !d || d.length > MAX_CHARS) return null;
-        let state = { src: d, pos: 0, groups: 0 };
-        let list = [];
+        var state = { src: d, pos: 0, groups: 0 };
+        var list = [];
         skipSeparators(state);
         while (state.pos < d.length) {
-            let cmd = d.charAt(state.pos);
-            let upper = cmd.toUpperCase();
+            var cmd = d.charAt(state.pos);
+            var upper = cmd.toUpperCase();
             if (!Object.prototype.hasOwnProperty.call(ARGS, upper) || (!list.length && upper !== 'M')) return null;
             state.pos++;
-            let args = upper === 'Z' ? [] : readArgs(state, upper);
+            var args = upper === 'Z' ? [] : readArgs(state, upper);
             if (!args) return null;
             if (upper === 'Z') state.groups++;
             list.push({ cmd: cmd, args: args });
@@ -97,13 +97,13 @@
     }
 
     function formatNumber(n) {
-        let rounded = Math.round(n * 1000) / 1000;
+        var rounded = Math.round(n * 1000) / 1000;
         return String(rounded === 0 ? 0 : rounded);
     }
 
     function stringify(list) {
-        let parts = [];
-        for (let i = 0; i < list.length; i++) {
+        var parts = [];
+        for (var i = 0; i < list.length; i++) {
             parts.push(list[i].cmd + (list[i].args.length ? ' ' + list[i].args.map(formatNumber).join(' ') : ''));
         }
         return parts.join(' ');
@@ -115,7 +115,7 @@
      * @returns {string|null} Trazado reescrito, o null si no es válido.
      */
     function normalizePath(d) {
-        let list = parsePath(d);
+        var list = parsePath(d);
         return list ? stringify(list) : null;
     }
 
@@ -124,7 +124,7 @@
         if (upper === 'H') return sx;
         if (upper === 'V') return sy;
         if (upper === 'A') {
-            let arc = k % 7;
+            var arc = k % 7;
             if (arc === 2 || arc === 3 || arc === 4) return 1;
             return arc === 0 || arc === 5 ? sx : sy;
         }
@@ -140,13 +140,13 @@
      * @returns {string} Trazado escalado, o '' si no es válido.
      */
     function scalePath(d, viewBox, w, h) {
-        let list = parsePath(d);
+        var list = parsePath(d);
         if (!list) return '';
-        let sx = w / viewBox[0];
-        let sy = h / viewBox[1];
-        for (let i = 0; i < list.length; i++) {
-            let upper = list[i].cmd.toUpperCase();
-            for (let k = 0; k < list[i].args.length; k++) list[i].args[k] *= argScale(upper, k, sx, sy);
+        var sx = w / viewBox[0];
+        var sy = h / viewBox[1];
+        for (var i = 0; i < list.length; i++) {
+            var upper = list[i].cmd.toUpperCase();
+            for (var k = 0; k < list[i].args.length; k++) list[i].args[k] *= argScale(upper, k, sx, sy);
         }
         return stringify(list);
     }
@@ -154,13 +154,13 @@
     /** [ancho, alto] positivos y finitos, o null. */
     function normalizeViewBox(v) {
         if (!v || typeof v.length !== 'number' || v.length !== 2) return null;
-        let w = Number(v[0]);
-        let h = Number(v[1]);
+        var w = Number(v[0]);
+        var h = Number(v[1]);
         if (!isFinite(w) || !isFinite(h) || w <= 0 || h <= 0 || w > MAX_ABS || h > MAX_ABS) return null;
         return [Math.round(w * 1000) / 1000, Math.round(h * 1000) / 1000];
     }
 
-    const api = {
+    var api = {
         MAX_CHARS: MAX_CHARS,
         MAX_COMMANDS: MAX_COMMANDS,
         parsePath: parsePath,

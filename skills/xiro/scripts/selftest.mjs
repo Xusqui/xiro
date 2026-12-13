@@ -2,7 +2,7 @@
 /**
  * Autocomprobación de la skill (para cuando cambie XiRo o la propia skill).
  *
- *   node selftest.mjs                     construye examples/*.json y los mide en Chrome: sin errores ni avisos
+ *   node selftest.mjs                     construye examples/*.json y examples/juegos/*.json y los mide en Chrome: sin errores ni avisos
  *   node selftest.mjs --fast              sin Chrome (los avisos heurísticos salen como NOTA, no como fallo)
  *   node selftest.mjs --xiro <ruta/app>   además comprueba que lib/xiro/ es igual que el repo y compara la simulación
  *                                         con el importador REAL de ese repo (copia sus módulos y joi a una carpeta
@@ -21,6 +21,7 @@ import { previewHtml, renderPreview, reportWarnings, findChrome } from './lib/pr
 import * as R from './lib/rules.mjs';
 import { VENDORED_FILES } from './lib/vendor-files.mjs';
 import { validateBank, QUESTION_TYPES } from './lib/bank.mjs';
+import { checkGames, compareGames } from './lib/selftest-game.mjs';
 import { VENDOR_DIR, origin, presets } from './lib/xiro.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -121,7 +122,10 @@ function loadRealImporter(appDir) {
         if (existsSync(src)) cpSync(src, path.join(tmp, 'node_modules', dep), { recursive: true });
     }
     const { importSlidePackage } = createRequire(path.join(tmp, 'index.js'))('./services/slide-package/import.service');
-    return { importSlidePackage, cleanup: () => rmSync(tmp, { recursive: true, force: true }) };
+    const realRequire = createRequire(path.join(tmp, 'index.js'));
+    const { validateGamePackage } = realRequire('./application/validators/GamePackageValidator');
+    const { checkMedia } = realRequire('./services/game-package/import-media');
+    return { importSlidePackage, validateGamePackage, checkMedia, cleanup: () => rmSync(tmp, { recursive: true, force: true }) };
 }
 
 // Descarga simulada de las imágenes de otras webs, la misma para XiRo y para la skill: falla si la URL dice «falla»
@@ -156,6 +160,26 @@ async function compareWithReal(importer, name, text) {
 }
 
 const built = [];
+
+/** Avisos de diseño de unos lienzos ya construidos: medidos en Chrome, o ninguno sin él (solo notas). */
+function designWarnings({ canvases, imported, assets }, title) {
+    if (!withPreview) {
+        lintCanvases(imported).forEach(n => console.log(`NOTA  ${title}: ${n}`));
+        return [];
+    }
+    const byId = new Map(assets.map(a => [a.id, a]));
+    const resolve = url => (R.assetIdOf(url) ? `data:${byId.get(R.assetIdOf(url)).mime};base64,${byId.get(R.assetIdOf(url)).buffer.toString('base64')}` : url);
+    const dir = mkdtempSync(path.join(os.tmpdir(), 'xiroslide-selftest-preview-'));
+    try {
+        const html = previewHtml({ canvases, resolve, title, notes: [] });
+        const preview = renderPreview({ html, outDir: dir, slideCount: canvases.length, canvases });
+        if (preview.chrome && !preview.report) fail(`${title}: Chrome no devolvió medidas`);
+        return [...lintCanvases(imported, { contrast: !preview.contrast, overlap: !preview.report }), ...reportWarnings(preview, canvases)];
+    } finally {
+        rmSync(dir, { recursive: true, force: true });
+    }
+}
+
 /** Specs que el generador debe rechazar, con un mensaje que diga qué corregir (error de spec, no de XiRo). */
 const SPEC_ERRORS = [
     ['rol sin patrón ni caja', { elements: [{ type: 'text', role: 'title', props: { text: 'x' } }] }, 'falta'],
@@ -184,22 +208,11 @@ const undocumented = presets.list().map(p => p.name).filter(name => !formato.inc
 if (undocumented.length) fail(`figuras del editor sin documentar en references/formato.md: ${undocumented.join(', ')}`);
 else console.log(`OK    figuras: las ${presets.list().length} del editor están documentadas`);
 
-for (const file of readdirSync(examples).filter(f => f.endsWith('.json')).sort()) {
+for (const file of readdirSync(examples).filter(f => /^[^.].*\.json$/.test(f)).sort()) {
     try {
         const spec = JSON.parse(readFileSync(path.join(examples, file), 'utf8'));
         const result = await buildPackage(spec, { baseDir: examples });
-        let warnings = result.warnings;
-        if (!withPreview) lintCanvases(result.imported).forEach(n => console.log(`NOTA  ${file}: ${n}`));
-        else {
-            const byId = new Map(result.assets.map(a => [a.id, a]));
-            const resolve = url => (R.assetIdOf(url) ? `data:${byId.get(R.assetIdOf(url)).mime};base64,${byId.get(R.assetIdOf(url)).buffer.toString('base64')}` : url);
-            const dir = mkdtempSync(path.join(os.tmpdir(), 'xiroslide-selftest-preview-'));
-            const html = previewHtml({ canvases: result.canvases, resolve, title: file, notes: [] });
-            const preview = renderPreview({ html, outDir: dir, slideCount: result.canvases.length, canvases: result.canvases });
-            if (preview.chrome && !preview.report) fail(`${file}: Chrome no devolvió medidas`);
-            warnings = [...result.warnings, ...lintCanvases(result.imported, { contrast: !preview.contrast, overlap: !preview.report }), ...reportWarnings(preview, result.canvases)];
-            rmSync(dir, { recursive: true, force: true });
-        }
+        const warnings = [...result.warnings, ...designWarnings(result, file)];
         if (warnings.length) fail(`${file}: ${warnings.join(' | ')}`);
         else console.log(`OK    ${file}: ${result.canvases.length} diapositiva(s), ${Math.round(result.bytes / 1024)} KB, sin avisos${withPreview ? ' (medido en Chrome)' : ''}`);
         built.push([file, result.text]);
@@ -236,11 +249,19 @@ function compareBankSchema(appDir) {
 
 checkBankSchema();
 
+const report = { ok: message => console.log(`OK    ${message}`), fail, designWarnings };
+const games = await checkGames(report, {
+    gamesDir: path.join(examples, 'juegos'),
+    bankSchema: JSON.parse(readFileSync(path.join(here, '..', 'references', 'banco-schema.json'), 'utf8')),
+    withChrome: withPreview
+});
+
 if (xiro) {
     compareVendored(path.resolve(xiro));
     compareBankSchema(path.resolve(xiro));
     const importer = loadRealImporter(path.resolve(xiro));
     try {
+        compareGames(report, importer, games);
         let same = 0;
         const cases = [...built, ...mutations(built.find(([, t]) => JSON.parse(t).assets.length)[1])];
         for (const [name, text] of cases) if (await compareWithReal(importer, name, text)) same++;

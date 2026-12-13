@@ -99,6 +99,16 @@ function checkFillBlanks(q, where, errors) {
     if (q.options !== undefined) errors.push(`${where}: fill_blanks no lleva options`);
 }
 
+function checkHotspotWithFiles(q, where, errors) {
+    if (q.options !== undefined) errors.push(`${where}: hotspot no lleva options`);
+    if (!q.url_recurso) errors.push(`${where}: hotspot necesita su imagen en url_recurso`);
+    const points = q.hotspot_area && q.hotspot_area.points;
+    if (!Array.isArray(points)) errors.push(`${where}: hotspot necesita hotspot_area: { "points": [[x, y], …] }, en píxeles de la imagen`);
+    else if (points.length < 3 || points.length > 30) errors.push(`${where}: hotspot_area lleva ${points.length} vértices y tienen que ser de 3 a 30`);
+    const tolerance = q.hotspot_tolerance;
+    if (tolerance !== null && tolerance !== undefined && (!isInt(tolerance) || tolerance < 1 || tolerance > 100)) errors.push(`${where}: hotspot_tolerance es un entero de 1 a 100 (% del ancho; 5 por defecto)`);
+}
+
 function checkHotspot(q, where, errors) {
     if (q.options !== undefined) errors.push(`${where}: hotspot no lleva options`);
     if (q.tipo_contenido !== 'imagen') errors.push(`${where}: hotspot lleva tipo_contenido "imagen"`);
@@ -142,18 +152,38 @@ const CHECKS = {
     fill_blanks: checkFillBlanks, hotspot: checkHotspot, word_cloud: checkWordCloud, triangle: checkTriangle
 };
 
-function checkQuestion(q, index, media, errors) {
-    const where = `Pregunta ${index + 1}`;
+function checkCommon(q, where, errors) {
     if (!q || typeof q !== 'object') return errors.push(`${where}: no es un objeto`);
-    if (!QUESTION_TYPES.includes(q.type)) return errors.push(`${where}: tipo desconocido ${JSON.stringify(q.type)}`);
+    if (!QUESTION_TYPES.includes(q.type)) errors.push(`${where}: tipo desconocido ${JSON.stringify(q.type)}`);
     if (!isText(q.question_text)) errors.push(`${where}: falta question_text`);
     if (!isInt(q.time_limit) || q.time_limit < 5 || q.time_limit > 120) errors.push(`${where}: time_limit debe ser un entero de 5 a 120 segundos`);
     if (typeof q.question_text === 'string' && q.question_text.length > 2000) errors.push(`${where}: question_text pasa de 2000 caracteres`);
+}
+
+function checkQuestion(q, index, media, errors) {
+    const where = `Pregunta ${index + 1}`;
+    checkCommon(q, where, errors);
+    if (!q || !CHECKS[q.type]) return;
     if (!['texto', 'imagen', 'audio'].includes(q.tipo_contenido)) errors.push(`${where}: tipo_contenido debe ser texto, imagen o audio`);
     checkMediaRef(q.url_recurso, `${where} url_recurso`, media, errors);
     checkMediaRef(q.question_image_url, `${where} question_image_url`, media, errors);
     optionsOf(q).forEach((o, i) => checkMediaRef(o.option_image_url, `${where} opción ${i + 1} option_image_url`, media, errors));
     if (isText(q.question_text)) CHECKS[q.type](q, where, errors);
+}
+
+/**
+ * Valida una pregunta suelta cuyas imágenes y audios son archivos (las de un juego, references/juego.md).
+ * @param {Object} q
+ * @param {string} where - Ubicación para los mensajes
+ * @returns {string[]} errores; vacío si es válida
+ */
+export function validateQuestionWithFiles(q, where) {
+    const errors = [];
+    checkCommon(q, where, errors);
+    if (!q || !CHECKS[q.type] || !isText(q.question_text)) return errors;
+    const check = q.type === 'hotspot' ? checkHotspotWithFiles : CHECKS[q.type];
+    check(q, where, errors);
+    return errors;
 }
 
 /**

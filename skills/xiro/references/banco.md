@@ -2,6 +2,8 @@
 
 Un banco es un único JSON con la estructura de `banco-schema.json` (copia de `app/public/data/schema.json` de XiRo; el selftest avisa si se desfasa). Lo importa el panel de bancos de XiRo. Las reglas de abajo son las del prompt que XiRo da a una IA externa (`admin.tools.upload_ai_prompt`) más los límites del validador del servidor (`app/validation/questions.js`): `scripts/lib/bank.mjs` las comprueba, y si cambian en XiRo hay que cambiarlas en los dos sitios.
 
+Para un juego completo, las preguntas se escriben igual, pero con sus imágenes y audios: ver `juego.md`.
+
 ## Cabecera
 
 ```json

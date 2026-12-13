@@ -370,6 +370,54 @@ function firstDiff(a, b, where = '') {
     return `${where}: mismo contenido con otro orden de claves`;
 }
 
+async function buildCanvas(raw, index, ctx) {
+    ctx.where = `Diapositiva ${index + 1}`;
+    if (!isObj(raw)) throw new SpecError(`${ctx.where}: debe ser un objeto { background, elements }`);
+    const slide = clean(raw);
+    unknownKeys(slide, ['background', 'elements', 'layout'], ctx.where);
+    const layout = slide.layout === undefined ? null : enumValue(slide.layout, themeApi.LAYOUTS, ctx.where, 'layout');
+    const elements = slide.elements === undefined ? [] : slide.elements;
+    if (!Array.isArray(elements)) throw new SpecError(`${ctx.where}: "elements" debe ser una lista`);
+    if (elements.length > R.MAX_ELEMENTS) throw new SpecError(`${ctx.where}: ${elements.length} elementos (máx. ${R.MAX_ELEMENTS})`);
+    if (!elements.length) ctx.warnings.push(`${ctx.where}: no tiene elementos`);
+    ctx.usedIds = new Set();
+    ctx.seed = `${ctx.name}|${index}`;
+    const background = await buildBackground(slide.background, ctx);
+    const built = [];
+    // Atajos: gráfico con data → tabla oculta + vínculo; role sin caja → hueco del patrón
+    const prepared = placeInSlots(expandChartData(elements, ctx.where), layout, ctx.where);
+    for (let j = 0; j < prepared.length; j++) built.push(await buildElement(prepared[j], j, ctx));
+    checkChartTables(built, ctx.where);
+    // layout va el último: es el orden en que lo escribe normalizeCanvas de XiRo
+    return { version: R.CANVAS_VERSION, background, elements: built, ...(layout ? { layout } : {}) };
+}
+
+/** El lienzo tiene que quedar en XiRo exactamente como se ha generado. */
+function assertStable(canvas, index) {
+    const normalized = R.normalizeCanvas(canvas);
+    if (!sameJson(normalized, canvas)) {
+        throw new SpecError(`Diapositiva ${index + 1}: XiRo cambiaría algún valor al importarla (${firstDiff(canvas, normalized)}; error interno del generador)`);
+    }
+    const errors = R.canvasSchemaErrors(canvas);
+    if (errors.length) throw new SpecError(`Diapositiva ${index + 1}: ${errors.join('; ')}`);
+}
+
+/**
+ * Lienzos de una lista de diapositivas del spec, con sus imágenes como asset:aN. Lo usan el .xiroslide y el .xirogame.
+ * @param {Object[]} slides - [{ background, elements, layout }]
+ * @param {{baseDir: string, seed: string}} options - seed: texto del que salen los ids de los elementos
+ * @returns {Promise<{canvases: Object[], imported: Object[], assets: AssetRegistry, warnings: string[], notes: string[]}>}
+ */
+export async function buildCanvases(slides, { baseDir, seed }) {
+    const assets = new AssetRegistry();
+    const ctx = { baseDir, assets, name: seed, warnings: [], notes: [], images: new Map() };
+    const canvases = [];
+    for (let i = 0; i < slides.length; i++) canvases.push(await buildCanvas(slides[i], i, ctx));
+    const imported = canvases.map(c => canvasAsImported(c, assets));
+    imported.forEach(assertStable);
+    return { canvases, imported, assets, warnings: ctx.warnings, notes: ctx.notes };
+}
+
 /**
  * Spec → paquete. Lanza SpecError con un mensaje claro si algo no vale.
  * @returns {Promise<{name, pkg, text, canvases, imported, assets, warnings, notes}>}
@@ -385,40 +433,7 @@ export async function buildPackage(spec, { baseDir }) {
     if (!Array.isArray(slides) || slides.length < 1 || slides.length > R.MAX_SLIDES) {
         throw new SpecError(`spec: "slides" debe tener de 1 a ${R.MAX_SLIDES} diapositivas`);
     }
-    const assets = new AssetRegistry();
-    const ctx = { baseDir, assets, warnings: [], notes: [], images: new Map() };
-    const canvases = [];
-    for (let i = 0; i < slides.length; i++) {
-        ctx.where = `Diapositiva ${i + 1}`;
-        if (!isObj(slides[i])) throw new SpecError(`${ctx.where}: debe ser un objeto { background, elements }`);
-        const slide = clean(slides[i]);
-        unknownKeys(slide, ['background', 'elements', 'layout'], ctx.where);
-        const layout = slide.layout === undefined ? null : enumValue(slide.layout, themeApi.LAYOUTS, ctx.where, 'layout');
-        const elements = slide.elements === undefined ? [] : slide.elements;
-        if (!Array.isArray(elements)) throw new SpecError(`${ctx.where}: "elements" debe ser una lista`);
-        if (elements.length > R.MAX_ELEMENTS) throw new SpecError(`${ctx.where}: ${elements.length} elementos (máx. ${R.MAX_ELEMENTS})`);
-        if (!elements.length) ctx.warnings.push(`${ctx.where}: no tiene elementos`);
-        ctx.usedIds = new Set();
-        ctx.seed = `${top.name || ''}|${i}`;
-        const background = await buildBackground(slide.background, ctx);
-        const built = [];
-        // Atajos: gráfico con data → tabla oculta + vínculo; role sin caja → hueco del patrón
-        const prepared = placeInSlots(expandChartData(elements, ctx.where), layout, ctx.where);
-        for (let j = 0; j < prepared.length; j++) built.push(await buildElement(prepared[j], j, ctx));
-        checkChartTables(built, ctx.where);
-        // layout va el último: es el orden en que lo escribe normalizeCanvas de XiRo
-        canvases.push({ version: R.CANVAS_VERSION, background, elements: built, ...(layout ? { layout } : {}) });
-    }
-
-    const imported = canvases.map(c => canvasAsImported(c, assets));
-    imported.forEach((canvas, i) => {
-        const normalized = R.normalizeCanvas(canvas);
-        if (!sameJson(normalized, canvas)) {
-            throw new SpecError(`Diapositiva ${i + 1}: XiRo cambiaría algún valor al importarla (${firstDiff(canvas, normalized)}; error interno del generador)`);
-        }
-        const errors = R.canvasSchemaErrors(canvas);
-        if (errors.length) throw new SpecError(`Diapositiva ${i + 1}: ${errors.join('; ')}`);
-    });
+    const { canvases, imported, assets, warnings, notes } = await buildCanvases(slides, { baseDir, seed: top.name || '' });
 
     const name = (typeof top.name === 'string' && top.name.trim()) || R.firstText(canvases[0]) || 'diapositiva';
     const pkg = {
@@ -432,14 +447,14 @@ export async function buildPackage(spec, { baseDir }) {
     const text = JSON.stringify(pkg);
     const bytes = Buffer.byteLength(text, 'utf8');
     if (bytes > R.MAX_PACKAGE_BYTES) throw new SpecError(`el paquete ocupa ${(bytes / 1048576).toFixed(1)} MB (máx. 25 MB): reduce o quita imágenes`);
-    if (bytes > R.MAX_CLIPBOARD_BYTES) ctx.warnings.push(`el paquete ocupa ${(bytes / 1048576).toFixed(1)} MB: mejor «Importar archivo» que «Pegar»`);
+    if (bytes > R.MAX_CLIPBOARD_BYTES) warnings.push(`el paquete ocupa ${(bytes / 1048576).toFixed(1)} MB: mejor «Importar archivo» que «Pegar»`);
 
     const result = simulateImport(text);
     if (result.warnings.length) {
         throw new SpecError(`XiRo no lo importaría limpio: ${result.warnings.map(describeWarning).join('; ')}`);
     }
     if (!sameJson(result.slides, imported)) throw new SpecError('XiRo importaría algo distinto de lo generado (error interno del generador)');
-    return { name, pkg, text, bytes, canvases, imported, assets: assets.list, warnings: ctx.warnings, notes: ctx.notes };
+    return { name, pkg, text, bytes, canvases, imported, assets: assets.list, warnings, notes };
 }
 
 export { SpecError };

@@ -12,17 +12,17 @@
     'use strict';
 
     // CSS de cada formato cuando el tramo lo activa y cuando lo quita
-    const FLAG_CSS = {
+    var FLAG_CSS = {
         bold: ['font-weight:700', 'font-weight:400'],
         italic: ['font-style:italic', 'font-style:normal']
     };
-    const BULLETS = ['•', '◦', '▪'];
+    var BULLETS = ['•', '◦', '▪'];
     // Valores y cifras romanas en minúscula, de mayor a menor
-    const ROMAN_VALUES = [1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1];
-    const ROMAN_DIGITS = ['m', 'cm', 'd', 'cd', 'c', 'xc', 'l', 'xl', 'x', 'ix', 'v', 'iv', 'i'];
-    const INDENT_EM = 1.5;
+    var ROMAN_VALUES = [1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1];
+    var ROMAN_DIGITS = ['m', 'cm', 'd', 'cd', 'c', 'xc', 'l', 'xl', 'x', 'ix', 'v', 'iv', 'i'];
+    var INDENT_EM = 1.5;
     // Formato de cada párrafo en atributos data-* (solo en el editor), para leerlo de vuelta al escribir
-    const PARA_DATA = {
+    var PARA_DATA = {
         align: 'data-align',
         list: 'data-list',
         indent: 'data-indent',
@@ -46,17 +46,17 @@
     /** Subrayado y tachado comparten text-decoration; sin ninguno de los dos, null. */
     function decoration(run) {
         if (run.underline === undefined && run.strike === undefined) return null;
-        const lines = [];
+        var lines = [];
         if (run.underline) lines.push('underline');
         if (run.strike) lines.push('line-through');
         return 'text-decoration:' + (lines.length ? lines.join(' ') : 'none');
     }
 
     function runCss(run) {
-        const parts = [];
+        var parts = [];
         if (typeof run.bold === 'boolean') parts.push(FLAG_CSS.bold[run.bold ? 0 : 1]);
         if (typeof run.italic === 'boolean') parts.push(FLAG_CSS.italic[run.italic ? 0 : 1]);
-        const deco = decoration(run);
+        var deco = decoration(run);
         if (deco) parts.push(deco);
         if (run.color) parts.push('color:' + cssColor(run.color));
         if (run.font) parts.push('font-family:' + dep('./slide-canvas-model', 'XiroSlideCanvas').FONTS[run.font]);
@@ -71,18 +71,28 @@
     }
 
     function runHtml(run, escape) {
-        const css = runCss(run);
+        var css = runCss(run);
         return css ? '<span style="' + css + '">' + escape(run.text) + '</span>' : escape(run.text);
+    }
+
+    /** Copia de un tramo con otro texto (webOS 3.5 no tiene Object.assign). */
+    function runWithText(run, text) {
+        var copy = {};
+        Object.keys(run).forEach(function (key) {
+            copy[key] = run[key];
+        });
+        copy.text = text;
+        return copy;
     }
 
     /** Los tramos repartidos en líneas (un tramo que cruza un salto se parte en dos). */
     function splitLines(runs) {
-        const lines = [[]];
-        for (let i = 0; i < runs.length; i++) {
-            const pieces = runs[i].text.split('\n');
-            for (let k = 0; k < pieces.length; k++) {
+        var lines = [[]];
+        for (var i = 0; i < runs.length; i++) {
+            var pieces = runs[i].text.split('\n');
+            for (var k = 0; k < pieces.length; k++) {
                 if (k > 0) lines.push([]);
-                if (pieces[k]) lines[lines.length - 1].push(Object.assign({}, runs[i], { text: pieces[k] }));
+                if (pieces[k]) lines[lines.length - 1].push(runWithText(runs[i], pieces[k]));
             }
         }
         return lines;
@@ -98,7 +108,7 @@
     }
 
     function alpha(n) {
-        let s = '';
+        var s = '';
         while (n > 0) {
             n--;
             s = String.fromCharCode(97 + (n % 26)) + s;
@@ -108,8 +118,8 @@
     }
 
     function roman(n) {
-        let s = '';
-        for (let i = 0; i < ROMAN_VALUES.length; i++) {
+        var s = '';
+        for (var i = 0; i < ROMAN_VALUES.length; i++) {
             while (n >= ROMAN_VALUES[i]) {
                 s += ROMAN_DIGITS[i];
                 n -= ROMAN_VALUES[i];
@@ -134,7 +144,7 @@
 
     /** Listas sin párrafos (formato anterior): la marca es texto dentro de la línea. */
     function listHtml(runs, kind, escape) {
-        let n = 0;
+        var n = 0;
         return splitLines(runs)
             .map(function (line) {
                 if (!line.length) return '<div class="xsc-li">\u200b</div>';
@@ -153,27 +163,27 @@
     /** Siguiente marca del nivel: los niveles más hondos y los cambios de tipo empiezan de nuevo. */
     function nextMark(counters, kind, level) {
         counters.length = level + 1;
-        const last = counters[level];
-        const n = last && last.kind === kind ? last.n + 1 : 1;
+        var last = counters[level];
+        var n = last && last.kind === kind ? last.n + 1 : 1;
         counters[level] = { kind: kind, n: n };
         return kind === 'number' ? numberPath(counters, level) : markOf(kind, level, n);
     }
 
     /** Numeración multinivel (1.2.1.): se corta en un nivel que falta o que es de otro tipo. */
     function numberPath(counters, level) {
-        let path = '';
-        for (let i = level; i >= 0 && counters[i] && counters[i].kind === 'number'; i--)
+        var path = '';
+        for (var i = level; i >= 0 && counters[i] && counters[i].kind === 'number'; i--)
             path = counters[i].n + '.' + path;
         return path;
     }
 
     function paraCss(para, kind) {
-        const parts = [];
+        var parts = [];
         if (para.align) parts.push('text-align:' + para.align);
         if (para.lineHeight) parts.push('line-height:' + para.lineHeight);
         if (para.spaceBefore) parts.push('margin-top:' + para.spaceBefore + 'px');
         if (para.spaceAfter) parts.push('margin-bottom:' + para.spaceAfter + 'px');
-        const level = (para.indent || 0) + (kind ? 1 : 0);
+        var level = (para.indent || 0) + (kind ? 1 : 0);
         if (level) parts.push('padding-left:' + level * INDENT_EM + 'em');
         return parts.join(';');
     }
@@ -189,14 +199,14 @@
 
     /** Los valores salen de listas cerradas y números ya normalizados: no hace falta escaparlos. */
     function paraData(para) {
-        let out = '';
-        for (const key in PARA_DATA) if (para[key] !== undefined) out += ' ' + PARA_DATA[key] + '="' + para[key] + '"';
+        var out = '';
+        for (var key in PARA_DATA) if (para[key] !== undefined) out += ' ' + PARA_DATA[key] + '="' + para[key] + '"';
         return out;
     }
 
     function paraHtml(para, kind, mark, body, editable) {
-        const css = paraCss(para, kind);
-        const attrs = [
+        var css = paraCss(para, kind);
+        var attrs = [
             ' class="' + paraClass(para, kind) + '"',
             css ? ' style="' + css + '"' : '',
             kind ? ' data-mark="' + mark + '"' : '',
@@ -212,9 +222,9 @@
      * @returns {Array<string|null>} null en los párrafos sin lista (cortan la numeración).
      */
     function marksOf(paras, boxList) {
-        const counters = [];
+        var counters = [];
         return paras.map(function (para) {
-            const kind = kindOf(para, boxList);
+            var kind = kindOf(para, boxList);
             if (kind) return nextMark(counters, kind, para.indent || 0);
             counters.length = 0;
             return null;
@@ -222,11 +232,11 @@
     }
 
     function paragraphsHtml(p, escape, editable) {
-        const lines = splitLines(p.runs || [{ text: p.text }]);
-        const paras = lines.map(function (line, i) {
+        var lines = splitLines(p.runs || [{ text: p.text }]);
+        var paras = lines.map(function (line, i) {
             return (p.paras && p.paras[i]) || {};
         });
-        const marks = marksOf(paras, p.list);
+        var marks = marksOf(paras, p.list);
         return lines
             .map(function (line, i) {
                 return paraHtml(paras[i], kindOf(paras[i], p.list), marks[i], lineHtml(line, escape), editable);
@@ -243,15 +253,15 @@
      * @returns {string}
      */
     function innerHtml(p, escape, options) {
-        const editable = !!(options && options.editable);
+        var editable = !!(options && options.editable);
         if (p.paras || editable) return paragraphsHtml(p, escape, editable);
-        const runs = p.runs || [{ text: p.text }];
+        var runs = p.runs || [{ text: p.text }];
         if (p.list) return listHtml(runs, p.list, escape);
         if (!p.runs) return escape(p.text);
         return lineHtml(runs, escape);
     }
 
-    const api = {
+    var api = {
         PARA_DATA: PARA_DATA,
         markOf: markOf,
         marksOf: marksOf,

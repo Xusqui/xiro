@@ -55,6 +55,8 @@ Admin: botón «Importar juego» en la cabecera de la lista de juegos personaliz
 
 Memoria medida (4 dic 2026): un archivo de 93 MB con 14 imágenes de 5 MB sube unos 190 MB de RSS sobre el propio archivo al leerlo y validarlo (pico de unos 280 MB por importación a la vez) y tarda unos 0,1 s en validarse.
 
+La skill `/xiro` también genera `.xirogame` (`docs/XIRO_SKILL.md`) con copias de estos módulos: si cambian el formato, el validador o los esquemas de pregunta, ejecuta `sync-xiro.mjs` y `selftest --xiro app`.
+
 ## Código
 
 - `public/js/core/game-package.js` (UMD, `window.XiroGamePackage`): constantes, `mediaRef`/`mediaKeyOf`, `forEachMediaSite`/`listMediaSites` (recorrido de los sitios con recurso, con su ubicación), `mapMedia` (copia con cada recurso cambiado; comparte la tabla `media` sin copiarla), `locate` (completa la ubicación de una pregunta con su elemento y enunciado) y `fileNameFor`.

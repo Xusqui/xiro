@@ -1,6 +1,6 @@
 # Skill `/xiro` de Claude Code
 
-Skill de Claude Code que diseña diapositivas libres (`canvas`) para XiRo a partir de una descripción y las entrega como archivo `.xiroslide`, con vista previa PNG comprobada. También revisa, previsualiza o modifica `.xiroslide` exportados de XiRo.
+Skill de Claude Code que diseña diapositivas libres (`canvas`) para XiRo a partir de una descripción y las entrega como archivo `.xiroslide`, con vista previa PNG comprobada. También revisa, previsualiza o modifica `.xiroslide` exportados de XiRo, y crea juegos personalizados completos (`.xirogame`) y bancos de preguntas.
 
 El código vive en `skills/xiro/` (copia canónica, versionada con el repo). Claude Code la lee desde `~/.claude/skills/xiro/`, así que hay que instalarla ahí.
 
@@ -47,9 +47,23 @@ node ~/.claude/skills/xiro/scripts/xiroslide.mjs check   archivo.xiroslide [--pr
 node ~/.claude/skills/xiro/scripts/xiroslide.mjs unpack  archivo.xiroslide [--dir DIR]
 node ~/.claude/skills/xiro/scripts/xiroslide.mjs copy    archivo.xiroslide
 node ~/.claude/skills/xiro/scripts/xiroslide.mjs preview spec.json|archivo.xiroslide
+node ~/.claude/skills/xiro/scripts/xiroslide.mjs game    juego.json [--out DIR|archivo.xirogame] [--no-preview] [--no-write]
+node ~/.claude/skills/xiro/scripts/xiroslide.mjs check   archivo.xirogame
 ```
 
 Formato del spec: `skills/xiro/references/formato.md`. Reglas de diseño: `skills/xiro/references/diseno.md`. Ejemplos: `skills/xiro/examples/`.
+
+## Juegos completos
+
+«/xiro un juego sobre los volcanes, con 8 diapositivas y 6 preguntas» genera un solo `.xirogame` (formato en `docs/CUSTOM_GAME_PACKAGE.md`) con ajustes, portada, diapositivas libres, instrucciones animadas y preguntas de los 13 tipos, en su orden y con sus imágenes y audios dentro. Se importa en el panel: Juegos personalizados → «Importar juego».
+
+- Spec: `skills/xiro/references/juego.md`; ejemplo: `skills/xiro/examples/juegos/bici.json`.
+- Las preguntas se escriben como en un banco y las diapositivas como en un `.xiroslide`. Los SVG de preguntas y portada se pasan a PNG con Chrome (XiRo! solo admite SVG en el lienzo), y la portada puede ser una diapositiva del juego (`"cover": { "slide": 1 }`).
+- `hotspot_area` va en píxeles de la imagen; la vista previa deja `elemento-N-area.png` con el área pintada.
+- Antes de escribir el archivo lo pasa por `GamePackageValidator` e `import-media` (copiados del repo): si XiRo! no lo importaría, no se genera. `check archivo.xirogame` hace la misma comprobación con cualquier archivo y dice dónde está cada error.
+- No genera las diapositivas antiguas (`text`, `image`, `video`…) ni desempaqueta un `.xirogame`: para cambiar un juego se edita su `juego.json`.
+
+Código: `scripts/lib/game.mjs` (montaje), `game-questions.mjs` (pregunta de banco → `questionSchema`), `game-media.mjs` (tabla `media`), `game-check.mjs` (comprobación), `raster.mjs` (PNG con Chrome), `cli-game.mjs` (órdenes) y `selftest-game.mjs` (pruebas).
 
 ## Bancos de preguntas
 
@@ -74,6 +88,8 @@ node skills/xiro/scripts/sync-xiro.mjs app                     # recopia los mó
 node skills/xiro/scripts/selftest.mjs --xiro app               # compara con el importador real
 skills/install.sh                                              # reinstala la copia global
 ```
+
+Si XiRo! añade un tipo de pregunta, un campo de pregunta o un tema de instrucciones, el selftest falla hasta que esté en `scripts/lib/bank.mjs`, `scripts/lib/game-questions.mjs` y las referencias.
 
 `origin.json` (en `scripts/lib/xiro/`) guarda la versión y el commit de XiRo del que salió la copia. El selftest falla si la copia no coincide con el repo.
 

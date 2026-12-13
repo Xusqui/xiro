@@ -36,6 +36,16 @@ export const { isSafeSvg } = req('./services/slide-package/svg-guard');
 export const { detectImageType } = req('./services/slide-package/image-type');
 export const { decodeDataUri, MAX_REMOTE } = req('./services/slide-package/inline-images');
 
+// Juegos completos (.xirogame)
+export const gamePkg = core('game-package');
+export const questionTypes = core('question-types');
+export const { validateGamePackage } = req('./application/validators/GamePackageValidator');
+export const { HOWTO_TOPICS: howtoTopics } = req('./application/validators/HowToSlideValidator');
+export const { questionSchema } = req('./validation/questions');
+export const { checkMedia } = req('./services/game-package/import-media');
+export const { detectAudioType } = req('./services/audio-type');
+export const { MAX_BANK_AUDIO_BYTES } = req('./services/bank-media-store');
+
 /** css/slide-canvas.css sin su @import (las fuentes van aparte, desde lib/xiro/public). */
 export function canvasCss() {
     return readFileSync(path.join(VENDOR_DIR, 'public/css/slide-canvas.css'), 'utf8').replace(/@import[^;]*;/g, '');

@@ -11,11 +11,11 @@
 (function (root) {
     'use strict';
 
-    const MAX_ROWS = 20;
-    const MAX_COLS = 10;
-    const MAX_CELL = 200;
-    const DEFAULT_GRID = 3;
-    const ALIGNS = ['left', 'center', 'right'];
+    var MAX_ROWS = 20;
+    var MAX_COLS = 10;
+    var MAX_CELL = 200;
+    var DEFAULT_GRID = 3;
+    var ALIGNS = ['left', 'center', 'right'];
 
     // Fuentes y validación de color: las del modelo, buscadas al usarlas (el orden de carga no importa)
     function model() {
@@ -38,26 +38,26 @@
 
     /** Celda como texto plano: números y booleanos se escriben; objetos y null quedan vacíos. */
     function cellText(v) {
-        const kind = typeof v;
+        var kind = typeof v;
         if (kind !== 'string' && kind !== 'number' && kind !== 'boolean') return '';
         return String(v).replace(/\r\n?/g, '\n').slice(0, MAX_CELL);
     }
 
     function emptyGrid() {
-        const rows = [];
-        for (let r = 0; r < DEFAULT_GRID; r++) rows.push(['', '', '']);
+        var rows = [];
+        for (var r = 0; r < DEFAULT_GRID; r++) rows.push(['', '', '']);
         return rows;
     }
 
     /** Filas rectangulares dentro de los límites; sin filas válidas, cuadrícula vacía de 3x3. */
     function normalizeRows(raw) {
-        const source = Array.isArray(raw) ? raw.filter(Array.isArray).slice(0, MAX_ROWS) : [];
-        let cols = 0;
-        for (let i = 0; i < source.length; i++) cols = Math.max(cols, Math.min(MAX_COLS, source[i].length));
+        var source = Array.isArray(raw) ? raw.filter(Array.isArray).slice(0, MAX_ROWS) : [];
+        var cols = 0;
+        for (var i = 0; i < source.length; i++) cols = Math.max(cols, Math.min(MAX_COLS, source[i].length));
         if (!source.length || !cols) return emptyGrid();
         return source.map(function (row) {
-            const out = [];
-            for (let c = 0; c < cols; c++) out.push(cellText(row[c]));
+            var out = [];
+            for (var c = 0; c < cols; c++) out.push(cellText(row[c]));
             return out;
         });
     }
@@ -69,8 +69,8 @@
      *   bandFill, headerFill, borderColor, borderWidth.
      */
     function normalizeTableProps(p) {
-        const raw = p && typeof p === 'object' ? p : {};
-        const fonts = model().FONTS;
+        var raw = p && typeof p === 'object' ? p : {};
+        var fonts = model().FONTS;
         return {
             rows: normalizeRows(raw.rows),
             font: Object.prototype.hasOwnProperty.call(fonts, raw.font) ? raw.font : 'sans',
@@ -89,16 +89,16 @@
     /** Relleno de la fila r: cabecera, fila par del cuerpo (alterna) o cuerpo. */
     function rowFill(p, r) {
         if (p.header && r === 0) return p.headerFill;
-        const bodyIndex = p.header ? r - 1 : r;
+        var bodyIndex = p.header ? r - 1 : r;
         return bodyIndex % 2 === 1 && p.bandFill ? p.bandFill : p.fill;
     }
 
     function cellHtml(p, text, fill, isHeader, escape) {
-        let style = '';
+        var style = '';
         if (p.borderColor && p.borderWidth > 0) style += 'border:' + p.borderWidth + 'px solid ' + p.borderColor + ';';
         if (fill) style += 'background-color:' + fill + ';';
-        const tag = isHeader ? 'th' : 'td';
-        const body = escape(text).replace(/\n/g, '<br>');
+        var tag = isHeader ? 'th' : 'td';
+        var body = escape(text).replace(/\n/g, '<br>');
         return '<' + tag + (isHeader ? ' scope="col"' : '') + ' style="' + style + '">' + body + '</' + tag + '>';
     }
 
@@ -109,8 +109,8 @@
      * @returns {string}
      */
     function tableHtml(p, escape) {
-        const m = model();
-        const style =
+        var m = model();
+        var style =
             'font-family:' +
             escape(m.FONTS[p.font] || m.FONTS.sans) +
             ';font-size:' +
@@ -121,18 +121,18 @@
             ';text-align:' +
             p.align +
             ';';
-        let html = '<table class="xsc-table" style="' + style + '"><tbody>';
-        for (let r = 0; r < p.rows.length; r++) {
-            const isHeader = p.header && r === 0;
-            const fill = rowFill(p, r);
+        var html = '<table class="xsc-table" style="' + style + '"><tbody>';
+        for (var r = 0; r < p.rows.length; r++) {
+            var isHeader = p.header && r === 0;
+            var fill = rowFill(p, r);
             html += '<tr>';
-            for (let c = 0; c < p.rows[r].length; c++) html += cellHtml(p, p.rows[r][c], fill, isHeader, escape);
+            for (var c = 0; c < p.rows[r].length; c++) html += cellHtml(p, p.rows[r][c], fill, isHeader, escape);
             html += '</tr>';
         }
         return html + '</tbody></table>';
     }
 
-    const api = {
+    var api = {
         MAX_ROWS: MAX_ROWS,
         MAX_COLS: MAX_COLS,
         MAX_CELL: MAX_CELL,

@@ -27,17 +27,17 @@
 
     /** Caja del área de dibujo y escala del eje de valores (box.at pasa de valor a píxel). */
     function plotBox(g, d, legendH) {
-        const horiz = g.kind === 'bar';
-        const D = data();
-        const per = svg().CHAR_W;
-        const range = D.valueExtent(d, g.stacked);
-        const scale = D.niceScale(range.min, range.max);
-        const tick = Math.round(g.s * 0.8);
-        const valLabels = scale.ticks.map(function (t) {
+        var horiz = g.kind === 'bar';
+        var D = data();
+        var per = svg().CHAR_W;
+        var range = D.valueExtent(d, g.stacked);
+        var scale = D.niceScale(range.min, range.max);
+        var tick = Math.round(g.s * 0.8);
+        var valLabels = scale.ticks.map(function (t) {
             return D.formatValue(t, true);
         });
-        const catW = Math.min(D.longest(d.categories) * tick * per, g.w * 0.3);
-        const box = {
+        var catW = Math.min(D.longest(d.categories) * tick * per, g.w * 0.3);
+        var box = {
             horiz: horiz,
             scale: scale,
             tick: tick,
@@ -49,7 +49,7 @@
             right: g.w - g.pad - (horiz && g.values ? g.s * 2.5 : 0)
         };
         box.at = function (v) {
-            const t = (v - scale.min) / (scale.max - scale.min);
+            var t = (v - scale.min) / (scale.max - scale.min);
             return horiz ? box.left + t * (box.right - box.left) : box.bottom - t * (box.bottom - box.top);
         };
         return box;
@@ -57,13 +57,13 @@
 
     /** Marcas del eje de valores, rejilla y línea del cero. */
     function grid(g, box) {
-        const S = svg();
-        const n = S.n;
-        const hair = n(Math.max(1.5, g.s * 0.05));
-        let lines = '';
-        let labels = '';
+        var S = svg();
+        var n = S.n;
+        var hair = n(Math.max(1.5, g.s * 0.05));
+        var lines = '';
+        var labels = '';
         box.scale.ticks.forEach(function (t, i) {
-            const p = box.at(t);
+            var p = box.at(t);
             if (t !== 0)
                 lines += box.horiz
                     ? 'M' + n(p) + ' ' + n(box.top) + 'V' + n(box.bottom)
@@ -80,11 +80,11 @@
                       opacity: 0.72
                   });
         });
-        const z = box.at(0);
-        const axis = box.horiz
+        var z = box.at(0);
+        var axis = box.horiz
             ? 'M' + n(z) + ' ' + n(box.top) + 'V' + n(box.bottom)
             : 'M' + n(box.left) + ' ' + n(z) + 'H' + n(box.right);
-        let out = '';
+        var out = '';
         if (g.grid && lines)
             out +=
                 '<path class="xsc-chart-grid" d="' +
@@ -108,12 +108,12 @@
     }
 
     function categoryLabels(g, box, categories) {
-        const S = svg();
-        const span = box.horiz ? box.bottom - box.top : box.right - box.left;
-        const band = span / categories.length;
-        let out = '';
+        var S = svg();
+        var span = box.horiz ? box.bottom - box.top : box.right - box.left;
+        var band = span / categories.length;
+        var out = '';
         categories.forEach(function (c, i) {
-            const mid = (box.horiz ? box.top : box.left) + band * (i + 0.5);
+            var mid = (box.horiz ? box.top : box.left) + band * (i + 0.5);
             out += box.horiz
                 ? S.text(g, box.left - box.tick * 0.5, mid + box.tick * 0.35, S.fit(c, box.catW, box.tick), {
                       size: box.tick,
@@ -131,12 +131,12 @@
 
     /** Valor escrito junto a una barra (fuera del extremo) o dentro de un segmento apilado. */
     function barValue(g, box, r, v, color) {
-        const S = svg();
-        const t = box.tick;
-        const label = data().formatValue(v, false);
-        const o = { cls: 'xsc-chart-value', size: t, anchor: 'middle' };
+        var S = svg();
+        var t = box.tick;
+        var label = data().formatValue(v, false);
+        var o = { cls: 'xsc-chart-value', size: t, anchor: 'middle' };
         if (g.stacked) {
-            const room = box.horiz ? r.w : r.h;
+            var room = box.horiz ? r.w : r.h;
             if (room < t * 1.3 || (box.horiz && label.length * t * S.CHAR_W > r.w - t * 0.4)) return '';
             o.fill = S.inkOn(color);
             return S.text(g, r.x + r.w / 2, r.y + r.h / 2 + t * 0.35, label, o);
@@ -150,40 +150,40 @@
 
     /** Rectángulo de la barra seg {i, j, from, v} (con apilado, el segmento sobre los anteriores). */
     function barRect(g, box, geo, seg) {
-        const a = box.at(seg.from);
-        const b = box.at(seg.from + seg.v);
-        const lo = Math.min(a, b) + (g.stacked ? geo.gap / 2 : 0);
-        const len = Math.abs(b - a) - (g.stacked ? geo.gap : 0);
-        const along =
+        var a = box.at(seg.from);
+        var b = box.at(seg.from + seg.v);
+        var lo = Math.min(a, b) + (g.stacked ? geo.gap / 2 : 0);
+        var len = Math.abs(b - a) - (g.stacked ? geo.gap : 0);
+        var along =
             geo.start +
             seg.i * geo.band +
             (geo.band - geo.group) / 2 +
             (g.stacked ? 0 : seg.j * geo.thick) +
             geo.gap / 2;
-        const across = geo.thick - geo.gap;
+        var across = geo.thick - geo.gap;
         return box.horiz ? { x: lo, y: along, w: len, h: across } : { x: along, y: lo, w: across, h: len };
     }
 
     function bars(g, box, d) {
-        const n = svg().n;
-        const span = box.horiz ? box.bottom - box.top : box.right - box.left;
-        const geo = {
+        var n = svg().n;
+        var span = box.horiz ? box.bottom - box.top : box.right - box.left;
+        var geo = {
             start: box.horiz ? box.top : box.left,
             band: span / d.categories.length,
             gap: Math.max(2, g.s * 0.08)
         };
         geo.group = geo.band * 0.72;
         geo.thick = g.stacked ? geo.group : geo.group / d.series.length;
-        const rx = n(Math.min(g.s * 0.12, geo.thick / 3));
-        let out = '';
-        let labels = '';
-        for (let i = 0; i < d.categories.length; i++) {
-            const sums = { pos: 0, neg: 0 };
-            for (let j = 0; j < d.series.length; j++) {
-                const v = d.series[j].values[i];
+        var rx = n(Math.min(g.s * 0.12, geo.thick / 3));
+        var out = '';
+        var labels = '';
+        for (var i = 0; i < d.categories.length; i++) {
+            var sums = { pos: 0, neg: 0 };
+            for (var j = 0; j < d.series.length; j++) {
+                var v = d.series[j].values[i];
                 if (v === null) continue;
-                const key = v >= 0 ? 'pos' : 'neg';
-                const r = barRect(g, box, geo, { i: i, j: j, from: g.stacked ? sums[key] : 0, v: v });
+                var key = v >= 0 ? 'pos' : 'neg';
+                var r = barRect(g, box, geo, { i: i, j: j, from: g.stacked ? sums[key] : 0, v: v });
                 if (g.stacked) sums[key] += v;
                 if (r.w <= 0 || r.h <= 0) continue;
                 out +=
@@ -208,16 +208,16 @@
 
     /** Una serie de líneas (cortada en los huecos) o de área (veladura acumulada sobre base). */
     function seriesPath(g, box, s, j, base) {
-        const n = svg().n;
-        const band = (box.right - box.left) / s.values.length;
-        const r = n(Math.max(5, g.s * 0.2));
-        const area = g.kind === 'area';
-        const out = { line: '', top: '', bottom: '', dots: '', labels: '' };
-        let pen = false;
+        var n = svg().n;
+        var band = (box.right - box.left) / s.values.length;
+        var r = n(Math.max(5, g.s * 0.2));
+        var area = g.kind === 'area';
+        var out = { line: '', top: '', bottom: '', dots: '', labels: '' };
+        var pen = false;
         s.values.forEach(function (v, i) {
-            const x = n(box.left + band * (i + 0.5));
-            const lo = area && g.stacked ? base[i] : 0;
-            const hi = area ? lo + (v === null ? 0 : v) : v;
+            var x = n(box.left + band * (i + 0.5));
+            var lo = area && g.stacked ? base[i] : 0;
+            var hi = area ? lo + (v === null ? 0 : v) : v;
             if (area) {
                 out.top += (i ? 'L' : 'M') + x + ' ' + n(box.at(hi));
                 out.bottom = 'L' + x + ' ' + n(box.at(lo)) + out.bottom;
@@ -227,7 +227,7 @@
                 pen = false;
                 return;
             }
-            const y = n(box.at(hi));
+            var y = n(box.at(hi));
             out.line += (pen ? 'L' : 'M') + x + ' ' + y;
             pen = true;
             if (v === null) return;
@@ -253,14 +253,14 @@
     }
 
     function lines(g, box, d) {
-        const sw = svg().n(Math.max(3, g.s * 0.1));
-        const base = [];
-        let out = '';
-        let labels = '';
-        for (let k = 0; k < d.categories.length; k++) base.push(0);
+        var sw = svg().n(Math.max(3, g.s * 0.1));
+        var base = [];
+        var out = '';
+        var labels = '';
+        for (var k = 0; k < d.categories.length; k++) base.push(0);
         d.series.forEach(function (s, j) {
-            const p = seriesPath(g, box, s, j, base);
-            const color = g.colors[j];
+            var p = seriesPath(g, box, s, j, base);
+            var color = g.colors[j];
             if (g.kind === 'area')
                 out +=
                     '<path class="xsc-chart-area" d="' +
@@ -292,16 +292,16 @@
      * @returns {string}
      */
     function cartesian(g, d) {
-        const items = d.series.map(function (s, j) {
+        var items = d.series.map(function (s, j) {
             return { name: s.name, color: g.colors[j] };
         });
-        const leg = g.legend && d.series.length > 1 ? svg().legend(g, items) : { svg: '', height: 0 };
-        const box = plotBox(g, d, leg.height);
-        const marks = g.kind === 'line' || g.kind === 'area' ? lines(g, box, d) : bars(g, box, d);
+        var leg = g.legend && d.series.length > 1 ? svg().legend(g, items) : { svg: '', height: 0 };
+        var box = plotBox(g, d, leg.height);
+        var marks = g.kind === 'line' || g.kind === 'area' ? lines(g, box, d) : bars(g, box, d);
         return grid(g, box) + categoryLabels(g, box, d.categories) + marks + leg.svg;
     }
 
-    const api = { cartesian: cartesian };
+    var api = { cartesian: cartesian };
 
     root.XiroSlideCanvasChartAxes = api;
     if (typeof module !== 'undefined' && module.exports) module.exports = api;
