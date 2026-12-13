@@ -57,8 +57,13 @@ function jaccard(a, b) {
     return shared / (a.size + b.size - shared);
 }
 
-/** Texto que identifica la pregunta: el enunciado, o las opciones si el enunciado es genérico. */
+/**
+ * Texto que identifica la pregunta: el enunciado, o las opciones si el enunciado es genérico.
+ * En «Completa la frase» va sin las palabras ocultas: con ellas, la misma frase con otra
+ * respuesta («…Francia es [París]» / «…Francia es [Lyon]») pasaría por una pregunta distinta.
+ */
 function identityText(question) {
+    if (question.type === 'fill_blanks') return FB.parseEditorText(question.questionText).text;
     if (!OPTIONS_DEFINE_QUESTION.has(question.type)) return question.questionText;
     return (question.options || []).map(o => `${o.optionText ?? ''} ${o.match_value ?? ''}`).join(' ');
 }
@@ -67,20 +72,9 @@ function identityText(question) {
 function correctAnswers(question) {
     if (question.type === 'word_scramble') return [String(question.correctWord ?? '')];
     if (question.type === 'numeric_approximation') return [String(question.correctAnswer ?? '')];
+    if (question.type === 'fill_blanks') return FB.parseEditorText(question.questionText).words;
     if (OPTIONS_DEFINE_QUESTION.has(question.type)) return [];
     return (question.options || []).filter(o => o.isCorrect).map(o => String(o.optionText ?? ''));
-}
-
-/**
- * Enunciado de una pregunta ya aceptada tal como se le pide a la IA. En «Completa la frase» la
- * frase se guarda con marcadores {{n}}; la IA los copiaba y el parser descartaba sus frases,
- * así que vuelve con las palabras entre corchetes.
- * @param {Object} question - Pregunta normalizada (questionText, type, options)
- * @returns {string} Enunciado para la lista de preguntas ya hechas
- */
-function promptQuestionText(question) {
-    if (question.type !== 'fill_blanks' || !FB.hasMarkers(question.questionText)) return question.questionText;
-    return FB.toEditorText(question.questionText, FB.wordsFromOptions(question.options));
 }
 
 /**
@@ -155,4 +149,4 @@ function filterNewQuestions(candidates, existing) {
     return { fresh, discarded: candidates.length - fresh.length };
 }
 
-module.exports = { filterNewQuestions, correctAnswerText, promptQuestionText };
+module.exports = { filterNewQuestions, correctAnswerText };

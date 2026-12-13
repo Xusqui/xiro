@@ -2,8 +2,10 @@
  * @fileoverview Esquema y validación para preguntas tipo fill_blanks («Completa la frase»).
  * La IA devuelve la frase con las palabras a adivinar entre corchetes (el mismo
  * formato que el JSON de bancos); aquí se valida con las reglas del núcleo
- * (1-3 huecos, 4-14 letras, solo letras) y se convierte a marcadores + opciones,
- * que es lo que acepta saveBankComplete.
+ * (1-3 huecos, 4-14 letras, solo letras) y sale igual, con corchetes.
+ * Los marcadores {{n}} son internos de la base de datos: los pone fillBlanksQuestionRule
+ * al guardar el banco. Si salieran de aquí, cada pantalla que enseña lo generado tendría
+ * que deshacerlos, y la que se olvidara mostraría «{{1}}» en vez de la palabra.
  */
 
 const FB = require('../../public/js/core/fill-blanks-text.js');
@@ -19,25 +21,19 @@ function validate(q) {
 }
 
 /**
- * Convierte una pregunta de completar la frase de la IA al formato de subida de bancos, con una opción por palabra
- * entre corchetes.
+ * Convierte una pregunta de completar la frase de la IA al formato de subida de bancos:
+ * la frase con sus corchetes y sin opciones.
  * @param {Object} q - Pregunta devuelta por la IA
  * @returns {Object} Pregunta normalizada
  */
 function normalize(q) {
-    const parsed = FB.parseEditorText(q.question_text);
     return {
-        questionText: parsed.text,
+        questionText: q.question_text.replace(/\s+/g, ' ').trim(),
         type: 'fill_blanks',
         tipo_contenido: 'texto',
         url_recurso: null,
         time_limit: q.time_limit || 45,
-        options: parsed.words.map((word, index) => ({
-            optionText: word,
-            isCorrect: true,
-            justification: null,
-            order_index: index
-        }))
+        options: []
     };
 }
 

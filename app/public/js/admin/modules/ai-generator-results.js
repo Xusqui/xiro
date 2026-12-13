@@ -159,8 +159,8 @@ async function _aiImportBank() {
 }
 
 /**
- * Completa la frase: el banco generado guarda la frase con marcadores {{n}} y las palabras en
- * options; el JSON descargado usa el formato de bancos (palabras entre corchetes, sin opciones).
+ * Completa la frase: el generador ya la entrega con las palabras entre corchetes; el JSON
+ * descargado usa siempre ese formato, también si llegara con marcadores {{n}} y opciones.
  * @param {Object} bank - bankPayload del generador
  * @returns {Object} Copia del banco lista para descargar
  */

@@ -3,6 +3,8 @@
  * Limpia markdown, parsea JSON y valida estructura mínima por tipo.
  */
 
+const { hasMarkers } = require('../public/js/core/fill-blanks-text.js');
+
 // Tipos en los que se piden candidatas de más (prompt-builder): las inválidas
 // se descartan en vez de rechazar el lote entero.
 const LENIENT_TYPES = new Set(['word_scramble', 'fill_blanks', 'word_search', 'matching', 'triangle']);
@@ -88,9 +90,12 @@ function parseLLMResponse(raw, expectedType) {
         throw new Error(`Tipo de pregunta desconocido: '${expectedType}'`);
     }
 
-    const invalid = items.filter(q => !validator(q));
+    // {{n}} es el marcador interno de «Completa la frase»: en un enunciado de la IA, del tipo que
+    // sea, es un hueco sin su respuesta
+    const isUsable = q => validator(q) && !hasMarkers(q.question_text);
+    const invalid = items.filter(q => !isUsable(q));
     if (LENIENT_TYPES.has(expectedType) && invalid.length < items.length) {
-        return items.filter(q => validator(q));
+        return items.filter(isUsable);
     }
     if (invalid.length > 0) {
         throw new Error(
