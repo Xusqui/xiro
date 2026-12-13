@@ -68,14 +68,14 @@ Opciones, detrás de `sudo sh -s --` (p. ej. `… | sudo sh -s -- --domain quiz.
 | Opción | Para qué |
 |--------|----------|
 | `--domain quiz.example.com` | No preguntar el dominio |
-| `--mode caddy` o `--mode proxy` | Elegir tú cómo se sirve HTTPS |
+| `--mode caddy` o `--mode proxy` | Elegir tú cómo se sirve HTTPS. También cambia una instalación existente: actualiza `COMPOSE_PROFILES` en el `.env` y, con `proxy`, retira el contenedor de Caddy |
 | `--dir /ruta` | Otra carpeta de instalación |
 | `--version 3.20.1` | Una versión concreta en lugar de la última |
 | `--yes` | Sin preguntas (exige `--domain` en una instalación nueva) |
 
 Puedes leerlo antes de ejecutarlo, y hay otras formas de lanzarlo: ver [Desde dónde instalar](#desde-dónde-instalar).
 
-Se puede repetir sin miedo: nunca toca el `.env` ni los datos; solo repara o actualiza la plantilla (la anterior queda en `docker-compose.yml.anterior`).
+Se puede repetir sin miedo: nunca toca los datos ni el `.env` (salvo `COMPOSE_PROFILES`, si pides otro `--mode`); solo repara o actualiza la plantilla (la anterior queda en `docker-compose.yml.anterior`).
 
 **No tienes que inventar ninguna contraseña ni clave**: la primera vez que arrancas XiRo! genera la contraseña de la base de datos, la de Redis, la clave de acceso (`JWT_SECRET`) y la del botón **Actualizar** (`UPDATER_TOKEN`) y las guarda en el volumen de Docker `xiro_secrets`. Incluye ese volumen en tus copias de seguridad y no lo borres nunca con `docker compose down -v`: sin él no se puede abrir la base de datos. Detalles en [docs/SECRETS.md](docs/SECRETS.md).
 
@@ -97,14 +97,16 @@ En macOS, el instalador guarda la configuración, los archivos, las bases de dat
 
 ### Si usas tu propio proxy inverso
 
-Si el instalador eligió tu propio proxy (o usaste `--mode proxy`), el backend escucha en `127.0.0.1:3000` (el puerto se cambia con `APP_PORT` en `.env`). Crea en tu proxy una entrada para tu dominio que:
+Si el instalador eligió tu propio proxy (o usaste `--mode proxy`), el backend escucha en el puerto `3000` de este equipo, para toda tu red local (se cambia con `APP_PORT` y `APP_BIND` en `.env`). Crea en tu proxy una entrada para tu dominio que:
 
 - sirva **HTTPS** con un certificado válido (p. ej. Let's Encrypt);
 - reenvíe a `http://127.0.0.1:3000`;
 - deje pasar **WebSocket** (cabeceras `Upgrade` y `Connection`). Sin esto, los jugadores no pueden unirse;
 - envíe `X-Forwarded-For` y `X-Forwarded-Proto`.
 
-Si el proxy está en otra máquina, o en un contenedor que no llega al `127.0.0.1` del host (por ejemplo, Nginx Proxy Manager en Docker), **descomenta** `APP_BIND=0.0.0.0` en `.env` (viene comentado en `.env.example`, así que el puerto 3000 solo responde en `127.0.0.1`). No abras nunca el puerto 3000 en el router: solo el 80 y el 443 del proxy.
+Si el proxy está en otra máquina, o en un contenedor que no llega al `127.0.0.1` del host (por ejemplo, Nginx Proxy Manager en Docker), apúntalo a `http://<IP del equipo de XiRo!>:3000`. Las instalaciones nuevas ya lo admiten (`APP_BIND=0.0.0.0` en `.env`). Una anterior sigue cerrada hasta que añadas esa línea a su `.env` y ejecutes `docker compose up -d` en la carpeta de instalación. No abras nunca el puerto 3000 en el router: solo el 80 y el 443 del proxy.
+
+> ⚠️ **En un servidor público (un VPS)** pon `APP_BIND=127.0.0.1` en `.env` y ejecuta `docker compose up -d`. Con `0.0.0.0`, el puerto 3000 queda abierto a internet sin HTTPS, y Docker se salta cortafuegos como ufw.
 
 <details>
 <summary><strong>Synology DSM 7</strong></summary>
@@ -147,7 +149,7 @@ Si los jugadores se quedan en «conectando», el proxy de QTS no está dejando p
 
 TOS usa los puertos 80 y 443 para su propia interfaz web, así que un proxy no puede ocuparlos directamente. Lo más sencillo, sin tocar ningún ajuste de TOS, es Nginx Proxy Manager (NPM) en otros puertos, y que tu router los traduzca:
 
-1. **Arrancar XiRo!** Ejecuta el instalador por SSH con `--mode proxy --dir <carpeta de un volumen de datos>`. Después descomenta `APP_BIND=0.0.0.0` en el `.env` y ejecuta `sudo docker compose up -d` en esa carpeta.
+1. **Arrancar XiRo!** Ejecuta el instalador por SSH con `--mode proxy --dir <carpeta de un volumen de datos>`.
 2. **Instala NPM** desde **Docker Manager** de TOS (o con Docker Compose), publicando sus puertos como `8080:80`, `8443:443` y `81:81` (su panel de administración) en lugar de los habituales 80 y 443.
 3. **Host proxy.** Sigue el ejemplo de *Nginx Proxy Manager* de más abajo: tu dominio, esquema `http`, la IP del NAS en tu red, puerto `3000`, **Websockets Support** y un certificado SSL de Let's Encrypt.
 4. **Router.** Redirige el puerto externo **80 → puerto 8080 del NAS** y el externo **443 → puerto 8443 del NAS**, nunca el 3000. Let's Encrypt necesita que el puerto externo 80 llegue a NPM.
@@ -165,7 +167,7 @@ No uses el proxy integrado de TOS (Zoraxy) para XiRo!: hay usuarios que reportan
 
 UGOS Pro no tiene una aplicación de proxy inverso que hayamos podido confirmar. Su propia interfaz web usa por defecto los puertos 9999 (HTTP) y 9443 (HTTPS), así que el 80 y el 443 suelen estar libres para Nginx Proxy Manager (NPM). El DDNS integrado es opcional: si tu dominio ya apunta a tu router, no lo necesitas.
 
-1. **Arrancar XiRo!** Ejecuta el instalador por SSH con `--mode proxy --dir <carpeta de un volumen de datos>`. Después descomenta `APP_BIND=0.0.0.0` en el `.env` y ejecuta `sudo docker compose up -d` en esa carpeta. (Si no quieres NPM, deja que el instalador use Caddy: con el 80 y el 443 libres lo elige solo y te sobran los pasos 2 y 3.)
+1. **Arrancar XiRo!** Ejecuta el instalador por SSH con `--mode proxy --dir <carpeta de un volumen de datos>`. (Si no quieres NPM, deja que el instalador use Caddy: con el 80 y el 443 libres lo elige solo y te sobran los pasos 2 y 3.)
 2. **Instala NPM** desde la aplicación **Docker** de UGOS (o con Docker Compose), publicando `80:80`, `443:443` y `81:81` (su panel de administración).
 3. **Host proxy.** Sigue el ejemplo de *Nginx Proxy Manager* de más abajo: tu dominio, esquema `http`, la IP del NAS en tu red, puerto `3000`, **Websockets Support** y un certificado SSL de Let's Encrypt.
 4. **Router.** Redirige los puertos 80 y 443 al NAS, nunca el 3000.
@@ -179,7 +181,7 @@ Si tu modelo ya usa el 80 o el 443 para otra cosa, publica NPM en otros puertos 
 
 <br>
 
-1. En `.env`, descomenta `APP_BIND=0.0.0.0` (NPM va en su propio contenedor, donde `127.0.0.1` es el propio NPM) y ejecuta `docker compose up -d`.
+1. En `.env`, comprueba que ponga `APP_BIND=0.0.0.0` (NPM va en su propio contenedor, donde `127.0.0.1` es el propio NPM) y ejecuta `docker compose up -d`.
 2. **Proxy Hosts → Add Proxy Host:**
    - **Details:** dominio `quiz.example.com`, scheme `http`, forward hostname/IP la IP de la LAN del servidor, puerto `3000`, y activa **Websockets Support**.
    - **SSL:** *Request a new SSL Certificate*, **Force SSL** y **HTTP/2 Support**.
@@ -294,7 +296,7 @@ Edita `.env`. Esto es **obligatorio** (está al principio del fichero):
 
 | Variable | Valor |
 |----------|-------|
-| `APP_BIND` | Viene comentada: XiRo! responde **solo en este equipo** (`127.0.0.1`). Para llegar desde otros dispositivos de tu red (un móvil, por ejemplo), quita la `#` para que ponga `APP_BIND=0.0.0.0`. Nunca en un servidor público. |
+| `APP_BIND` | `0.0.0.0` (como viene): XiRo! responde a **cualquier equipo de tu red** (un móvil, un proxy en otra máquina). `127.0.0.1`: solo este equipo; úsalo en un servidor público. Si falta la línea, se usa `127.0.0.1`. |
 
 **No** tienes que inventar contraseñas ni claves: se generan en el primer arranque y se guardan en el volumen de Docker `xiro_secrets` (ver [docs/SECRETS.md](docs/SECRETS.md)). No borres ese volumen con `docker compose down -v`. Tampoco hay que indicar ninguna ruta: el compose usa rutas relativas.
 
@@ -336,9 +338,9 @@ curl -I http://127.0.0.1:3000/ready    # debe responder 200
 
 **5. Ábrelo y crea la cuenta de administrador**
 
-- **Servidor público:** deja `APP_BIND` comentada en `.env`, configura tu proxy inverso ([apartado del proxy](#si-usas-tu-propio-proxy-inverso)) y abre `https://<tu-dominio>/admin.html`.
+- **Servidor público:** pon `APP_BIND=127.0.0.1` en `.env`, configura tu proxy inverso ([apartado del proxy](#si-usas-tu-propio-proxy-inverso)) y abre `https://<tu-dominio>/admin.html`.
 - **Prueba local:** abre `http://localhost:3000/admin.html`.
-- **Desde un móvil u otro equipo de tu red:** descomenta `APP_BIND=0.0.0.0` en `.env`, escribe la dirección exacta en `CORS_ORIGIN` y `ALLOWED_ORIGINS` (p. ej. `http://192.168.1.50:3000`) y su host en `SERVER_HOST`, ejecuta de nuevo `docker compose up -d` y abre esa dirección. Sin HTTPS algunas funciones se comportan distinto, así que úsalo solo para probar y no abras nunca el puerto 3000 en tu router.
+- **Desde un móvil u otro equipo de tu red:** escribe la dirección exacta en `CORS_ORIGIN` y `ALLOWED_ORIGINS` (p. ej. `http://192.168.1.50:3000`) y su host en `SERVER_HOST`, ejecuta de nuevo `docker compose up -d` y abre esa dirección. Sin HTTPS algunas funciones se comportan distinto, así que úsalo solo para probar y no abras nunca el puerto 3000 en tu router.
 
 **La primera cuenta que registres será la de administrador.**
 
@@ -350,7 +352,7 @@ curl -I http://127.0.0.1:3000/ready    # debe responder 200
 | `read-only file system … /usr/src/app/node_modules` (o `…/logs`) | `mkdir -p app/node_modules app/logs` y `docker compose up -d` |
 | El backend se queda en `Created` y `docker compose logs backend` sale vacío | El contenedor nunca llegó a arrancar: ejecuta `docker inspect xiro_backend --format '{{.State.Error}}'` para ver por qué (casi siempre falta una carpeta del paso 2) |
 | Uno de los JSON se ha convertido en un directorio | Borra ese directorio, vuelve a crear el fichero con `echo '{}' > <fichero>` y reinicia |
-| Abre en `localhost` pero no con tu IP | `docker ps` debe mostrar `0.0.0.0:3000->3000`. Si muestra `127.0.0.1`, la línea `APP_BIND` está comentada en `.env`: descoméntala y ejecuta `docker compose up -d` |
+| Abre en `localhost` pero no con tu IP | `docker ps` debe mostrar `0.0.0.0:3000->3000`. Si muestra `127.0.0.1`, falta `APP_BIND=0.0.0.0` en `.env`: añádela y ejecuta `docker compose up -d` |
 | La página carga pero la conexión falla | La dirección que has escrito no está en `CORS_ORIGIN` y `ALLOWED_ORIGINS` |
 
 Gestión con `./manage.sh start | stop | restart | status | logs | backup | restore | update | health`. Para actualizar: `git pull && ./manage.sh update`.

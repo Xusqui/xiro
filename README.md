@@ -68,14 +68,14 @@ Options go after `sudo sh -s --` (e.g. `… | sudo sh -s -- --domain quiz.exampl
 | Option | What for |
 |--------|----------|
 | `--domain quiz.example.com` | Don't ask for the domain |
-| `--mode caddy` or `--mode proxy` | Choose yourself how HTTPS is served |
+| `--mode caddy` or `--mode proxy` | Choose yourself how HTTPS is served. Also switches an existing installation: it updates `COMPOSE_PROFILES` in `.env` and, with `proxy`, removes the Caddy container |
 | `--dir /path` | Another installation folder |
 | `--version 3.20.1` | A specific version instead of the latest |
 | `--yes` | No questions (a new installation then needs `--domain`) |
 
 You can read it before running it, and there are other ways to launch it: see [Where to install from](#where-to-install-from).
 
-Running it again is safe: it never touches `.env` or your data; it only repairs or updates the template (the previous one is kept as `docker-compose.yml.anterior`).
+Running it again is safe: it never touches your data or `.env` (except `COMPOSE_PROFILES`, if you ask for another `--mode`); it only repairs or updates the template (the previous one is kept as `docker-compose.yml.anterior`).
 
 **You don't have to make up any password or key**: on first start XiRo! generates the database password, the Redis password, the access key (`JWT_SECRET`) and the key for the **Update** button (`UPDATER_TOKEN`) and stores them in the Docker volume `xiro_secrets`. Include that volume in your backups and never delete it with `docker compose down -v`: without it the database cannot be opened. Details in [docs/SECRETS.md](docs/SECRETS.md).
 
@@ -97,14 +97,16 @@ On macOS, the installer stores configuration, files, databases, and backups in D
 
 ### If you use your own reverse proxy
 
-If the installer chose your own proxy (or you used `--mode proxy`), the backend listens on `127.0.0.1:3000` (change the port with `APP_PORT` in `.env`). Create an entry for your domain in your proxy that:
+If the installer chose your own proxy (or you used `--mode proxy`), the backend listens on port `3000` of this machine, for your whole local network (change it with `APP_PORT` and `APP_BIND` in `.env`). Create an entry for your domain in your proxy that:
 
 - serves **HTTPS** with a valid certificate (e.g. Let's Encrypt);
 - forwards to `http://127.0.0.1:3000`;
 - passes **WebSocket** (`Upgrade` and `Connection` headers). Without it, players cannot join;
 - sends `X-Forwarded-For` and `X-Forwarded-Proto`.
 
-If the proxy runs on another machine, or in a container that cannot reach the host's `127.0.0.1` (Nginx Proxy Manager in Docker, for instance), **uncomment** `APP_BIND=0.0.0.0` in `.env` (it comes commented out in `.env.example`, so port 3000 answers only on `127.0.0.1`). Never open port 3000 on the router: only the proxy's 80/443.
+If the proxy runs on another machine, or in a container that cannot reach the host's `127.0.0.1` (Nginx Proxy Manager in Docker, for instance), point it to `http://<IP of the XiRo! machine>:3000`. New installations already accept it (`APP_BIND=0.0.0.0` in `.env`). An earlier one stays closed until you add that line to its `.env` and run `docker compose up -d` in the installation folder. Never open port 3000 on the router: only the proxy's 80/443.
+
+> ⚠️ **On a public server (a VPS)** set `APP_BIND=127.0.0.1` in `.env` and run `docker compose up -d`. With `0.0.0.0`, port 3000 is open to the internet without HTTPS, and Docker bypasses firewalls such as ufw.
 
 <details>
 <summary><strong>Synology DSM 7</strong></summary>
@@ -147,7 +149,7 @@ If players get stuck on "connecting", the QTS proxy is not passing WebSocket: us
 
 TOS uses ports 80 and 443 for its own web interface, so a proxy cannot take them directly. The simplest way that does not touch any TOS setting is Nginx Proxy Manager (NPM) on other ports, with your router translating them:
 
-1. **Start XiRo!** Run the installer over SSH with `--mode proxy --dir <folder on a data volume>`. Then uncomment `APP_BIND=0.0.0.0` in `.env` and run `sudo docker compose up -d` in that folder.
+1. **Start XiRo!** Run the installer over SSH with `--mode proxy --dir <folder on a data volume>`.
 2. **Install NPM** from TOS **Docker Manager** (or with Docker Compose), publishing its ports as `8080:80`, `8443:443` and `81:81` (its admin panel) instead of the usual 80 and 443.
 3. **Proxy host.** Follow the *Nginx Proxy Manager* example below: your domain, scheme `http`, the NAS's LAN IP, port `3000`, **Websockets Support**, and an SSL certificate from Let's Encrypt.
 4. **Router.** Forward external port **80 → NAS port 8080** and external port **443 → NAS port 8443**, never 3000. Let's Encrypt needs the external port 80 to reach NPM.
@@ -165,7 +167,7 @@ Don't use TOS's built-in proxy app (Zoraxy) for XiRo!: users report WebSocket pr
 
 UGOS Pro has no reverse proxy app that we could confirm. Its own web interface uses ports 9999 (HTTP) and 9443 (HTTPS) by default, so ports 80 and 443 are normally free for Nginx Proxy Manager (NPM). The built-in DDNS is optional: if your domain already points to your router, you don't need it.
 
-1. **Start XiRo!** Run the installer over SSH with `--mode proxy --dir <folder on a data volume>`. Then uncomment `APP_BIND=0.0.0.0` in `.env` and run `sudo docker compose up -d` in that folder. (If you don't want NPM, let the installer use Caddy: with ports 80 and 443 free it picks it by itself and you can skip steps 2 and 3.)
+1. **Start XiRo!** Run the installer over SSH with `--mode proxy --dir <folder on a data volume>`. (If you don't want NPM, let the installer use Caddy: with ports 80 and 443 free it picks it by itself and you can skip steps 2 and 3.)
 2. **Install NPM** from the UGOS **Docker** app (or with Docker Compose), publishing `80:80`, `443:443` and `81:81` (its admin panel).
 3. **Proxy host.** Follow the *Nginx Proxy Manager* example below: your domain, scheme `http`, the NAS's LAN IP, port `3000`, **Websockets Support**, and an SSL certificate from Let's Encrypt.
 4. **Router.** Forward ports 80 and 443 to the NAS, never 3000.
@@ -179,7 +181,7 @@ If your model already uses 80 or 443 for something else, publish NPM on other po
 
 <br>
 
-1. In `.env`, uncomment `APP_BIND=0.0.0.0` (NPM runs in its own container, where `127.0.0.1` is NPM itself) and run `docker compose up -d`.
+1. In `.env`, check that it says `APP_BIND=0.0.0.0` (NPM runs in its own container, where `127.0.0.1` is NPM itself) and run `docker compose up -d`.
 2. **Proxy Hosts → Add Proxy Host:**
    - **Details:** domain `quiz.example.com`, scheme `http`, forward hostname/IP the server's LAN IP, port `3000`, and enable **Websockets Support**.
    - **SSL:** *Request a new SSL Certificate*, **Force SSL** and **HTTP/2 Support**.
@@ -294,7 +296,7 @@ Edit `.env`. These are **required** (they are at the very top of the file):
 
 | Variable | Value |
 |----------|-------|
-| `APP_BIND` | Comes commented out: XiRo! answers **only on this computer** (`127.0.0.1`). To reach it from other devices on your network (a phone, for instance), remove the `#` so it reads `APP_BIND=0.0.0.0`. Never on a public server. |
+| `APP_BIND` | `0.0.0.0` (as it comes): XiRo! answers **any device on your network** (a phone, a proxy on another machine). `127.0.0.1`: only this computer; use it on a public server. Without this line, `127.0.0.1` is used. |
 
 You **don't** have to invent passwords or keys: they are generated on first start and kept in the Docker volume `xiro_secrets` (see [docs/SECRETS.md](docs/SECRETS.md)). Don't delete that volume with `docker compose down -v`. No path to set either: the compose file uses relative paths.
 
@@ -336,9 +338,9 @@ curl -I http://127.0.0.1:3000/ready    # should answer 200
 
 **5. Open it and create the admin account**
 
-- **Public server:** leave `APP_BIND` commented out in `.env`, set up your reverse proxy ([proxy section](#if-you-use-your-own-reverse-proxy)) and open `https://<your-domain>/admin.html`.
+- **Public server:** set `APP_BIND=127.0.0.1` in `.env`, set up your reverse proxy ([proxy section](#if-you-use-your-own-reverse-proxy)) and open `https://<your-domain>/admin.html`.
 - **Local test:** open `http://localhost:3000/admin.html`.
-- **From a phone or another computer on your network:** uncomment `APP_BIND=0.0.0.0` in `.env`, put the exact address in `CORS_ORIGIN` and `ALLOWED_ORIGINS` (e.g. `http://192.168.1.50:3000`) and its host in `SERVER_HOST`, run `docker compose up -d` again and open that address. Without HTTPS some features behave differently, so use it only for testing, and never open port 3000 on your router.
+- **From a phone or another computer on your network:** put the exact address in `CORS_ORIGIN` and `ALLOWED_ORIGINS` (e.g. `http://192.168.1.50:3000`) and its host in `SERVER_HOST`, run `docker compose up -d` again and open that address. Without HTTPS some features behave differently, so use it only for testing, and never open port 3000 on your router.
 
 **The first account you register becomes admin.**
 
@@ -350,7 +352,7 @@ curl -I http://127.0.0.1:3000/ready    # should answer 200
 | `read-only file system … /usr/src/app/node_modules` (or `…/logs`) | `mkdir -p app/node_modules app/logs`, then `docker compose up -d` |
 | The backend stays in `Created` and `docker compose logs backend` is empty | The container never started: run `docker inspect xiro_backend --format '{{.State.Error}}'` to see why (usually a missing folder from step 2) |
 | One of the JSON files turned into a directory | Delete that directory, create the file again with `echo '{}' > <file>` and restart |
-| Opens on `localhost` but not on your IP | `docker ps` must show `0.0.0.0:3000->3000`. If it shows `127.0.0.1`, the `APP_BIND` line is commented out in `.env`: uncomment it and run `docker compose up -d` |
+| Opens on `localhost` but not on your IP | `docker ps` must show `0.0.0.0:3000->3000`. If it shows `127.0.0.1`, `APP_BIND=0.0.0.0` is missing from `.env`: add it and run `docker compose up -d` |
 | The page loads but the connection fails | The address you typed is not in `CORS_ORIGIN` and `ALLOWED_ORIGINS` |
 
 Manage it with `./manage.sh start | stop | restart | status | logs | backup | restore | update | health`. To update: `git pull && ./manage.sh update`.

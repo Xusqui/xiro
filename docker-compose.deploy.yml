@@ -11,7 +11,7 @@
 #   - caddy (por defecto): para un servidor sin nada delante. El contenedor
 #     «caddy» ocupa los puertos 80 y 443 y consigue el certificado él solo.
 #   - vacío: ya tienes tu propio proxy inverso (NAS Synology/QNAP, nginx,
-#     Nginx Proxy Manager…). El backend escucha en 127.0.0.1:3000 (APP_BIND y
+#     Nginx Proxy Manager…). El backend escucha en el puerto 3000 (APP_BIND y
 #     APP_PORT en el .env) y tu proxy debe:
 #       - servir HTTPS con un certificado válido,
 #       - reenviar a http://127.0.0.1:3000,
@@ -115,9 +115,10 @@ services:
     mem_limit: 1500m
     networks:
       - xiro_internal
-    # Solo en 127.0.0.1 por defecto: lo alcanza un proxy del mismo host (DSM, QTS, nginx).
-    # Si el proxy está en otra máquina o en un contenedor sin acceso al host, pon
-    # APP_BIND=0.0.0.0 (o la IP de la LAN) en el .env. No abras este puerto en el router.
+    # El .env nuevo trae APP_BIND=0.0.0.0: escucha en toda la red local. No abras este puerto
+    # en el router y, en un servidor público, pon APP_BIND=127.0.0.1. Sin APP_BIND se queda en
+    # 127.0.0.1 a propósito: una instalación anterior no debe abrirse sola al actualizar la
+    # plantilla.
     ports:
       - "${APP_BIND:-127.0.0.1}:${APP_PORT:-3000}:3000"
     volumes:

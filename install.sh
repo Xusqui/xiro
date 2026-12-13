@@ -5,7 +5,8 @@
 # Para leerlo antes de ejecutarlo:
 #   curl -fsSLO https://raw.githubusercontent.com/Xusqui/xiro/main/install.sh
 #   less install.sh && sudo sh install.sh
-# Se puede repetir: repara o actualiza la plantilla y nunca toca el .env ni los datos.
+# Se puede repetir: repara o actualiza la plantilla y no toca los datos ni el .env (salvo
+# COMPOSE_PROFILES, si se pide otro modo de HTTPS con --mode).
 # =====================================================================
 set -eu
 
@@ -91,6 +92,35 @@ migrate_env() {
         if grep -q '^  caddy:' "$2" 2>/dev/null; then profiles=caddy; fi
         printf 'COMPOSE_PROFILES=%s\n' "$profiles" >>"$1"
     fi
+}
+
+uses_caddy() {
+    grep '^COMPOSE_PROFILES=' "$1" | tail -1 | grep -Eq "[=,\"' ]caddy([,\"' ]|\$)"
+}
+
+# set_mode ENV MODO: pone o quita el perfil caddy y conserva los demás. Reescribe el contenido sin
+# cambiar el fichero, para no alterar su dueño ni sus permisos.
+set_mode() {
+    other_profiles=$(grep '^COMPOSE_PROFILES=' "$1" | tail -1 | cut -d= -f2- | tr -d "\"' " |
+        sed 's/^/,/; s/$/,/; s/,caddy,/,/; s/^,//; s/,$//')
+    profiles=$other_profiles
+    if [ "$2" = caddy ]; then profiles=caddy${other_profiles:+,$other_profiles}; fi
+    updated_env=$(sed "s#^COMPOSE_PROFILES=.*#COMPOSE_PROFILES=$profiles#" "$1")
+    printf '%s\n' "$updated_env" >"$1"
+}
+
+require_free_web_ports() {
+    [ "$1" = no ] || fail "Los puertos 80 o 443 ya están en uso: usa --mode proxy con tu proxy inverso, o libéralos."
+}
+
+# En una instalación existente manda el .env, salvo que se pida otro modo con --mode
+apply_requested_mode() {
+    [ -n "$MODE" ] || return 0
+    if uses_caddy .env; then current_mode=caddy; else current_mode=proxy; fi
+    [ "$MODE" != "$current_mode" ] || return 0
+    if [ "$MODE" = caddy ]; then require_free_web_ports "$(web_ports_busy)"; fi
+    set_mode .env "$MODE"
+    say "HTTPS: cambia de $current_mode a $MODE (COMPOSE_PROFILES en $INSTALL_DIR/.env)."
 }
 
 env_value() {
@@ -183,9 +213,7 @@ resolve_new_install() {
     DOMAIN=$normalized
     ports_busy=$(web_ports_busy)
     MODE=${MODE:-$(choose_mode "$1" "$ports_busy")}
-    if [ "$MODE" = caddy ] && [ "$ports_busy" = yes ]; then
-        fail "Los puertos 80 o 443 ya están en uso: usa --mode proxy con tu proxy inverso, o libéralos."
-    fi
+    if [ "$MODE" = caddy ]; then require_free_web_ports "$ports_busy"; fi
     check_domain "$DOMAIN"
     say "Instalando XiRo! en $INSTALL_DIR para https://$DOMAIN (HTTPS: $MODE)"
 }
@@ -256,6 +284,7 @@ install_files() {
     download "$XIRO_RAW_BASE/$XIRO_REF/docker-compose.deploy.yml" docker-compose.yml.new
     if [ -f .env ]; then
         migrate_env .env docker-compose.yml
+        apply_requested_mode
     else
         download "$XIRO_RAW_BASE/$XIRO_REF/.env.example" .env.example
         write_env .env "$DOMAIN" "$MODE" .env.example
@@ -284,9 +313,17 @@ check_free_app_port() {
     fi
 }
 
+# «up --remove-orphans» no retira un servicio cuyo perfil se ha desactivado: Caddy seguiría con los puertos
+remove_unused_caddy() {
+    if [ "$IS_NEW_INSTALL" = yes ] || [ "$MODE" != proxy ]; then return 0; fi
+    docker compose --profile caddy rm -sf caddy ||
+        warn "No se pudo retirar el contenedor de Caddy. Hazlo a mano: docker rm -f xiro_caddy"
+}
+
 start_services() {
     say "Descargando imágenes (la primera vez tarda unos minutos)…"
     docker compose pull --quiet
+    remove_unused_caddy
     say "Arrancando XiRo! (espera a que todo responda, hasta $WAIT_TIMEOUT_SECONDS s)…"
     if ! docker compose up -d --wait --wait-timeout "$WAIT_TIMEOUT_SECONDS" --remove-orphans; then
         docker compose ps -a >&2 || true
@@ -299,8 +336,12 @@ print_summary() {
     domain=$(env_value XIRO_DOMAIN)
     say ""
     say "✓ XiRo! está en marcha en $INSTALL_DIR"
-    if [ "$(env_value COMPOSE_PROFILES)" != caddy ]; then
+    if ! uses_caddy .env; then
         say "  · Tu proxy inverso: HTTPS para $domain → http://127.0.0.1:$(env_value APP_PORT 3000), con WebSocket."
+    fi
+    if [ "$(env_value APP_BIND)" = 0.0.0.0 ]; then
+        say "  · Red local: escucha en el puerto $(env_value APP_PORT 3000) de este equipo, también para un proxy en otra máquina."
+        say "    En un servidor público, pon APP_BIND=127.0.0.1 en el .env y ejecuta «docker compose up -d»."
     fi
     say "  · Abre https://$domain/admin.html y crea tu cuenta: la primera es la de administrador."
     if [ "$MACOS_VOLUMES" = yes ]; then
