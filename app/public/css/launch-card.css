@@ -51,7 +51,7 @@
     margin: 0 0 8px
 }
 
-/* Presentador: el nombre del juego es el título, hasta tres líneas; una palabra más ancha que la tarjeta se parte */
+/* Presentador y TV: el nombre del juego es el título, hasta tres líneas; una palabra más ancha que la tarjeta se parte */
 .launch-card-title {
     display: -webkit-box;
     overflow: hidden;

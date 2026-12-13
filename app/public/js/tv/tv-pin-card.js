@@ -47,12 +47,14 @@ window.TVApp.PinCard = (function () {
             isProtected +
             '"><div class="pin-card-type launch-card-type">' +
             escapeHtml(typeLabel) +
+            '</div><div class="pin-card-name launch-card-title" title="' +
+            escapeHtml(pin.name) +
+            '">' +
+            escapeHtml(pin.name) +
             '</div><div class="pin-card-pin launch-card-pin-row"><span>' +
             escapeHtml(pin.pin) +
             '</span>' +
             lockPillHtml(isProtected) +
-            '</div><div class="pin-card-name">' +
-            escapeHtml(pin.name) +
             '</div><div class="pin-card-footer">' +
             footerHtml(isProtected) +
             '</div></div>'

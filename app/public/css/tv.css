@@ -565,11 +565,13 @@ body {
     margin: 0 auto
 }
 
+/* Alto mínimo: lo que ocupa un nombre de tres líneas, para que las filas queden parejas */
 .pin-card {
     display: inline-block;
     width: 230px;
+    min-height: 246px;
     background-color: #0e7490;
-    padding: 20px;
+    padding: 20px 12px;
     margin: 10px;
     border-radius: 15px;
     cursor: pointer;
@@ -591,15 +593,23 @@ body {
     margin-bottom: 10px
 }
 
-.pin-card-pin {
-    font-size: 28px;
-    font-weight: bold;
-    margin: 10px 0
+/* El nombre del juego manda: hasta tres líneas (.launch-card-title en launch-card.css) */
+.pin-card-name {
+    font-size: 22px;
+    font-weight: bold
 }
 
-.pin-card-name {
-    font-size: 13px;
-    color: #a5f3fc
+/* PIN pequeño bajo el nombre: la fila mide lo mismo con candado o sin él */
+.pin-card-pin {
+    min-height: 28px;
+    margin-top: 8px;
+    font-size: 16px;
+    font-weight: bold
+}
+
+/* Sin candado, el PIN queda centrado: sobra el hueco que lo separa de la pastilla */
+.pin-card .launch-card-pin-row > :only-child {
+    margin-right: 0
 }
 
 /* Fila del PIN centrada, como el resto de la tarjeta */
