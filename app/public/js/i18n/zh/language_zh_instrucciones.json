@@ -6,7 +6,7 @@
     "instructions.tabs.game_modes": "游戏模式",
     "instructions.tabs.question_types": "问题类型",
     "instructions.game_modes.bank.title": "1. 题库",
-    "instructions.game_modes.bank.description": "问题是从特定的银行中取出并完全随机地呈现给玩家的。非常适合复习特定主题。",
+    "instructions.game_modes.bank.description": "从指定题库中选取题目，并根据题库设置以随机顺序或题库顺序呈现给玩家。非常适合复习特定主题。",
     "instructions.game_modes.mix.title": "2. 混合问题",
     "instructions.game_modes.mix.description": "它允许您选择多个问题库并选择从每个问题库中提取多少个随机问题。所选问题在提出时将按随机顺序混合。",
     "instructions.game_modes.custom.title": "3. 自定义游戏",

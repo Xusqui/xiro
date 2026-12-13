@@ -458,7 +458,7 @@ Gestión con `./manage.sh start | stop | restart | status | logs | backup | rest
 
 <img src="https://xiro.pro/images/chamaleon/gaming.svg" alt="" width="110" align="right">
 
-- **Banco de preguntas** — preguntas aleatorias de uno o varios bancos.
+- **Banco de preguntas** — las preguntas de un banco, en orden aleatorio o secuencial (se elige en los ajustes de cada banco).
 - **Mezcla de preguntas** — eliges cuántas preguntas aleatorias sacar de cada banco.
 - **Juego personalizado** — preguntas elegidas una a una y en tu orden, con diapositivas de texto, imagen y actividad. Exportable a PDF.
 - **Trivial** — tablero con categorías, dado, quesitos y casillas sede. Todos responden cada pregunta; gana el primero que consiga todos los quesitos.

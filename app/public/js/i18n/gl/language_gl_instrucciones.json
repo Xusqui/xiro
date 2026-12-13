@@ -6,7 +6,7 @@
     "instructions.tabs.game_modes": "Modos de xogo",
     "instructions.tabs.question_types": "Tipos de Preguntas",
     "instructions.game_modes.bank.title": "1. Banco de preguntas",
-    "instructions.game_modes.bank.description": "As preguntas tómanse dun banco específico e preséntanse aos xogadores de forma completamente aleatoria. Ideal para repasar un tema concreto.",
+    "instructions.game_modes.bank.description": "As preguntas tómanse dun banco específico e preséntanse aos xogadores en orde aleatoria ou na orde do banco, segundo como estea configurado. Ideal para repasar un tema concreto.",
     "instructions.game_modes.mix.title": "2. Mestura de preguntas",
     "instructions.game_modes.mix.description": "Permítelle seleccionar varios bancos de preguntas e escoller cantas preguntas aleatorias extraer de cada unha. As preguntas seleccionadas mesturaranse nunha orde aleatoria cando se presenten.",
     "instructions.game_modes.custom.title": "3. Xogos personalizados",

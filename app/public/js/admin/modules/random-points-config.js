@@ -41,7 +41,7 @@ function renderRandomPointsHtml(prefix, config = {}) {
 
     return `
         <div class="flex items-center gap-3 mb-2" title="${_t('admin.random_points.help', null, 'Antes de cada pregunta se sortean los puntos que vale. Solo afecta a Quiz y Anagrama: Encuesta, Ordena, Emparejar, Numérica y Respuesta Múltiple mantienen su puntuación.')}">
-            <span class="text-sm font-bold text-slate-700"><i class="fas fa-dice text-plum-500 mr-1"></i>${_t('admin.random_points.label', null, 'Puntuación Aleatoria')}</span>
+            <label for="${ids.toggle}" class="text-sm font-bold text-slate-700"><i class="fas fa-dice text-plum-500 mr-1"></i>${_t('admin.random_points.label', null, 'Puntuación Aleatoria')}</label>
             ${renderCheckbox({ id: ids.toggle, checked: enabled, action: null, attrs: `data-admin-change="toggleRandomPointsPanel('${prefix}')"` })}
         </div>
         <div id="${ids.panel}" class="${enabled ? '' : 'hidden'} ml-6 p-3 bg-plum-50 rounded-lg border border-plum-100 grid grid-cols-2 gap-3">

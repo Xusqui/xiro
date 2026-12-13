@@ -6,7 +6,7 @@
     "instructions.tabs.game_modes": "Maneres de Joc",
     "instructions.tabs.question_types": "Tipus de Preguntes",
     "instructions.game_modes.bank.title": "1. Banc de Preguntes",
-    "instructions.game_modes.bank.description": "Es prenen preguntes d'un banc específic i es presenten els jugadors de manera totalment aleatòria. Ideal per repassar un tema concret.",
+    "instructions.game_modes.bank.description": "Es prenen preguntes d'un banc específic i es presenten als jugadors en ordre aleatori o en l'ordre del banc, segons com estigui configurat. Ideal per repassar un tema concret.",
     "instructions.game_modes.mix.title": "2. Barreja de Preguntes",
     "instructions.game_modes.mix.description": "Permet seleccionar diversos bancs de preguntes i triar quantes preguntes aleatòries extreure de cadascú. Les preguntes seleccionades es barrejaran en un ordre aleatori en presentar-les.",
     "instructions.game_modes.custom.title": "3. Jocs Personalitzats",

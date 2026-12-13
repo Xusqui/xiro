@@ -2,20 +2,56 @@
 // resumen de la barra: chips de visibilidad, idioma y reglas de puntuación, y la
 // portada en miniatura. Los campos conservan los ids y las funciones de cada editor.
 
-/** Sección General: visible para el presentador, idioma, extras del editor y portada. */
-function _ehGeneralHtml(cfg, entity) {
-    const visible = cfg.visible;
+function _ehSectionHtml(title, body) {
+    return `
+                    <section class="xeh-panel__section">
+                        <h3 class="xeh-panel__title">${title}</h3>
+                        ${body}
+                    </section>`;
+}
+
+/** Secciones en dos columnas: lo que se pregunta y quién lo ve; cómo puntúa y quién lo lanza. */
+function _ehSectionsHtml(cfg, entity) {
+    const questions = `${cfg.questionsHtml || ''}
+                        ${_ehLanguageHtml(cfg, entity)}`;
+    const presenter = `${_ehVisibleHtml(cfg.visible, entity)}
+                        ${renderGameCoverField(cfg.coverKind, entity.image_url)}`;
+    return `<div class="xeh-panel__column">
+                    ${_ehSectionHtml(_t('admin.editor.section_questions', null, 'Preguntas'), questions)}
+                    ${cfg.boardHtml ? _ehSectionHtml(_t('admin.trivial.section_board', null, 'Tablero'), cfg.boardHtml) : ''}
+                    ${_ehSectionHtml(_t('admin.editor.section_presenter', null, 'Presentador'), presenter)}
+                    </div>
+                    <div class="xeh-panel__column">
+                    ${_ehScoringSectionHtml(cfg, entity)}
+                    ${_ehLaunchSectionHtml(cfg, entity)}
+                    </div>`;
+}
+
+function _ehScoringSectionHtml(cfg, entity) {
+    const scoring = `${_ehStreakHtml(cfg.streaks, entity, false)}
+                        ${_ehStreakHtml(cfg.doubleStreaks, entity, true)}
+                        ${renderRandomPointsHtml(cfg.randomPrefix, entity)}`;
+    return _ehSectionHtml(_t('admin.editor.section_scoring', null, 'Puntuación'), scoring);
+}
+
+function _ehLaunchSectionHtml(cfg, entity) {
+    return typeof renderLaunchProtectionSection === 'function' ? renderLaunchProtectionSection(cfg.coverKind, entity) : '';
+}
+
+function _ehVisibleHtml(visible, entity) {
     return `
                         <div class="xeh-row"${visible.help ? ` title="${visible.help}"` : ''}>
-                            <span class="xeh-row__label"><i class="fas fa-eye" aria-hidden="true"></i>${visible.label}</span>
+                            <label class="xeh-row__label" for="${visible.id}"><i class="fas fa-eye" aria-hidden="true"></i>${visible.label}</label>
                             ${renderCheckbox({ id: visible.id, checked: entity.visible_to_presenter !== false, action: null })}
-                        </div>
+                        </div>`;
+}
+
+function _ehLanguageHtml(cfg, entity) {
+    return `
                         <div class="xeh-field">
                             <span class="xeh-field__label">${_t('common.label_language', null, 'Idioma de las preguntas')}</span>
                             ${renderLanguageSelect({ id: cfg.languageId, value: entity.language })}
-                        </div>
-                        ${cfg.extraGeneralHtml || ''}
-                        ${renderGameCoverField(cfg.coverKind, entity.image_url)}`;
+                        </div>`;
 }
 
 /** Interruptor de racha (o doble racha) con su umbral y su bonus. */
@@ -43,7 +79,7 @@ function _ehStreakHtml(s, entity, isDouble) {
     const icon = isDouble ? 'fa-fire-alt text-red-500' : 'fa-fire text-orange-500';
     return `
                         <div class="xeh-row" title="${help}">
-                            <span class="xeh-row__label"><i class="fas ${icon}" aria-hidden="true"></i>${label}</span>
+                            <label class="xeh-row__label" for="${s.toggle}"><i class="fas ${icon}" aria-hidden="true"></i>${label}</label>
                             ${renderCheckbox({ id: s.toggle, checked: on, action: null, attrs: `data-admin-change="${s.onToggle}"` })}
                         </div>
                         <div id="${s.panel}" class="${on ? '' : 'hidden'} xeh-sub">

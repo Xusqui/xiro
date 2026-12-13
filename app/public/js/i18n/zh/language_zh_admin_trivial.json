@@ -24,6 +24,7 @@
     "admin.trivial.dbl_bonus_label": "双倍连击奖励倍数",
     "admin.trivial.dbl_bonus_help": "例：1.00 = 基础分数的+100%",
     "admin.trivial.btn_edit": "编辑",
+    "admin.trivial.section_board": "棋盘",
     "admin.trivial.label_outer": "外圈格数",
     "admin.trivial.hint_outer": "自动计算：最接近42的N×(N+1)的倍数",
     "admin.trivial.section_categories": "类别",

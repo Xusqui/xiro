@@ -458,7 +458,7 @@ Manage it with `./manage.sh start | stop | restart | status | logs | backup | re
 
 <img src="https://xiro.pro/images/chamaleon/gaming.svg" alt="" width="110" align="right">
 
-- **Question Bank** — random questions from one or more banks.
+- **Question Bank** — a bank's questions, in random or sequential order (set in each bank's settings).
 - **Question Mix** — choose how many random questions to draw from each bank.
 - **Custom Game** — hand-picked questions in your order, with text, image and activity slides. Exportable to PDF.
 - **Trivial** — board with categories, die, wedges and headquarters. All players answer every question; the first to collect every wedge wins.

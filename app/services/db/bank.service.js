@@ -70,7 +70,7 @@ async function getBankWithQuestions(bankId) {
     const questions = await pool.query(
         `
         SELECT q.*, (SELECT json_agg(o.* ORDER BY COALESCE(o.order_index, o.id)) FROM options o WHERE o.question_id = q.id) as options
-        FROM questions q WHERE q.bank_id = $1 ORDER BY q.id ASC
+        FROM questions q WHERE q.bank_id = $1 ORDER BY q.bank_position NULLS LAST, q.id
     `,
         [bankId]
     );
@@ -233,7 +233,7 @@ function mcScoringValues(question) {
     ];
 }
 
-function buildQuestionValues(bankId, question) {
+function buildQuestionValues(bankId, question, position) {
     return [
         bankId,
         question.questionText,
@@ -251,7 +251,8 @@ function buildQuestionValues(bankId, question) {
         question.question_image_url ?? null,
         ...hotspotValues(question),
         ...mcScoringValues(question),
-        ...triangleValues(question)
+        ...triangleValues(question),
+        position
     ];
 }
 
@@ -311,6 +312,7 @@ async function updateBankMetadata(client, payload) {
         useRandomPoints,
         randomPointsMin,
         randomPointsMax,
+        shuffleQuestions,
         bankId
     } = payload;
 
@@ -320,8 +322,9 @@ async function updateBankMetadata(client, payload) {
              use_streaks = $5, streak_threshold = $6, streak_bonus_percentage = $7,
              use_double_streaks = $8, double_streak_threshold = $9, double_streak_bonus_percentage = $10,
              image_url = $11,
-             use_random_points = $12, random_points_min = $13, random_points_max = $14
-         WHERE id = $15`,
+             use_random_points = $12, random_points_min = $13, random_points_max = $14,
+             shuffle_questions = $15
+         WHERE id = $16`,
         [
             name,
             upperPin,
@@ -337,12 +340,13 @@ async function updateBankMetadata(client, payload) {
             useRandomPoints,
             randomPointsMin,
             randomPointsMax,
+            shuffleQuestions,
             bankId
         ]
     );
 }
 
-async function updateExistingQuestion(client, question) {
+async function updateExistingQuestion(client, question, position) {
     await client.query(
         `UPDATE questions
          SET question_text = $1, question_type = $2, tipo_contenido = $3, url_recurso = $4,
@@ -351,7 +355,7 @@ async function updateExistingQuestion(client, question) {
              correct_word = $13, question_image_url = $14,
              hotspot_area = $15, hotspot_tolerance = $16, image_credit = $17, max_words = $18,
              mc_points_per_correct = $19, mc_penalty_per_incorrect = $20, mc_perfect_bonus = $21,
-             triangle_recipe = $22, triangle_tolerance = $23
+             triangle_recipe = $22, triangle_tolerance = $23, bank_position = $24
          WHERE id = $6`,
         [
             question.questionText,
@@ -370,21 +374,23 @@ async function updateExistingQuestion(client, question) {
             question.question_image_url ?? null,
             ...hotspotValues(question),
             ...mcScoringValues(question),
-            ...triangleValues(question)
+            ...triangleValues(question),
+            position
         ]
     );
 }
 
-async function insertQuestion(client, bankId, question) {
+async function insertQuestion(client, bankId, question, position) {
     const resQ = await client.query(
         `INSERT INTO questions
          (bank_id, question_text, question_type, tipo_contenido, url_recurso, time_limit,
           correct_answer, max_points, hint_text, tolerance_mode, tolerance_value, tolerance_cap,
           correct_word, question_image_url, hotspot_area, hotspot_tolerance, image_credit, max_words,
-          mc_points_per_correct, mc_penalty_per_incorrect, mc_perfect_bonus, triangle_recipe, triangle_tolerance)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23)
+          mc_points_per_correct, mc_penalty_per_incorrect, mc_perfect_bonus, triangle_recipe, triangle_tolerance,
+          bank_position)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23, $24)
          RETURNING id`,
-        buildQuestionValues(bankId, question)
+        buildQuestionValues(bankId, question, position)
     );
     return resQ.rows[0].id;
 }
@@ -396,13 +402,13 @@ async function syncExistingBankQuestions(client, bankId, questions, keepIds = []
     const optionsByQuestionId = new Map();
     const updatedQuestionIds = [];
 
-    for (const question of questions) {
+    for (const [position, question] of questions.entries()) {
         if (question.id && existingQuestionIdSet.has(question.id)) {
-            await updateExistingQuestion(client, question);
+            await updateExistingQuestion(client, question, position);
             updatedQuestionIds.push(question.id);
             optionsByQuestionId.set(question.id, question.options);
         } else {
-            optionsByQuestionId.set(await insertQuestion(client, bankId, question), question.options);
+            optionsByQuestionId.set(await insertQuestion(client, bankId, question, position), question.options);
         }
     }
 
@@ -411,9 +417,16 @@ async function syncExistingBankQuestions(client, bankId, questions, keepIds = []
         await batchInsertOptions(client, questionId, options);
     }
 
+    await releaseKeptQuestionPositions(client, keepIds);
     const keepIdSet = new Set(keepIds);
     const removedQuestionIds = existingQuestionIds.filter(id => !optionsByQuestionId.has(id) && !keepIdSet.has(id));
     await deleteByIds(client, 'DELETE FROM questions WHERE id = ANY($1::int[])', removedQuestionIds);
+}
+
+/** Las que se conservan sin estar en la lista del editor van al final: su posición ya es de otra pregunta. */
+async function releaseKeptQuestionPositions(client, keepIds) {
+    if (!keepIds.length) return;
+    await client.query('UPDATE questions SET bank_position = NULL WHERE id = ANY($1::int[])', [keepIds]);
 }
 
 /** Un solo viaje a la base de datos para toda la lista; ninguno si está vacía. */
@@ -424,8 +437,8 @@ async function deleteByIds(client, sql, ids) {
 /** Inserta las preguntas en orden y devuelve sus ids nuevos, en el mismo orden. */
 async function insertQuestionsForNewBank(client, bankId, questions) {
     const questionIds = [];
-    for (const question of questions) {
-        const questionId = await insertQuestion(client, bankId, question);
+    for (const [position, question] of questions.entries()) {
+        const questionId = await insertQuestion(client, bankId, question, position);
         await batchInsertOptions(client, questionId, question.options);
         questionIds.push(questionId);
     }
@@ -449,7 +462,8 @@ async function createBankRecord(client, payload) {
         imageUrl,
         useRandomPoints,
         randomPointsMin,
-        randomPointsMax
+        randomPointsMax,
+        shuffleQuestions
     } = payload;
 
     const resBank = await client.query(
@@ -458,9 +472,8 @@ async function createBankRecord(client, payload) {
           created_by_role, created_by_user_id,
           use_streaks, streak_threshold, streak_bonus_percentage,
           use_double_streaks, double_streak_threshold, double_streak_bonus_percentage,
-          image_url,
-          use_random_points, random_points_min, random_points_max)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16) RETURNING id`,
+          image_url, use_random_points, random_points_min, random_points_max, shuffle_questions)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17) RETURNING id`,
         [
             name,
             upperPin,
@@ -477,7 +490,8 @@ async function createBankRecord(client, payload) {
             imageUrl,
             useRandomPoints,
             randomPointsMin,
-            randomPointsMax
+            randomPointsMax,
+            shuffleQuestions
         ]
     );
 
@@ -533,7 +547,8 @@ function bankSettings({
     image_url = null,
     use_random_points = false,
     random_points_min = RANDOM_POINTS_DEFAULTS.random_points_min,
-    random_points_max = RANDOM_POINTS_DEFAULTS.random_points_max
+    random_points_max = RANDOM_POINTS_DEFAULTS.random_points_max,
+    shuffle_questions = true
 }) {
     return {
         name,
@@ -548,7 +563,8 @@ function bankSettings({
         imageUrl: image_url,
         useRandomPoints: use_random_points,
         randomPointsMin: random_points_min,
-        randomPointsMax: random_points_max
+        randomPointsMax: random_points_max,
+        shuffleQuestions: shuffle_questions
     };
 }
 
@@ -694,7 +710,7 @@ const BANK_QUESTIONS_SQL = `
                      q.tipo_contenido, q.url_recurso, q.question_image_url, q.time_limit,
                      q.correct_answer, q.max_points, q.hint_text,
                      q.tolerance_mode, q.tolerance_value, q.tolerance_cap, q.correct_word
-            ORDER BY q.id -- el resultado se cachea; prepareQuestions baraja en cada partida
+            ORDER BY q.bank_position NULLS LAST, q.id -- se cachea en este orden; prepareQuestions baraja si el banco lo pide
         `;
 
 /**

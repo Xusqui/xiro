@@ -24,6 +24,7 @@
     "admin.trivial.dbl_bonus_label": "Double streak bonus multiplier",
     "admin.trivial.dbl_bonus_help": "E.g.: 1.00 = +100% of base points",
     "admin.trivial.btn_edit": "Edit",
+    "admin.trivial.section_board": "Board",
     "admin.trivial.label_outer": "Outer tiles",
     "admin.trivial.hint_outer": "Automatically calculated: multiple of N×(N+1) closest to 42",
     "admin.trivial.section_categories": "Categories",

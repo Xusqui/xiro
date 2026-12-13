@@ -6,7 +6,7 @@
     "instructions.tabs.game_modes": "Game Modes",
     "instructions.tabs.question_types": "Types of Questions",
     "instructions.game_modes.bank.title": "1. Question Bank",
-    "instructions.game_modes.bank.description": "Questions are taken from a specific bank and presented to players completely randomly. Ideal for reviewing a specific topic.",
+    "instructions.game_modes.bank.description": "Questions are taken from a specific bank and presented to players in random order or in the bank's own order, depending on its settings. Ideal for reviewing a specific topic.",
     "instructions.game_modes.mix.title": "2. Mix of Questions",
     "instructions.game_modes.mix.description": "It allows you to select several question banks and choose how many random questions to extract from each one. Selected questions will be mixed in a random order when presented.",
     "instructions.game_modes.custom.title": "3. Custom Games",

@@ -24,6 +24,7 @@
     "admin.trivial.dbl_bonus_label": "Multiplicador do bonus de dobre racha",
     "admin.trivial.dbl_bonus_help": "Ex.: 1.00 = +100% dos puntos base",
     "admin.trivial.btn_edit": "Editar",
+    "admin.trivial.section_board": "Taboleiro",
     "admin.trivial.label_outer": "Casas exteriores",
     "admin.trivial.hint_outer": "Calculado automaticamente: múltiplo de N×(N+1) máis próximo a 42",
     "admin.trivial.section_categories": "Categorías",

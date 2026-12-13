@@ -100,7 +100,7 @@ public/          # Static frontend: vanilla JS, hand-written CSS in public/css/ 
 
 Bank questions accept thirteen types: `quiz`, `survey`, `order`, `numeric_approximation`, `hotspot`, `word_scramble`, `multiple_choice`, `matching`, `word_search`, `fill_blanks`, `survey_multiple`, `word_cloud`, `triangle`. Single source: catalog `public/js/core/question-types.js` (UMD, shared by server and clients; survey / random points / Trivial flags). `__tests__/question-types.contract.test.js` fails if DB CHECK, Joi, editor picker, Trivial SQL guard or player screens disagree with it. Adding a type: see `docs/QUESTION_TYPES.md`.
 
-Three content/game types at DB and socket layer: `bank` (question bank — sequential or shuffled), `custom` (hand-picked question set), `trivial` (Trivial Pursuit board mode).
+Three content/game types at DB and socket layer: `bank` (question bank — shuffled or sequential per `question_banks.shuffle_questions`; its list order is `questions.bank_position`, NULL = by id), `custom` (hand-picked question set), `trivial` (Trivial Pursuit board mode).
 
 ### Feature docs
 

@@ -24,7 +24,8 @@ function normalizeMergeOptions(options = {}) {
         double_streak_bonus_percentage = 1.0,
         use_random_points = false,
         random_points_min = RANDOM_POINTS_DEFAULTS.random_points_min,
-        random_points_max = RANDOM_POINTS_DEFAULTS.random_points_max
+        random_points_max = RANDOM_POINTS_DEFAULTS.random_points_max,
+        shuffle_questions = true
     } = options;
 
     return {
@@ -42,7 +43,8 @@ function normalizeMergeOptions(options = {}) {
         double_streak_bonus_percentage,
         use_random_points,
         random_points_min,
-        random_points_max
+        random_points_max,
+        shuffle_questions
     };
 }
 
@@ -92,8 +94,8 @@ async function createMergedBank(client, newName, pin, mergeOptions) {
          (name, pin, visible_to_presenter, created_by_role, created_by_user_id,
           use_streaks, streak_threshold, streak_bonus_percentage,
           use_double_streaks, double_streak_threshold, double_streak_bonus_percentage,
-          use_random_points, random_points_min, random_points_max)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14)
+          use_random_points, random_points_min, random_points_max, shuffle_questions)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15)
          RETURNING id`,
         [
             newName,
@@ -109,7 +111,8 @@ async function createMergedBank(client, newName, pin, mergeOptions) {
             mergeOptions.double_streak_bonus_percentage,
             mergeOptions.use_random_points,
             mergeOptions.random_points_min,
-            mergeOptions.random_points_max
+            mergeOptions.random_points_max,
+            mergeOptions.shuffle_questions
         ]
     );
 
@@ -142,7 +145,7 @@ async function getQuestionsToMerge(client, bankIds) {
             q.mc_perfect_bonus
          FROM questions q
          WHERE q.bank_id = ANY($1::int[])
-         ORDER BY q.bank_id, q.id`,
+         ORDER BY q.bank_id, q.bank_position NULLS LAST, q.id`,
         [bankIds]
     );
 

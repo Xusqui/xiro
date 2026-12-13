@@ -6,7 +6,7 @@
     "instructions.tabs.game_modes": "ゲームモード",
     "instructions.tabs.question_types": "質問の種類",
     "instructions.game_modes.bank.title": "1. クエスチョンバンク",
-    "instructions.game_modes.bank.description": "質問は特定の銀行から取得され、完全にランダムにプレイヤーに提示されます。特定のトピックを復習するのに最適です。",
+    "instructions.game_modes.bank.description": "特定のバンクから問題を取り出し、設定に応じてランダムな順序またはバンクの順序でプレイヤーに出題します。特定のトピックの復習に最適です。",
     "instructions.game_modes.mix.title": "2. さまざまな質問",
     "instructions.game_modes.mix.description": "いくつかの質問バンクを選択し、それぞれから抽出するランダムな質問の数を選択できます。選択された質問は、出題時にランダムな順序で混合されます。",
     "instructions.game_modes.custom.title": "3. カスタムゲーム",

@@ -23,7 +23,8 @@
  * @param {string} cfg.randomPrefix - Prefijo de renderRandomPointsHtml
  * @param {Object} cfg.streaks - { keys, toggle, panel, threshold, bonus, onToggle }
  * @param {Object} cfg.doubleStreaks - { keys, toggle, panel, threshold, bonus, onToggle }
- * @param {string} [cfg.extraGeneralHtml] - Campos extra de la sección General
+ * @param {string} [cfg.questionsHtml] - Campos propios del editor al principio de «Preguntas»
+ * @param {string} [cfg.boardHtml] - Campos de la sección «Tablero» (solo Trivial)
  * @param {boolean} [cfg.settingsOpen] - Panel "Ajustes" abierto al pintar (por defecto, solo si es nuevo)
  * @returns {string}
  */
@@ -60,17 +61,7 @@ function renderEditorHeader(cfg) {
             </div>
             <div class="xeh-panel" id="${panelId}" role="region" aria-label="${settingsLabel}" data-xeh-panel${open ? '' : ' hidden'}>
                 <div class="xeh-panel__grid">
-                    <section class="xeh-panel__section">
-                        <h3 class="xeh-panel__title">${_t('admin.editor.section_general', null, 'General')}</h3>
-                        ${_ehGeneralHtml(cfg, entity)}
-                    </section>
-                    <section class="xeh-panel__section">
-                        <h3 class="xeh-panel__title">${_t('admin.editor.section_scoring', null, 'Puntuación')}</h3>
-                        ${_ehStreakHtml(cfg.streaks, entity, false)}
-                        ${_ehStreakHtml(cfg.doubleStreaks, entity, true)}
-                        ${renderRandomPointsHtml(cfg.randomPrefix, entity)}
-                    </section>
-                    ${typeof renderLaunchProtectionSection === 'function' ? renderLaunchProtectionSection(cfg.coverKind, entity) : ''}
+                    ${_ehSectionsHtml(cfg, entity)}
                 </div>
                 <div class="xeh-panel__foot">
                     <span class="xeh-panel__id">${entity.id ? `ID ${escapeHtml(entity.id)}` : ''}</span>

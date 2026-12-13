@@ -171,23 +171,21 @@ function prepareQuestion(q, gameType) {
 /**
  * Prepara las preguntas según el tipo de juego
  * - custom_game: NO barajar preguntas (orden definido por admin), sí barajar opciones
- * - bank/quiz: SÍ barajar preguntas y opciones
+ * - bank: preguntas barajadas o en orden según el ajuste del banco (question-order.service), sí barajar opciones
+ * - game/quiz: SÍ barajar preguntas y opciones
  * - order: SÍ barajar opciones, manteniendo order_index para corrección
  *
  * @param {Array} questions - Array de preguntas cargadas
  * @param {String} gameType - Tipo de juego: 'custom_game', 'bank', 'quiz'
+ * @param {boolean} [shuffleQuestions] - Barajar las preguntas; por defecto, todas menos las de custom_game
  * @returns {Array} Preguntas preparadas
  */
-function prepareQuestions(questions, gameType) {
+function prepareQuestions(questions, gameType, shuffleQuestions = gameType !== 'custom_game') {
     if (!questions || questions.length === 0) {
         return [];
     }
 
-    // Determinar si se deben barajar las preguntas
-    const shouldShuffleQuestions = gameType !== 'custom_game';
-
-    // Barajar preguntas si corresponde
-    const orderedQuestions = shouldShuffleQuestions ? shuffle(questions) : questions;
+    const orderedQuestions = shuffleQuestions ? shuffle(questions) : questions;
 
     return orderedQuestions.map(q => prepareQuestion(q, gameType));
 }

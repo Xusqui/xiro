@@ -180,6 +180,23 @@ function renderEditorBanco(bank) {
         </div>`);
 }
 
+/** Casilla «Barajar las preguntas»: sin marcar, el banco se juega en el orden de la lista. */
+function _shuffleQuestionsRowHtml(bank) {
+    const help = _t(
+        'admin.banks.help_shuffle_questions',
+        null,
+        'Marcada: se barajan en cada partida. Sin marcar: salen en el orden de la lista. No cambia el orden de las respuestas.'
+    );
+    return `
+                        <div class="xeh-row">
+                            <div>
+                                <label class="xeh-row__label" for="editBankShuffleQuestions"><i class="fas fa-shuffle" aria-hidden="true"></i>${_t('admin.banks.label_shuffle_questions', null, 'Barajar las preguntas')}</label>
+                                <p class="xeh-row__hint" id="editBankShuffleHelp">${help}</p>
+                            </div>
+                            ${renderCheckbox({ id: 'editBankShuffleQuestions', checked: bank.shuffle_questions !== false, action: null, attrs: 'aria-describedby="editBankShuffleHelp"' })}
+                        </div>`;
+}
+
 /** Cabecera compacta del editor de banco (editor-header.js), con los ids de siempre. */
 function _bankHeaderConfig(bank) {
     return {
@@ -208,6 +225,7 @@ function _bankHeaderConfig(bank) {
         languageId: 'editBankLanguage',
         coverKind: 'bank',
         randomPrefix: 'bank',
+        questionsHtml: _shuffleQuestionsRowHtml(bank),
         streaks: {
             keys: 'admin.banks',
             toggle: 'editBankUseStreaks',
@@ -255,6 +273,7 @@ function _bankEditorSnapshot() {
         double_streak_bonus_percentage: document.getElementById('editBankDoubleStreakBonusPercentage')?.value || '1.00',
         image_url: document.getElementById('editBankImageUrl')?.value || '',
         ...snapshotRandomPoints('bank'),
+        shuffle_questions: document.getElementById('editBankShuffleQuestions')?.checked ?? true,
         preguntas: preguntasData
     };
 }

@@ -15,6 +15,7 @@ const { GameStartedEvent } = require('../../domain/events/GameEvents');
 const dbService = require('../../services/db.service');
 const { getStreakConfig } = require('../../services/db/streak-config.service');
 const { getRandomPointsConfig } = require('../../services/db/random-points-config.service');
+const { shouldShuffleQuestions } = require('../../services/db/question-order.service');
 const { assignRandomPointsForCurrentQuestion } = require('../../sockets/utils/QuestionTransitionManager');
 const { prepareQuestions } = require('../../sockets/utils/QuestionPreparation');
 const { getPlayersInRoom, transitionPlayersToConnected } = require('../../sockets/utils/GameUtils');
@@ -181,9 +182,13 @@ class ImprovedStartGameCommand extends Command {
     }
 
     async _prepareGameState({ pin, roomId, customGame, questions, playersInLobby }) {
-        const preparedQuestions = prepareQuestions(questions, customGame.type);
-        const streakConfig = await getStreakConfig(customGame.type, customGame.id);
-        const randomPointsConfig = await getRandomPointsConfig(customGame.type, customGame.id);
+        const { type, id } = customGame;
+        const [streakConfig, randomPointsConfig, shuffleQuestions] = await Promise.all([
+            getStreakConfig(type, id),
+            getRandomPointsConfig(type, id),
+            shouldShuffleQuestions(type, id)
+        ]);
+        const preparedQuestions = prepareQuestions(questions, type, shuffleQuestions);
         const gameState = this._buildGameState({
             pin,
             roomId,

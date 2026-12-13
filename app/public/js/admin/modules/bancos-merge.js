@@ -179,6 +179,16 @@ function _mergeNewBankConfigHtml() {
                             </label>
                         </div>
 
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <span class="text-sm font-bold text-slate-700">
+                                    <i class="fas fa-shuffle text-plum-500 mr-2"></i>${_t('admin.banks.label_shuffle_questions', null, 'Barajar las preguntas')}
+                                </span>
+                                <p class="text-xs text-slate-500 mt-0.5">${_t('admin.banks.help_shuffle_questions', null, 'Marcada: se barajan en cada partida. Sin marcar: salen en el orden de la lista. No cambia el orden de las respuestas.')}</p>
+                            </div>
+                            ${renderCheckbox({ id: 'mergeShuffleQuestions', checked: true, action: null })}
+                        </div>
+
                         <!-- Configuración de rachas -->
                         <div class="border-t border-slate-200 pt-4 mt-4">
                             <div class="flex items-center justify-between mb-2">
@@ -307,6 +317,7 @@ function ejecutarMezclaBancos() {
     const doubleStreakBonusPercentage =
         parseFloat(document.getElementById('mergeDoubleStreakBonusPercentage').value) || 1.0;
     const randomPoints = readRandomPointsConfig('merge');
+    const shuffleQuestions = document.getElementById('mergeShuffleQuestions').checked;
 
     // Validaciones
     const randomPointsCheck = validateRandomPointsConfig(randomPoints);
@@ -375,7 +386,8 @@ function ejecutarMezclaBancos() {
                         use_double_streaks: useDoubleStreaks,
                         double_streak_threshold: doubleStreakThreshold,
                         double_streak_bonus_percentage: doubleStreakBonusPercentage,
-                        ...randomPoints
+                        ...randomPoints,
+                        shuffle_questions: shuffleQuestions
                     })
                 });
 

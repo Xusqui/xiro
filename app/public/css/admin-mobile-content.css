@@ -154,7 +154,8 @@
     /* La cabecera de los editores ocupa tres filas: fija dejaría poca pantalla para editar.
        !important porque _syncPersonalizadosToolbarOffset() fija el top en línea */
     #editorArea .xiro-editor-sticky-header {
-        position: static;
+        position: relative; /* no static: el panel «Ajustes» se coloca respecto a ella */
+        top: 0;
     }
 
     .xiro-toolbar-bar--below-header {

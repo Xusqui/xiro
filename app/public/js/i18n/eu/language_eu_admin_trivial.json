@@ -24,6 +24,7 @@
     "admin.trivial.dbl_bonus_label": "Serie bikoitzeko bonus biderkatzailea",
     "admin.trivial.dbl_bonus_help": "Adib.: 1.00 = oinarrizko puntuen +100%",
     "admin.trivial.btn_edit": "Editatu",
+    "admin.trivial.section_board": "Taula",
     "admin.trivial.label_outer": "Kanpoko laukiak",
     "admin.trivial.hint_outer": "Automatikoki kalkulatua: N×(N+1)-en multiploa, 42tik hurbilena",
     "admin.trivial.section_categories": "Kategoriak",

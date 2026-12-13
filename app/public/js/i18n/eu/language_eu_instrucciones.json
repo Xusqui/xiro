@@ -6,7 +6,7 @@
     "instructions.tabs.game_modes": "Joko moduak",
     "instructions.tabs.question_types": "Galdera motak",
     "instructions.game_modes.bank.title": "1. Galdera Bankua",
-    "instructions.game_modes.bank.description": "Galderak banku zehatz batetik hartzen dira eta jokalariei erabat ausaz aurkezten zaizkie. Gai zehatz bat berrikusteko aproposa.",
+    "instructions.game_modes.bank.description": "Galderak banku zehatz batetik hartzen dira eta jokalariei ausazko ordenan edo bankuaren ordenan aurkezten zaizkie, konfigurazioaren arabera. Gai zehatz bat berrikusteko aproposa.",
     "instructions.game_modes.mix.title": "2. Galderen nahasketa",
     "instructions.game_modes.mix.description": "Hainbat galdera-banku hautatzeko eta bakoitzetik zenbat ausazko galdera ateratzeko aukera ematen dizu. Hautatutako galderak ausazko ordenan nahastuko dira aurkezten direnean.",
     "instructions.game_modes.custom.title": "3. Jolas pertsonalizatuak",

@@ -1,7 +1,7 @@
 /*
  * Panel «Ajustes» de la cabecera de los editores (admin/modules/editor-header*.js): cuelga
- * de la barra fija y reúne General (visible, idioma, portada) y Puntuación (rachas, dobles
- * rachas, puntuación aleatoria). Colores del editor: .xeh--<color> en admin-editor-header.css.
+ * de la barra fija y reparte los ajustes en dos columnas: Preguntas, Tablero (solo Trivial)
+ * y Presentador; Puntuación y Contraseña de lanzamiento. Colores del editor: .xeh--<color> en admin-editor-header.css.
  */
 
 .xeh-panel {
@@ -25,13 +25,20 @@
     to { opacity: 1; transform: none; }
 }
 
-.xeh-panel__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.xeh-panel__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+.xeh-panel__column { display: flex; flex-direction: column; gap: 28px; min-width: 0; }
+
+.xeh-panel__column + .xeh-panel__column,
+.xeh-panel__section + .xeh-panel__section { padding-top: 24px; border-top: 1px solid #e2e8f0; }
+
+.xeh-panel__section > :last-child { margin-bottom: 0; }
 
 .xeh-panel__title {
     margin: 0 0 10px;
-    color: #1e293b;
-    font-size: 15px;
+    color: var(--xeh-deep);
+    font-size: 16px;
     font-weight: 800;
+    line-height: 1.25;
 }
 
 .xeh-row {
@@ -52,8 +59,10 @@
 }
 
 .xeh-row__label .fa-eye { color: #64748b; }
+.xeh-row__hint { max-width: 60ch; margin: 2px 0 0; color: #64748b; font-size: 13px; line-height: 1.45; }
 
 .xeh-field { margin: 10px 0; }
+.xeh-row + .xeh-field { margin-top: 18px; }
 
 .xeh-field__label {
     display: block;
@@ -68,6 +77,7 @@
 .xeh-sub {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
     gap: 12px;
     margin: 4px 0 10px 24px;
     padding: 12px;
@@ -121,14 +131,18 @@
 .xeh-panel__done:active { transform: scale(0.97); }
 
 @container (min-width: 760px) {
-    .xeh-panel__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .xeh-panel__section:first-child { padding-right: 24px; border-right: 1px solid #f1f5f9; }
+    .xeh-panel__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; }
+    .xeh-panel__column:first-child { padding-right: 32px; }
+    .xeh-panel__column + .xeh-panel__column {
+        padding: 0 0 0 32px;
+        border-top: 0;
+        border-left: 1px solid #e2e8f0;
+    }
 }
 
-/* Contraseña de lanzamiento (launch-protection-admin.js): fila entera bajo General y Puntuación */
-.xeh-lp { grid-column: 1 / -1; padding-top: 18px; border-top: 1px solid #f1f5f9; }
+/* Contraseña de lanzamiento (launch-protection-admin.js) */
 .xeh-lp__status { margin: 0 0 4px; color: #334155; font-size: 13px; font-weight: 600; }
-.xeh-lp__fields { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 16px; }
+.xeh-lp__fields { display: grid; grid-template-columns: minmax(0, 1fr); align-items: end; column-gap: 16px; }
 .xeh-lp__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 4px; }
 .xeh-lp__remove {
     height: 34px;

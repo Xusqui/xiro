@@ -189,6 +189,7 @@ async function guardarBanco() {
         ..._readBankStreaks(),
         image_url: form.imageUrl,
         ...randomPoints,
+        shuffle_questions: document.getElementById('editBankShuffleQuestions')?.checked ?? true,
         questions: preguntasData.map(mapBankQuestionForSave),
         // Banco nuevo importado de un JSON cifrado: misma contraseña de lanzamiento (launch-protection-files.js)
         ...(form.id || typeof importedLaunchProtectionField !== 'function' ? {} : importedLaunchProtectionField())

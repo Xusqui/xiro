@@ -6,7 +6,7 @@
     "instructions.tabs.game_modes": "Spielmodi",
     "instructions.tabs.question_types": "Arten von Fragen",
     "instructions.game_modes.bank.title": "1. Fragenbank",
-    "instructions.game_modes.bank.description": "Die Fragen werden einer bestimmten Bank entnommen und den Spielern völlig zufällig präsentiert. Ideal zur Wiederholung eines bestimmten Themas.",
+    "instructions.game_modes.bank.description": "Die Fragen werden einer bestimmten Fragenbank entnommen und den Spielern je nach Einstellung in zufälliger Reihenfolge oder in der Reihenfolge der Bank präsentiert. Ideal zur Wiederholung eines bestimmten Themas.",
     "instructions.game_modes.mix.title": "2. Mischung aus Fragen",
     "instructions.game_modes.mix.description": "Sie können mehrere Fragendatenbanken auswählen und festlegen, wie viele zufällige Fragen aus jeder einzelnen Datenbank extrahiert werden sollen. Ausgewählte Fragen werden bei der Präsentation in zufälliger Reihenfolge gemischt.",
     "instructions.game_modes.custom.title": "3. Benutzerdefinierte Spiele",

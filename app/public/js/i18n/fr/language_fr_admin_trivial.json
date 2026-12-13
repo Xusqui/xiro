@@ -24,6 +24,7 @@
     "admin.trivial.dbl_bonus_label": "Multiplicateur de bonus double série",
     "admin.trivial.dbl_bonus_help": "Ex. : 1.00 = +100% des points de base",
     "admin.trivial.btn_edit": "Modifier",
+    "admin.trivial.section_board": "Plateau",
     "admin.trivial.label_outer": "Cases extérieures",
     "admin.trivial.hint_outer": "Calculé automatiquement : multiple de N×(N+1) le plus proche de 42",
     "admin.trivial.section_categories": "Catégories",

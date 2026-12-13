@@ -35,6 +35,8 @@ const saveBankSchema = Joi.object({
     double_streak_threshold: Joi.number().integer().min(1).max(20).default(5).optional(),
     double_streak_bonus_percentage: Joi.number().min(0).max(2).default(1.0).optional(),
     ...randomPointsFields,
+    // Orden al reproducir el banco: true, aleatorio; false, el de la lista del editor
+    shuffle_questions: Joi.boolean().default(true).optional(),
     // Qué hacer con las preguntas borradas que usa algún juego personalizado (sin él, 409)
     removed_in_use: Joi.string().valid('delete', 'keep').optional(),
     // Banco importado de un JSON cifrado: misma contraseña de lanzamiento y fecha (solo al crearlo)
@@ -217,7 +219,8 @@ const mergeBanksSchema = Joi.object({
     use_double_streaks: Joi.boolean().default(false).optional(),
     double_streak_threshold: Joi.number().integer().min(1).max(20).default(5).optional(),
     double_streak_bonus_percentage: Joi.number().min(0).max(2).default(1.0).optional(),
-    ...randomPointsFields
+    ...randomPointsFields,
+    shuffle_questions: Joi.boolean().default(true).optional()
 });
 
 module.exports = {

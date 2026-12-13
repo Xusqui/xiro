@@ -23,7 +23,7 @@ function _trivialHeaderConfig(game, outerDefault) {
         languageId: 'trivial-language',
         coverKind: 'trivial',
         randomPrefix: 'trivial',
-        extraGeneralHtml: `
+        boardHtml: `
                         <div class="xeh-field" title="${_t('admin.trivial.hint_outer', null, 'Calculado automáticamente: múltiplo de N×(N+1) más cercano a 42')}">
                             <label class="xeh-field__label" for="trivial-outer">${_t('admin.trivial.label_outer', null, 'Casillas externas')}</label>
                             <input id="trivial-outer" type="number" value="${outerDefault}" readonly class="xeh-input xeh-input--readonly">

@@ -24,6 +24,7 @@
     "admin.trivial.dbl_bonus_label": "Multiplicador del bonus de doble ratxa",
     "admin.trivial.dbl_bonus_help": "Ex: 1.00 = +100% dels punts base",
     "admin.trivial.btn_edit": "Editar",
+    "admin.trivial.section_board": "Tauler",
     "admin.trivial.label_outer": "Caselles exteriors",
     "admin.trivial.hint_outer": "Calculat automàticament: múltiple de N×(N+1) més proper a 42",
     "admin.trivial.section_categories": "Categories",

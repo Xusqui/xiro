@@ -24,6 +24,7 @@
     "admin.trivial.dbl_bonus_label": "Doppelserie-Bonus-Multiplikator",
     "admin.trivial.dbl_bonus_help": "z.B.: 1.00 = +100% der Basispunkte",
     "admin.trivial.btn_edit": "Bearbeiten",
+    "admin.trivial.section_board": "Spielbrett",
     "admin.trivial.label_outer": "Äußere Felder",
     "admin.trivial.hint_outer": "Automatisch berechnet: Vielfaches von N×(N+1), das 42 am nächsten liegt",
     "admin.trivial.section_categories": "Kategorien",
