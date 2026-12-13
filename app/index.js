@@ -22,6 +22,7 @@ const logger = require('./config/logger');
 const { getWorkerContext } = require('./config/log-context');
 // ===== MIDDLEWARES =====
 const { configureHelmet, configureCORS } = require('./middlewares/security');
+const { clientIpMiddleware } = require('./middlewares/client-ip');
 const { errorHandler, notFoundHandler } = require('./middlewares/errorHandler');
 const maintenanceMiddleware = require('./middlewares/maintenanceMode');
 const tvAccessGuard = require('./middlewares/tvAccessGuard');
@@ -106,6 +107,7 @@ ackManager.on('message-failed', data => {
 // El servidor corre detrás del proxy inverso del Synology (Nginx).
 // 'trust proxy' permite leer la IP real del cliente desde X-Forwarded-For.
 app.set('trust proxy', 1);
+app.use(clientIpMiddleware); // detrás de Cloudflare, req.ip es la del cliente y no la del nodo
 app.use(traceMiddleware); // traceId por petición (logs + cabecera X-Request-Id)
 app.use(configureHelmet());
 app.use(configureCORS());

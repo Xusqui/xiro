@@ -23,6 +23,7 @@ const express = require('express');
 const crypto = require('crypto');
 const nodemailer = require('nodemailer');
 const rateLimit = require('express-rate-limit');
+const { getRateLimitIp } = require('../middlewares/client-ip');
 const runtimeConfig = require('../config/runtime-config');
 const { createRotationPuzzle, isRotationCorrect } = require('../services/contact-captcha/rotation-puzzle');
 const { sealChallenge, openChallenge } = require('../services/contact-captcha/challenge-seal');
@@ -49,7 +50,8 @@ const contactLimiter = rateLimit({
     max: 5,
     message: { error: 'Demasiados mensajes enviados. Inténtalo de nuevo en una hora.', code: 'CONTACT_RATE_LIMITED' },
     standardHeaders: true,
-    legacyHeaders: false
+    legacyHeaders: false,
+    keyGenerator: getRateLimitIp
 });
 
 // Dibujar un desafío cuesta unos milisegundos de CPU: se limita para que no sirva para saturar el servidor.
@@ -58,7 +60,8 @@ const challengeLimiter = rateLimit({
     max: 30,
     message: { error: 'Demasiados desafíos pedidos. Espera unos minutos.', code: 'CONTACT_CHALLENGE_RATE_LIMITED' },
     standardHeaders: true,
-    legacyHeaders: false
+    legacyHeaders: false,
+    keyGenerator: getRateLimitIp
 });
 
 // ── Desafío ──────────────────────────────────────────────────────────────────

@@ -152,7 +152,7 @@ If the installer chose your own proxy (or you used `--mode proxy`), the backend 
 - serves **HTTPS** with a valid certificate (e.g. Let's Encrypt);
 - forwards to `http://127.0.0.1:3000`;
 - passes **WebSocket** (`Upgrade` and `Connection` headers). Without it, players cannot join;
-- sends `X-Forwarded-For` and `X-Forwarded-Proto`.
+- sends `X-Forwarded-For` and `X-Forwarded-Proto`. With Cloudflare in front there is nothing to add: XiRo! recognises its IPs and uses the visitor's (`CF-Connecting-IP`).
 
 If the proxy runs on another machine, or in a container that cannot reach the host's `127.0.0.1` (Nginx Proxy Manager in Docker, for instance), point it to `http://<IP of the XiRo! machine>:3000`. New installations already accept it (`APP_BIND=0.0.0.0` in `.env`). An earlier one stays closed until you add that line to its `.env` and run `docker compose up -d` in the installation folder. Never open port 3000 on the router: only the proxy's 80/443.
 

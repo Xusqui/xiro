@@ -210,7 +210,8 @@ Rules:
 - Never hardcode secrets. They go in `.env` or admin-managed files (`app/ai-generator/groq-key.json`), and those files stay in `.gitignore`. Rotate any committed secret.
 - Validate all external input at boundary (routes, socket events, uploads) with Joi schemas: lengths, types, allowed values. Check uploaded files by bytes, not declared type. Where code sanitises on purpose (`normalizeCanvas`, AI `spec.js`), keep it; elsewhere reject invalid input.
 - Escape user data before rendering in HTML or writing to logs. SQL always parameterized; never interpolate values.
-- Passwords hashed with scrypt (`services/auth/password-hasher.js`). Auth endpoints use `loginLimiter`.
+- Passwords hashed with scrypt (`services/auth/password-hasher.js`). Login uses `loginAttemptLimiters` (`middlewares/login-attempt-limiter.js`: 5 failures per IP + user, 30 per IP, every 15 min); registration and password reset use `loginLimiter`.
+- Per-IP limits always take their key from `getRateLimitIp()` (`middlewares/client-ip.js`), never from raw headers: behind Cloudflare `req.ip` is already the client's, and `CF-Connecting-IP` only counts when the connection comes from a Cloudflare range.
 - Check authorization on every request on server, not only in UI (admin vs editor, `resource-ownership.service.js`).
 - Admin cookie HttpOnly, SameSite=Lax, Secure in production. Plain HTTP on LAN must keep working.
 - CSP and security headers in `middlewares/security.js`; CORS uses explicit `CORS_ORIGIN`, never wildcard.

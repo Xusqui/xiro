@@ -5,7 +5,7 @@
 
 const express = require('express');
 const { JWT_EXPIRES_IN } = require('../config/constants');
-const { loginLimiter, resetLoginLimiter } = require('../middlewares/security');
+const { loginAttemptLimiters, resetLoginAttempts } = require('../middlewares/login-attempt-limiter');
 const { schemas, validateBody } = require('../validation');
 const logger = require('../config/logger');
 const { LEGAL_TERMS_VERSION } = require('../config/legal');
@@ -30,8 +30,9 @@ const router = express.Router();
 /**
  * Estado de autenticación admin
  * Permite al frontend saber si debe mostrar el onboarding del primer admin.
+ * Sin límite de intentos: se pide al abrir la pantalla de acceso y no comprueba ninguna contraseña.
  */
-router.get('/api/admin-auth/status', loginLimiter, async (req, res) => {
+router.get('/api/admin-auth/status', async (req, res) => {
     try {
         const hasUsers = await adminUserService.hasAnyUsers();
         res.json({
@@ -81,7 +82,7 @@ async function ensureTermsAccepted(req, res, user) {
 /**
  * Endpoint de login con JWT y rate limiting
  */
-router.post('/api/admin-login', loginLimiter, validateBody(schemas.login), async (req, res) => {
+router.post('/api/admin-login', loginAttemptLimiters, validateBody(schemas.login), async (req, res) => {
     const { username, password } = req.body;
 
     try {
@@ -112,7 +113,7 @@ router.post('/api/admin-login', loginLimiter, validateBody(schemas.login), async
 
         logger.auth('Login successful', { userId: user.id, role: user.role, ip: req.ip });
 
-        resetLoginLimiter(req);
+        await resetLoginAttempts(req);
 
         res.cookie('adminToken', token, buildCookieOptions());
         return res.json({

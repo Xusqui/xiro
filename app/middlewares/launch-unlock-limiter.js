@@ -10,6 +10,7 @@ const rateLimit = require('express-rate-limit');
 const { RedisStore } = require('rate-limit-redis');
 const { getRedisClient, isRedisAvailable } = require('../config/redis');
 const logger = require('../config/logger');
+const { getRateLimitIp } = require('./client-ip');
 
 const LAUNCH_UNLOCK_WINDOW_MINUTES = 15;
 
@@ -26,11 +27,10 @@ const launchUnlockLimiterConfig = {
     standardHeaders: true,
     legacyHeaders: false,
     keyGenerator: req => {
-        const ip = req.ip || (req.connection && req.connection.remoteAddress) || 'unknown';
         const pin = String(req.body?.pin || '')
             .toUpperCase()
             .slice(0, 20);
-        return `${ip}:${pin}`;
+        return `${getRateLimitIp(req)}:${pin}`;
     }
 };
 

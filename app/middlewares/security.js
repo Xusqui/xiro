@@ -9,6 +9,8 @@ const { RedisStore } = require('rate-limit-redis');
 const runtimeConfig = require('../config/runtime-config');
 const { DEFAULT_ORIGINS, parseOriginList } = require('../config/origin-list');
 const { getRedisClient, isRedisAvailable } = require('../config/redis');
+const { getRateLimitIp } = require('./client-ip');
+const { shouldFailClosedLimiter } = require('./limiter-fail-policy');
 
 // Orígenes de los reproductores incrustados de la diapositiva de vídeo (YouTube, Vimeo, Dailymotion)
 const { EMBED_ORIGINS: VIDEO_EMBED_ORIGINS } = require('../public/js/core/video-source');
@@ -23,25 +25,6 @@ function getLogger() {
     } catch (err) {
         return console;
     }
-}
-
-function parseBooleanFlag(value) {
-    const explicit = String(value || '')
-        .trim()
-        .toLowerCase();
-    if (explicit === 'true') return true;
-    if (explicit === 'false') return false;
-    return null;
-}
-
-function shouldFailClosedLimiter(envVarName) {
-    const explicit = parseBooleanFlag(process.env[envVarName]);
-    if (explicit !== null) return explicit;
-
-    const global = parseBooleanFlag(process.env.SENSITIVE_LIMITERS_FAIL_CLOSED);
-    if (global !== null) return global;
-
-    return process.env.NODE_ENV === 'production';
 }
 
 function shouldFailClosedLoginLimiter() {
@@ -197,9 +180,7 @@ const loginLimiterConfig = {
     },
     standardHeaders: true,
     legacyHeaders: false,
-    keyGenerator: req => {
-        return req.ip || (req.connection && req.connection.remoteAddress) || 'unknown';
-    }
+    keyGenerator: getRateLimitIp
 };
 
 const panicRestartLimiterConfig = {
@@ -211,7 +192,7 @@ const panicRestartLimiterConfig = {
     },
     standardHeaders: true,
     legacyHeaders: false,
-    keyGenerator: req => req.ip || (req.connection && req.connection.remoteAddress) || 'unknown'
+    keyGenerator: getRateLimitIp
 };
 
 const accountMutationLimiterConfig = {
@@ -225,9 +206,8 @@ const accountMutationLimiterConfig = {
     standardHeaders: true,
     legacyHeaders: false,
     keyGenerator: req => {
-        const ip = req.ip || (req.connection && req.connection.remoteAddress) || 'unknown';
         const userId = req.user?.userId || 'anonymous';
-        return `${ip}:${userId}`;
+        return `${getRateLimitIp(req)}:${userId}`;
     }
 };
 
@@ -240,7 +220,7 @@ const pinValidationLimiterConfig = {
     },
     standardHeaders: true,
     legacyHeaders: false,
-    keyGenerator: req => req.ip || (req.connection && req.connection.remoteAddress) || 'unknown'
+    keyGenerator: getRateLimitIp
 };
 
 const presenterPinsLimiterConfig = {
@@ -252,7 +232,7 @@ const presenterPinsLimiterConfig = {
     },
     standardHeaders: true,
     legacyHeaders: false,
-    keyGenerator: req => req.ip || (req.connection && req.connection.remoteAddress) || 'unknown'
+    keyGenerator: getRateLimitIp
 };
 
 const memoryPanicRestartLimiter = rateLimit(panicRestartLimiterConfig);
@@ -308,7 +288,7 @@ const panicRestartLimiter = (req, res, next) => {
 };
 
 /**
- * Rate limiter para login (prevenir fuerza bruta)
+ * Rate limiter para registro y recuperación de contraseña (el acceso tiene el suyo: login-attempt-limiter.js)
  */
 const loginLimiter = (req, res, next) => {
     if (redisClient && isRedisAvailable() && redisLoginLimiter) {
@@ -330,23 +310,6 @@ const loginLimiter = (req, res, next) => {
     }
 
     return memoryLoginLimiter(req, res, next);
-};
-
-/**
- * Resetea el contador del rate limiter de login.
- * Se llama tras un inicio de sesión exitoso.
- */
-const resetLoginLimiter = req => {
-    const key = loginLimiterConfig.keyGenerator(req, null);
-    if (redisClient && isRedisAvailable() && redisLoginLimiter) {
-        if (typeof redisLoginLimiter.resetKey === 'function') {
-            redisLoginLimiter.resetKey(key);
-        }
-    } else {
-        if (typeof memoryLoginLimiter.resetKey === 'function') {
-            memoryLoginLimiter.resetKey(key);
-        }
-    }
 };
 
 /**
@@ -418,7 +381,6 @@ module.exports = {
     configureHelmet,
     configureCORS,
     loginLimiter,
-    resetLoginLimiter,
     panicRestartLimiter,
     accountMutationLimiter,
     presenterPinsLimiter,

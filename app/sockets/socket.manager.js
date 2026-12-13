@@ -17,6 +17,7 @@ const logger = require('../config/logger');
 const { getWorkerContext } = require('../config/log-context');
 const { initializeEventHandlers } = require('../domain/events/handlers/bootstrap');
 const { activeGames, cleanupStaleSessions } = require('../state/globalState');
+const { resolveClientIp, toRateLimitKey } = require('../middlewares/client-ip');
 
 function createSocketServer(server) {
     return new Server(server, {
@@ -80,11 +81,11 @@ async function connectRedisAdapter(io, pubClient, subClient) {
 }
 
 function getClientIp(socket) {
-    const forwarded = socket.handshake.headers['x-forwarded-for'];
-    if (forwarded) {
-        return forwarded.split(',')[0].trim();
-    }
-    return socket.handshake.address;
+    const { address, headers } = socket.handshake;
+    const forwardedIps = (headers['x-forwarded-for'] || address || '').split(',').map(ip => ip.trim());
+    const proxyPeerIp = forwardedIps[forwardedIps.length - 1];
+    const clientIp = resolveClientIp(proxyPeerIp, headers);
+    return toRateLimitKey(clientIp === proxyPeerIp ? forwardedIps[0] : clientIp);
 }
 
 async function isRedisIpRateLimited(pubClient, ip, ipConnWindow, ipConnLimit) {

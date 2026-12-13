@@ -245,6 +245,17 @@ En paralelo, revisar la **consola del navegador** del presentador — los logs m
 
 ---
 
+### Problema: «Has excedido el número de intentos permitidos» al entrar en el panel
+
+Cada 15 minutos se admiten 5 fallos por IP y usuario, y 30 fallos por IP entre todas las cuentas. Un acceso correcto pone a cero los de su cuenta. El bloqueo caduca solo.
+
+```bash
+# Quién falla y qué se bloquea: limitedBy «account» (una cuenta) o «ip» (toda la IP)
+docker logs xiro_backend 2>&1 | grep -aE "Login (failed|blocked)"
+```
+
+La `ip` del log es la del visitante, también con Cloudflare delante. Si ves una de Cloudflare (`104.16.x`–`104.23.x`, `162.158.x`, `172.64.x`–`172.71.x`), el proxy inverso no está dejando pasar la cabecera `CF-Connecting-IP`, o Cloudflare ha estrenado un rango que falta en `app/middlewares/client-ip.js`.
+
 ### Problema: Auto-reveal no funciona en algunas preguntas
 **Síntoma**: Al contestar todos los jugadores, 1 o 2 preguntas de cada 4 no se auto-revelan. Se revelan pasados ~5-8 segundos por timeout.  
 **Causa**: La clave Redis del reveal lock (`game:reveal-lock:{roomId}`) no incluía el índice de pregunta. El lock de la pregunta N (TTL 8s) bloqueaba a la N+1.  
