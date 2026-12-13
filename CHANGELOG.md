@@ -2,6 +2,9 @@
 
 ## 3.22.x
 
+### 3.22.9 — 2026-12-13 · `v3.22.9`
+- **feat(admin):** barajar o no las preguntas del banco y ajustes por secciones en los cuatro editores
+
 ### 3.22.8 — 2026-12-13 · `v3.22.8`
 - **fix(ai-generator):** Completa la frase sale siempre con corchetes, nunca con marcadores {{n}}
 
