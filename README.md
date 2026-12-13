@@ -106,7 +106,7 @@ If the installer chose your own proxy (or you used `--mode proxy`), the backend 
 
 If the proxy runs on another machine, or in a container that cannot reach the host's `127.0.0.1` (Nginx Proxy Manager in Docker, for instance), point it to `http://<IP of the XiRo! machine>:3000`. New installations already accept it (`APP_BIND=0.0.0.0` in `.env`). An earlier one stays closed until you add that line to its `.env` and run `docker compose up -d` in the installation folder. Never open port 3000 on the router: only the proxy's 80/443.
 
-> ⚠️ **On a public server (a VPS)** set `APP_BIND=127.0.0.1` in `.env` and run `docker compose up -d`. With `0.0.0.0`, port 3000 is open to the internet without HTTPS, and Docker bypasses firewalls such as ufw.
+> ⚠️ **On a public server (a VPS)** `.env` must say `APP_BIND=127.0.0.1`. In a new installation, the installer sets it when the machine itself has a public IP. Some clouds (AWS, Google Cloud, Oracle) give the machine a private IP, so the installer cannot tell: set it yourself there and run `docker compose up -d`. With `0.0.0.0`, port 3000 is open to the internet without HTTPS, and Docker bypasses firewalls such as ufw.
 
 <details>
 <summary><strong>Synology DSM 7</strong></summary>
@@ -296,7 +296,7 @@ Edit `.env`. These are **required** (they are at the very top of the file):
 
 | Variable | Value |
 |----------|-------|
-| `APP_BIND` | `0.0.0.0` (as it comes): XiRo! answers **any device on your network** (a phone, a proxy on another machine). `127.0.0.1`: only this computer; use it on a public server. Without this line, `127.0.0.1` is used. |
+| `APP_BIND` | `0.0.0.0` (as it comes): XiRo! answers **any device on your network** (a phone, a proxy on another machine). `127.0.0.1`: only this computer; use it on a public server (the installer sets it when the machine has a public IP). Without this line, `127.0.0.1` is used. |
 
 You **don't** have to invent passwords or keys: they are generated on first start and kept in the Docker volume `xiro_secrets` (see [docs/SECRETS.md](docs/SECRETS.md)). Don't delete that volume with `docker compose down -v`. No path to set either: the compose file uses relative paths.
 

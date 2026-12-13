@@ -74,6 +74,25 @@ web_ports_busy() {
     if port_in_use 80 || port_in_use 443; then echo yes; else echo no; fi
 }
 
+# Direcciones IPv4 de las interfaces de este equipo («ip» en Linux, «ifconfig» en macOS)
+local_ipv4_addresses() {
+    { ip -4 addr show 2>/dev/null || ifconfig 2>/dev/null || true; } |
+        awk '$1 == "inet" {sub(/^addr:/, "", $2); sub(/\/.*/, "", $2); print $2}'
+}
+
+# Pública = fuera de los rangos privados y reservados (RFC 1918, CGNAT, enlace local…).
+# No detecta las nubes que dan una IP privada a la máquina y la pública por NAT.
+has_public_ip() {
+    local_ipv4_addresses | grep -Evq '^(0|10|127|169\.254|192\.168|192\.0\.0|198\.1[89]|172\.(1[6-9]|2[0-9]|3[01])|100\.(6[4-9]|[7-9][0-9]|1[01][0-9]|12[0-7]))\.'
+}
+
+# set_env_value ENV CLAVE VALOR: reescribe el contenido sin cambiar el fichero, para no alterar su
+# dueño ni sus permisos.
+set_env_value() {
+    updated_env=$(sed "s#^$2=.*#$2=$3#" "$1")
+    printf '%s\n' "$updated_env" >"$1"
+}
+
 # write_env DESTINO DOMINIO MODO PLANTILLA
 write_env() {
     profiles=""
@@ -98,15 +117,13 @@ uses_caddy() {
     grep '^COMPOSE_PROFILES=' "$1" | tail -1 | grep -Eq "[=,\"' ]caddy([,\"' ]|\$)"
 }
 
-# set_mode ENV MODO: pone o quita el perfil caddy y conserva los demás. Reescribe el contenido sin
-# cambiar el fichero, para no alterar su dueño ni sus permisos.
+# set_mode ENV MODO: pone o quita el perfil caddy y conserva los demás
 set_mode() {
     other_profiles=$(grep '^COMPOSE_PROFILES=' "$1" | tail -1 | cut -d= -f2- | tr -d "\"' " |
         sed 's/^/,/; s/$/,/; s/,caddy,/,/; s/^,//; s/,$//')
     profiles=$other_profiles
     if [ "$2" = caddy ]; then profiles=caddy${other_profiles:+,$other_profiles}; fi
-    updated_env=$(sed "s#^COMPOSE_PROFILES=.*#COMPOSE_PROFILES=$profiles#" "$1")
-    printf '%s\n' "$updated_env" >"$1"
+    set_env_value "$1" COMPOSE_PROFILES "$profiles"
 }
 
 require_free_web_ports() {
@@ -288,6 +305,8 @@ install_files() {
     else
         download "$XIRO_RAW_BASE/$XIRO_REF/.env.example" .env.example
         write_env .env "$DOMAIN" "$MODE" .env.example
+        # Sin un router delante, 0.0.0.0 dejaría el puerto abierto a internet y sin HTTPS
+        if has_public_ip; then set_env_value .env APP_BIND 127.0.0.1; fi
     fi
     if [ -f docker-compose.yml ] && ! cmp -s docker-compose.yml docker-compose.yml.new; then
         cp docker-compose.yml docker-compose.yml.anterior
@@ -342,6 +361,9 @@ print_summary() {
     if [ "$(env_value APP_BIND)" = 0.0.0.0 ]; then
         say "  · Red local: escucha en el puerto $(env_value APP_PORT 3000) de este equipo, también para un proxy en otra máquina."
         say "    En un servidor público, pon APP_BIND=127.0.0.1 en el .env y ejecuta «docker compose up -d»."
+    elif [ "$IS_NEW_INSTALL" = yes ] && [ "$(env_value APP_BIND)" = 127.0.0.1 ]; then
+        say "  · Este equipo tiene una IP pública: el puerto $(env_value APP_PORT 3000) solo responde en él mismo (APP_BIND=127.0.0.1 en el .env)."
+        say "    Si tu proxy está en otra máquina o en un contenedor, cámbialo y protege el puerto con un cortafuegos."
     fi
     say "  · Abre https://$domain/admin.html y crea tu cuenta: la primera es la de administrador."
     if [ "$MACOS_VOLUMES" = yes ]; then

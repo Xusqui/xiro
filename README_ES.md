@@ -106,7 +106,7 @@ Si el instalador eligió tu propio proxy (o usaste `--mode proxy`), el backend e
 
 Si el proxy está en otra máquina, o en un contenedor que no llega al `127.0.0.1` del host (por ejemplo, Nginx Proxy Manager en Docker), apúntalo a `http://<IP del equipo de XiRo!>:3000`. Las instalaciones nuevas ya lo admiten (`APP_BIND=0.0.0.0` en `.env`). Una anterior sigue cerrada hasta que añadas esa línea a su `.env` y ejecutes `docker compose up -d` en la carpeta de instalación. No abras nunca el puerto 3000 en el router: solo el 80 y el 443 del proxy.
 
-> ⚠️ **En un servidor público (un VPS)** pon `APP_BIND=127.0.0.1` en `.env` y ejecuta `docker compose up -d`. Con `0.0.0.0`, el puerto 3000 queda abierto a internet sin HTTPS, y Docker se salta cortafuegos como ufw.
+> ⚠️ **En un servidor público (un VPS)** el `.env` debe llevar `APP_BIND=127.0.0.1`. En una instalación nueva, el instalador lo pone solo si el equipo tiene una IP pública. Algunas nubes (AWS, Google Cloud, Oracle) dan a la máquina una IP privada y el instalador no puede saberlo: ponlo tú y ejecuta `docker compose up -d`. Con `0.0.0.0`, el puerto 3000 queda abierto a internet sin HTTPS, y Docker se salta cortafuegos como ufw.
 
 <details>
 <summary><strong>Synology DSM 7</strong></summary>
@@ -296,7 +296,7 @@ Edita `.env`. Esto es **obligatorio** (está al principio del fichero):
 
 | Variable | Valor |
 |----------|-------|
-| `APP_BIND` | `0.0.0.0` (como viene): XiRo! responde a **cualquier equipo de tu red** (un móvil, un proxy en otra máquina). `127.0.0.1`: solo este equipo; úsalo en un servidor público. Si falta la línea, se usa `127.0.0.1`. |
+| `APP_BIND` | `0.0.0.0` (como viene): XiRo! responde a **cualquier equipo de tu red** (un móvil, un proxy en otra máquina). `127.0.0.1`: solo este equipo; úsalo en un servidor público (el instalador lo pone solo si el equipo tiene una IP pública). Si falta la línea, se usa `127.0.0.1`. |
 
 **No** tienes que inventar contraseñas ni claves: se generan en el primer arranque y se guardan en el volumen de Docker `xiro_secrets` (ver [docs/SECRETS.md](docs/SECRETS.md)). No borres ese volumen con `docker compose down -v`. Tampoco hay que indicar ninguna ruta: el compose usa rutas relativas.
 
