@@ -2,6 +2,9 @@
 
 ## 3.22.x
 
+### 3.22.8 — 2026-12-13 · `v3.22.8`
+- **fix(ai-generator):** Completa la frase sale siempre con corchetes, nunca con marcadores {{n}}
+
 ### 3.22.7 — 2026-12-13 · `v3.22.7`
 - **fix(docker):** quitar npm y Yarn de la imagen final y subir PM2 a 7.1.4
 
