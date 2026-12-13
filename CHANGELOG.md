@@ -2,6 +2,9 @@
 
 ## 3.22.x
 
+### 3.22.7 — 2026-12-13 · `v3.22.7`
+- **fix(docker):** quitar npm y Yarn de la imagen final y subir PM2 a 7.1.4
+
 ### 3.22.6 — 2026-12-13 · `v3.22.6`
 - **fix(install):** instalar la versión pedida con --version y añadir ejemplos al README
 
