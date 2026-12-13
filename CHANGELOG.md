@@ -2,6 +2,11 @@
 
 ## 3.22.x
 
+### 3.22.11 — 2026-12-13 · `v3.22.11`
+- **Skill /xiro:** crear juegos completos (.xirogame) con diapositivas y preguntas
+- **feat(admin):** juegos en curso muestran la hora de inicio y si son con sala o en modo solitario
+  - standalone.html marca su sala con isStandalone. El marcador de sala en Redis y la partida guardan playMode, que se sincroniza entre workers, así que la sala sale como solitaria también antes de empezar. active-sessions devuelve startedAt desde gameStartTime (antes salía null en memoria y la hora del último guardado en Redis).
+
 ### 3.22.10 — 2026-12-13 · `v3.22.10`
 - **fix(admin):** Partidas en curso alineadas y Juegos en curso traducida, con insignias que no se desbordan
 - **feat(presenter):** el nombre del juego en grande y el PIN en pequeño en las tarjetas
