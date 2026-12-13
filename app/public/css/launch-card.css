@@ -51,6 +51,25 @@
     margin: 0 0 8px
 }
 
+/* Presentador: el nombre del juego es el título, hasta tres líneas; una palabra más ancha que la tarjeta se parte */
+.launch-card-title {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-height: 1.2;
+    overflow-wrap: break-word
+}
+
+/* PIN pequeño bajo el nombre: la fila mide lo mismo con candado o sin él */
+.launch-card-pin-small {
+    min-height: 28px
+}
+
+.launch-card-pin-small .launch-lock-pill {
+    margin-bottom: 0
+}
+
 /* Presentador y standalone: en tarjetas estrechas solo cabe el candado junto al PIN; el texto lo dice el pie.
    Los navegadores sin consultas de contenedor (TV antiguas) lo ignoran: la TV tiene su regla en tv.css */
 .launch-card-focusable {

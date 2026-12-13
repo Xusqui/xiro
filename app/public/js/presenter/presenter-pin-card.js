@@ -87,11 +87,11 @@ export function pinCardHtml(game, typeLabel) {
                 <div class="launch-card-type bg-white/30 backdrop-blur-sm px-4 py-2 rounded-full mb-3">
                     <span class="text-white font-bold text-xs uppercase" style="${shadow}">${escapeHtml(typeLabel)}</span>
                 </div>
-                <div class="launch-card-pin-row">
-                    <h3 class="text-3xl font-black italic text-white mb-2" style="${shadow}">${escapeHtml(game.pin)}</h3>
+                <h3 class="launch-card-title text-2xl font-black italic text-white mb-2" title="${escapeHtml(game.name)}" style="${shadow}">${escapeHtml(game.name)}</h3>
+                <div class="launch-card-pin-row launch-card-pin-small">
+                    <p class="text-sm font-bold tracking-wide" style="color:#ffffff;${shadow}">${escapeHtml(game.pin)}</p>
                     ${lockPillHtml(isProtected)}
                 </div>
-                <p class="text-sm line-clamp-2" style="${textStyle}">${escapeHtml(game.name)}</p>
                 ${questionCountHtml(game, textStyle)}
             </div>
             <div class="launch-card-footer flex items-center justify-between text-xs" style="${textStyle}">${footerHtml(isProtected)}</div>
