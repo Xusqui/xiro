@@ -48,6 +48,8 @@ const joinPresenterLobbySchema = Joi.object({
     launchToken: Joi.string().max(2048).optional(),
     sessionSecret: Joi.string().allow('').optional(),
     isTeamMode: Joi.boolean().optional(),
+    // Modo solitario (standalone.html): solo etiqueta la partida en «Juegos en curso» del admin
+    isStandalone: Joi.boolean().optional(),
     teamConfig: Joi.object({
         teams: Joi.array()
             .items(

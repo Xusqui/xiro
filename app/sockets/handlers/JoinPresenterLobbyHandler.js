@@ -96,7 +96,8 @@ module.exports = function createJoinPresenterLobbyHandler(dependencies) {
                 sessionSecret,
                 socket,
                 isTeamMode,
-                teamConfig
+                teamConfig,
+                isStandalone: validation.value.isStandalone === true
             });
 
             if (!result.success) {
@@ -108,6 +109,8 @@ module.exports = function createJoinPresenterLobbyHandler(dependencies) {
             }
 
             completePresenterJoin(socket, result, panelUser, playerId);
+            // StartGameUseCase lo lee al arrancar para guardar el modo de juego en la partida
+            socket.data.isStandalone = validation.value.isStandalone === true;
             if (launch.grantSessionId) await storeLaunchGrant(launch.grantSessionId);
         } catch (error) {
             logger.error('Error in join-presenter-lobby handler', {

@@ -115,6 +115,8 @@ function buildSyncedGameState(roomId, gameState, existing) {
         roomId: firstDefined(gameState.roomId, roomId),
         // Lo usa el autoguardado de la sesión (game_type), que puede ejecutarse en cualquier worker
         gameType: firstDefined(gameState.gameType, existing?.gameType, null),
+        // «Juegos en curso» del admin lo muestra desde cualquier worker
+        playMode: firstDefined(gameState.playMode, existing?.playMode, 'lobby'),
         questions: firstDefined(gameState.questions, []),
         currentIndex: firstDefined(gameState.currentIndex, 0),
         scores: firstDefined(gameState.scores, {}),
@@ -160,6 +162,7 @@ function buildLightGameState(roomId, gameState) {
         pin: gameState.pin,
         roomId,
         gameType: gameState.gameType ?? null,
+        playMode: firstDefined(gameState.playMode, 'lobby'),
         questions: gameState.questions,
         currentIndex: gameState.currentIndex,
         scores: gameState.scores,

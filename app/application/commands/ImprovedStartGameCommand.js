@@ -82,6 +82,8 @@ class ImprovedStartGameCommand extends Command {
             pin,
             roomId,
             gameType: customGame.type || null,
+            // «Juegos en curso» del admin: partida con sala o en modo solitario
+            playMode: this.payload.isStandalone === true ? 'standalone' : 'lobby',
             questions: preparedQuestions,
             currentIndex: 0,
             // Navegación de los juegos personalizados (SlideNavigationPolicy)

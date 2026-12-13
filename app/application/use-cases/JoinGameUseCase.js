@@ -107,7 +107,9 @@ class JoinGameUseCase {
             sessionSecret: context.sessionSecret,
             socket: context.socket,
             isTeamMode: context.isTeamMode,
-            teamConfig: context.teamConfig
+            teamConfig: context.teamConfig,
+            // Marcador de sala en Redis: «Juegos en curso» distingue el modo solitario antes de empezar
+            isStandalone: context.isStandalone === true
         }));
 
         // 5. Respuesta al cliente
@@ -143,9 +145,10 @@ class JoinGameUseCase {
      * @param {Socket} params.socket - Socket del jugador
      * @param {boolean} [params.isTeamMode] - Modo equipos (solo HOST)
      * @param {Object} [params.teamConfig] - Configuración equipos (solo HOST)
+     * @param {boolean} [params.isStandalone] - Sala abierta por standalone.html (solo HOST)
      * @returns {Promise<Object>} Resultado de la ejecución
      */
-    async execute({ pin, sessionId, nickname, sessionSecret, socket, isTeamMode, teamConfig }) {
+    async execute({ pin, sessionId, nickname, sessionSecret, socket, isTeamMode, teamConfig, isStandalone }) {
         const context = {
             pin,
             sessionId,
@@ -154,6 +157,7 @@ class JoinGameUseCase {
             socket,
             isTeamMode,
             teamConfig,
+            isStandalone,
             dependencies: this.dependencies, // ✅ Pasar dependencias al context
             startedAt: Date.now()
         };

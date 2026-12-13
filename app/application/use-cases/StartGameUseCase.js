@@ -24,6 +24,20 @@ const { createRedisRateLimiter } = require('../helpers/SocketRateLimiterFactory'
 const { getRedisClient } = require('../../config/redis');
 
 /**
+ * Datos que recibe ImprovedStartGameCommand desde el contexto de la cadena.
+ * @param {{roomId: string, io: Object, socket?: {data?: {isStandalone?: boolean}}}} context
+ * @returns {{roomId: string, io: Object, isStandalone: boolean}}
+ */
+function toStartGameCommandPayload(context) {
+    return {
+        roomId: context.roomId,
+        io: context.io,
+        // Marcado por JoinPresenterLobbyHandler cuando la sala la abre standalone.html
+        isStandalone: context.socket?.data?.isStandalone === true
+    };
+}
+
+/**
  * Use Case para iniciar una partida
  */
 class StartGameUseCase {
@@ -60,10 +74,7 @@ class StartGameUseCase {
         const rateLimitHandler = new RateLimitHandler(rateLimiter, 'start-game');
 
         // 4. Ejecución del comando
-        const commandHandler = new CommandExecutionHandler(ImprovedStartGameCommand, context => ({
-            roomId: context.roomId,
-            io: context.io
-        }));
+        const commandHandler = new CommandExecutionHandler(ImprovedStartGameCommand, toStartGameCommandPayload);
 
         // 5. Respuesta al cliente
         const responseHandler = new ResponseHandler((result, context) => {

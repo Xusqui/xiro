@@ -220,6 +220,7 @@ function _adminHomeLiveRow(session) {
                 <span class="font-mono font-bold text-slate-700">${escapeHtml(session.sessionId || session.pin || '')}</span>
                 <span class="text-slate-500">${liveSessionProgressText(session)}</span>
                 <span class="text-slate-500 whitespace-nowrap">${liveSessionPlayersText(session)}</span>
+                <span class="text-slate-500">${escapeHtml(liveSessionMetaText(session))}</span>
                 <a href="${remoteControlUrl(session.sessionId)}"
                     class="admin-home-control bg-camaleon-600 hover:bg-camaleon-700 text-white font-bold px-3 py-1.5 rounded-lg transition whitespace-nowrap">
                     <i class="fas fa-mobile-alt mr-1" aria-hidden="true"></i>${_t('admin.remote.control', null, 'Controlar')}
@@ -251,16 +252,16 @@ async function _renderAdminHomeRecent() {
         sessions.length === 0
             ? `<p class="px-5 py-6 text-sm text-slate-400">${_t('admin.history.empty_title', null, 'No hay partidas registradas todavía')}</p>`
             : `<ul class="admin-home-list">${sessions
-                .map(
-                    s => `
+                  .map(
+                      s => `
             <li class="px-5 py-3 flex items-center gap-4 text-sm">
                 <span class="font-mono font-bold text-slate-700 w-24 shrink-0">${escapeHtml(s.pin || '')}</span>
                 <span class="text-slate-500 flex-1">${fmtDate(s.played_at)}</span>
                 <span class="bg-slate-100 text-slate-700 text-xs font-bold px-2 py-0.5 rounded-full whitespace-nowrap">${escapeHtml(fmtType(s.game_type))}</span>
                 <span class="text-slate-500 whitespace-nowrap w-12 text-right">${s.player_count ?? '—'} <i class="fas fa-user text-xs"></i></span>
             </li>`
-                )
-                .join('')}</ul>`;
+                  )
+                  .join('')}</ul>`;
     const seeAll = `<button data-admin-action="show-view" data-view="historial"
         class="text-sm font-bold text-aubergine-600 whitespace-nowrap">${_t('admin.home.see_all', null, 'Ver historial completo')} <i class="fas fa-arrow-right text-xs"></i></button>`;
     box.innerHTML = _tHtml(_adminHomePanel(_t('admin.home.recent_title', null, 'Últimas partidas'), body, seeAll));

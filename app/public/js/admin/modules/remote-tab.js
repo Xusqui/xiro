@@ -44,6 +44,41 @@ function liveSessionProgressText(session) {
     return _t('admin.home.question_of', position, 'Pregunta {n} de {total}');
 }
 
+/**
+ * Modo de juego: con sala (presentador y móviles) o en modo solitario (standalone.html).
+ * @param {{playMode?: string}} session
+ * @returns {string}
+ */
+function liveSessionModeText(session) {
+    return session.playMode === 'standalone'
+        ? _t('admin.home.mode_standalone', null, 'Modo solitario')
+        : _t('admin.home.mode_lobby', null, 'Con sala');
+}
+
+/**
+ * Hora a la que empezó la partida, en el idioma de la página; vacío si aún no ha empezado.
+ * @param {{startedAt?: number|null}} session
+ * @returns {string}
+ */
+function liveSessionStartText(session) {
+    const startedAtMs = Number(session.startedAt);
+    if (!startedAtMs) return '';
+    const time = new Date(startedAtMs).toLocaleTimeString(document.documentElement.lang || undefined, {
+        hour: '2-digit',
+        minute: '2-digit'
+    });
+    return _t('admin.home.started_at', { time }, 'Empezó a las {time}');
+}
+
+/**
+ * Modo de juego y hora de inicio en una sola línea: «Modo solitario · Empezó a las 18:42».
+ * @param {{playMode?: string, startedAt?: number|null}} session
+ * @returns {string}
+ */
+function liveSessionMetaText(session) {
+    return [liveSessionModeText(session), liveSessionStartText(session)].filter(Boolean).join(' · ');
+}
+
 async function renderVistaRemote() {
     const area = document.getElementById('editorArea');
     if (!area) return;
@@ -161,6 +196,7 @@ function renderSessionsList(sessions) {
                 <div>
                     <p class="font-bold text-slate-800">PIN: ${_escHtml(s.pin)}</p>
                     <p class="text-slate-500 text-sm">${_escHtml(liveSessionPlayersText(s))}</p>
+                    <p class="text-slate-500 text-sm">${_escHtml(liveSessionMetaText(s))}</p>
                     <span class="inline-block mt-1 px-2 py-0.5 rounded-full
                                  text-xs font-bold ${stateCss}">
                         ${_escHtml(liveSessionProgressText(s))}

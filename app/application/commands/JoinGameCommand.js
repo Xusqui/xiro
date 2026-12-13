@@ -64,6 +64,7 @@ class JoinGameCommand extends Command {
      * @param {Object} payload.socket - Socket del jugador
      * @param {boolean} [payload.isTeamMode] - Modo equipos (solo HOST)
      * @param {Object} [payload.teamConfig] - Configuración equipos (solo HOST)
+     * @param {boolean} [payload.isStandalone] - Sala abierta por standalone.html (solo HOST)
      */
     constructor(payload) {
         super(payload);
@@ -79,7 +80,7 @@ class JoinGameCommand extends Command {
     _createExecutionContext(deps) {
         const { players, socketToPlayer, lobbyPlayers, teamConfigs, activeGames, roomPresenterMap, io } = deps;
 
-        const { pin, sessionId, nickname, sessionSecret, socket, isTeamMode, teamConfig } = this.payload;
+        const { pin, sessionId, nickname, sessionSecret, socket, isTeamMode, teamConfig, isStandalone } = this.payload;
         const sPin = String(pin).toUpperCase();
         const roomId = sessionId || sPin;
 
@@ -98,6 +99,7 @@ class JoinGameCommand extends Command {
             socket,
             isTeamMode,
             teamConfig,
+            isStandalone,
             sPin,
             roomId,
             syncBus: RedisSyncBus.getInstance()
@@ -437,6 +439,8 @@ class JoinGameCommand extends Command {
                 pin: context.sPin,
                 sessionId: roomId,
                 state: 'lobby',
+                // GetActiveSessionsQuery lo lee para listar la sala como solitaria antes de empezar
+                playMode: context.isStandalone === true ? 'standalone' : 'lobby',
                 savedAt: Date.now()
             }).catch(error => {
                 logger.warn('Failed to save lobby session marker to Redis', {

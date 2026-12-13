@@ -194,7 +194,7 @@
    columnas coincidan entre filas. En móvil la recoloca admin-mobile-content.css */
 .admin-home-live-row {
     display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 2fr) minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 2fr) minmax(0, 1fr) minmax(0, 2fr) auto;
 }
 
 .admin-home-live-row > :first-child {

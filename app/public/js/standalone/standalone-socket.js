@@ -119,7 +119,14 @@ const StandaloneSocket = (() => {
         playerSocket = _createSocket(playerPlayerId);
         _wirePlayerEvents(playerSocket);
 
-        const presenterJoinData = { pin, sessionId, playerId: presenterPlayerId, isTeamMode: false };
+        // isStandalone: el admin la lista como «Modo solitario» en «Juegos en curso»
+        const presenterJoinData = {
+            pin,
+            sessionId,
+            playerId: presenterPlayerId,
+            isTeamMode: false,
+            isStandalone: true
+        };
         // Contraseña de lanzamiento: token de POST /api/launch-unlock guardado para este PIN
         const launchUnlock = typeof window === 'undefined' ? null : window.XiroLaunchUnlock;
         const launchToken = launchUnlock ? launchUnlock.getStoredToken(pin) : null;

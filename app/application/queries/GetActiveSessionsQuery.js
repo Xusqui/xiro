@@ -37,8 +37,10 @@ class GetActiveSessionsQuery extends Query {
         const memoryIds = new Set(memorySessions.map(s => s.sessionId));
 
         let remoteSessions = [];
+        let sessionsWithMode = memorySessions;
         try {
             const redisSessions = await this._scanSessionsFromRedis();
+            sessionsWithMode = this._withLobbyModeFromRedis(memorySessions, redisSessions);
             // Solo añadir sesiones Redis que NO estén ya en memoria de este worker:
             // esto cubre partidas activas en otros workers del clúster PM2.
             remoteSessions = redisSessions.filter(s => !memoryIds.has(s.sessionId));
@@ -52,7 +54,7 @@ class GetActiveSessionsQuery extends Query {
             });
         }
 
-        return { success: true, sessions: [...memorySessions, ...remoteSessions] };
+        return { success: true, sessions: [...sessionsWithMode, ...remoteSessions] };
     }
 
     async _scanSessionsFromRedis() {
@@ -108,7 +110,7 @@ class GetActiveSessionsQuery extends Query {
             currentIndex: state.currentIndex ?? 0,
             totalQuestions: state.questions?.length ?? state.totalQuestions ?? 0,
             playerCount: state.players?.length ?? state.playerCount ?? 0,
-            startedAt: state.startedAt ?? state.savedAt ?? null
+            ...this._startAndMode(state)
         };
     }
 
@@ -126,7 +128,7 @@ class GetActiveSessionsQuery extends Query {
                 currentIndex: game.currentIndex ?? 0,
                 totalQuestions: game.questions?.length ?? 0,
                 playerCount: game.players?.length ?? 0,
-                startedAt: game.startedAt ?? null
+                ...this._startAndMode(game)
             });
         }
 
@@ -146,12 +148,44 @@ class GetActiveSessionsQuery extends Query {
                     currentIndex: 0,
                     totalQuestions: 0,
                     playerCount: playerList.length,
-                    startedAt: null
+                    startedAt: null,
+                    playMode: 'lobby'
                 });
             }
         }
 
         return sessions;
+    }
+
+    /**
+     * Las salas sin empezar solo guardan en memoria la lista de apodos: su modo de juego
+     * está en el marcador de sala que JoinGameCommand escribe en Redis.
+     * @param {Array<Object>} memorySessions - Sesiones de este worker
+     * @param {Array<Object>} redisSessions - Sesiones leídas de Redis (todas las del clúster)
+     * @returns {Array<Object>} Sesiones de este worker con el modo de sus salas corregido
+     */
+    _withLobbyModeFromRedis(memorySessions, redisSessions) {
+        const standaloneIds = new Set(
+            redisSessions.filter(s => s.playMode === 'standalone').map(s => s.sessionId)
+        );
+        return memorySessions.map(session =>
+            session.state === 'lobby' && standaloneIds.has(session.sessionId)
+                ? { ...session, playMode: 'standalone' }
+                : session
+        );
+    }
+
+    /**
+     * Hora de inicio y modo de juego de una partida, en memoria o guardada en Redis.
+     * `savedAt` no sirve como hora de inicio: es la hora del último guardado.
+     * @param {Object} game - Partida (gameStartTime de ImprovedStartGameCommand, playMode)
+     * @returns {{startedAt: number|null, playMode: 'lobby'|'standalone'}}
+     */
+    _startAndMode(game) {
+        return {
+            startedAt: game.gameStartTime ?? game.startedAt ?? null,
+            playMode: game.playMode === 'standalone' ? 'standalone' : 'lobby'
+        };
     }
 
     _extractSessionId(key, state) {
