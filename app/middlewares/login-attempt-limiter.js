@@ -26,7 +26,9 @@ const LOGIN_BLOCKED_RESPONSE = {
 };
 
 function getAccountKey(req) {
-    const username = String(req.body?.username || '')
+    // El cuerpo aún no está validado: convertir un objeto a texto podría lanzar un error
+    const rawUsername = typeof req.body?.username === 'string' ? req.body.username : '';
+    const username = rawUsername
         .trim()
         .toLowerCase()
         .slice(0, MAX_USERNAME_KEY_LENGTH);
@@ -55,8 +57,9 @@ const ipLimiterOptions = buildLimiterOptions('ip', {
     max: MAX_FAILURES_PER_IP,
     keyGenerator: getRateLimitIp,
     skipSuccessfulRequests: true,
-    // Un 429 no ha probado ninguna contraseña: insistir con una cuenta bloqueada no debe bloquear la IP entera
-    requestWasSuccessful: (_req, res) => res.statusCode < 400 || res.statusCode === 429
+    // Solo un 401 es un usuario o una contraseña incorrectos. Ni los términos pendientes (403) ni insistir con una
+    // cuenta ya bloqueada (429) deben acabar bloqueando la IP entera
+    requestWasSuccessful: (_req, res) => res.statusCode !== 401
 });
 
 const memoryLimiters = { account: rateLimit(accountLimiterOptions), ip: rateLimit(ipLimiterOptions) };
@@ -102,9 +105,9 @@ const loginAttemptLimiters = [
 ];
 
 /**
- * Pone a cero los fallos de la cuenta tras un acceso correcto. Los de la IP se mantienen: si no, bastaría con entrar
+ * Pone a cero los fallos de la cuenta tras acertar la contraseña. Los de la IP se mantienen: si no, bastaría con entrar
  * en una cuenta propia para seguir probando las ajenas.
- * @param {import('express').Request} req - Petición del acceso correcto
+ * @param {import('express').Request} req - Petición con la contraseña correcta
  * @returns {Promise<void>} Nunca se rechaza: si falla, lo registra y el contador caduca solo
  */
 async function resetLoginAttempts(req) {

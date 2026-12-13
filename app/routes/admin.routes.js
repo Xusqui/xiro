@@ -107,13 +107,14 @@ router.post('/api/admin-login', loginAttemptLimiters, validateBody(schemas.login
             });
         }
 
+        // Antes de los términos: la contraseña ya es correcta y aceptarlos es una petición más
+        await resetLoginAttempts(req);
+
         if (!(await ensureTermsAccepted(req, res, user))) return undefined;
 
         const token = buildAuthToken(user);
 
         logger.auth('Login successful', { userId: user.id, role: user.role, ip: req.ip });
-
-        await resetLoginAttempts(req);
 
         res.cookie('adminToken', token, buildCookieOptions());
         return res.json({

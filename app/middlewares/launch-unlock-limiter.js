@@ -27,9 +27,9 @@ const launchUnlockLimiterConfig = {
     standardHeaders: true,
     legacyHeaders: false,
     keyGenerator: req => {
-        const pin = String(req.body?.pin || '')
-            .toUpperCase()
-            .slice(0, 20);
+        // El cuerpo aún no está validado: convertir un objeto a texto podría lanzar un error
+        const rawPin = typeof req.body?.pin === 'string' ? req.body.pin : '';
+        const pin = rawPin.toUpperCase().slice(0, 20);
         return `${getRateLimitIp(req)}:${pin}`;
     }
 };
