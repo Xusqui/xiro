@@ -19,7 +19,7 @@
     "admin.home.subtitle": "Aperçu du serveur et raccourcis",
     "admin.home.live_title": "Parties en cours",
     "admin.home.live_empty": "Aucune partie en cours",
-    "admin.home.lobby": "En salle d'attente",
+    "admin.home.lobby": "En salle d'attente, pas encore commencée",
     "admin.home.question_of": "Question {n} sur {total}",
     "admin.home.players_one": "1 joueur",
     "admin.home.players_many": "{n} joueurs",

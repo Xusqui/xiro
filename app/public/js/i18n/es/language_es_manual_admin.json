@@ -185,7 +185,7 @@
     "manual_admin.access.nav.upload": "<strong>Cargar preguntas</strong> — Crea un banco desde un archivo JSON",
     "manual_admin.access.nav.ai": "<strong>Generador IA</strong> — Crea un banco con preguntas generadas por IA",
     "manual_admin.access.home.title": "Página de inicio",
-    "manual_admin.access.home.p1": "Al entrar, el panel muestra un resumen del servidor: las <strong>partidas en curso</strong> (en sala o en qué pregunta van, si son con sala o en modo solitario y a qué hora empezaron), las <strong>últimas partidas</strong> con enlace al historial completo y el estado de la <strong>licencia</strong>.",
+    "manual_admin.access.home.p1": "Al entrar, el panel muestra un resumen del servidor: las <strong>partidas en curso</strong> (en el lobby, sin empezar, o en qué pregunta van, si son con sala o en modo solitario y a qué hora empezaron), las <strong>últimas partidas</strong> con enlace al historial completo y el estado de la <strong>licencia</strong>.",
     "manual_admin.access.search.lists": "Cada lista (bancos, mezclas, personalizados y trivial) tiene además su propio buscador por <strong>nombre o PIN</strong>.",
     "manual_admin.banks.media.cover": "<strong>Imagen representativa</strong> — Portada opcional del banco o del juego (JPG, PNG, GIF o WebP, máximo 1 MB).",
     "manual_admin.banks.media.reuse": "<strong>Ruta o URL</strong> — Reutiliza un archivo ya subido (<code>/uploads/…</code>) o enlaza uno de otra web. Bajo cada archivo subido aparece su ruta para copiarla.",

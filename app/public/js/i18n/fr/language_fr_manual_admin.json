@@ -185,7 +185,7 @@
     "manual_admin.access.nav.upload": "<strong>Charger des questions</strong> — Crée une banque à partir d'un fichier JSON",
     "manual_admin.access.nav.ai": "<strong>Générateur d'IA</strong> — Crée une banque avec des questions générées par IA",
     "manual_admin.access.home.title": "Page d'accueil",
-    "manual_admin.access.home.p1": "À la connexion, le panneau affiche un résumé du serveur : les <strong>parties en cours</strong> (en salle d'attente ou à quelle question elles en sont, avec salle d'attente ou en mode solitaire, et leur heure de début), les <strong>dernières parties</strong> avec un lien vers l'historique complet et l'état de la <strong>licence</strong>.",
+    "manual_admin.access.home.p1": "À la connexion, le panneau affiche un résumé du serveur : les <strong>parties en cours</strong> (en salle d'attente, pas encore commencées, ou à quelle question elles en sont, avec salle d'attente ou en mode solitaire, et leur heure de début), les <strong>dernières parties</strong> avec un lien vers l'historique complet et l'état de la <strong>licence</strong>.",
     "manual_admin.access.search.lists": "Chaque liste (banques, mélanges, personnalisés et trivial) a aussi sa propre recherche par <strong>nom ou PIN</strong>.",
     "manual_admin.banks.media.cover": "<strong>Image représentative</strong> — Couverture facultative de la banque ou du jeu (JPG, PNG, GIF ou WebP, 1 Mo au maximum).",
     "manual_admin.banks.media.reuse": "<strong>Chemin ou URL</strong> — Réutilisez un fichier déjà envoyé (<code>/uploads/…</code>) ou liez un fichier d'un autre site. Sous chaque fichier envoyé apparaît son chemin, à copier.",

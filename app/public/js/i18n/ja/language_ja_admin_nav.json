@@ -19,7 +19,7 @@
     "admin.home.subtitle": "サーバーの概要とショートカット",
     "admin.home.live_title": "進行中のゲーム",
     "admin.home.live_empty": "進行中のゲームはありません",
-    "admin.home.lobby": "ロビー",
+    "admin.home.lobby": "ロビーで待機中（開始前）",
     "admin.home.question_of": "問題 {n}/{total}",
     "admin.home.players_one": "プレイヤー 1人",
     "admin.home.players_many": "プレイヤー {n}人",

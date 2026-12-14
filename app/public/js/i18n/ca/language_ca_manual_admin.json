@@ -185,7 +185,7 @@
     "manual_admin.access.nav.upload": "<strong>Carregar preguntes</strong> — Crea un banc a partir d'un fitxer JSON",
     "manual_admin.access.nav.ai": "<strong>Generador IA</strong> — Crea un banc amb preguntes generades per IA",
     "manual_admin.access.home.title": "Pàgina d'inici",
-    "manual_admin.access.home.p1": "En entrar, el tauler mostra un resum del servidor: les <strong>partides en curs</strong> (a la sala o a quina pregunta van, si són amb sala o en mode autònom i a quina hora van començar), les <strong>últimes partides</strong> amb enllaç a l'historial complet i l'estat de la <strong>llicència</strong>.",
+    "manual_admin.access.home.p1": "En entrar, el tauler mostra un resum del servidor: les <strong>partides en curs</strong> (al lobby, sense començar, o a quina pregunta van, si són amb sala o en mode autònom i a quina hora van començar), les <strong>últimes partides</strong> amb enllaç a l'historial complet i l'estat de la <strong>llicència</strong>.",
     "manual_admin.access.search.lists": "Cada llista (bancs, barreges, personalitzats i trivial) té, a més, el seu propi cercador per <strong>nom o PIN</strong>.",
     "manual_admin.banks.media.cover": "<strong>Imatge representativa</strong> — Portada opcional del banc o del joc (JPG, PNG, GIF o WebP, màxim 1 MB).",
     "manual_admin.banks.media.reuse": "<strong>Ruta o URL</strong> — Reutilitza un fitxer ja pujat (<code>/uploads/…</code>) o enllaça'n un d'un altre web. Sota cada fitxer pujat apareix la seva ruta per copiar-la.",

@@ -185,7 +185,7 @@
     "manual_admin.access.nav.upload": "<strong>Import Questions</strong> — Create a bank from a JSON file",
     "manual_admin.access.nav.ai": "<strong>AI Generator</strong> — Create a bank with AI-generated questions",
     "manual_admin.access.home.title": "Home page",
-    "manual_admin.access.home.p1": "When you log in, the panel shows a server summary: <strong>games in progress</strong> (in the lobby or which question they are on, whether they use a lobby or solitary mode, and when they started), the <strong>latest games</strong> with a link to the full history, and the <strong>license</strong> status.",
+    "manual_admin.access.home.p1": "When you log in, the panel shows a server summary: <strong>games in progress</strong> (in the lobby, not started, or which question they are on, whether they use a lobby or solitary mode, and when they started), the <strong>latest games</strong> with a link to the full history, and the <strong>license</strong> status.",
     "manual_admin.access.search.lists": "Each list (banks, mixes, custom games and trivial) also has its own search by <strong>name or PIN</strong>.",
     "manual_admin.banks.media.cover": "<strong>Representative image</strong> — Optional cover of the bank or game (JPG, PNG, GIF or WebP, up to 1 MB).",
     "manual_admin.banks.media.reuse": "<strong>Path or URL</strong> — Reuse a file already uploaded (<code>/uploads/…</code>) or link one from another site. Under each uploaded file you see its path so you can copy it.",

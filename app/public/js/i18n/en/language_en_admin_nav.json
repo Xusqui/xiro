@@ -19,7 +19,7 @@
     "admin.home.subtitle": "Server overview and shortcuts",
     "admin.home.live_title": "Games in progress",
     "admin.home.live_empty": "No games in progress",
-    "admin.home.lobby": "In lobby",
+    "admin.home.lobby": "In the lobby, not started",
     "admin.home.question_of": "Question {n} of {total}",
     "admin.home.players_one": "1 player",
     "admin.home.players_many": "{n} players",

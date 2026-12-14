@@ -19,7 +19,7 @@
     "admin.home.subtitle": "Resumo do servidor e accesos rápidos",
     "admin.home.live_title": "Partidas en curso",
     "admin.home.live_empty": "Non hai ningunha partida en curso",
-    "admin.home.lobby": "Na sala",
+    "admin.home.lobby": "No lobby, sen comezar",
     "admin.home.question_of": "Pregunta {n} de {total}",
     "admin.home.players_one": "1 xogador",
     "admin.home.players_many": "{n} xogadores",

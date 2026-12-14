@@ -19,7 +19,7 @@
     "admin.home.subtitle": "Zerbitzariaren laburpena eta lasterbideak",
     "admin.home.live_title": "Abian dauden partidak",
     "admin.home.live_empty": "Ez dago abian dagoen partidarik",
-    "admin.home.lobby": "Gelan",
+    "admin.home.lobby": "Itxarongelan, hasi gabe",
     "admin.home.question_of": "{total}tik {n}. galdera",
     "admin.home.players_one": "Jokalari 1",
     "admin.home.players_many": "{n} jokalari",

@@ -185,7 +185,7 @@
     "manual_admin.access.nav.upload": "<strong>Fragen laden</strong> — Erstellt eine Fragenbank aus einer JSON-Datei",
     "manual_admin.access.nav.ai": "<strong>KI-Generator</strong> — Erstellt eine Fragenbank mit KI-generierten Fragen",
     "manual_admin.access.home.title": "Startseite",
-    "manual_admin.access.home.p1": "Nach der Anmeldung zeigt das Panel eine Serverübersicht: <strong>laufende Spiele</strong> (im Wartesaal oder bei welcher Frage, mit Lobby oder im Solospiel-Modus und wann sie gestartet sind), die <strong>letzten Spiele</strong> mit Link zum vollständigen Verlauf und den Status der <strong>Lizenz</strong>.",
+    "manual_admin.access.home.p1": "Nach der Anmeldung zeigt das Panel eine Serverübersicht: <strong>laufende Spiele</strong> (in der Lobby, noch nicht gestartet, oder bei welcher Frage, mit Lobby oder im Solospiel-Modus und wann sie gestartet sind), die <strong>letzten Spiele</strong> mit Link zum vollständigen Verlauf und den Status der <strong>Lizenz</strong>.",
     "manual_admin.access.search.lists": "Jede Liste (Fragenbanken, Mischungen, benutzerdefinierte Spiele und Trivial) hat zudem eine eigene Suche nach <strong>Name oder PIN</strong>.",
     "manual_admin.banks.media.cover": "<strong>Repräsentatives Bild</strong> — Optionales Titelbild der Fragenbank oder des Spiels (JPG, PNG, GIF oder WebP, höchstens 1 MB).",
     "manual_admin.banks.media.reuse": "<strong>Pfad oder URL</strong> — Verwende eine bereits hochgeladene Datei erneut (<code>/uploads/…</code>) oder verlinke eine von einer anderen Website. Unter jeder hochgeladenen Datei steht ihr Pfad zum Kopieren.",

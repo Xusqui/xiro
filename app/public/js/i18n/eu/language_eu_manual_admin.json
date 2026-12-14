@@ -185,7 +185,7 @@
     "manual_admin.access.nav.upload": "<strong>Kargatu galderak</strong> — Banku bat sortzen du JSON fitxategi batetik",
     "manual_admin.access.nav.ai": "<strong>AI sorgailua</strong> — Banku bat sortzen du AAk sortutako galderekin",
     "manual_admin.access.home.title": "Hasierako orria",
-    "manual_admin.access.home.p1": "Sartzean, panelak zerbitzariaren laburpen bat erakusten du: <strong>abian dauden partidak</strong> (gelan edo zein galderatan doazen, gelarekin edo modu autonomoan diren eta zer ordutan hasi ziren), <strong>azken partidak</strong> historia osorako estekarekin eta <strong>lizentziaren</strong> egoera.",
+    "manual_admin.access.home.p1": "Sartzean, panelak zerbitzariaren laburpen bat erakusten du: <strong>abian dauden partidak</strong> (itxarongelan, hasi gabe, edo zein galderatan doazen, gelarekin edo modu autonomoan diren eta zer ordutan hasi ziren), <strong>azken partidak</strong> historia osorako estekarekin eta <strong>lizentziaren</strong> egoera.",
     "manual_admin.access.search.lists": "Zerrenda bakoitzak (bankuak, nahasketak, pertsonalizatuak eta trivial) bere bilatzailea ere badu, <strong>izenaren edo PINaren</strong> arabera.",
     "manual_admin.banks.media.cover": "<strong>Irudi adierazgarria</strong> — Bankuaren edo jokoaren aukerako azala (JPG, PNG, GIF edo WebP, gehienez 1 MB).",
     "manual_admin.banks.media.reuse": "<strong>Bide-izena edo URLa</strong> — Berrerabili dagoeneko igotako fitxategi bat (<code>/uploads/…</code>) edo estekatu beste webgune batekoa. Igotako fitxategi bakoitzaren azpian bere bide-izena agertzen da, kopiatzeko.",

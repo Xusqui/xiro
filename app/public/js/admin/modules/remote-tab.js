@@ -34,12 +34,12 @@ function liveSessionPlayersText(session) {
 }
 
 /**
- * Por dónde va la partida: en sala o en qué pregunta.
+ * Por dónde va la partida: en el lobby sin empezar o en qué pregunta.
  * @param {{state: string, currentIndex?: number, totalQuestions?: number}} session
  * @returns {string}
  */
 function liveSessionProgressText(session) {
-    if (session.state === 'lobby') return _t('admin.home.lobby', null, 'En sala');
+    if (session.state === 'lobby') return _t('admin.home.lobby', null, 'En el lobby, sin empezar');
     const position = { n: (session.currentIndex || 0) + 1, total: session.totalQuestions || 0 };
     return _t('admin.home.question_of', position, 'Pregunta {n} de {total}');
 }

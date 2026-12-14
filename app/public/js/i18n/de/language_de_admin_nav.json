@@ -19,7 +19,7 @@
     "admin.home.subtitle": "Serverübersicht und Schnellzugriffe",
     "admin.home.live_title": "Laufende Spiele",
     "admin.home.live_empty": "Keine laufenden Spiele",
-    "admin.home.lobby": "In der Lobby",
+    "admin.home.lobby": "In der Lobby, noch nicht gestartet",
     "admin.home.question_of": "Frage {n} von {total}",
     "admin.home.players_one": "1 Spieler",
     "admin.home.players_many": "{n} Spieler",

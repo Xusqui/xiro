@@ -19,7 +19,7 @@
     "admin.home.subtitle": "服务器概览与快捷入口",
     "admin.home.live_title": "进行中的游戏",
     "admin.home.live_empty": "当前没有进行中的游戏",
-    "admin.home.lobby": "大厅中",
+    "admin.home.lobby": "在大厅中，尚未开始",
     "admin.home.question_of": "第 {n}/{total} 题",
     "admin.home.players_one": "1 名玩家",
     "admin.home.players_many": "{n} 名玩家",
