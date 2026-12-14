@@ -140,6 +140,8 @@
     "admin.config.ui.animacion_inicio_desc": "每局游戏开始前，在主持人屏幕、电视和手机上显示 XiRo! 动画标志和 3、2、1、0 倒计时。",
     "admin.config.ui.podio_3d_label": "3D 领奖台",
     "admin.config.ui.podio_3d_desc": "游戏结束时，前三名会在主持人屏幕上以 3D 方块升起，并为冠军撒下彩纸。如果电脑不支持 WebGL2，或关闭此选项，领奖台将以列表形式显示。",
+    "admin.config.ui.logo_edition_label": "XiRo! 徽标",
+    "admin.config.ui.logo_edition_desc": "选择所有页面上的徽标图案。部分版本会在首页、游戏选择界面和主持人大厅添加轻柔的背景动画，例如圣诞版的雪花，游戏进行中不会出现。如果关闭了动态背景，则不会显示。已打开的页面在重新加载后生效。",
     "admin.config.ui.musica_partida_label": "游戏音乐",
     "admin.config.ui.musica_partida_desc": "游戏开始时主持人屏幕播放音乐（大厅、紧张感逐渐升高的题目、揭晓答案、排行榜和领奖台）。主持人可在 ⋯ 菜单中暂停。",
     "admin.config.ui.personalization_label": "自定义界面",

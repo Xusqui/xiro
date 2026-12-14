@@ -4,7 +4,8 @@
  * (admin-savebar.js). Subir y borrar imágenes de personalización son la excepción
  * (operaciones de fichero inmediatas).
  * Depende de: config-panel.js, config-panel-ui.js, config-panel-fireworks.js,
- * config-personalization.js, config-reactions.js, config-team-names.js y unsaved-changes.js.
+ * config-personalization.js, config-reactions.js, config-team-names.js,
+ * config-logo-edition.js y unsaved-changes.js.
  */
 
 let _configPanelDelegationReady = false;
@@ -44,6 +45,10 @@ const _CONFIG_CLICK_ACTIONS = {
     'set-tv-card-mode': el => {
         if (el.dataset.mode) setTvCardMode(el.dataset.mode, el);
     },
+    'pick-logo-edition': el => {
+        if (el.dataset.edition) selectLogoEdition(el.dataset.edition);
+    },
+    'toggle-logo-animation': el => toggleLogoAnimation(el.checked),
     'preview-fireworks': () => previewFireworks(),
     'toggle-sensitive': el => {
         if (el.dataset.key) toggleSensitiveField(el.dataset.key);

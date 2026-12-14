@@ -428,6 +428,7 @@ Gestión con `./manage.sh start | stop | restart | status | logs | backup | rest
 - **Historial de partidas** con exportación CSV/JSON y visor gráfico de resultados
 - **Modo solitario** (`standalone.html`) para practicar sin presentador
 - Interfaz en **10 idiomas**
+- **Ediciones del logo**: clásica o navideña, con una nevada suave opcional en la portada y en el lobby
 - **Autoalojable** con Docker Compose: en tu ordenador, tu NAS o un servidor externo
 
 ---

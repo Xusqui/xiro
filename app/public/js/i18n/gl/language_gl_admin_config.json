@@ -140,6 +140,8 @@
     "admin.config.ui.animacion_inicio_desc": "Amosa o logo de XiRo! animado e unha conta atrás 3, 2, 1, 0 no presentador, na TV e nos móbiles antes de comezar cada partida.",
     "admin.config.ui.podio_3d_label": "Podio 3D",
     "admin.config.ui.podio_3d_desc": "Ao rematar a partida, o 1º, o 2º e o 3º soben no presentador como bloques 3D, con confeti para o gañador. Se o ordenador non ten WebGL2, ou se se desactiva, o podio móstrase en filas.",
+    "admin.config.ui.logo_edition_label": "Logo de XiRo!",
+    "admin.config.ui.logo_edition_desc": "Escolle o debuxo do logo en todas as páxinas. Algunhas edicións engaden unha animación suave de fondo, como a neve do Nadal, na portada, na selección de xogo e no lobby do presentador, nunca durante a partida. Se o fondo animado está desactivado, non aparece. As páxinas xa abertas estréano ao recargalas.",
     "admin.config.ui.musica_partida_label": "Música da partida",
     "admin.config.ui.musica_partida_desc": "A partida comeza con música no presentador (lobby, preguntas con tensión crecente, revelación, marcador e podio). O presentador pode pausala dende o menú ⋯.",
     "admin.config.ui.personalization_label": "Personalizar interface",

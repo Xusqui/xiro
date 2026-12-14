@@ -31,6 +31,7 @@ const standaloneAccessGuard = require('./middlewares/standaloneAccessGuard');
 const assetVersioningMiddleware = require('./middlewares/assetVersioning');
 const { createCompressedAssetCache } = require('./middlewares/compressedAssetCache');
 const { staticCacheControl } = require('./middlewares/staticCacheControl');
+const { createLogoEditionMiddleware } = require('./middlewares/logoEdition');
 const { uploadsSvgPolicy } = require('./middlewares/uploadsSvgPolicy');
 const metricsMiddleware = require('./middlewares/metrics.middleware');
 const { traceMiddleware } = require('./infrastructure/observability/trace-context');
@@ -149,6 +150,9 @@ app.use(standaloneAccessGuard);
 
 // Reescribe ?v=... de assets (.js/.css/.svg) con hash de contenido antes de servir estático
 app.use(assetVersioningMiddleware);
+
+// Logo de la edición elegida en Configuración → Interfaz
+app.use(createLogoEditionMiddleware(assetVersioningMiddleware.versionOf));
 
 // SVG de /uploads/: CSP de sandbox para que no ejecuten nada aunque se abran directamente
 app.use(uploadsSvgPolicy);

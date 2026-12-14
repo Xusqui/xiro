@@ -428,6 +428,7 @@ Manage it with `./manage.sh start | stop | restart | status | logs | backup | re
 - **Game history** with CSV/JSON export and a graphical results viewer
 - **Solo mode** (`standalone.html`) to practice without a presenter
 - **10 languages** in the interface
+- **Logo editions**: classic or Christmas, with optional gentle snowfall on the home page and in the lobby
 - **Self-hostable** with Docker Compose: on your computer, your NAS or an external server
 
 ---

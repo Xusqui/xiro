@@ -12,6 +12,8 @@
     "manual_admin.tools.interfaz.animacion_inicio_desc": "每局游戏开始前（包括问答棋盘模式），主持人屏幕、电视和手机会显示 XiRo! 动画标志和 <strong>3、2、1、0</strong> 倒计时。仅主持人端有声音。第一题的计时在片头结束后才开始。默认开启。",
     "manual_admin.tools.interfaz.podio_3d": "3D 领奖台",
     "manual_admin.tools.interfaz.podio_3d_desc": "在主持人的最终领奖台上，前三名随音乐节奏以金、银、铜色 3D 方块升起，彩纸落在冠军身上。第 4 到第 10 名仍以列表显示在下方。如果系统开启了“减弱动态效果”，方块会直接以搭好的样子出现，且没有彩纸。如果浏览器不支持 WebGL2，领奖台照常以列表显示。默认开启。",
+    "manual_admin.tools.interfaz.logo_edition": "XiRo! 徽标",
+    "manual_admin.tools.interfaz.logo_edition_desc": "更改所有页面上的徽标图案，包括每局游戏开始前的片头。除<strong>经典</strong>版外，还有<strong>圣诞</strong>等节日版本。部分版本会在首页、游戏选择界面和主持人大厅添加轻柔的背景动画（圣诞版为雪花）；游戏开始后动画会停止，玩家手机和电视版上不会出现。如果关闭了<em>动态背景</em>，或系统要求减少动态效果，也不会显示。取消勾选卡片上的复选框（圣诞版为“雪花”）可关闭动画，徽标保持不变。已打开的页面在重新加载后生效。",
     "manual_admin.tools.interfaz.reactions": "表情回应",
     "manual_admin.tools.interfaz.reactions_desc": "没有题目进行时（大厅、幻灯片、作答后（团队模式下为全队作答后）、揭晓答案和排行榜），玩家可以用手机发送表情，表情会沿主持人屏幕和电视右侧的一列飘起。表情回应是匿名的，不计分。按顺序选择栏中的<strong>6 个表情</strong>，或点击<em>恢复默认</em>。主持人可在游戏中通过 ⋯ 菜单、<strong>R</strong> 键或遥控器将其静音。更改对新游戏生效。",
     "manual_admin.tools.interfaz.avatars": "玩家头像",

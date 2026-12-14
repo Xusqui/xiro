@@ -27,6 +27,7 @@ const { injectModulePreloads, staticImportPaths } = require('./modulePreload');
 const { createScriptBundles, isStrictScript } = require('./scriptBundles');
 const { createI18nBundles } = require('./i18nBundles');
 const { createModuleBundles } = require('./moduleBundles');
+const { editionFileFor } = require('./logoEdition');
 
 const PUBLIC_DIR = path.join(__dirname, '..', 'public');
 
@@ -104,7 +105,8 @@ function parseDeps(content, absPath) {
         .filter(Boolean);
 }
 
-function getFileInfo(absPath) {
+function getFileInfo(requestedPath) {
+    const absPath = editionFileFor(requestedPath);
     try {
         const stat = fs.statSync(absPath);
         const cached = fileInfoCache.get(absPath);
@@ -376,3 +378,6 @@ function assetVersioningMiddleware(req, res, next) {
 }
 
 module.exports = assetVersioningMiddleware;
+
+/** Hash actual de un asset ("/images/logo.svg"), o null si no existe. Lo usa logoEdition.js. */
+module.exports.versionOf = assetPath => hashFor(assetPath, PUBLIC_DIR);

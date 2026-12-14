@@ -14,6 +14,7 @@ const { authenticateAdmin, authorizeAdmin } = require('../middlewares/auth');
 const uiSettings = require('../config/ui-settings');
 const runtimeConfig = require('../config/runtime-config');
 const logger = require('../config/logger');
+const logoEditions = require('../public/js/core/logo-editions.js');
 
 const router = express.Router();
 
@@ -64,6 +65,9 @@ router.get('/api/ui-settings', (req, res) => {
     const settings = uiSettings.getAll();
     // Tiempo por defecto de las preguntas nuevas en el editor de bancos (Config → Partidas)
     settings.questionTimeLimit = runtimeConfig.get('QUESTION_TIME_LIMIT');
+    // Animación de fondo que toca ver, o null (logo-edition-animation.js)
+    settings.logoAnimation =
+        settings.logoAnimationEnabled === false ? null : logoEditions.animationOf(settings.logoEdition);
     res.setHeader('Cache-Control', UI_SETTINGS_CACHE_CONTROL);
     res.json(settings);
 });

@@ -11,6 +11,7 @@ const path = require('path');
 const musicSettings = require('../public/js/audio/music-settings.js');
 const reactionsCatalog = require('../public/js/core/reactions-catalog.js');
 const avatarsCatalog = require('../public/js/core/avatars-catalog.js');
+const logoEditions = require('../public/js/core/logo-editions.js');
 
 // UI_OVERRIDES_FILE: la plantilla de despliegue monta una carpeta (/data/config) en vez del fichero suelto
 const SETTINGS_FILE = process.env.UI_OVERRIDES_FILE || path.join(__dirname, 'ui-overrides.json');
@@ -66,6 +67,10 @@ const DEFAULTS = {
     emojiReactions: true,
     reactionSet: reactionsCatalog.DEFAULT_SET.slice(), // Los 6 emojis de la barra del jugador
 
+    // Dibujo del logo de XiRo! en todas las páginas (public/js/core/logo-editions.js)
+    logoEdition: logoEditions.DEFAULT_ID,
+    logoAnimationEnabled: true, // Animación de fondo de la edición (la nieve de Navidad), si la tiene
+
     // Avatar que el jugador elige al unirse (lobby, ranking y podio)
     playerAvatars: true,
     avatarSet: avatarsCatalog.DEFAULT_SET.slice() // Los avatares que se ofrecen (4 o más)
@@ -79,6 +84,7 @@ let _store = { ...DEFAULTS };
 const BOOLEAN_SETTINGS = new Set([
     'showStandaloneCard',
     'animarFondo',
+    'logoAnimationEnabled',
     'animacionInicio',
     'musicaPartida',
     'podio3d',
@@ -300,6 +306,14 @@ function set(key, value) {
         const error = musicSettings.firstError(value);
         if (error) throw new Error(error);
         _store[key] = musicSettings.normalize(value);
+        return;
+    }
+
+    if (key === 'logoEdition') {
+        if (!logoEditions.isKnown(value)) {
+            throw new Error('logoEdition debe ser: ' + logoEditions.IDS.join(', '));
+        }
+        _store[key] = value;
         return;
     }
 

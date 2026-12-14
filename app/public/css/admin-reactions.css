@@ -2,6 +2,7 @@
  * Selector de las reacciones con emoji (admin → Configuración → Interfaz).
  * Vista previa con el mismo aspecto que la bandeja del jugador (píldora berenjena, teclas
  * blancas) y rejilla del catálogo: elegidos en ciruela con su orden.
+ * Al final, la vista previa de las ediciones del logo (config-logo-edition.js).
  */
 
 .rx-count {
@@ -124,4 +125,46 @@
     .rx-pick:hover:not(:disabled) {
         transform: none;
     }
+}
+
+/* Fondo oscuro: el borde blanco del logo no se vería sobre la tarjeta blanca */
+.logo-edition-preview {
+    display: flex;
+    justify-content: center;
+    padding: 12px;
+    border-radius: 8px;
+    background: var(--aubergine-900, #3f2746);
+}
+
+.logo-edition-preview img {
+    width: auto;
+    max-width: 100%;
+    height: 80px;
+    object-fit: contain;
+}
+
+.logo-edition-animation {
+    display: flex;
+    justify-content: center;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #e2e8f0;
+}
+
+/* El display de arriba gana al [hidden] del navegador */
+.logo-edition-animation[hidden] {
+    display: none;
+}
+
+.logo-edition-animation .xiro-checkbox {
+    --checkbox-color: #475569;
+}
+
+/* Aquí la casilla no tiene otro rótulo al lado: su texto, oculto en checkbox.css, se muestra */
+.logo-edition-animation .xiro-checkbox .checkmark__text {
+    position: static;
+    width: auto;
+    height: auto;
+    clip: auto;
+    font-size: 0.875rem;
 }
