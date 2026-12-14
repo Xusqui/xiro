@@ -1,5 +1,17 @@
 # Historial de versiones de XiRo!
 
+## 3.23.x
+
+### 3.23.0 — 2026-12-14 · `v3.23.0`
+- **style(admin):** cada sección del panel Ajustes de los editores tiene su propio fondo
+- **style(admin):** las secciones del panel Ajustes de los editores van hundidas sobre un fondo propio
+- **feat(admin):** ediciones del logo de XiRo!, con una navideña y nieve opcional
+  - El logo se elige en Configuración → Interfaz y cambia en todas las páginas
+  - La edición navideña trae nieve en la portada y en el presentador antes de la partida, con su casilla para quitarla
+  - Añadir una edición: dos SVG y una ficha en logo-editions.js
+
+---
+
 ## 3.22.x
 
 ### 3.22.13 — 2026-12-14 · `v3.22.13`
