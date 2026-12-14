@@ -177,8 +177,11 @@ function renderAdminHome(editorArea) {
         </div>`);
 
     _renderAdminHomeLicense();
-    _renderAdminHomeLive();
-    _renderAdminHomeRecent();
+    // El servidor reserva las listas de partidas a los administradores: un editor solo recibiría un 403
+    if (isAdmin()) {
+        _renderAdminHomeLive();
+        _renderAdminHomeRecent();
+    }
 }
 
 function _adminHomeFetch(url, withAuth) {
@@ -230,7 +233,6 @@ function _adminHomeLiveRow(session) {
 
 async function _renderAdminHomeLive() {
     const box = document.getElementById('admin-home-live');
-    // Solo administradores: para un editor responde 403 y el bloque no aparece
     const data = await _adminHomeFetch('/api/admin/active-sessions', true);
     if (!box || !data || !Array.isArray(data.sessions)) return;
     const body =
