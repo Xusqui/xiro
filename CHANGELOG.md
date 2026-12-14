@@ -2,6 +2,9 @@
 
 ## 3.22.x
 
+### 3.22.13 — 2026-12-14 · `v3.22.13`
+- **fix(admin):** la portada no pide las listas de partidas a los editores
+
 ### 3.22.12 — 2026-12-14 · `v3.22.12`
 - **fix(admin):** entrar directo con la sesión guardada aunque la página ya haya cargado
   - El panel esperaba a DOMContentLoaded para comprobar la sesión. Si el script llegaba después de ese evento (por ejemplo, con Rocket Loader de Cloudflare), no la comprobaba y volvía a pedir usuario y contraseña.
