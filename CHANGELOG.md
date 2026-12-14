@@ -2,6 +2,12 @@
 
 ## 3.23.x
 
+### 3.23.1 — 2026-12-14 · `v3.23.1`
+- **fix(admin):** el logo elegido cambia a la vez en todos los workers
+  - Guardar otra edición avisa a los demás workers por cache-invalidate
+  - La versión de los módulos cambia junto con el dibujo del logo
+  - La nieve rehace su lienzo una vez por fotograma al cambiar el tamaño de la ventana
+
 ### 3.23.0 — 2026-12-14 · `v3.23.0`
 - **style(admin):** cada sección del panel Ajustes de los editores tiene su propio fondo
 - **style(admin):** las secciones del panel Ajustes de los editores van hundidas sobre un fondo propio
