@@ -27,7 +27,7 @@ const { injectModulePreloads, staticImportPaths } = require('./modulePreload');
 const { createScriptBundles, isStrictScript } = require('./scriptBundles');
 const { createI18nBundles } = require('./i18nBundles');
 const { createModuleBundles } = require('./moduleBundles');
-const { editionFileFor } = require('./logoEdition');
+const { currentEdition, editionFileFor } = require('./logoEdition');
 
 const PUBLIC_DIR = path.join(__dirname, '..', 'public');
 
@@ -52,7 +52,7 @@ const HAS_JS_IMPORT_REGEX = new RegExp(JS_IMPORT_REGEX.source);
 const MODULE_VERSION_TTL_MS = 1000;
 
 const fileInfoCache = new Map(); // abs → { mtimeMs, hash, imports }
-const moduleVersionCache = new Map(); // abs → { hash, at }
+const moduleVersionCache = new Map(); // abs → { hash, at, edition }
 
 // i18n-core.js pide los diccionarios JSON con ?v=CONFIG.version; esas URLs no
 // pasan por aquí, así que se sustituye CONFIG.version por un hash de todos los
@@ -135,8 +135,10 @@ function getFileInfo(requestedPath) {
 // cargaría dos copias del mismo módulo, cada una con su propio estado.
 // Se recorre el conjunto de ficheros alcanzables, así que los ciclos no son problema.
 function getModuleVersion(absPath) {
+    // Con otra edición del logo cambia el contenido servido: la versión de antes lo guardaría un año
+    const edition = currentEdition();
     const cached = moduleVersionCache.get(absPath);
-    if (cached && Date.now() - cached.at < MODULE_VERSION_TTL_MS) {
+    if (cached && cached.edition === edition && Date.now() - cached.at < MODULE_VERSION_TTL_MS) {
         return cached.hash;
     }
     const seen = new Map();
@@ -157,7 +159,7 @@ function getModuleVersion(absPath) {
         .sort()
         .join('\n');
     const hash = sha1(digest);
-    moduleVersionCache.set(absPath, { hash, at: Date.now() });
+    moduleVersionCache.set(absPath, { hash, at: Date.now(), edition });
     return hash;
 }
 

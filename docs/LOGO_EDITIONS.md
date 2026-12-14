@@ -47,10 +47,10 @@ leaves: {
   - `assetVersioning.js` hashes the drawing really served (`editionFileFor`), so changing the edition changes every `?v=` that depends on the logo, presenter and player bundles included. Nothing to purge.
   - A year of cache only when the `?v=` asked for is that of the drawing served; otherwise `no-cache`. Without that check, a page from before the change could store one edition under the URL of the other for a year.
   - `/images/logo-editions/<id>/logo.svg` is the admin preview: that edition, whatever is saved. The classic drawings are in `logo-editions/classic/` and, identical, in `images/` (a test compares them): change both. A path and not a `?parameter`: a cache or an old server that ignores the parameter would show the same drawing for every edition.
-  - The setting is read from disk at most once per second and worker.
+  - The setting is read from disk at most once per second and worker. Saving it clears that copy in every worker (`logoEditionCache.invalidate()`, channel `cache-invalidate`); the second is only the fallback without Redis. The module versions of `assetVersioning.js` remember the edition they were computed with, so logo and `?v=` change together.
   - Not covered: the favicon and the plain-HTTP warning page (`insecureAccessPage.js`), always classic.
 - **Admin panel** (`js/admin/modules/config-logo-edition.js`): one card per edition. The chosen one, if it has an animation, shows a checkbox with its name («Nieve») that turns the animation off and keeps the logo. One setting for every edition.
 - **Background animation:** `GET /api/ui-settings` adds `logoAnimation`, the id of the animation to show or `null`.
   - `js/core/logo-edition-animation.js` decides when: home page always; presenter only before the game (game selection, mode and team setup, lobby), following `#lobby-main` with a `MutationObserver`. Never on phones, TV or standalone.
-  - `js/core/ambient-particles.js` draws it on a fixed canvas behind the content (`z-index: -1`, like the leaves): particles with depth, shared wind and individual sway.
+  - `js/core/ambient-particles.js` draws it on a fixed canvas behind the content (`z-index: -1`, like the leaves): particles with depth, shared wind and individual sway. A window resize rebuilds the canvas once, in the next frame.
   - Nothing is shown when `animarFondo` is off, with `prefers-reduced-motion`, or on browsers without CSS grid (webOS 3.5).

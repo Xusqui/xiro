@@ -5,6 +5,7 @@
  */
 const path = require('path');
 const uiSettings = require('../config/ui-settings');
+const invalidationBus = require('../services/cache-invalidation-bus');
 const logoEditions = require('../public/js/core/logo-editions.js');
 
 const IMAGES_DIR = path.join(__dirname, '..', 'public', 'images');
@@ -12,7 +13,8 @@ const EDITIONS_DIR = path.join(IMAGES_DIR, 'logo-editions');
 const LOGO_FILES = new Set(['logo.svg', 'minilogo.svg']);
 // Con la carpeta de una edición, su dibujo aunque no sea la elegida: la vista previa del panel
 const LOGO_PATH_REGEX = /^\/images\/(?:logo-editions\/([a-z0-9-]+)\/)?((?:mini)?logo\.svg)$/;
-// El ajuste vive en un fichero: se relee como mucho una vez por segundo, igual que las versiones de los módulos
+// El ajuste vive en un fichero: se relee como mucho una vez por segundo, igual que las versiones de los módulos.
+// Al guardarlo se olvida al momento en todos los workers; el plazo queda por si Redis no responde.
 const EDITION_TTL_MS = 1000;
 const ONE_YEAR_IMMUTABLE = 'public, max-age=31536000, immutable';
 
@@ -24,6 +26,19 @@ function currentEdition() {
     }
     return savedEdition.id;
 }
+
+/** Olvida la edición leída: en este worker con invalidateLocal(), en todos con invalidate(). */
+const logoEditionCache = {
+    invalidate() {
+        this.invalidateLocal();
+        invalidationBus.broadcast('logoEdition', 'invalidate');
+    },
+    invalidateLocal() {
+        savedEdition = null;
+    }
+};
+
+invalidationBus.registerCache('logoEdition', logoEditionCache, ['invalidate']);
 
 /**
  * @param {string} absPath - Ruta absoluta de un fichero de public/
@@ -59,4 +74,4 @@ function createLogoEditionMiddleware(versionOf) {
     };
 }
 
-module.exports = { editionFileFor, createLogoEditionMiddleware };
+module.exports = { currentEdition, editionFileFor, createLogoEditionMiddleware, logoEditionCache };

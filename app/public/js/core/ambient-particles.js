@@ -115,11 +115,14 @@
         return canvas;
     }
 
+    function forgetSize() {
+        active.size = null; // rehacer el canvas es caro: lo hace, una sola vez, el siguiente fotograma
+    }
+
     function fitToWindow() {
         var ratio = Math.min(MAX_PIXEL_RATIO, window.devicePixelRatio || 1);
-        var size = { width: window.innerWidth, height: window.innerHeight };
+        var size = (active.size = { width: window.innerWidth, height: window.innerHeight });
         var count = countFor(active.preset, size.width, size.height);
-        active.size = size;
         active.canvas.width = Math.round(size.width * ratio);
         active.canvas.height = Math.round(size.height * ratio);
         active.context.setTransform(ratio, 0, 0, ratio, 0, 0);
@@ -128,6 +131,7 @@
     }
 
     function drawFrame(now) {
+        if (!active.size) fitToWindow();
         // Con tope: al volver de una pestaña oculta todo sigue donde estaba, sin salto
         var elapsed = active.lastTime === null ? 0 : Math.min(MAX_STEP_S, (now - active.lastTime) / 1000);
         active.lastTime = now;
@@ -146,14 +150,13 @@
         if (!context) return;
         active = { preset: preset, canvas: canvas, context: context, particles: [], lastTime: null, seconds: 0 };
         active.sprites = createSprites(preset);
-        fitToWindow();
-        window.addEventListener('resize', fitToWindow);
+        window.addEventListener('resize', forgetSize);
         active.frameId = requestAnimationFrame(drawFrame);
     }
 
     function remove() {
         cancelAnimationFrame(active.frameId);
-        window.removeEventListener('resize', fitToWindow);
+        window.removeEventListener('resize', forgetSize);
         if (active.canvas.parentNode) active.canvas.parentNode.removeChild(active.canvas);
         active = null;
     }

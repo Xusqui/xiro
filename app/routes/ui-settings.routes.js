@@ -11,6 +11,7 @@ const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
 const { authenticateAdmin, authorizeAdmin } = require('../middlewares/auth');
+const { logoEditionCache } = require('../middlewares/logoEdition');
 const uiSettings = require('../config/ui-settings');
 const runtimeConfig = require('../config/runtime-config');
 const logger = require('../config/logger');
@@ -188,6 +189,7 @@ router.post('/api/admin/ui-settings', authenticateAdmin, authorizeAdmin, (req, r
     } catch (err) {
         return respondSaveFailed(res, key, err);
     }
+    if (key === 'logoEdition') logoEditionCache.invalidate();
     logger.info('UI setting updated', { key, value });
     res.json({ success: true });
 });
