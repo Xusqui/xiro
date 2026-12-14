@@ -25,6 +25,7 @@ const { configureHelmet, configureCORS } = require('./middlewares/security');
 const { clientIpMiddleware } = require('./middlewares/client-ip');
 const { errorHandler, notFoundHandler } = require('./middlewares/errorHandler');
 const maintenanceMiddleware = require('./middlewares/maintenanceMode');
+const insecureAccessGuard = require('./middlewares/insecureAccessGuard');
 const tvAccessGuard = require('./middlewares/tvAccessGuard');
 const standaloneAccessGuard = require('./middlewares/standaloneAccessGuard');
 const assetVersioningMiddleware = require('./middlewares/assetVersioning');
@@ -136,6 +137,9 @@ app.use(
         level: 6 // Balance entre CPU y compresión (1-9)
     })
 );
+
+// Por http:// sin proxy delante (IP, localhost) no se puede jugar: aviso en los 10 idiomas en vez de una página rota.
+app.use(insecureAccessGuard);
 
 // Bloquea acceso directo a /tv.html si la tarjeta de TV está deshabilitada.
 app.use(tvAccessGuard);

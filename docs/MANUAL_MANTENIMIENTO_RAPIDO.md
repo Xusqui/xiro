@@ -256,6 +256,12 @@ docker logs xiro_backend 2>&1 | grep -aE "Login (failed|blocked)"
 
 La `ip` del log es la del visitante, también con Cloudflare delante. Si ves una de Cloudflare (`104.16.x`–`104.23.x`, `162.158.x`, `172.64.x`–`172.71.x`), el proxy inverso no está dejando pasar la cabecera `CF-Connecting-IP`, o Cloudflare ha estrenado un rango que falta en `app/middlewares/client-ip.js`.
 
+### Problema: al abrir XiRo! sale «Hace falta una conexión segura»
+
+Sale al abrir una página por `http://` directamente en el servidor (IP, `localhost` o nombre del equipo). Se entra por el dominio, con `https://`.
+
+Si sale también con el dominio, al proxy inverso le faltan las cabeceras `X-Forwarded-For` y `X-Forwarded-Proto`. `/ready`, `/live` y `/api/` responden siempre. El filtro está en `app/middlewares/insecureAccessGuard.js`.
+
 ### Problema: Auto-reveal no funciona en algunas preguntas
 **Síntoma**: Al contestar todos los jugadores, 1 o 2 preguntas de cada 4 no se auto-revelan. Se revelan pasados ~5-8 segundos por timeout.  
 **Causa**: La clave Redis del reveal lock (`game:reveal-lock:{roomId}`) no incluía el índice de pregunta. El lock de la pregunta N (TTL 8s) bloqueaba a la N+1.  

@@ -1,0 +1,225 @@
+/* Aviso de conexión no segura. También lo ven televisores con Chromium 38: sin grid, gap, variables ni clamp(). */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+    background: #f9b518;
+    background: linear-gradient(135deg, #8ab817 0%, #f9b518 50%, #e65453 100%);
+}
+
+body {
+    margin: 0;
+    color: #1e293b;
+    font: 400 16px/1.5 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
+    -webkit-text-size-adjust: 100%;
+}
+
+::selection {
+    background: #5f285b;
+    color: #ffffff;
+}
+
+main {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 24px 16px 40px;
+}
+
+h1 {
+    margin: 0;
+    line-height: 0;
+}
+
+/* El camaleón señala la dirección buena */
+.signpost {
+    display: flex;
+    align-items: center;
+    margin: 8px 0 32px;
+}
+
+.mascot {
+    flex: none;
+    width: 220px;
+    height: 220px;
+    margin-right: 12px;
+}
+
+.addresses {
+    flex: 1;
+    min-width: 0;
+    padding: 24px;
+    border-radius: 24px;
+    background: #ffffff;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+}
+
+.address {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    overflow-wrap: anywhere;
+    word-wrap: break-word;
+}
+
+.address span,
+.address s {
+    min-width: 0;
+}
+
+.padlock {
+    flex: none;
+    margin-right: 12px;
+}
+
+.address-insecure {
+    padding: 0 20px;
+    color: #b42d2c;
+    font-size: 18px;
+}
+
+.address-secure {
+    margin-top: 16px;
+    padding: 16px 20px;
+    border-radius: 16px;
+    background: #557400;
+    color: #ffffff;
+    font-size: 26px;
+    font-weight: 900;
+    line-height: 1.2;
+    text-decoration: none;
+    -webkit-transition: background-color 0.2s;
+    transition: background-color 0.2s;
+}
+
+.address-secure:hover {
+    background: #445e02;
+}
+
+.address-secure:focus {
+    outline: 4px solid #5f285b;
+    outline-offset: 3px;
+}
+
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    margin: -8px;
+}
+
+.card {
+    width: calc(33.333% - 16px);
+    margin: 8px;
+    padding: 24px;
+    border-radius: 24px;
+    background: #ffffff;
+}
+
+.card h2 {
+    margin: 0 0 12px;
+    color: #793475;
+    font-size: 22px;
+    font-weight: 900;
+    line-height: 1.1;
+}
+
+.card p {
+    margin: 0;
+}
+
+.card .card-title {
+    margin-bottom: 4px;
+    font-weight: 700;
+}
+
+/* El idioma del navegador, primero y a todo el ancho */
+.card:first-child {
+    width: calc(100% - 16px);
+    padding: 32px;
+    background: #793475;
+    color: #ffffff;
+    font-size: 20px;
+}
+
+.card:first-child h2 {
+    color: #ffffff;
+    font-size: 22px;
+}
+
+.card:first-child .card-title {
+    margin-bottom: 8px;
+    font-size: 32px;
+    font-weight: 900;
+    line-height: 1.15;
+}
+
+@media (max-width: 860px) {
+    .card {
+        width: calc(50% - 16px);
+    }
+
+    /* Nueve tarjetas en dos columnas: la última cierra la fila */
+    .card:last-child {
+        width: calc(100% - 16px);
+    }
+}
+
+@media (max-width: 600px) {
+    main {
+        padding-top: 16px;
+    }
+
+    h1 img {
+        width: 137px;
+        height: 60px;
+    }
+
+    .signpost {
+        margin: 4px 0 20px;
+    }
+
+    .mascot {
+        width: 96px;
+        height: 96px;
+        margin-right: 4px;
+    }
+
+    .addresses {
+        padding: 12px;
+        border-radius: 16px;
+    }
+
+    .address-insecure {
+        padding: 0 8px;
+        font-size: 15px;
+    }
+
+    .address-secure {
+        margin-top: 10px;
+        padding: 12px;
+        border-radius: 12px;
+        font-size: 17px;
+    }
+
+    .padlock {
+        width: 20px;
+        height: 20px;
+        margin-right: 8px;
+    }
+
+    .card {
+        width: calc(100% - 16px);
+        padding: 20px;
+        border-radius: 16px;
+    }
+
+    .card:first-child {
+        padding: 24px 20px;
+        font-size: 17px;
+    }
+
+    .card:first-child .card-title {
+        font-size: 25px;
+    }
+}

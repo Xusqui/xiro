@@ -340,7 +340,7 @@ Edita `.env`. Esto es **obligatorio** (está al principio del fichero):
 | Variable | Valor |
 |----------|-------|
 | `XIRO_DOMAIN` | Tu dominio sin `https://`, p. ej. `quiz.example.com`. De él salen `CORS_ORIGIN`, `ALLOWED_ORIGINS` y `SERVER_HOST` |
-| `CORS_ORIGIN`, `ALLOWED_ORIGINS` | Solo para una prueba local o por IP: quita la `#` y pon la dirección exacta que escribirás en el navegador, p. ej. `http://localhost:3000` |
+| `CORS_ORIGIN`, `ALLOWED_ORIGINS` | Solo para una prueba en el propio equipo: quita la `#` y pon la dirección exacta que escribirás en el navegador, p. ej. `http://localhost:3000` |
 
 > **TOCA SÓLO LO SIGUIENTE BAJO TU RESPONSABILIDAD Y SÓLO SI SABES LO QUE HACES.**
 
@@ -389,8 +389,8 @@ curl -I http://127.0.0.1:3000/ready    # debe responder 200
 **5. Ábrelo y crea la cuenta de administrador**
 
 - **Servidor público:** pon `APP_BIND=127.0.0.1` en `.env`, configura tu proxy inverso ([apartado del proxy](#si-usas-tu-propio-proxy-inverso)) y abre `https://<tu-dominio>/admin.html`.
-- **Prueba local:** abre `http://localhost:3000/admin.html`.
-- **Desde un móvil u otro equipo de tu red:** escribe la dirección exacta en `CORS_ORIGIN` y `ALLOWED_ORIGINS` (p. ej. `http://192.168.1.50:3000`) y su host en `SERVER_HOST`, ejecuta de nuevo `docker compose up -d` y abre esa dirección. Sin HTTPS algunas funciones se comportan distinto, así que úsalo solo para probar y no abras nunca el puerto 3000 en tu router.
+- **Prueba en el propio equipo:** pon `http://localhost:3000` en `CORS_ORIGIN` y `ALLOWED_ORIGINS`, ejecuta de nuevo `docker compose up -d` y abre `http://localhost:3000/admin.html`.
+- **Desde un móvil u otro equipo de tu red:** entra por tu dominio con `https://`. Por la IP (`http://192.168.1.50:3000`) no se puede iniciar sesión ni jugar, y XiRo! muestra un aviso en los 10 idiomas con el enlace a tu dominio. No abras nunca el puerto 3000 en tu router.
 
 **La primera cuenta que registres será la de administrador.**
 
@@ -402,7 +402,7 @@ curl -I http://127.0.0.1:3000/ready    # debe responder 200
 | `read-only file system … /usr/src/app/node_modules` (o `…/logs`) | `mkdir -p app/node_modules app/logs` y `docker compose up -d` |
 | El backend se queda en `Created` y `docker compose logs backend` sale vacío | El contenedor nunca llegó a arrancar: ejecuta `docker inspect xiro_backend --format '{{.State.Error}}'` para ver por qué (casi siempre falta una carpeta del paso 2) |
 | Uno de los JSON se ha convertido en un directorio | Borra ese directorio, vuelve a crear el fichero con `echo '{}' > <fichero>` y reinicia |
-| Abre en `localhost` pero no con tu IP | `docker ps` debe mostrar `0.0.0.0:3000->3000`. Si muestra `127.0.0.1`, falta `APP_BIND=0.0.0.0` en `.env`: añádela y ejecuta `docker compose up -d` |
+| Al entrar sale «Hace falta una conexión segura» | Has entrado por la IP o por `localhost`: usa `https://<tu-dominio>`. Si sale también con tu dominio, tu proxy no envía `X-Forwarded-For` ni `X-Forwarded-Proto` ([apartado del proxy](#si-usas-tu-propio-proxy-inverso)) |
 | La página carga pero la conexión falla | La dirección que has escrito no está en `CORS_ORIGIN` y `ALLOWED_ORIGINS` |
 
 Gestión con `./manage.sh start | stop | restart | status | logs | backup | restore | update | health`. Para actualizar: `git pull && ./manage.sh update`.
