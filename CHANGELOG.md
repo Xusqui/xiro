@@ -2,6 +2,14 @@
 
 ## 3.22.x
 
+### 3.22.12 — 2026-12-14 · `v3.22.12`
+- **fix(admin):** entrar directo con la sesión guardada aunque la página ya haya cargado
+  - El panel esperaba a DOMContentLoaded para comprobar la sesión. Si el script llegaba después de ese evento (por ejemplo, con Rocket Loader de Cloudflare), no la comprobaba y volvía a pedir usuario y contraseña.
+- **feat(acceso):** aviso en 10 idiomas al entrar por http sin dominio ni https.
+  - Al abrir XiRo! por http con una IP o localhost, el servidor muestra una página que explica que hace falta un dominio válido con HTTPS, con enlace al dominio configurado si existe. No aparece si la dirección está autorizada en CORS_ORIGIN ni detrás de un proxy.
+- **fix(admin):** las salas sin empezar se distinguen en las partidas en curso
+  - En la página principal y en «Juegos en curso» ponen «En el lobby, sin empezar» en lugar de «En sala», en los 10 idiomas. La hora de inicio aparece cuando empieza la partida.
+
 ### 3.22.11 — 2026-12-13 · `v3.22.11`
 - **Skill /xiro:** crear juegos completos (.xirogame) con diapositivas y preguntas
 - **feat(admin):** juegos en curso muestran la hora de inicio y si son con sala o en modo solitario
