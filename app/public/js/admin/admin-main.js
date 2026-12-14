@@ -7,7 +7,7 @@
  * - mostrarVista: sistema de navegación
  * - applyRolePermissions: permisos por rol
  * - Login form handler
- * - DOMContentLoaded
+ * - startAdminPage: arranque de la página
  * - logout
  * - cargarListas (deprecated stub)
  */
@@ -486,9 +486,10 @@ if (registerBackButton) {
     registerBackButton.addEventListener('click', () => showLoginForm());
 }
 
-// ===== DOMCONTENTLOADED =====
+// ===== ARRANQUE =====
 
-window.addEventListener('DOMContentLoaded', () => {
+/** Entra directo al panel con la sesión vigente; sin ella, prepara los formularios de acceso. */
+function startAdminPage() {
     if (isAdminSessionValid()) {
         showAdmin();
         return;
@@ -503,7 +504,7 @@ window.addEventListener('DOMContentLoaded', () => {
                 .then(() => confirmEmailChangeTokenFromUrl())
                 .then(() => checkPasswordResetTokenFromUrl())
         );
-});
+}
 
 // ===== RE-RENDER ON LANGUAGE CHANGE =====
 // The main content area is populated with HTML built via _t()/_tHtml() at render time,
@@ -558,3 +559,11 @@ async function cargarListas() {
 
 setupAdminActionDelegation();
 setupAdminInlineAttributeBridge();
+
+// Al final: puede arrancar en el acto y necesita lo anterior ya preparado.
+// Rocket Loader (Cloudflare) ejecuta los scripts con la página ya cargada: el evento no volvería a llegar
+if (document.readyState === 'loading') {
+    window.addEventListener('DOMContentLoaded', startAdminPage);
+} else {
+    startAdminPage();
+}
