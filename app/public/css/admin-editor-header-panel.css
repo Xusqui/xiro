@@ -11,7 +11,7 @@
     left: 0;
     max-height: calc(100vh - 120px);
     overflow: auto;
-    padding: 20px 22px 16px;
+    padding: 16px;
     border-radius: var(--radius-2xl, 16px);
     background: #ffffff;
     transform-origin: top center;
@@ -25,11 +25,16 @@
     to { opacity: 1; transform: none; }
 }
 
-.xeh-panel__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
-.xeh-panel__column { display: flex; flex-direction: column; gap: 28px; min-width: 0; }
+.xeh-panel__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.xeh-panel__column { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 
-.xeh-panel__column + .xeh-panel__column,
-.xeh-panel__section + .xeh-panel__section { padding-top: 24px; border-top: 1px solid #e2e8f0; }
+/* Cada sección, en su propio bloque gris: se distingue del blanco del panel sin otra línea. */
+.xeh-panel__section {
+    padding: 16px 18px 18px;
+    border: 1px solid #cbd5e1;
+    border-radius: var(--radius-xl, 12px);
+    background: #f1f5f9;
+}
 
 .xeh-panel__section > :last-child { margin-bottom: 0; }
 
@@ -59,7 +64,7 @@
 }
 
 .xeh-row__label .fa-eye { color: #64748b; }
-.xeh-row__hint { max-width: 60ch; margin: 2px 0 0; color: #64748b; font-size: 13px; line-height: 1.45; }
+.xeh-row__hint { max-width: 60ch; margin: 2px 0 0; color: #475569; font-size: 13px; line-height: 1.45; }
 
 .xeh-field { margin: 10px 0; }
 .xeh-row + .xeh-field { margin-top: 18px; }
@@ -67,7 +72,7 @@
 .xeh-field__label {
     display: block;
     margin-bottom: 6px;
-    color: #64748b;
+    color: #475569;
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 0.08em;
@@ -83,7 +88,7 @@
     padding: 12px;
     border: 1px solid #e2e8f0;
     border-radius: var(--radius-xl, 12px);
-    background: #f8fafc;
+    background: #ffffff;
 }
 
 .xeh-sub.hidden { display: none; }
@@ -92,7 +97,7 @@
     width: 100%;
     height: 36px;
     padding: 0 10px;
-    border: 2px solid #f1f5f9;
+    border: 2px solid #e2e8f0;
     border-radius: 8px;
     background: #ffffff;
     font-size: 14px;
@@ -131,13 +136,7 @@
 .xeh-panel__done:active { transform: scale(0.97); }
 
 @container (min-width: 760px) {
-    .xeh-panel__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; }
-    .xeh-panel__column:first-child { padding-right: 32px; }
-    .xeh-panel__column + .xeh-panel__column {
-        padding: 0 0 0 32px;
-        border-top: 0;
-        border-left: 1px solid #e2e8f0;
-    }
+    .xeh-panel__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* Contraseña de lanzamiento (launch-protection-admin.js) */
@@ -167,7 +166,7 @@
     .xeh-panel__done { transition: none; }
 }
 
-.xeh-input--readonly { background: #f1f5f9; color: #64748b; cursor: not-allowed; }
+.xeh-input--readonly { border-color: #cbd5e1; background: #e2e8f0; color: #475569; cursor: not-allowed; }
 
 /* Flota sobre las preguntas: más sombra que la barra de la que cuelga. */
 .xiro-editor-sticky-header > .xeh-panel {
@@ -181,5 +180,10 @@
     margin: 4px 0 10px 24px;
     border-color: #e2e8f0;
     border-radius: var(--radius-xl, 12px);
-    background: #f8fafc;
+    background: #ffffff;
 }
+.xeh-panel [id$="RandomPointsPanel"] input:not(:focus) { border-color: #e2e8f0; }
+
+/* Textos de apoyo y zona de la portada (utilidades compartidas) sobre el gris de la sección */
+.xeh-panel__section .text-slate-400 { color: #475569; }
+.xeh-panel__section .xq-dropzone { background: #ffffff; }
