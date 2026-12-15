@@ -2,6 +2,11 @@
 
 ## 3.23.x
 
+### 3.23.2 — 2026-12-15 · `v3.23.2`
+- **fix(admin):** el panel no deja guardar un CORS_ORIGIN que te dejaría fuera
+- **feat(presenter):** los filtros del selector de juegos explican qué contiene cada uno
+- **fix(admin):** la ayuda de CORS_ORIGIN y ALLOWED_ORIGINS aclara que van con https://
+
 ### 3.23.1 — 2026-12-14 · `v3.23.1`
 - **fix(admin):** el logo elegido cambia a la vez en todos los workers
   - Guardar otra edición avisa a los demás workers por cache-invalidate
