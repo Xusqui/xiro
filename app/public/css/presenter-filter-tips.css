@@ -1,0 +1,104 @@
+/*
+ * Explicación de los filtros del selector de juegos del presentador
+ * (js/presenter/presenter-filter-buttons.js).
+ *
+ * Sale al instante, sin el segundo de espera del atributo title: con el ratón solo en pantallas con
+ * puntero (un toque en el móvil no la deja pegada) y con el teclado siempre. Cada una lleva el
+ * borde del color que toma su botón al elegirlo. El JS pone dos variables:
+ * --filter-tip-color (borde y flecha) y --filter-tip-shift (desplazamiento para no cortarse).
+ */
+
+.presenter-filter {
+    position: relative;
+    display: inline-flex;
+}
+
+.presenter-filter-tip {
+    position: absolute;
+    top: calc(100% + 14px);
+    left: 50%;
+    z-index: 30;
+    width: max-content;
+    max-width: 18.5rem;
+    padding: 0.7rem 0.95rem 0.8rem;
+    border: 3px solid var(--filter-tip-color, #0f172a);
+    border-radius: 12px;
+    background: #fff;
+    color: #334155;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.4;
+    text-align: left;
+    text-transform: none;
+    box-shadow: 0 12px 28px -10px rgba(15, 23, 42, 0.45);
+    transform: translate(calc(-50% + var(--filter-tip-shift, 0px)), -4px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* Puente invisible sobre el hueco: el ratón baja del botón a la explicación sin cerrarla */
+.presenter-filter-tip::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 100%;
+    height: 18px;
+}
+
+/* Flecha: sigue apuntando al centro del botón aunque la explicación se desplace */
+.presenter-filter-tip::after {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: calc(50% - var(--filter-tip-shift, 0px) - 8px);
+    width: 16px;
+    height: 16px;
+    background: #fff;
+    border-top: 3px solid var(--filter-tip-color, #0f172a);
+    border-left: 3px solid var(--filter-tip-color, #0f172a);
+    border-top-left-radius: 3px;
+    transform: rotate(45deg);
+}
+
+.presenter-filter-tip-title {
+    display: block;
+    margin-bottom: 0.15rem;
+    color: #0f172a;
+    font-size: 1rem;
+    font-weight: 900;
+}
+
+@media (hover: hover) {
+    .presenter-filter:hover .presenter-filter-tip {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translate(calc(-50% + var(--filter-tip-shift, 0px)), 0);
+        transition:
+            opacity 140ms cubic-bezier(0.16, 1, 0.3, 1),
+            transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+}
+
+.presenter-filter:has(> button:focus-visible) .presenter-filter-tip {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate(calc(-50% + var(--filter-tip-shift, 0px)), 0);
+}
+
+/* Escape la cierra hasta que el ratón o el foco pasen a otro filtro */
+.presenter-filter.is-tip-dismissed .presenter-filter-tip {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .presenter-filter .presenter-filter-tip {
+        transition: none !important;
+    }
+}

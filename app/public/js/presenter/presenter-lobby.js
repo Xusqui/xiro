@@ -18,6 +18,7 @@ import {
 import { iniciarLobby } from './presenter-lobby-init.js?v=20260922172926';
 import { t } from '../core/translate.js?v=20261105120000';
 import { pinCardHtml } from './presenter-pin-card.js?v=20261206180000';
+import { filterButtonsHtml, installFilterTips } from './presenter-filter-buttons.js?v=20261215120000';
 
 if (window.XiroI18n && typeof window.XiroI18n.addSections === 'function') {
     void window.XiroI18n.addSections(['presenter_lobby'], { reload: false });
@@ -210,33 +211,7 @@ function renderizarPINs() {
                        style="--u-ring-color:rgba(249,181,24,0.6);">
             </div>
 
-            <div class="flex gap-3 mb-8 flex-wrap justify-center">
-                <button data-presenter-action="change-filter" data-filter="Juego Personalizado" 
-                        class="px-6 py-3 rounded-full font-bold uppercase transition shadow-md ${filtroActivo === 'Juego Personalizado' ? 'scale-110 shadow-lg' : ''}"
-                        style="${filtroActivo === 'Juego Personalizado' ? 'background:#0f766e;color:#fff;' : 'background:rgb(15 23 42 / 0.6);color:#fff;'}">
-                    <i class="fas fa-star mr-2"></i>${t('presenter.selector.filter.custom', 'Personalizados')}
-                </button>
-                <button data-presenter-action="change-filter" data-filter="Juego" 
-                        class="px-6 py-3 rounded-full font-bold uppercase transition shadow-md ${filtroActivo === 'Juego' ? 'scale-110 shadow-lg' : ''}"
-                        style="${filtroActivo === 'Juego' ? 'background:#557400;color:#fff;' : 'background:rgb(15 23 42 / 0.6);color:#fff;'}">
-                    <i class="fas fa-gamepad mr-2"></i>${t('presenter.selector.filter.games', 'Juegos')}
-                </button>
-                <button data-presenter-action="change-filter" data-filter="Banco" 
-                        class="px-6 py-3 rounded-full font-bold uppercase transition shadow-md ${filtroActivo === 'Banco' ? 'scale-110 shadow-lg' : ''}"
-                        style="${filtroActivo === 'Banco' ? 'background:#f9b518;color:#1a1a1a;' : 'background:rgb(15 23 42 / 0.6);color:#fff;'}">
-                    <i class="fas fa-database mr-2"></i>${t('presenter.selector.filter.banks', 'Bancos')}
-                </button>
-                <button data-presenter-action="change-filter" data-filter="Trivial" 
-                        class="px-6 py-3 rounded-full font-bold uppercase transition shadow-md ${filtroActivo === 'Trivial' ? 'scale-110 shadow-lg' : ''}"
-                        style="${filtroActivo === 'Trivial' ? 'background:#b42d2c;color:#fff;' : 'background:rgb(15 23 42 / 0.6);color:#fff;'}">
-                    <i class="fas fa-dice mr-2"></i>${t('presenter.selector.filter.trivial', 'Trivial')}
-                </button>
-                <button data-presenter-action="change-filter" data-filter="todos" 
-                        class="px-6 py-3 rounded-full font-bold uppercase transition shadow-md ${filtroActivo === 'todos' ? 'scale-110 shadow-lg' : ''}"
-                        style="${filtroActivo === 'todos' ? 'background:#f9b518;color:#1a1a1a;' : 'background:rgb(15 23 42 / 0.6);color:#fff;'}">
-                    <i class="fas fa-th mr-2"></i>${t('presenter.selector.filter.all', 'Todos')}
-                </button>
-            </div>
+            ${filterButtonsHtml(filtroActivo)}
 
             <div id="presenter-pin-grid" class="w-full max-w-7xl flex flex-wrap gap-6 mb-8 justify-center">
                 ${htmlRejillaPINs()}
@@ -246,6 +221,7 @@ function renderizarPINs() {
             </a>
         </div>
     `);
+    installFilterTips();
 }
 
 /** Repinta solo la rejilla, para no perder el foco de la caja de búsqueda. */
