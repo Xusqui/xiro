@@ -9,6 +9,7 @@
 const express = require('express');
 const { authenticateAdmin, authorizeAdmin } = require('../middlewares/auth');
 const runtimeConfig = require('../config/runtime-config');
+const { parseOriginList } = require('../config/origin-list');
 const logger = require('../config/logger');
 const { RedisSyncBus } = require('../sockets/sync/RedisSyncBus');
 const { getRedisClient } = require('../config/redis');
@@ -29,6 +30,24 @@ function collectConfigValidationErrors(updates, schema) {
         }
     }
     return errors;
+}
+
+/**
+ * Guardar un CORS_ORIGIN sin la dirección desde la que se está usando el panel lo deja inservible: el
+ * servidor rechazaría también la petición que lo corrige. Se compara igual que el CORS (texto exacto).
+ * @param {Object<string, *>} updates - Cambios pedidos
+ * @param {string|undefined} browserOrigin - Cabecera Origin de la petición
+ * @returns {Object|null} Cuerpo de la respuesta de error, o null si se puede guardar
+ */
+function findCorsLockout(updates, browserOrigin) {
+    if (!browserOrigin || !Object.hasOwn(updates, 'CORS_ORIGIN')) return null;
+    if (parseOriginList(updates.CORS_ORIGIN, []).includes(browserOrigin)) return null;
+    return {
+        success: false,
+        code: 'CORS_ORIGIN_LOCKOUT',
+        params: { origin: browserOrigin },
+        errors: { CORS_ORIGIN: `falta ${browserOrigin}, la dirección desde la que estás guardando` }
+    };
 }
 
 async function applyLogLevelUpdateIfNeeded(updates, userRole) {
@@ -145,6 +164,9 @@ router.post('/api/admin/config', authenticateAdmin, authorizeAdmin, async (req, 
         if (Object.keys(errors).length > 0) {
             return res.status(400).json({ success: false, errors });
         }
+
+        const corsLockout = findCorsLockout(updates, req.get('origin'));
+        if (corsLockout) return res.status(400).json(corsLockout);
 
         const previous = applyUpdatesInMemory(updates);
 

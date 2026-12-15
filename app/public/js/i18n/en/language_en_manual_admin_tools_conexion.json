@@ -7,7 +7,7 @@
     "manual_admin.tools.conexion.cleanup": "Cleanup interval",
     "manual_admin.tools.conexion.cleanup_desc": "Frequency of cleaning inactive games from memory.",
     "manual_admin.tools.conexion.cors": "CORS Origins",
-    "manual_admin.tools.conexion.cors_desc": "Allowed HTTP origins.",
+    "manual_admin.tools.conexion.cors_desc": "Addresses XiRo! is opened from, exactly as the browser shows them, including https:// or http://. The panel will not save the list if the address you are using is missing.",
     "manual_admin.tools.conexion.ws": "WebSocket Origins",
     "manual_admin.tools.conexion.ws_desc": "Allowed origins for real-time connection.",
     "manual_admin.tools.conexion.top_players": "Players on leaderboard",

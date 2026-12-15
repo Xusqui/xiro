@@ -7,7 +7,7 @@
     "manual_admin.tools.conexion.cleanup": "Intervalle de nettoyage",
     "manual_admin.tools.conexion.cleanup_desc": "Fréquence de nettoyage des parties inactives.",
     "manual_admin.tools.conexion.cors": "Origines CORS",
-    "manual_admin.tools.conexion.cors_desc": "Origines HTTP autorisées.",
+    "manual_admin.tools.conexion.cors_desc": "Adresses depuis lesquelles XiRo! est ouvert, telles qu’affichées dans le navigateur, avec https:// ou http://. Le panneau refuse d’enregistrer la liste s’il y manque l’adresse que vous utilisez.",
     "manual_admin.tools.conexion.ws": "Origines WebSocket",
     "manual_admin.tools.conexion.ws_desc": "Origines autorisées pour la connexion temps réel.",
     "manual_admin.tools.conexion.top_players": "Joueurs dans le classement",

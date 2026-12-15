@@ -7,7 +7,7 @@
     "manual_admin.tools.conexion.cleanup": "Bereinigungsintervall",
     "manual_admin.tools.conexion.cleanup_desc": "Häufigkeit der Bereinigung inaktiver Spiele aus dem Speicher.",
     "manual_admin.tools.conexion.cors": "CORS-Ursprünge",
-    "manual_admin.tools.conexion.cors_desc": "Zulässige HTTP-Ursprünge.",
+    "manual_admin.tools.conexion.cors_desc": "Adressen, über die XiRo! geöffnet wird, genau wie im Browser angezeigt, mit https:// oder http://. Das Panel speichert die Liste nicht, wenn die gerade verwendete Adresse fehlt.",
     "manual_admin.tools.conexion.ws": "WebSocket-Ursprünge",
     "manual_admin.tools.conexion.ws_desc": "Zulässige Ursprünge für Echtzeitverbindungen.",
     "manual_admin.tools.conexion.top_players": "Spieler auf der Bestenliste",

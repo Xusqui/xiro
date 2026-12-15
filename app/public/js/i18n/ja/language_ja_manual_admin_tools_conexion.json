@@ -7,7 +7,7 @@
     "manual_admin.tools.conexion.cleanup": "クリーンアップ間隔",
     "manual_admin.tools.conexion.cleanup_desc": "非アクティブなゲームをメモリから消去する頻度。",
     "manual_admin.tools.conexion.cors": "CORS オリジン",
-    "manual_admin.tools.conexion.cors_desc": "許可される HTTP オリジン。",
+    "manual_admin.tools.conexion.cors_desc": "XiRo! を開くアドレスです。https:// または http:// を含め、ブラウザーの表示どおりに入力します。使用中のアドレスがリストにない場合、パネルは保存を拒否します。",
     "manual_admin.tools.conexion.ws": "WebSocket オリジン",
     "manual_admin.tools.conexion.ws_desc": "リアルタイム接続に許可されるオリジン。",
     "manual_admin.tools.conexion.top_players": "リーダーボードのプレイヤー",

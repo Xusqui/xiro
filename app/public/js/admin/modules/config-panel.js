@@ -180,6 +180,14 @@ function _serverUpdates(initial) {
     return updates;
 }
 
+function _serverSaveErrorText(data) {
+    if (data.code === 'CORS_ORIGIN_LOCKOUT') return _t('admin.config.server.cors_lockout', data.params);
+    if (!data.errors) return data.error || _t('admin.tools.error_unknown');
+    return Object.entries(data.errors)
+        .map(([key, error]) => `${key}: ${error}`)
+        .join(' | ');
+}
+
 /** POST /api/admin/config con los cambios; devuelve el resultado que espera la barra. */
 async function _postServerConfig(updates) {
     if (!Object.keys(updates).length) return { ok: true };
@@ -190,12 +198,7 @@ async function _postServerConfig(updates) {
     });
     const data = await res.json();
     if (!data.success) {
-        const msg = data.errors
-            ? Object.entries(data.errors)
-                .map(([key, error]) => `${key}: ${error}`)
-                .join(' | ')
-            : data.error || _t('admin.tools.error_unknown');
-        return { ok: false, message: escapeHtml(msg) };
+        return { ok: false, message: escapeHtml(_serverSaveErrorText(data)) };
     }
     if (updates.QUESTION_TIME_LIMIT !== undefined) setDefaultQuestionTimeLimit(updates.QUESTION_TIME_LIMIT);
     _applySavedValues(updates);

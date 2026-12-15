@@ -7,7 +7,7 @@
     "manual_admin.tools.conexion.cleanup": "Garbiketa tartea",
     "manual_admin.tools.conexion.cleanup_desc": "Partida inaktiboak memoriatik garbitzeko maiztasuna.",
     "manual_admin.tools.conexion.cors": "CORS jatorriak",
-    "manual_admin.tools.conexion.cors_desc": "Baimendutako HTTP jatorriak.",
+    "manual_admin.tools.conexion.cors_desc": "XiRo! irekitzeko erabiltzen diren helbideak, nabigatzailean agertzen diren bezala, https:// edo http:// eta guzti. Panelak ez du zerrenda gordetzen erabiltzen ari zaren helbidea falta bada.",
     "manual_admin.tools.conexion.ws": "WebSocket jatorriak",
     "manual_admin.tools.conexion.ws_desc": "Denbora errealeko konexiorako baimendutako jatorriak.",
     "manual_admin.tools.conexion.top_players": "Jokalariak ranking-ean",
