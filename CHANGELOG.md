@@ -1,5 +1,32 @@
 # Historial de versiones de XiRo!
 
+## 3.24.x
+
+### 3.24.0 — 2026-12-18 · `v3.24.0`
+- **fix(admin):** el panel no deja guardar un CORS_ORIGIN que te dejaría fuera
+- **feat(presenter):** los filtros del selector de juegos explican qué contiene cada uno
+- **fix(admin):** la ayuda de CORS_ORIGIN y ALLOWED_ORIGINS aclara que van con https://
+- Subida de versión no commiteada con el script
+- **feat(custom-games):** juegos con decisiones
+  - En un juego personalizado, la opción más votada de una encuesta decide el paso siguiente, como un árbol de decisión.
+  - Árbol en custom_games.decision_tree y node_key por elemento (migración 20261217000001_add_decision_tree.sql); reglas puras en core/decision-tree.js y DecisionPathPolicy. No se puede abrir la sala ni empezar hasta que el árbol esté completo.
+  - Motor: game.questions crece con los pasos jugados; el catálogo va en game.decisionTree. Segunda votación como un paso más, y elección del presentador si hay empate.
+  - Coordinación entre workers con Redis: orden de navegación (SET NX + Lua, revisión global) y decisiones guardadas. Las claves llevan la sesión y la hora de inicio, así que un ID de sesión reutilizado no hereda nada de la partida anterior.
+  - Editor «Mapa de metro» en el admin (carga bajo demanda), creación con IA (POST /api/ai-generator/decision-paths), modo solitario, «Camino» en resultados, CSV y visor, y .xirogame formato 2 solo para juegos con árbol.
+  - Presentador, TV (ES5), móvil y standalone muestran el paso decidido.
+  - Documentación: docs/DECISION_GAMES.md, SLIDE_NAVIGATION.md, READMEs, AGENTS.md, CLAUDE.md, manuales e instrucciones en los 10 idiomas.
+- **feat(decisiones):** mejorar la edición y navegación del mapa de caminos
+  - Incorporar casilla de inicio y conectores de entrada dinámicos
+  - Actualizar las conexiones en tiempo real durante el arrastre
+  - Evitar superposiciones entre nodos
+  - Trazar caminos ortogonales que rodean obstáculos
+  - Añadir flechas direccionales y octógonos rojos de final
+  - Permitir zoom con rueda del ratón y trackpad
+  - Permitir borrar nodos con Supr y Retroceso, con deshacer y rehacer
+  - Actualizar documentación y traducciones en 10 idiomas
+
+---
+
 ## 3.23.x
 
 ### 3.23.2 — 2026-12-15 · `v3.23.2`
