@@ -21,6 +21,8 @@
     "admin.decisions.warnings": "{n} 件の警告で開始できません",
     "admin.decisions.hint_drag": "選択肢からステップへドラッグしてつなぎます",
     "admin.decisions.hint_pan": "背景をドラッグして移動",
+    "admin.decisions.hint_zoom": "マウスホイールで拡大・縮小",
+    "admin.decisions.start_box": "スタート",
     "admin.decisions.hint_undo": "Ctrl+Z で元に戻す",
     "admin.decisions.hint_cycle": "ループになるつなぎ方は離した時点で取り消されます",
     "admin.decisions.panel_empty": "ステップを選ぶと、各選択肢の行き先が表示されます。",

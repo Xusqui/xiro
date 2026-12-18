@@ -5,31 +5,52 @@
  * cerrar. Lo abre admin/modules/custom-decisions.js con import(), solo cuando hace falta.
  */
 
-import { syncTreeWithItems, linkTo, setStart, moveNode, refreshOptions, autoLayout, errorsByNode } from './decision-map-model.js?v=20261217120000';
-import { createHistory } from './decision-map-history.js?v=20261217120000';
-import { renderMap } from './decision-map-render.js?v=20261217120000';
-import { renderPanel } from './decision-map-panel.js?v=20261217120000';
-import { renderContent } from './decision-map-content.js?v=20261217120000';
-import { itemTitle } from './decision-map-messages.js?v=20261217120000';
-import { ensureStyles, buildShell, renderWarnings, setWarningsOpen, showToast } from './decision-map-shell.js?v=20261217120000';
-import { attachPointer } from './decision-map-pointer.js?v=20261217120000';
-import { renderMinimap } from './decision-map-minimap.js?v=20261217120000';
+import { syncTreeWithItems, linkTo, setStart, moveNode, refreshOptions, autoLayout, errorsByNode } from './decision-map-model.js?v=20261218210000';
+import { placeDragged, separateNodes } from './decision-map-placement.js?v=20261218230000';
+import { createHistory } from './decision-map-history.js?v=20261218230000';
+import { renderMap } from './decision-map-render.js?v=20261218233000';
+import { DESK_GUTTER } from './decision-map-geometry.js?v=20261218210000';
+import { buildScene } from './decision-map-scene.js?v=20261218210000';
+import { renderLines } from './decision-map-lines.js?v=20261218233000';
+import { renderPanel } from './decision-map-panel.js?v=20261218210000';
+import { renderContent } from './decision-map-content.js?v=20261218210000';
+import { itemTitle } from './decision-map-messages.js?v=20261218210000';
+import { ensureStyles, buildShell, renderWarnings, setWarningsOpen, showToast } from './decision-map-shell.js?v=20261218230000';
+import { attachPointer } from './decision-map-pointer.js?v=20261218210000';
+import { createZoom } from './decision-map-zoom.js?v=20261218210000';
 import { addAiButton } from './decision-map-ai.js?v=20261218120000';
 
-const ZOOM = { min: 0.4, max: 1.6, step: 0.1 };
-// Margen de .xdm-desk dentro de la zona que se desplaza (css/decision-map.css)
-const DESK_MARGIN = 24;
 const OPEN_CLASS = 'xdm-open';
 
 const text = (key, fallback, vars) => _t(`admin.decisions.${key}`, vars || null, fallback);
 
 function createController(options, parts) {
-    const editor = { items: options.items, selectedKey: null, zoom: 1 };
-    const history = createHistory(syncTreeWithItems(options.tree, options.items));
+    const editor = { items: options.items, selectedKey: null };
+    const initial = separateNodes(syncTreeWithItems(options.tree, options.items));
+    const history = createHistory(initial, undefined, { read: () => editor.items, restore: replaceItems });
+
+    function replaceItems(items) {
+        if (items.length === editor.items.length && items.every((item, i) => item === editor.items[i])) return;
+        editor.items.splice(0, editor.items.length, ...items);
+        editor.selectedKey = null;
+        options.onItemsChange?.();
+    }
+
+    function removeSelected() {
+        const key = editor.selectedKey;
+        if (!key || !tree().nodes[key]) return;
+        const remaining = editor.items.filter(item => item.node_key !== key);
+        history.push(syncTreeWithItems(tree(), remaining));
+        replaceItems(remaining);
+        announce();
+    }
     const tree = () => history.current();
+    const zoom = createZoom(parts, tree);
     const titleOf = key => itemTitle(editor.items.find(item => item.node_key === key)) || key;
 
+    let dragBoxes;
     function refresh() {
+        dragBoxes = null;
         const errors = XiroDecisionTree.validateDecisionTree(tree(), editor.items);
         const grouped = errorsByNode(errors);
         const looseKeys = errors.filter(error => error.code === 'unreachable').map(error => error.where?.node || error.params?.node);
@@ -41,20 +62,7 @@ function createController(options, parts) {
         parts.subtitle.textContent = text('subtitle', 'Juego con decisiones · {n} pasos', { n: editor.items.length });
         parts.root.querySelector('[data-map-action="undo"]').disabled = !history.canUndo();
         parts.root.querySelector('[data-map-action="redo"]').disabled = !history.canRedo();
-        updateMinimap();
-    }
-
-    function updateMinimap() {
-        const { viewport } = parts;
-        const toDesk = value => (value - DESK_MARGIN) / editor.zoom;
-        const view = { x: toDesk(viewport.scrollLeft), y: toDesk(viewport.scrollTop), width: viewport.clientWidth / editor.zoom, height: viewport.clientHeight / editor.zoom };
-        renderMinimap(parts.minimap, { tree: tree(), view, onJump: jumpTo });
-    }
-
-    function jumpTo(point) {
-        const left = point.x * editor.zoom + DESK_MARGIN - parts.viewport.clientWidth / 2;
-        const top = point.y * editor.zoom + DESK_MARGIN - parts.viewport.clientHeight / 2;
-        parts.viewport.scrollTo?.({ left, top, behavior: 'smooth' });
+        zoom.updateMinimap();
     }
 
     function panelContext() {
@@ -69,6 +77,7 @@ function createController(options, parts) {
     }
 
     function announce() {
+        history.replace(separateNodes(tree()));
         refresh();
         options.onChange(tree());
     }
@@ -96,19 +105,20 @@ function createController(options, parts) {
         if (key) select(key);
     }
 
-    function setZoom(value) {
-        editor.zoom = Math.min(ZOOM.max, Math.max(ZOOM.min, Math.round(value * 10) / 10));
-        parts.desk.style.transform = `scale(${editor.zoom})`;
-        parts.zoomValue.textContent = `${Math.round(editor.zoom * 100)} %`;
-        updateMinimap();
+    /** Arrastre en curso: solo se vuelven a trazar las líneas; el árbol cambia al soltar (move). */
+    function previewMove(key, x, y) {
+        dragBoxes ??= buildScene(tree()).boxes;
+        const placed = placeDragged(dragBoxes, key, x, y);
+        renderLines(parts.desk, buildScene(moveNode(tree(), key, placed.x - DESK_GUTTER, placed.y)));
+        return placed;
     }
 
-    const move = (key, x, y) => commit(moveNode(tree(), key, x, y));
-    return { editor, history, tree, refresh, announce, commit, link, select, setZoom, move, updateMinimap };
+    const move = (key, x, y) => commit(moveNode(tree(), key, x - DESK_GUTTER, y));
+    return { editor, history, tree, zoom, removeSelected, refresh, announce, commit, link, select, previewMove, move };
 }
 
 function toolbarActions(controller, close) {
-    const { history, editor } = controller;
+    const { history } = controller;
     const step = move => () => {
         if (!(move === 'undo' ? history.canUndo() : history.canRedo())) return;
         history[move]();
@@ -117,11 +127,12 @@ function toolbarActions(controller, close) {
     return {
         close: () => close(),
         save: () => close({ save: true }),
+        remove: controller.removeSelected,
         undo: step('undo'),
         redo: step('redo'),
         layout: () => controller.commit(autoLayout(controller.tree())),
-        'zoom-in': () => controller.setZoom(editor.zoom + ZOOM.step),
-        'zoom-out': () => controller.setZoom(editor.zoom - ZOOM.step),
+        'zoom-in': () => controller.zoom.step(1),
+        'zoom-out': () => controller.zoom.step(-1),
         errors: () => null
     };
 }
@@ -134,10 +145,21 @@ function onRootClick(parts, controller, actions, event) {
     if (node && !event.target.closest('select')) controller.select(node.dataset.node);
 }
 
+function canDelete(root, event) {
+    if (event.repeat || event.isComposing || event.ctrlKey || event.metaKey || event.altKey) return false;
+    const target = event.target;
+    if (target.closest?.('input, textarea, select, [contenteditable]')) return false;
+    return target === document || target === document.body || root.contains(target);
+}
+
 function onKeyDown(parts, actions, event) {
     const isShortcut = event.ctrlKey || event.metaKey;
     const key = event.key.toLowerCase();
-    if (event.key === 'Escape') {
+    if (key === 'delete' || key === 'backspace') {
+        if (!canDelete(parts.root, event)) return;
+        event.preventDefault();
+        actions.remove();
+    } else if (event.key === 'Escape') {
         if (!parts.errorsList.hidden) setWarningsOpen(parts, false);
         else actions.close();
     } else if (isShortcut && key === 'z') {
@@ -166,6 +188,7 @@ export function openDecisionMap(options) {
     const handleKey = event => onKeyDown(parts, actions, event);
     function close({ save = false } = {}) {
         detachPointer();
+        controller.zoom.detach();
         document.removeEventListener('keydown', handleKey);
         document.body.classList.remove(OPEN_CLASS);
         parts.root.remove();
@@ -178,19 +201,24 @@ export function openDecisionMap(options) {
     let minimapFrame = 0;
     parts.viewport.addEventListener('scroll', () => {
         cancelAnimationFrame(minimapFrame);
-        minimapFrame = requestAnimationFrame(controller.updateMinimap);
+        minimapFrame = requestAnimationFrame(controller.zoom.updateMinimap);
     });
     document.addEventListener('keydown', handleKey);
     document.body.append(parts.root);
     document.body.classList.add(OPEN_CLASS);
-    detachPointer = attachPointer(parts, { getZoom: () => controller.editor.zoom, onLink: controller.link, onMove: controller.move });
+    detachPointer = attachPointer(parts, {
+        getZoom: controller.zoom.value,
+        onLink: controller.link,
+        onDrag: controller.previewMove,
+        onMove: controller.move
+    });
     controller.refresh();
     return {
         close,
         select: controller.select,
         setItems(items) {
             controller.editor.items = items;
-            controller.history.replace(syncTreeWithItems(controller.tree(), items));
+            controller.history.reset(syncTreeWithItems(controller.tree(), items));
             controller.announce();
         }
     };

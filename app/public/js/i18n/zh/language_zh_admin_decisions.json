@@ -21,6 +21,8 @@
     "admin.decisions.warnings": "{n} 个提醒导致无法开始",
     "admin.decisions.hint_drag": "从选项拖到某一步即可连接",
     "admin.decisions.hint_pan": "拖动背景来移动",
+    "admin.decisions.hint_zoom": "鼠标滚轮可放大和缩小",
+    "admin.decisions.start_box": "开始",
     "admin.decisions.hint_undo": "Ctrl+Z 撤销",
     "admin.decisions.hint_cycle": "会形成循环的连接在松开时会被拒绝",
     "admin.decisions.panel_empty": "选择一步，查看每个选项通向哪里。",

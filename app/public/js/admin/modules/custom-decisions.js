@@ -11,7 +11,7 @@
 (function (root) {
     'use strict';
 
-    const VERSION = '20261217120000';
+    const VERSION = '20261218233000';
     const TREE_URL = `/js/core/decision-tree.js?v=${VERSION}`;
     const MODEL_URL = `/js/admin/decision-map/decision-map-model.js?v=${VERSION}`;
     const EDITOR_URL = `/js/admin/decision-map/decision-map-editor.js?v=${VERSION}`;

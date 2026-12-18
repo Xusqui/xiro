@@ -1,13 +1,13 @@
 /**
- * @fileoverview Dibujo del mapa de metro: una parada HTML por paso (número en el juego, tipo, título y
- * una salida por opción) sobre las líneas en SVG (color de la tecla de cada opción, tinta para el
- * destino único y un círculo en cada fin de la partida). Todo el texto entra con textContent.
+ * @fileoverview Dibujo del mapa de metro: la casilla «Inicio» arriba a la izquierda y una parada HTML
+ * por paso (número en el juego, tipo, título y una salida por opción), entre la capa de líneas y la de
+ * conectores de entrada (decision-map-lines.js). Todo el texto entra con textContent.
  */
 
-import { NODE_WIDTH, nodeHeight, portPoint, entryPoint, endPoint, linkPath, canvasSize } from './decision-map-geometry.js?v=20261217120000';
-import { itemTitle, typeLabel } from './decision-map-messages.js?v=20261217120000';
+import { itemTitle, typeLabel } from './decision-map-messages.js?v=20261218210000';
+import { START_KEY, buildScene } from './decision-map-scene.js?v=20261218210000';
+import { renderLines } from './decision-map-lines.js?v=20261218233000';
 
-const SVG_NS = 'http://www.w3.org/2000/svg';
 const OPTION_COLORS = 6;
 
 function element(tag, className, content) {
@@ -17,36 +17,28 @@ function element(tag, className, content) {
     return node;
 }
 
-function svgElement(tag, attributes) {
-    const node = document.createElementNS(SVG_NS, tag);
-    Object.entries(attributes).forEach(([name, value]) => node.setAttribute(name, String(value)));
-    return node;
+function place(node, box) {
+    Object.assign(node.style, {
+        left: `${box.x}px`,
+        top: `${box.y}px`,
+        width: `${box.width}px`,
+        height: `${box.height}px`
+    });
 }
 
-/** Enlaces de una parada: [{ option: índice|null, to }] */
-function linksOf(node) {
-    if (Array.isArray(node.options)) return node.options.map((option, index) => ({ option: index, to: option.to }));
-    return [{ option: null, to: node.next }];
-}
-
-function lineClass(option) {
-    return option === null ? 'xdm-line xdm-line--single' : `xdm-line xdm-line--option-${option % OPTION_COLORS}`;
-}
-
-function drawLink(svg, tree, key, link) {
-    const from = portPoint(tree.nodes[key], link.option);
-    const target = typeof link.to === 'string' ? tree.nodes[link.to] : null;
-    if (!target && link.to !== null) return;
-    const to = target ? entryPoint(target) : endPoint(from);
-    const data = { 'data-from': key, 'data-option': link.option ?? '' };
-    svg.append(svgElement('path', { d: linkPath(from, to), class: lineClass(link.option), ...data }));
-    if (!target) svg.append(svgElement('circle', { cx: to.x + 10, cy: to.y, r: 10, class: 'xdm-end', ...data }));
-}
-
-function drawLines(desk, tree, size) {
-    const svg = svgElement('svg', { class: 'xdm-lines', width: size.width, height: size.height, 'aria-hidden': 'true' });
-    Object.keys(tree.nodes).forEach(key => linksOf(tree.nodes[key]).forEach(link => drawLink(svg, tree, key, link)));
-    desk.append(svg);
+/** Casilla «Inicio»: solo visual (el inicio se elige en el panel del paso); su línea va al paso de inicio. */
+function drawStart(desk, box) {
+    const start = element('div', 'xdm-start');
+    const flag = element('i', 'fas fa-flag');
+    flag.setAttribute('aria-hidden', 'true');
+    start.append(
+        flag,
+        element('span', 'xdm-start__label', _t('admin.decisions.start_box', null, 'Inicio')),
+        element('span', 'xdm-start__port')
+    );
+    start.setAttribute('aria-hidden', 'true');
+    place(start, box);
+    desk.append(start);
 }
 
 function port(key, option) {
@@ -77,7 +69,7 @@ function stateClasses(key, state) {
         'xdm-node--start': key === state.tree.start,
         'xdm-node--error': errors.length > 0,
         'xdm-node--changed': errors.some(error => error.code === 'options_changed'),
-        'xdm-node--loose': key !== state.tree.start && !state.incoming.has(key)
+        'xdm-node--loose': key !== state.tree.start && state.scene.sockets[key].every(socket => socket.free)
     };
 }
 
@@ -87,7 +79,7 @@ function drawNode(desk, key, state) {
     const item = state.items[position - 1];
     const box = element('div', 'xdm-node');
     Object.entries(stateClasses(key, state)).forEach(([name, on]) => box.classList.toggle(name, on));
-    Object.assign(box.style, { left: `${node.x}px`, top: `${node.y}px`, width: `${NODE_WIDTH}px`, height: `${nodeHeight(node)}px` });
+    place(box, state.scene.boxes[key]);
     box.tabIndex = 0;
     box.dataset.node = key;
     box.setAttribute('role', 'button');
@@ -97,27 +89,18 @@ function drawNode(desk, key, state) {
     desk.append(box);
 }
 
-function incomingKeys(tree) {
-    const keys = new Set();
-    Object.values(tree.nodes).forEach(node =>
-        linksOf(node).forEach(link => {
-            if (typeof link.to === 'string') keys.add(link.to);
-        })
-    );
-    return keys;
-}
-
 /**
  * Pinta el mapa entero dentro de desk (lo vacía antes).
  * @param {HTMLElement} desk
  * @param {{tree: Object, items: Array, selectedKey: ?string, errors: Object<string, Array>}} options
  */
 export function renderMap(desk, { tree, items, selectedKey, errors }) {
-    const size = canvasSize(tree);
+    const scene = buildScene(tree);
     desk.textContent = '';
-    Object.assign(desk.style, { width: `${size.width}px`, height: `${size.height}px` });
-    drawLines(desk, tree, size);
+    Object.assign(desk.style, { width: `${scene.size.width}px`, height: `${scene.size.height}px` });
+    drawStart(desk, scene.boxes[START_KEY]);
     const positions = new Map(items.map((item, index) => [item.node_key, index + 1]));
-    const state = { tree, items, selectedKey, errors, positions, incoming: incomingKeys(tree) };
+    const state = { tree, items, selectedKey, errors, positions, scene };
     Object.keys(tree.nodes).forEach(key => drawNode(desk, key, state));
+    renderLines(desk, scene);
 }

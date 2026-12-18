@@ -2,7 +2,8 @@
  * @fileoverview Ratón y dedo en el mapa: arrastrar una parada la mueve, arrastrar desde la salida de
  * una opción hasta otra parada la enlaza (con una línea provisional) y arrastrar el fondo desplaza el
  * mapa. Tras un arrastre se anula el clic que lo cierra, para no elegir la parada sin querer.
- * El enlace y la posición los decide el editor (onLink, onMove).
+ * El enlace y la posición los decide el editor: onDrag en cada fotograma del arrastre (devuelve la
+ * posición corregida y vuelve a trazar las líneas), onMove al soltar y onLink al enlazar.
  */
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -23,21 +24,41 @@ function startLink(desk, port, start, handlers) {
         },
         end(event) {
             draft.remove();
-            const target = document.elementFromPoint(event.clientX, event.clientY)?.closest('.xdm-node');
+            const target = document.elementFromPoint(event.clientX, event.clientY)?.closest('.xdm-node, .xdm-socket');
             const option = port.dataset.option === '' ? null : Number(port.dataset.option);
             if (target && target.dataset.node !== port.dataset.node) handlers.onLink({ node: port.dataset.node, option }, target.dataset.node);
         }
     };
 }
 
-function startMove(box, start) {
-    const origin = { x: box.offsetLeft, y: box.offsetTop };
+function startMove(box, start, handlers) {
+    const key = box.dataset.node;
+    const origin = { x: Number.parseFloat(box.style.left) || 0, y: Number.parseFloat(box.style.top) || 0 };
+    let wanted = origin;
+    let placed = origin;
+    let frame = 0;
+    // El editor corrige la posición (nunca sobre «Inicio») y vuelve a trazar las líneas: una vez por fotograma
+    const apply = () => {
+        frame = 0;
+        placed = handlers.onDrag(key, wanted.x, wanted.y) || wanted;
+        // Por encima de las demás paradas y de sus conectores mientras se arrastra
+        box.classList.add('xdm-node--dragging');
+        box.style.left = `${placed.x}px`;
+        box.style.top = `${placed.y}px`;
+    };
+    const follow = point => (wanted = { x: origin.x + point.x - start.x, y: origin.y + point.y - start.y });
     return {
         move(point) {
-            box.style.left = `${origin.x + point.x - start.x}px`;
-            box.style.top = `${origin.y + point.y - start.y}px`;
+            follow(point);
+            if (!frame) frame = requestAnimationFrame(apply);
         },
-        end: (event, handlers, point) => handlers.onMove(box.dataset.node, origin.x + point.x - start.x, origin.y + point.y - start.y)
+        end(_event, _handlers, point) {
+            cancelAnimationFrame(frame);
+            follow(point);
+            apply();
+            box.classList.remove('xdm-node--dragging');
+            handlers.onMove(key, placed.x, placed.y);
+        }
     };
 }
 
@@ -56,13 +77,13 @@ function gestureFor(event, parts, handlers, start) {
     const port = event.target.closest('.xdm-port');
     if (port) return startLink(parts.desk, port, start, handlers);
     const box = event.target.closest('.xdm-node');
-    if (box) return startMove(box, start);
+    if (box) return startMove(box, start, handlers);
     return startPan(parts.viewport, event);
 }
 
 /**
  * @param {{viewport: HTMLElement, desk: HTMLElement}} parts
- * @param {{getZoom: () => number, onLink: Function, onMove: Function}} handlers
+ * @param {{getZoom: () => number, onLink: Function, onDrag: Function, onMove: Function}} handlers
  * @returns {() => void} Quita los manejadores
  */
 export function attachPointer(parts, handlers) {
@@ -72,9 +93,11 @@ export function attachPointer(parts, handlers) {
     const onDown = event => {
         if (event.button !== 0 || event.target.closest('select, button')) return;
         const start = deskPoint(parts.desk, event, handlers.getZoom());
+        suppressClick = false;
         gesture = { start, startEvent: event, action: gestureFor(event, parts, handlers, start) };
         moved = false;
-        parts.viewport.setPointerCapture?.(event.pointerId);
+        const capture = event.target.closest('.xdm-node') || parts.viewport;
+        capture.setPointerCapture?.(event.pointerId);
     };
     const onMove = event => {
         if (!gesture) return;

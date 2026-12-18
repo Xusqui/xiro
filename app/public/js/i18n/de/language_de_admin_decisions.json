@@ -21,6 +21,8 @@
     "admin.decisions.warnings": "{n} Hinweise verhindern den Start",
     "admin.decisions.hint_drag": "Ziehe von einer Option zu einem Schritt, um sie zu verbinden",
     "admin.decisions.hint_pan": "Ziehe den Hintergrund, um dich zu bewegen",
+    "admin.decisions.hint_zoom": "Das Mausrad zoomt hinein und heraus",
+    "admin.decisions.start_box": "Start",
     "admin.decisions.hint_undo": "Strg+Z macht rückgängig",
     "admin.decisions.hint_cycle": "Eine Verbindung, die eine Schleife schließt, wird beim Loslassen abgelehnt",
     "admin.decisions.panel_empty": "Wähle einen Schritt, um zu sehen, wohin jede Option führt.",

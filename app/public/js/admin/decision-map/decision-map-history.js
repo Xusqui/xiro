@@ -11,16 +11,26 @@ const DEFAULT_LIMIT = 100;
  * @returns {{current: Function, push: Function, replace: Function, undo: Function, redo: Function,
  *   canUndo: Function, canRedo: Function}}
  */
-export function createHistory(initial, limit = DEFAULT_LIMIT) {
+export function createHistory(initial, limit = DEFAULT_LIMIT, items = null) {
     let past = [];
     let present = initial;
     let future = [];
+    const snapshot = () => ({ tree: present, list: items?.read().slice() });
+    function restore(entry) {
+        present = entry.tree;
+        if (items) items.restore(entry.list);
+    }
     return {
+        reset(tree) {
+            past = [];
+            future = [];
+            present = tree;
+        },
         current: () => present,
         canUndo: () => past.length > 0,
         canRedo: () => future.length > 0,
         push(tree) {
-            past = [...past, present].slice(-limit);
+            past = [...past, snapshot()].slice(-limit);
             present = tree;
             future = [];
         },
@@ -30,15 +40,15 @@ export function createHistory(initial, limit = DEFAULT_LIMIT) {
         },
         undo() {
             if (past.length === 0) return present;
-            future = [present, ...future];
-            present = past[past.length - 1];
+            future = [snapshot(), ...future];
+            restore(past[past.length - 1]);
             past = past.slice(0, -1);
             return present;
         },
         redo() {
             if (future.length === 0) return present;
-            past = [...past, present];
-            present = future[0];
+            past = [...past, snapshot()];
+            restore(future[0]);
             future = future.slice(1);
             return present;
         }

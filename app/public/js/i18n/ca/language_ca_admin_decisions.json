@@ -21,6 +21,8 @@
     "admin.decisions.warnings": "{n} avisos impedeixen llançar",
     "admin.decisions.hint_drag": "Arrossega des d'una opció fins a un pas per enllaçar",
     "admin.decisions.hint_pan": "Arrossega el fons per moure-t",
+    "admin.decisions.hint_zoom": "La roda del ratolí apropa i allunya",
+    "admin.decisions.start_box": "Inici",
     "admin.decisions.hint_undo": "Ctrl+Z desfà",
     "admin.decisions.hint_cycle": "Un enllaç que tanqui un bucle es rebutja en deixar-lo anar",
     "admin.decisions.panel_empty": "Tria un pas per veure on porta cada opció.",

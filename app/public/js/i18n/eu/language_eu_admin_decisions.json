@@ -21,6 +21,8 @@
     "admin.decisions.warnings": "{n} oharrek abiaraztea eragozten dute",
     "admin.decisions.hint_drag": "Arrastatu aukera batetik urrats bateraino lotzeko",
     "admin.decisions.hint_pan": "Arrastatu atzealdea mugitzeko",
+    "admin.decisions.hint_zoom": "Saguaren gurpilak hurbildu eta urruntzen du",
+    "admin.decisions.start_box": "Hasiera",
     "admin.decisions.hint_undo": "Ktrl+Z desegiten du",
     "admin.decisions.hint_cycle": "Begizta ixten duen lotura baztertu egiten da askatzean",
     "admin.decisions.panel_empty": "Aukeratu urrats bat aukera bakoitza nora doan ikusteko.",

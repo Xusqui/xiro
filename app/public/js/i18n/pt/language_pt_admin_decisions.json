@@ -21,6 +21,8 @@
     "admin.decisions.warnings": "{n} avisos impedem iniciar",
     "admin.decisions.hint_drag": "Arraste de uma opção até um passo para ligá-los",
     "admin.decisions.hint_pan": "Arraste o fundo para se mover",
+    "admin.decisions.hint_zoom": "A roda do mouse aproxima e afasta",
+    "admin.decisions.start_box": "Início",
     "admin.decisions.hint_undo": "Ctrl+Z desfaz",
     "admin.decisions.hint_cycle": "Uma ligação que feche um ciclo é recusada ao soltar",
     "admin.decisions.panel_empty": "Escolha um passo para ver aonde leva cada opção.",

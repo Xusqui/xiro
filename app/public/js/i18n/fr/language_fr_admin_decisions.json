@@ -21,6 +21,8 @@
     "admin.decisions.warnings": "{n} avertissements empêchent le lancement",
     "admin.decisions.hint_drag": "Faites glisser d'une option vers une étape pour les relier",
     "admin.decisions.hint_pan": "Faites glisser le fond pour vous déplacer",
+    "admin.decisions.hint_zoom": "La molette de la souris zoome et dézoome",
+    "admin.decisions.start_box": "Départ",
     "admin.decisions.hint_undo": "Ctrl+Z annule",
     "admin.decisions.hint_cycle": "Un lien qui ferme une boucle est refusé au lâcher",
     "admin.decisions.panel_empty": "Choisissez une étape pour voir où mène chaque option.",

@@ -21,6 +21,8 @@
     "admin.decisions.warnings": "{n} avisos impiden lanzar",
     "admin.decisions.hint_drag": "Arrastra desde una opción hasta un paso para enlazar",
     "admin.decisions.hint_pan": "Arrastra el fondo para moverte",
+    "admin.decisions.hint_zoom": "La rueda del ratón acerca y aleja",
+    "admin.decisions.start_box": "Inicio",
     "admin.decisions.hint_undo": "Ctrl+Z deshace",
     "admin.decisions.hint_cycle": "Un enlace que cierre un bucle se rechaza al soltarlo",
     "admin.decisions.panel_empty": "Elige un paso para ver a dónde lleva cada opción.",

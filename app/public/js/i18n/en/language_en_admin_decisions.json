@@ -21,6 +21,8 @@
     "admin.decisions.warnings": "{n} warnings block launching",
     "admin.decisions.hint_drag": "Drag from an option to a step to link them",
     "admin.decisions.hint_pan": "Drag the background to move around",
+    "admin.decisions.hint_zoom": "The mouse wheel zooms in and out",
+    "admin.decisions.start_box": "Start",
     "admin.decisions.hint_undo": "Ctrl+Z undoes",
     "admin.decisions.hint_cycle": "A link that closes a loop is rejected when dropped",
     "admin.decisions.panel_empty": "Pick a step to see where each option leads.",

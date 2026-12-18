@@ -5,10 +5,10 @@
  * Hoja de estilos propia (css/decision-map.css), cargada solo al abrir el mapa.
  */
 
-import { errorText } from './decision-map-messages.js?v=20261217120000';
+import { errorText } from './decision-map-messages.js?v=20261218210000';
 
 const STYLESHEET_ID = 'decision-map-stylesheet';
-const STYLESHEET_URL = '/css/decision-map.css?v=20261217120000';
+const STYLESHEET_URL = '/css/decision-map.css?v=20261218230000';
 const TOAST_MS = 3200;
 
 const text = (key, fallback, vars) => _t(`admin.decisions.${key}`, vars || null, fallback);
@@ -66,6 +66,7 @@ function shortcuts() {
     const hints = [
         text('hint_drag', 'Arrastra desde una opción hasta un paso para enlazar'),
         text('hint_pan', 'Arrastra el fondo para moverte'),
+        text('hint_zoom', 'La rueda del ratón acerca y aleja'),
         text('hint_undo', 'Ctrl+Z deshace'),
         text('hint_cycle', 'Un enlace que cierre un bucle se rechaza al soltarlo')
     ];

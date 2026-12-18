@@ -1,7 +1,8 @@
 /* Editor de caminos «Mapa de metro» (admin/decision-map/). Se carga solo al abrir el mapa.
    Boceto: .impeccable/mocks/decision/metro.html. Colores de opción = teclas de respuesta.
    Las alturas de .xdm-node (borde 2 + relleno 8 + cabecera 20 + 4 + título 22 = 56; filas de 26) son las
-   de decision-map-geometry.js: si cambian aquí, las líneas dejan de salir de su opción. */
+   de decision-map-geometry.js: si cambian aquí, las líneas dejan de salir de su opción.
+   Capas de la mesa: líneas (debajo), «Inicio» y paradas, y conectores de entrada (encima, sin eventos). */
 
 .xdm {
     position: fixed; inset: 0; z-index: 9000;
@@ -86,21 +87,38 @@ body.xdm-open #modalErrorGlobal { z-index: 9500; }
 }
 .xdm-mini svg { cursor: pointer; }
 .xdm-mini__node { fill: #e2e8f0; stroke: #0f172a; stroke-width: 6; }
+.xdm-mini__start { fill: #0f172a; }
 .xdm-mini__line { stroke: #64748b; stroke-width: 10; }
 .xdm-mini__view { fill: rgba(176, 91, 170, 0.08); stroke: #b05baa; stroke-width: 12; }
 .xdm-viewport:active { cursor: grabbing; }
 .xdm-desk { position: relative; transform-origin: 0 0; margin: 24px; }
 .xdm-lines { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
-.xdm-line { fill: none; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
-.xdm-line--single { stroke: #0f172a; }
-.xdm-line--option-0 { stroke: #dc2626; }
-.xdm-line--option-1 { stroke: #2563eb; }
-.xdm-line--option-2 { stroke: #eab308; }
-.xdm-line--option-3 { stroke: #16a34a; }
-.xdm-line--option-4 { stroke: #94438e; }
-.xdm-line--option-5 { stroke: #ec4899; }
+.xdm-line { fill: none; stroke: currentColor; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
+/* Color de cada opción = su tecla de respuesta: línea, salida, conector de entrada y muestra del panel */
+.xdm-line--single, .xdm-port--single, .xdm-socket--single { color: #0f172a; }
+.xdm-line--option-0, .xdm-port--option-0, .xdm-socket--option-0, .xdm-key--option-0 { color: #dc2626; }
+.xdm-line--option-1, .xdm-port--option-1, .xdm-socket--option-1, .xdm-key--option-1 { color: #2563eb; }
+.xdm-line--option-2, .xdm-port--option-2, .xdm-socket--option-2, .xdm-key--option-2 { color: #eab308; }
+.xdm-line--option-3, .xdm-port--option-3, .xdm-socket--option-3, .xdm-key--option-3 { color: #16a34a; }
+.xdm-line--option-4, .xdm-port--option-4, .xdm-socket--option-4, .xdm-key--option-4 { color: #94438e; }
+.xdm-line--option-5, .xdm-port--option-5, .xdm-socket--option-5, .xdm-key--option-5 { color: #ec4899; }
 .xdm-line--draft { stroke: #b05baa; stroke-dasharray: 2 14; }
-.xdm-end { fill: #fff; stroke: #0f172a; stroke-width: 6; }
+.xdm-end { fill: #d71920; stroke: #fff; stroke-width: 2; }
+.xdm-sockets { position: absolute; left: 0; top: 0; z-index: 1; overflow: visible; pointer-events: none; }
+.xdm-socket { pointer-events: all; cursor: crosshair; fill: currentColor; stroke: #fff; stroke-width: 3; }
+.xdm-socket--free { fill: #fff; stroke: #94a3b8; stroke-width: 2.5; }
+
+/* «Inicio»: solo visual, siempre en la esquina superior izquierda; arrastrarla desplaza el mapa */
+.xdm-start {
+    position: absolute; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 14px;
+    background: #0f172a; color: #fff; border-radius: 14px; box-shadow: 0 8px 18px -12px rgba(15, 23, 42, 0.5);
+    font: 700 14px 'DM Sans', sans-serif; user-select: none;
+}
+.xdm-start .fa-flag { color: #f9b518; font-size: 13px; }
+.xdm-start__port {
+    position: absolute; right: -9px; top: 50%; width: 16px; height: 16px; margin-top: -8px; box-sizing: border-box;
+    border: 3px solid #fff; border-radius: 50%; background: #0f172a; box-shadow: 0 0 0 1px #cbd5e1;
+}
 
 .xdm-node {
     position: absolute; box-sizing: border-box; padding: 8px 12px; background: #fff;
@@ -116,16 +134,11 @@ body.xdm-open #modalErrorGlobal { z-index: 9500; }
 .xdm-node__option-text { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-right: 14px; }
 .xdm-port {
     position: absolute; right: -22px; top: 50%; width: 16px; height: 16px; margin-top: -8px;
-    border: 3px solid #fff; border-radius: 50%; background: #0f172a; cursor: crosshair; box-shadow: 0 0 0 1px #cbd5e1;
+    border: 3px solid #fff; border-radius: 50%; background: currentColor; cursor: crosshair; box-shadow: 0 0 0 1px #cbd5e1;
 }
 .xdm-port--single { top: 50%; right: -9px; }
-.xdm-port--option-0 { background: #dc2626; }
-.xdm-port--option-1 { background: #2563eb; }
-.xdm-port--option-2 { background: #eab308; }
-.xdm-port--option-3 { background: #16a34a; }
-.xdm-port--option-4 { background: #94438e; }
-.xdm-port--option-5 { background: #ec4899; }
 .xdm-node--selected { outline: 3px solid #b05baa; outline-offset: 3px; }
+.xdm-node--dragging { z-index: 1; cursor: grabbing; box-shadow: 0 18px 40px -12px rgba(15, 23, 42, 0.35); }
 .xdm-node--start { border-width: 3px; }
 .xdm-node--loose { border-style: dashed; border-color: #64748b; }
 .xdm-node--error { border-color: #b42d2c; }
@@ -134,13 +147,7 @@ body.xdm-open #modalErrorGlobal { z-index: 9500; }
 .xdm-panel__text { margin: 0 0 14px; font-size: 14px; }
 .xdm-panel__option { padding: 10px 12px; margin-bottom: 10px; border: 1px solid #e2e8f0; border-radius: 12px; }
 .xdm-panel__label { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; font: 700 14px 'DM Sans', sans-serif; }
-.xdm-key { width: 14px; height: 14px; flex: none; border-radius: 4px; }
-.xdm-key--option-0 { background: #dc2626; }
-.xdm-key--option-1 { background: #2563eb; }
-.xdm-key--option-2 { background: #eab308; }
-.xdm-key--option-3 { background: #16a34a; }
-.xdm-key--option-4 { background: #94438e; }
-.xdm-key--option-5 { background: #ec4899; }
+.xdm-key { width: 14px; height: 14px; flex: none; border-radius: 4px; background: currentColor; }
 .xdm-goto { width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 10px; font: 500 13px 'DM Sans', sans-serif; background: #fff; }
 .xdm-panel__start, .xdm-panel__refresh {
     padding: 8px 14px; border: 1px solid #cbd5e1; border-radius: 10px; background: #fff;

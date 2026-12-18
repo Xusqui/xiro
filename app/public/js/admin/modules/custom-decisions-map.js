@@ -91,6 +91,13 @@
                 items,
                 tree,
                 onChange: decisions().updateTree,
+                onItemsChange() {
+                    dibujarPreguntasPersonalizadas();
+                    // El editor ya ha sincronizado el árbol y conserva el historial de borrado.
+                    listObserver?.takeRecords();
+                    refreshAllBancosSelectors();
+                    if (typeof refrescarResultadosBusqueda === 'function') refrescarResultadosBusqueda();
+                },
                 onClose: closeMap,
                 onSave: saveFromMap,
                 onGenerate: root.XiroCustomDecisionsAi.generate,
