@@ -15,9 +15,7 @@ window.TVApp.RenderHowTo = (function () {
         window.TVApp.Audio.stopQuestionAudio();
         if (window.XiroHowTo) window.XiroHowTo.stop();
 
-        var state = window.TVApp.State;
-        var isLast = state.totalQuestions > 0 && state.currentQuestionIndex >= state.totalQuestions - 1;
-        var nextBtnText = isLast && !window.isTrivialGame ? 'Ver Ránking ★' : 'Siguiente →';
+        var nextBtnText = window.TVApp.Decisions ? window.TVApp.Decisions.nextButtonText() : 'Siguiente →';
 
         getEl('main-container').innerHTML = _tHtml(
             '<div style="position:relative;width:100%;height:100vh;background:#000;">' +

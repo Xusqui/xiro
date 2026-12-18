@@ -29,6 +29,7 @@
     "/js/i18n/gl/language_gl_admin_banks.json",
     "/js/i18n/gl/language_gl_admin_trivial.json",
     "/js/i18n/gl/language_gl_admin_custom.json",
+    "/js/i18n/gl/language_gl_admin_decisions.json",
     "/js/i18n/gl/language_gl_admin_canvas.json",
     "/js/i18n/gl/language_gl_admin_questions.json",
     "/js/i18n/gl/language_gl_admin_ai.json",
@@ -128,6 +129,7 @@
     "/js/i18n/gl/language_gl_manual_admin_tools_actualizaciones.json",
     "/js/i18n/gl/language_gl_standalone.json",
     "/js/i18n/gl/language_gl_common_random_points.json",
+    "/js/i18n/gl/language_gl_common_decisions.json",
     "/js/i18n/gl/language_gl_common_reactions.json",
     "/js/i18n/gl/language_gl_common_avatars.json"
   ],

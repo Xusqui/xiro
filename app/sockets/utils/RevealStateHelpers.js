@@ -11,6 +11,11 @@ const answerStatsStore = require('../../services/AnswerStatsStore');
 const { loadCanonicalScores } = require('./RevealRanking');
 const logger = require('../../config/logger');
 
+/**
+ * @param {Object} game - Partida activa
+ * @param {number} questionIndex - Pregunta
+ * @returns {boolean} true si este worker ya la reveló
+ */
 function hasQuestionBeenRevealed(game, questionIndex) {
     return Boolean(game?.revealedQuestions?.[questionIndex]);
 }
@@ -224,6 +229,8 @@ function normalizeStats(rawStats) {
  * @returns {Object<string, number>} Votos por índice de opción
  */
 function resolveStatsForReveal(game, revealIndex, statsResult) {
+    // Recuento cerrado de un juego con decisiones: manda Redis aunque no haya votos (es el que decide el camino)
+    if (statsResult.closed) return normalizeStats(statsResult.value);
     let statsForQuestion = game.answerStats?.[revealIndex] || {};
     if (statsResult.status === 'fulfilled') {
         const redisStats = statsResult.value;
@@ -267,6 +274,7 @@ function setAnswerBlockingState(game) {
 
 module.exports = {
     markQuestionAsRevealed,
+    hasQuestionBeenRevealed,
     loadRevealPrerequisites,
     resolveRevealBase,
     resolveQuestionToReveal,

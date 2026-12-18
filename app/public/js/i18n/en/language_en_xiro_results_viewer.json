@@ -82,6 +82,22 @@
     "xiro_results_viewer.evolution.trend.kept": "Same answer",
     "xiro_results_viewer.evolution.mark.correct": "Correct",
     "xiro_results_viewer.evolution.mark.wrong": "Wrong",
-    "xiro_results_viewer.evolution.mark.none": "No response"
+    "xiro_results_viewer.evolution.mark.none": "No response",
+    "xiro_results_viewer.decisions.title": "Path",
+    "xiro_results_viewer.decisions.step": "Step",
+    "xiro_results_viewer.decisions.round": "Round",
+    "xiro_results_viewer.decisions.question": "Question",
+    "xiro_results_viewer.decisions.choice": "Chosen option",
+    "xiro_results_viewer.decisions.percent": "Percentage",
+    "xiro_results_viewer.decisions.how": "How it was decided",
+    "xiro_results_viewer.decisions.round_first": "First",
+    "xiro_results_viewer.decisions.round_runoff": "Runoff",
+    "xiro_results_viewer.decisions.round_repeat": "Repeat",
+    "xiro_results_viewer.decisions.how_votes": "Vote",
+    "xiro_results_viewer.decisions.how_tie": "Tie, same destination",
+    "xiro_results_viewer.decisions.how_no_votes": "No votes, same destination",
+    "xiro_results_viewer.decisions.how_runoff": "Tie: second vote",
+    "xiro_results_viewer.decisions.how_repeat": "No votes: repeated",
+    "xiro_results_viewer.decisions.how_presenter": "Presenter"
   }
 }

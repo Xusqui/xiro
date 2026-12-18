@@ -1,0 +1,31 @@
+{
+  "keys": {
+    "common.decisions.step": "ステップ {n}",
+    "common.decisions.round_runoff": "決選投票",
+    "common.decisions.round_repeat": "やり直し",
+    "common.decisions.and": "と",
+    "common.decisions.winner": "{option} の勝ち",
+    "common.decisions.runoff": "{options} が同票：決選投票を行います",
+    "common.decisions.repeat": "投票がありませんでした：投票をやり直します",
+    "common.decisions.advance_tie": "同票ですが、どれも同じ行き先です",
+    "common.decisions.advance_no_votes": "投票はありませんでしたが、どれも同じ行き先です",
+    "common.decisions.manual_choose": "まだ決まりません：道を選んでください",
+    "common.decisions.manual_waiting": "プレゼンターが道を選んでいます",
+    "common.decisions.manual_chosen": "司会者が{option}を選びました",
+    "common.decisions.next_runoff": "決選投票",
+    "common.decisions.next_repeat": "投票をやり直す",
+    "common.decisions.next_summary": "道のりを見る",
+    "common.decisions.summary_title": "みんなの道のり",
+    "common.decisions.how_votes": "投票で決定",
+    "common.decisions.how_tie": "同票（同じ行き先）",
+    "common.decisions.how_no_votes": "投票なし（同じ行き先）",
+    "common.decisions.how_runoff": "同票：決選投票",
+    "common.decisions.how_repeat": "投票なし：やり直し",
+    "common.decisions.how_presenter": "プレゼンターが選択",
+    "common.decisions.player_runoff": "決選投票：同票の選択肢だけ",
+    "common.decisions.player_repeat": "投票がありませんでした：もう一度投票してください",
+    "common.decisions.summary_title_solo": "あなたの道のり",
+    "common.decisions.how_player": "あなたが選択",
+    "common.decisions.solo_repeat": "投票がありませんでした：もう一度投票してください"
+  }
+}

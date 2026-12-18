@@ -49,7 +49,9 @@ module.exports = {
             score,
             currentIndex,
             originWorkerId: process.pid,
-            _epoch: epoch
+            _epoch: epoch,
+            // Orden de navegación: los demás no vuelven a una posición anterior a su último movimiento conocido
+            ...(Number.isInteger(localGame?.navRevision) && { navRevision: localGame.navRevision })
         });
         logger.debug(`Delta publicado exitosamente: ${roomId} - ${score} pts (worker ${process.pid})`);
     },
@@ -76,7 +78,11 @@ module.exports = {
             startTime,
             randomPoints,
             originWorkerId: process.pid,
-            _epoch: epoch
+            _epoch: epoch,
+            // Orden global de la navegación (NavigationOrder): los demás workers descartan los avances viejos
+            ...(Number.isInteger(localGame?.navRevision) && { navRevision: localGame.navRevision }),
+            // Juegos con decisiones: el camino entero, para que los demás workers rehagan las preguntas jugadas
+            ...(localGame?.decisionPath && { decisionPath: localGame.decisionPath })
         });
         logger.debug(
             `next-question-sync publicado: ${roomId} pregunta ${currentIndex + 1} epoch=${epoch} (worker ${process.pid})`
@@ -86,9 +92,19 @@ module.exports = {
     /**
      * Revisión de una diapositiva ya mostrada. No incrementa la época: las
      * puntuaciones tardías de la pregunta anterior deben seguir aplicándose.
+     * `navRevision` (orden global de la navegación) deja a los demás workers descartar las revisiones viejas.
      */
-    async publishSlideReview(roomId, { currentIndex, maxShownIndex }) {
-        await this.publish('slide-review-sync', { roomId, currentIndex, maxShownIndex, originWorkerId: process.pid });
+    async publishSlideReview(roomId, { currentIndex, maxShownIndex, navRevision }) {
+        const localGame = this.state?.activeGames?.get(roomId);
+        await this.publish('slide-review-sync', {
+            roomId,
+            currentIndex,
+            maxShownIndex,
+            ...(Number.isInteger(navRevision) && { navRevision }),
+            originWorkerId: process.pid,
+            // Juego con decisiones: si esta revisión llega antes que su avance, el camino trae lo ya mostrado
+            ...(localGame?.decisionTree && localGame.decisionPath && { decisionPath: localGame.decisionPath })
+        });
     },
 
     /**

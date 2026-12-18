@@ -27,7 +27,7 @@
     "manual_player.answer.quiz_music.title": "Quiz musical",
     "manual_player.answer.quiz_music.text": "Abra bem os ouvidos. Um trecho musical tocará na sala ou no seu celular. Adivinhe do que se trata.",
     "manual_player.answer.survey.title": "Enquete",
-    "manual_player.answer.survey.text": "Mostra múltiplas opções. Não há respostas certas ou erradas. Seu voto contribui para as estatísticas finais.",
+    "manual_player.answer.survey.text": "Mostra múltiplas opções. Não há respostas certas ou erradas. Seu voto contribui para as estatísticas finais. Nos jogos com decisões, a opção mais votada escolhe o caminho; em caso de empate, vota-se de novo só entre as empatadas. No modo solo, o seu voto decide; se você não votar duas vezes, escolhe o caminho você mesmo.",
     "manual_player.answer.multiple.title": "Resposta múltipla",
     "manual_player.answer.multiple.text": "Entre 1 e 6 respostas são corretas. Marque todas as que considerar válidas e toque em Confirmar.",
     "manual_player.answer.survey_multiple.title": "Inquérito de escolha múltipla",

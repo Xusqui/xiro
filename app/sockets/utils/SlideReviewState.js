@@ -11,6 +11,7 @@
 'use strict';
 
 const { shownFrontier } = require('../../domain/services/SlideNavigationPolicy');
+const { isGameFinishing } = require('../../domain/services/GameLifecyclePolicy');
 
 /**
  * Se muestra por primera vez (o se vuelve a jugar) la diapositiva `index`.
@@ -41,4 +42,16 @@ function enterReview(game, { currentIndex, maxShownIndex }) {
     game.canAnswer = false;
 }
 
-module.exports = { markShown, enterReview };
+/**
+ * ¿La partida sigue revisando esa diapositiva? Quien prepara resultados de revisión (con esperas a Redis) lo
+ * mira antes de enviarlos: si el presentador ya revisa otra o volvió a jugar, esos resultados ya no valen.
+ *
+ * @param {Object} game - Partida en memoria (activeGames)
+ * @param {number} index - Diapositiva cuyos resultados se prepararon
+ * @returns {boolean}
+ */
+function isStillReviewing(game, index) {
+    return Boolean(game?.reviewMode) && game.currentIndex === index && !isGameFinishing(game);
+}
+
+module.exports = { markShown, enterReview, isStillReviewing };

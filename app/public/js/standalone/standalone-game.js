@@ -71,6 +71,14 @@ const StandaloneGame = (() => {
         } else {
             StandaloneReveal.showRevealOnly(container, data, { onNext });
         }
+        StandaloneDecision.decorateNext(container);
+    }
+
+    // Juego con decisiones: el voto puede llegar antes o después de pintar el resultado
+    function _handleRevealAnswer(data) {
+        StandaloneDecision.applyReveal(data, { onChoose: StandaloneSocket.choosePath });
+        _showReveal('reveal-answer', data);
+        StandaloneDecision.decorateNext(_mainContainer());
     }
 
     // Intro de partida (logo + cuenta atrás), sin sonido como en el móvil del jugador
@@ -84,6 +92,7 @@ const StandaloneGame = (() => {
         state.totalQuestions = data.totalQuestions || 0;
         state.currentIndex = data.currentIndex || 0;
         state.currentQuestion = data.firstQuestion;
+        StandaloneDecision.applyStep(data, data.firstQuestion);
         _renderCurrentQuestion();
     }
 
@@ -101,6 +110,7 @@ const StandaloneGame = (() => {
         state.totalQuestions = data.totalQuestions || state.totalQuestions;
         state.currentIndex = data.currentIndex ?? state.currentIndex;
         state.currentQuestion = data.question;
+        StandaloneDecision.applyStep(data, data.question);
         _renderCurrentQuestion();
     }
 
@@ -116,6 +126,10 @@ const StandaloneGame = (() => {
     }
 
     function _handleError(type, data) {
+        StandaloneDecision.handleServerError(data, {
+            onChoose: StandaloneSocket.choosePath,
+            container: _mainContainer()
+        });
         console.error('Standalone error:', type, data);
     }
 
@@ -165,6 +179,7 @@ const StandaloneGame = (() => {
                 StandaloneState.getNickname() || window.XiroI18n?.t('standalone.lobby.default_nickname') || 'Jugador';
 
             StandaloneState.reset();
+            StandaloneDecision.reset();
             const state = StandaloneState.get();
             state.pin = pin;
             state.nickname = nickname;
@@ -186,8 +201,9 @@ const StandaloneGame = (() => {
                         onNewQuestion: _handleNewQuestion,
                         onRandomPointsReveal: _handleRandomPointsReveal,
                         onAnswerResult: data => _showReveal('answer-result', data),
-                        onRevealAnswer: data => _showReveal('reveal-answer', data),
+                        onRevealAnswer: _handleRevealAnswer,
                         onMaxScore: _handleMaxScore,
+                        onPathSummary: StandaloneDecision.storePathSummary,
                         onGameEnded: _handleGameEnded,
                         onError: _handleError,
                         onDisconnected: _handleDisconnected

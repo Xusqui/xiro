@@ -1,0 +1,31 @@
+{
+  "keys": {
+    "common.decisions.step": "第 {n} 步",
+    "common.decisions.round_runoff": "决胜投票",
+    "common.decisions.round_repeat": "重新投票",
+    "common.decisions.and": "和",
+    "common.decisions.winner": "{option} 胜出",
+    "common.decisions.runoff": "{options} 平票：将进行第二轮投票",
+    "common.decisions.repeat": "没有人投票：将重新投票",
+    "common.decisions.advance_tie": "平票，但都通往同一处",
+    "common.decisions.advance_no_votes": "没有人投票，但都通往同一处",
+    "common.decisions.manual_choose": "仍未决出：请你选择道路",
+    "common.decisions.manual_waiting": "主持人正在选择道路",
+    "common.decisions.manual_chosen": "主持人选择了{option}",
+    "common.decisions.next_runoff": "决胜投票",
+    "common.decisions.next_repeat": "重新投票",
+    "common.decisions.next_summary": "查看路线",
+    "common.decisions.summary_title": "你们的路线",
+    "common.decisions.how_votes": "投票决定",
+    "common.decisions.how_tie": "平票，同一去处",
+    "common.decisions.how_no_votes": "无人投票，同一去处",
+    "common.decisions.how_runoff": "平票：第二轮投票",
+    "common.decisions.how_repeat": "无人投票：已重新投票",
+    "common.decisions.how_presenter": "由主持人选择",
+    "common.decisions.player_runoff": "第二轮投票：只在平票选项之间",
+    "common.decisions.player_repeat": "没有人投票：请再投一次",
+    "common.decisions.summary_title_solo": "你的路线",
+    "common.decisions.how_player": "由你选择",
+    "common.decisions.solo_repeat": "你没有投票：请再投一次"
+  }
+}

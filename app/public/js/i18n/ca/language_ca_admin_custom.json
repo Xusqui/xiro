@@ -159,6 +159,8 @@
     "admin.custom.package.error.media_unsupported": "La imatge o l'àudio no és vàlid",
     "admin.custom.package.error.media_too_large": "El recurs passa de {maxMb} MB",
     "admin.custom.package.error.media_not_allowed_here": "Aquest tipus de recurs no s'admet aquí",
-    "admin.custom.package.error.media_unsafe_svg": "L'SVG porta contingut no permès"
+    "admin.custom.package.error.media_unsafe_svg": "L'SVG porta contingut no permès",
+    "admin.custom.package.error.bad_decision_tree": "«{step}»: el mapa de camins no és vàlid",
+    "admin.custom.package.error.decision_tree_needs_v2": "El fitxer porta camins però no és del format 2"
   }
 }

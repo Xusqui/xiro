@@ -29,9 +29,18 @@ Un `.xirogame` lleva un juego personalizado entero (ajustes, preguntas y diaposi
 - Límite: 100 MB por archivo y 1000 elementos.
 - `warnings` (opcional, solo al exportar): recursos que no se pudieron meter en el archivo, `{ code, value, where }` con `code` `media_unreadable` (no existe o no se puede leer), `media_unsupported` (no es imagen ni audio admitido) o `external_media` (URL de otra web, que no se descarga). Esos sitios conservan su ruta, así que al importar dan `external_media`: el archivo dice qué falta y dónde.
 
+## Formato 2: juegos con decisiones
+
+Solo los juegos con árbol (`docs/DECISION_GAMES.md`) se escriben con `formatVersion: 2`; los lineales siguen en la 1, que leen también las instalaciones anteriores (`GP.LINEAR_FORMAT_VERSION`, `GP.DECISION_FORMAT_VERSION`; `GP.FORMAT_VERSION` es la más alta que se lee, 2). Una instalación anterior responde `too_new` en vez de importar el juego sin caminos.
+
+- `decisionTree`: el árbol tal cual (`{ version: 1, start, nodes: { <clave>: { x, y, next } | { x, y, options: [{ text, to }] } } }`).
+- Cada elemento lleva `node_key`, la clave de su paso. Sin árbol, `node_key` se descarta.
+- El importador lo valida con `validateDecisionTree` (las mismas reglas que impiden lanzar: tipos admitidos, opciones con texto e iguales a las de la encuesta, destinos, bucles, pasos sueltos). Cada error es `bad_decision_tree` con `params.reason` (el código del mapa: `missing_destination`, `type_not_allowed`, `unreachable`…) y `where: { node, option, item }` (`item`, el elemento del archivo con esa clave). Un árbol con `formatVersion` 1 da `decision_tree_needs_v2`. El diálogo de importar pinta esos errores con los textos del mapa (`admin.decisions.error.*`).
+- Validación del árbol: `application/validators/game-package-decisions.js`. Al importar, `insertCustomGame` guarda el árbol y las claves (`writeDecisionTree`, `writeNodeKeys`).
+
 ## Exportar
 
-`GET /api/custom-games/:id/export` (sesión de admin o editor). Un editor solo exporta sus juegos (`assertEditorCanModifyResource`); el admin, todos. Responde el archivo como adjunto (`<nombre-del-juego>.xirogame`) con la cabecera `X-Xiro-Export-Warnings` (número de avisos). Errores: 400 id no válido, 403 `OWNER_FORBIDDEN`, 404 `GAME_NOT_FOUND`, 413 `GAME_PACKAGE_TOO_LARGE` (más de 100 MB; con los recursos se para en cuanto se pasa).
+`GET /api/custom-games/:id/export` (sesión de admin o editor). Un editor solo exporta sus juegos (`assertEditorCanModifyResource`); el admin, todos. Responde el archivo como adjunto (`<nombre-del-juego>.xirogame`) con la cabecera `X-Xiro-Export-Warnings` (número de avisos). Errores: 400 id no válido, 403 `OWNER_FORBIDDEN`, 404 `GAME_NOT_FOUND`, 413 `GAME_PACKAGE_TOO_LARGE` (más de 100 MB; con los recursos se para en cuanto se pasa). Un juego con decisiones sale en el formato 2 (arriba).
 
 - `services/game-package/export-query.js`: dos consultas (ajustes del juego; elementos en orden con su pregunta y opciones en JSON).
 - `services/game-package/question-from-row.js`: fila de `questions` → pregunta del formato (inversa de `bank.service.js`; «Completa la frase» vuelve con corchetes).
@@ -85,6 +94,8 @@ Cada error es `{ code, params, where }`. `where` dice dónde está, con posicion
 | `bad_media_entry` | Clave, MIME o base64 no válidos en `media` | |
 | `missing_media` | `media:<clave>` que no está en `media` | `key` |
 | `external_media` | Una imagen o audio que no es `media:<clave>` (URL de otra web, ruta de `/uploads/`…) | `value` |
+| `bad_decision_tree` | Formato 2: el árbol no se puede jugar (`where`: `node`, `option`, `item`) | `reason` y los del mapa |
+| `decision_tree_needs_v2` | Trae `decisionTree` con `formatVersion` 1 | `version` |
 
 Con un error de sobre (`not_a_game_package`, `too_new`, `bad_envelope`) no se sigue validando; en los demás casos se devuelven todos.
 
@@ -92,6 +103,7 @@ Con un error de sobre (`not_a_game_package`, `too_new`, `bad_envelope`) no se si
 
 - `__tests__/game-package.contract.test.js`: falla si aparece un tipo de diapositiva (`SLIDE_INSERTS`, `customGameQuestionSchema`) o de pregunta (`question-types.js`) que el formato no recoge. Un tipo nuevo necesita su ejemplo en `__tests__/helpers/game-package-fixtures.js`.
 - `application/validators/__tests__/GamePackageValidator.test.js` y `public/js/core/__tests__/game-package.test.js`.
+- `application/validators/__tests__/GamePackageValidator.decisions.test.js`, `services/game-package/__tests__/export.decisions.test.js` y `__tests__/game-package.decisions.roundtrip.test.js` (formato 2).
 - `__tests__/game-package.roundtrip.test.js`: importar y volver a exportar un juego con todos los tipos (más tema, audio, imagen del enunciado, SVG y puntuación de la selección múltiple) da el mismo juego. Usa la importación y exportación reales sobre `__tests__/helpers/game-package-memory-db.js`, una BD en memoria que solo entiende sus consultas: si se añade una consulta al importador o al exportador, hay que enseñársela.
 - Admin: `custom-game-import-text.test.js`, `custom-game-import.test.js` y `custom-game-export.test.js`; `__tests__/game-package-export-wiring.test.js` comprueba botones, `<script>`, hoja de estilos y que cada clave de texto exista en los 10 idiomas.
 - `services/game-package/__tests__/`: exportar (`export.service`, `package-media`, `question-from-row`, `export-query`) e importar (`import.service` con BD falsa, `import-media`, `import-names`); `services/db/__tests__/game-import-cores.test.js` para los núcleos con transacción abierta.

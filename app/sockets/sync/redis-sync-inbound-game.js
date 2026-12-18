@@ -6,8 +6,28 @@
 
 const logger = require('../../config/logger');
 const { clearGameTimer } = require('../../state/globalState');
-const { markShown, enterReview } = require('../utils/SlideReviewState');
 const { parseRedisMessage, buildSyncedGameState } = require('./redis-sync-payloads');
+const { applyNextQuestionSync, applySlideReviewSync } = require('./redis-sync-navigation');
+
+/** Trivial: el revelado trae su ronda y no es la abierta en este worker (sin ronda, se aplica como siempre). */
+function isFromOtherTrivialRound(game, data) {
+    return Boolean(
+        game?.isTrivial &&
+        Number.isInteger(data.trivialQuestionEpoch) &&
+        Number.isInteger(game.trivialQuestionEpoch) &&
+        data.trivialQuestionEpoch !== game.trivialQuestionEpoch
+    );
+}
+
+/**
+ * ¿La puntuación puede mover la posición de este worker? En revisión manda la diapositiva revisada: una puntuación
+ * tardía de la pregunta más avanzada no debe devolver este worker a ella. Sin época no se sabe de qué pregunta es.
+ * Tampoco la mueve una de antes del último movimiento conocido (orden de navegación).
+ */
+function scoreMovesPosition(game, { _epoch: incomingEpoch, navRevision }) {
+    const isBeforeKnownMove = Number.isInteger(navRevision) && navRevision < game.navRevision;
+    return !game.reviewMode && incomingEpoch !== undefined && !isBeforeKnownMove;
+}
 
 module.exports = {
     /**
@@ -67,10 +87,7 @@ module.exports = {
         if (nickname && score !== undefined) {
             game.scores[nickname] = score;
         }
-        // En revisión manda la diapositiva revisada: una puntuación tardía de la
-        // pregunta más avanzada no debe devolver este worker a ella. Sin época no se
-        // sabe de qué pregunta es: solo se aplica la puntuación
-        if (!game.reviewMode && incomingEpoch !== undefined) {
+        if (scoreMovesPosition(game, data)) {
             game.currentIndex = currentIndex;
         }
 
@@ -83,7 +100,7 @@ module.exports = {
 
     /**
      * `next-question-sync`: pasa la partida local a la nueva pregunta con el inicio y los puntos aleatorios del worker
-     * de origen.
+     * de origen. Un avance más viejo que lo ya sabido se descarta (redis-sync-navigation).
      * @param {string} message - Mensaje JSON recibido del canal
      * @returns {void}
      */
@@ -93,26 +110,10 @@ module.exports = {
             return;
         }
 
-        const { roomId, currentIndex, startTime, randomPoints, _epoch: incomingEpoch } = data;
-        const game = this.state.activeGames.get(roomId);
-        if (!game) {
-            return;
+        const game = this.state.activeGames.get(data.roomId);
+        if (game) {
+            applyNextQuestionSync(game, data.roomId, data);
         }
-
-        const localEpoch = game._epoch || 0;
-        if (incomingEpoch !== undefined && incomingEpoch >= localEpoch) {
-            game._epoch = incomingEpoch;
-        }
-
-        game.currentIndex = currentIndex;
-        markShown(game, currentIndex);
-        game.questionStartTime = startTime || Date.now();
-        game.answerStats = {};
-        game.canAnswer = true;
-        // Valor sorteado de la puntuación aleatoria: se genera una sola vez en el
-        // worker que avanza la pregunta y viaja aquí para que cualquier worker
-        // que procese una respuesta use el MISMO valor.
-        game.currentRandomPoints = randomPoints ?? null;
     },
 
     /** El presentador revisa una diapositiva ya mostrada (juegos personalizados). */
@@ -123,11 +124,10 @@ module.exports = {
         }
 
         const game = this.state.activeGames.get(data.roomId);
-        if (!game) {
+        if (!game || !applySlideReviewSync(game, data)) {
             return;
         }
 
-        enterReview(game, data);
         try {
             clearGameTimer(data.roomId);
         } catch (err) {
@@ -149,6 +149,11 @@ module.exports = {
 
         const { roomId, questionIndex, trigger } = data;
         const game = this.state.activeGames.get(roomId);
+        // Trivial: un revelado de una ronda anterior (mismo índice 0) no toca la ronda que está abierta
+        if (isFromOtherTrivialRound(game, data)) return;
+        // Un revelado que llega tarde (este worker ya abrió otra pregunta) se guarda como historia, pero no
+        // cierra las respuestas ni para el temporizador de la pregunta que está abierta ahora
+        const isStale = Number.isInteger(game?.currentIndex) && game.currentIndex !== questionIndex;
 
         if (game) {
             if (!game.revealedQuestions || typeof game.revealedQuestions !== 'object') {
@@ -159,7 +164,7 @@ module.exports = {
                 trigger: trigger || 'sync',
                 revealedAt: Date.now()
             };
-            game.canAnswer = false;
+            if (!isStale) game.canAnswer = false;
 
             if (data.presenterPayload) {
                 game.revealPayloads = game.revealPayloads || {};
@@ -167,6 +172,7 @@ module.exports = {
             }
         }
 
+        if (isStale) return;
         try {
             clearGameTimer(roomId);
         } catch (err) {

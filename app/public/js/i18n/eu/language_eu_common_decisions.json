@@ -1,0 +1,31 @@
+{
+  "keys": {
+    "common.decisions.step": "{n}. urratsa",
+    "common.decisions.round_runoff": "Berdinketa haustea",
+    "common.decisions.round_repeat": "Errepikapena",
+    "common.decisions.and": "eta",
+    "common.decisions.winner": "{option} irabazle",
+    "common.decisions.runoff": "Berdinketa {options} artean: bigarren bozketa egongo da",
+    "common.decisions.repeat": "Inork ez du bozkatu: bozketa errepikatuko da",
+    "common.decisions.advance_tie": "Berdinketa, baina denek leku berera daramate",
+    "common.decisions.advance_no_votes": "Inork ez du bozkatu, baina denek leku berera daramate",
+    "common.decisions.manual_choose": "Oraindik erabaki gabe: zuk aukeratu bidea",
+    "common.decisions.manual_waiting": "Aurkezlea bidea aukeratzen ari da",
+    "common.decisions.manual_chosen": "Aurkezleak {option} aukeratu zuen",
+    "common.decisions.next_runoff": "Berdinketa hautsi",
+    "common.decisions.next_repeat": "Bozketa errepikatu",
+    "common.decisions.next_summary": "Bidea ikusi",
+    "common.decisions.summary_title": "Zuen bidea",
+    "common.decisions.how_votes": "bozketaz",
+    "common.decisions.how_tie": "berdinketa, helmuga berarekin",
+    "common.decisions.how_no_votes": "botorik gabe, helmuga berarekin",
+    "common.decisions.how_runoff": "berdinketa: bigarren bozketa",
+    "common.decisions.how_repeat": "botorik gabe: errepikatu egin zen",
+    "common.decisions.how_presenter": "aurkezleak aukeratu zuen",
+    "common.decisions.player_runoff": "Bigarren bozketa: berdinduta daudenen artean bakarrik",
+    "common.decisions.player_repeat": "Inork ez du bozkatu: bozkatu berriro",
+    "common.decisions.summary_title_solo": "Zure bidea",
+    "common.decisions.how_player": "zuk aukeratu zenuen",
+    "common.decisions.solo_repeat": "Ez duzu bozkatu: bozkatu berriro"
+  }
+}

@@ -27,7 +27,7 @@
     "manual_player.answer.quiz_music.title": "Quiz musical",
     "manual_player.answer.quiz_music.text": "Écoutez bien. Un extrait musical sera diffusé dans la salle ou sur votre téléphone. Devinez de quoi il s'agit.",
     "manual_player.answer.survey.title": "Sondage",
-    "manual_player.answer.survey.text": "Affiche plusieurs options. Il n'y a pas de bonnes ou mauvaises réponses. Votre vote contribue aux statistiques finales.",
+    "manual_player.answer.survey.text": "Affiche plusieurs options. Il n'y a pas de bonnes ou mauvaises réponses. Votre vote contribue aux statistiques finales. Dans les jeux à décisions, l'option la plus votée choisit le chemin ; en cas d'égalité, on revote uniquement entre les options à égalité. En solo, c'est ton vote qui décide ; si tu ne votes pas deux fois, tu choisis toi-même le chemin.",
     "manual_player.answer.multiple.title": "Réponse multiple",
     "manual_player.answer.multiple.text": "Entre 1 et 6 réponses sont correctes. Cochez toutes celles que vous jugez valides et appuyez sur Confirmer.",
     "manual_player.answer.survey_multiple.title": "Sondage à choix multiples",

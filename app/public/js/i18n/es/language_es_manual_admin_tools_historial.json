@@ -5,7 +5,7 @@
     "manual_admin.tools.historial.list": "Listado de partidas",
     "manual_admin.tools.historial.list_desc": "Cada partida muestra fecha, tipo, jugadores, preguntas, duración y estado (completada, finalizada, abandonada o auto-guardada).",
     "manual_admin.tools.historial.download": "Descarga y visor gráfico",
-    "manual_admin.tools.historial.download_desc": "Descarga los resultados de cualquier partida o ábrelos en el <strong>visor gráfico</strong> para analizarlos con tablas y gráficas.",
+    "manual_admin.tools.historial.download_desc": "Descarga los resultados de cualquier partida o ábrelos en el <strong>visor gráfico</strong> para analizarlos con tablas y gráficas. En los juegos con decisiones, el visor, el CSV y la impresión muestran el <strong>camino</strong> en lugar del ranking: cada paso, la opción elegida, su porcentaje de votos y cómo se decidió.",
     "manual_admin.tools.historial.delete": "Borrado",
     "manual_admin.tools.historial.delete_desc": "Puedes borrar partidas individuales, una selección o todo el historial. Esta acción no se puede deshacer."
   }

@@ -24,6 +24,8 @@
     "presenter.session.start_error.NO_PLAYERS_IN_LOBBY": "There are no players in the lobby",
     "presenter.session.start_error.TEAM_WITHOUT_PLAYERS": "Team “{teamName}” has no players",
     "presenter.session.start_error.NO_QUESTIONS_AVAILABLE": "This game has no questions",
-    "presenter.session.start_error.GAME_START_FAILED": "The game could not be started. Try again."
+    "presenter.session.start_error.GAME_START_FAILED": "The game could not be started. Try again.",
+    "presenter.session.start_error.DECISION_TREE_INVALID": "Check the game's paths in the editor before launching it",
+    "presenter.session.start_error.DECISION_GAME_TEAMS_UNAVAILABLE": "Decision games can't be played in teams"
   }
 }

@@ -4,7 +4,7 @@
  * de vídeo monta su reproductor en su propio rectángulo con mountVideoMedia.
  */
 
-import { getCurrentQuestionIndex, getTotalQuestions } from './presenter-state.js?v=20260922172926';
+import { isLastStep, lastStepLabel } from './presenter-decision.js?v=20261217120000';
 import { stopActiveVideo, mountVideoMedia } from './presenter-slide-video.js?v=20261019120000';
 import { removeFloatingCards, showAbandonButton, showTerminateButton } from './presenter-utils.js?v=20260922172926';
 import { cleanupRevealElements } from './presenter-reveal.js?v=20260922172926';
@@ -14,11 +14,11 @@ import { showChamaleonOverlay } from './presenter-chamaleon.js?v=20260922172926'
 let mounted = null;
 
 function nextButtonHtml() {
-    const isLastQuestion = getCurrentQuestionIndex() >= getTotalQuestions() - 1;
+    const isLastQuestion = isLastStep();
     const buttonText = window.isTrivialGame
         ? _t('presenter.slides.next_round', null, 'Siguiente Ronda')
         : isLastQuestion
-            ? _t('presenter.slides.view_ranking', null, 'Ver Ránking')
+            ? lastStepLabel(_t('presenter.slides.view_ranking', null, 'Ver Ránking'))
             : _t('presenter.slides.next', null, 'Siguiente');
 
     const iconClass = window.isTrivialGame ? 'fa-rotate-right' : isLastQuestion ? 'fa-trophy' : 'fa-chevron-right';

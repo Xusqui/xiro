@@ -148,7 +148,9 @@ function sanitizeGameStartPayload(payload) {
         totalQuestions: payload.totalQuestions,
         currentIndex: payload.currentIndex,
         imagePreloads: [...new Set(imagePreloads)],
-        ...(typeof payload.randomPoints === 'number' && { randomPoints: payload.randomPoints })
+        ...(typeof payload.randomPoints === 'number' && { randomPoints: payload.randomPoints }),
+        // Juegos con decisiones: «Paso N» en el móvil
+        ...(payload.decisionStep && { decisionStep: payload.decisionStep, isFinalStep: payload.isFinalStep === true })
     };
 }
 

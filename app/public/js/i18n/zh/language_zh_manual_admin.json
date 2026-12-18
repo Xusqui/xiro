@@ -69,6 +69,7 @@
     "manual_admin.games.custom.select": "使用侧边选择器从任意题库中选取题目。",
     "manual_admin.games.custom.comment": "插入<strong>评论幻灯片</strong>，添加带有手动评分的辩论或暂停环节。",
     "manual_admin.games.custom.pdf": "<strong>导出为 PDF</strong> — 生成包含所有题目和正确答案的可打印 PDF。可从游戏列表或编辑器中使用。",
+    "manual_admin.games.custom.decisions": "<strong>带分支的游戏</strong>（设置 → 题目）：每次投票中得票最多的选项决定下一步。只接受投票、词云和幻灯片，并隐藏连胜和随机积分。开启后，各项按直线相连；通过<strong>打开路线图</strong>决定每个选项通向哪里：从选项拖到某一步，或使用其下拉列表。会形成循环的连接会被拒绝。可以保存未完成的内容，但有提醒时无法开始；如果题库中的投票有变，路线图会显示之前和现在的选项以便重新分配。游戏为空时，地图中的<strong>用 AI 创建</strong>会根据描述写出整个游戏：幻灯片、问卷和路线；问卷保存到新的题库中，点击保存之前游戏中不会保存任何内容。",
     "manual_admin.games.trivial.title": "知识竞赛模式",
     "manual_admin.games.trivial.intro": "知识竞赛游戏最多可分为 <strong>6 个类别</strong>，每个类别对应不同颜色（以扇形表示）。队伍通过正确回答积累扇形片。",
     "manual_admin.games.trivial.create_title": "创建",
@@ -219,7 +220,7 @@
     "manual_admin.games.launch.remove": "“移除密码”会立即删除密码：任何人都可以启动。",
     "manual_admin.games.launch.export": "导出受保护的内容时，文件会用其密码加密：导出和导入时都需要输入密码，导入的内容会保留该密码。",
     "manual_admin.export.package.title": "完整游戏（.xirogame）",
-    "manual_admin.export.package.intro": "<code>.xirogame</code> 文件包含一个完整的自定义游戏：设置、题目、按顺序排列的所有幻灯片以及图片和音频（视频以链接形式保存）。最大 100 MB。",
+    "manual_admin.export.package.intro": "<code>.xirogame</code> 文件包含一个完整的自定义游戏：设置、题目、按顺序排列的所有幻灯片以及图片和音频（视频以链接形式保存）。最大 100 MB。分支决策游戏会带上其路线图，只能导入到已经支持它们的安装中。",
     "manual_admin.export.package.export_text": "<strong>导出</strong>：游戏卡片或其编辑器中的“导出游戏”按钮。如有未保存的更改，会提示先保存。如有图片或音频无法包含，文件会注明是哪一个以及位置。",
     "manual_admin.export.package.import_text": "<strong>导入</strong>：自定义游戏列表中的“导入游戏”按钮；拖入文件或选择文件。系统会创建游戏和一个包含其题目的题库，并显示带有 PIN 和“打开游戏”的摘要。",
     "manual_admin.export.package.errors_text": "如果文件有错误，<strong>不会导入任何内容</strong>：所有错误都会连同位置（题目、幻灯片、资源……）一起列出，便于修正，也可以复制。"

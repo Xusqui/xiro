@@ -39,6 +39,7 @@ export const { decodeDataUri, MAX_REMOTE } = req('./services/slide-package/inlin
 // Juegos completos (.xirogame)
 export const gamePkg = core('game-package');
 export const questionTypes = core('question-types');
+export const decisionTree = core('decision-tree');
 export const { validateGamePackage } = req('./application/validators/GamePackageValidator');
 export const { HOWTO_TOPICS: howtoTopics } = req('./application/validators/HowToSlideValidator');
 export const { questionSchema } = req('./validation/questions');

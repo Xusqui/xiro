@@ -12,11 +12,11 @@ const GAME_SQL = `
     SELECT name, language, image_url, visible_to_presenter,
            use_streaks, streak_threshold, streak_bonus_percentage,
            use_double_streaks, double_streak_threshold, double_streak_bonus_percentage,
-           use_random_points, random_points_min, random_points_max, slide_theme
+           use_random_points, random_points_min, random_points_max, slide_theme, decision_tree
     FROM custom_games WHERE id = $1`;
 
 const ITEMS_SQL = `
-    SELECT cgq.position, cgq.slide_type, cgq.question_id, cgq.comment_text, cgq.slide_title, cgq.slide_body,
+    SELECT cgq.position, cgq.node_key, cgq.slide_type, cgq.question_id, cgq.comment_text, cgq.slide_title, cgq.slide_body,
            cgq.slide_image, cgq.slide_image_position, cgq.slide_footer, cgq.slide_video, cgq.slide_canvas,
            cgq.slide_howto,
            q.question_text, q.question_type, q.tipo_contenido, q.url_recurso, q.question_image_url, q.time_limit,

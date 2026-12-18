@@ -7,6 +7,7 @@ const { validateSocket, schemas } = require('../../validation');
 const { buildJoinGameUseCase } = require('../utils/JoinGameUseCaseFactory');
 const { validatePanelToken } = require('../utils/RemoteControlHelper');
 const { authorizePresenterLaunch } = require('../../application/helpers/LaunchAuthorization');
+const { checkDecisionLaunch } = require('../../application/helpers/DecisionLaunchCheck');
 const { grantLaunch } = require('../../services/LaunchGrantStore');
 const logger = require('../../config/logger');
 
@@ -42,6 +43,18 @@ async function storeLaunchGrant(sessionId) {
     }
 }
 
+/**
+ * Contraseña de lanzamiento y juego con decisiones (árbol completo): sin permiso no se crea la sala.
+ * @returns {Promise<{error: Object}|{grantSessionId: string|null, hasDecisions: boolean}>}
+ */
+async function checkLaunch({ pin, sessionId, launchToken }) {
+    const launch = await authorizePresenterLaunch({ pin, sessionId, launchToken });
+    if (!launch.allowed) return { error: launch.error };
+    const decision = await checkDecisionLaunch({ pin });
+    if (!decision.allowed) return { error: decision.error };
+    return { grantSessionId: launch.grantSessionId, hasDecisions: decision.hasDecisions === true };
+}
+
 function completePresenterJoin(socket, result, panelUser, playerId) {
     socket.data.presenterUserId = panelUser ? panelUser.userId || null : null;
     socket.data.presenterRole = panelUser ? panelUser.role || null : null;
@@ -53,7 +66,9 @@ function completePresenterJoin(socket, result, panelUser, playerId) {
         teamMode,
         playerId: result.playerId,
         players: playersInLobby,
-        sessionSecret: result.sessionSecret
+        sessionSecret: result.sessionSecret,
+        // Juego con decisiones: el presentador oculta el modo equipos
+        ...(result.hasDecisions && { hasDecisions: true })
     });
 
     socket.to(roomId).emit('player-joined', {
@@ -82,9 +97,9 @@ module.exports = function createJoinPresenterLobbyHandler(dependencies) {
         const panelUser = resolvePanelUser(socket, validation.value.token, playerId);
 
         try {
-            // Contraseña de lanzamiento: sin permiso no se crea la sala
-            const launch = await authorizePresenterLaunch({ pin, sessionId, launchToken });
-            if (!launch.allowed) {
+            const isStandalone = validation.value.isStandalone === true;
+            const launch = await checkLaunch({ pin, sessionId, launchToken });
+            if (launch.error) {
                 socket.emit('join-error', launch.error);
                 return;
             }
@@ -97,7 +112,7 @@ module.exports = function createJoinPresenterLobbyHandler(dependencies) {
                 socket,
                 isTeamMode,
                 teamConfig,
-                isStandalone: validation.value.isStandalone === true
+                isStandalone
             });
 
             if (!result.success) {
@@ -108,9 +123,9 @@ module.exports = function createJoinPresenterLobbyHandler(dependencies) {
                 return;
             }
 
-            completePresenterJoin(socket, result, panelUser, playerId);
+            completePresenterJoin(socket, { ...result, hasDecisions: launch.hasDecisions }, panelUser, playerId);
             // StartGameUseCase lo lee al arrancar para guardar el modo de juego en la partida
-            socket.data.isStandalone = validation.value.isStandalone === true;
+            socket.data.isStandalone = isStandalone;
             if (launch.grantSessionId) await storeLaunchGrant(launch.grantSessionId);
         } catch (error) {
             logger.error('Error in join-presenter-lobby handler', {

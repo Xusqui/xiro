@@ -22,6 +22,8 @@ const {
     mergeCanonicalScores
 } = require('../../sockets/utils/SessionSnapshot');
 const { calculateMaxPossibleScore } = require('../../domain/services/MaxScoreCalculator');
+const { buildPathSummary, snapshotPlayedPath } = require('../../domain/services/DecisionPathSummary');
+const { reserveGameEnd, markGameEndDone } = require('../../sockets/utils/EndGameClaim');
 const { sendFinalPositions, cleanupGame } = require('../../sockets/utils/GameCleanupManager');
 const { clearGameTimer } = require('../../state/globalState');
 const SessionStore = require('../../services/SessionStore');
@@ -133,7 +135,7 @@ class EndGameUseCase {
             startedAt: gameStartTime,
             durationMs: gameStartTime ? Date.now() - gameStartTime : null,
             playerCount: this._countPlayers(game, ranking),
-            questionCount: game.questions?.length || 0,
+            questionCount: questionsSnapshot.length,
             reason,
             finalRanking: ranking,
             questionsSnapshot,
@@ -148,8 +150,9 @@ class EndGameUseCase {
             .catch(err => logger.error('EndGameUseCase: no se pudo persistir sesión', { error: err.message }));
     }
 
-    _emitGameEndedEvent({ roomId, game, ranking, reason, startedAt, maxPossibleScore }) {
+    _emitGameEndedEvent({ roomId, game, playedPath, ranking, reason, startedAt, maxPossibleScore }) {
         const playerCount = this._countPlayers(game, ranking);
+        const questionCount = playedPath.questions.length;
         EventBus.emit(
             'game.ended',
             new GameEndedEvent({
@@ -158,15 +161,16 @@ class EndGameUseCase {
                 pin: game.pin,
                 finalRanking: ranking,
                 stats: {
-                    totalQuestions: game.questions?.length || 0,
+                    totalQuestions: questionCount,
                     totalPlayers: playerCount
                 },
                 duration: Date.now() - (game.startedAt || startedAt),
                 playerCount,
-                questionCount: game.questions?.length || 0,
+                questionCount,
                 reason,
                 timestamp: Date.now(),
-                maxPossibleScore
+                maxPossibleScore,
+                decisionSummary: buildPathSummary(playedPath) || undefined
             })
         );
     }
@@ -257,8 +261,47 @@ class EndGameUseCase {
         if (!game) {
             return { success: false, error: 'Game not found', code: 'GAME_NOT_FOUND', roomId };
         }
-        if (game.ended) {
-            return { success: false, error: 'Game already ended', code: 'GAME_ALREADY_ENDED', roomId };
+        // endInFlight: otro fin de este mismo worker espera su reclamo en Redis
+        if (game.ended || game.endInFlight) return this._alreadyEnded(roomId);
+        return null;
+    }
+
+    _alreadyEnded(roomId) {
+        return { success: false, error: 'Game already ended', code: 'GAME_ALREADY_ENDED', roomId };
+    }
+
+    _notEndable(roomId, outcome) {
+        if (outcome === 'stale') {
+            return { success: false, error: 'Game moved on', code: 'STALE_QUESTION', roomId };
+        }
+        return { success: false, error: 'Redis unavailable', code: 'REDIS_UNAVAILABLE', roomId };
+    }
+
+    /**
+     * Reclama el fin en Redis antes de guardar, avisar o limpiar: con varios workers solo termina uno. Mientras
+     * espera, la partida ya no avanza aquí (ending). Si otro worker la está terminando, se queda frenada; su
+     * reclamo caduca, así que un intento posterior puede terminarla si aquel worker murió a medias. Si otro
+     * worker la movió antes, o un juego con decisiones no tiene Redis, no termina y sigue como estaba.
+     *
+     * @param {string} roomId - ID de sesión
+     * @param {Object} game - Partida en memoria
+     * @param {Map} activeGames - Partidas de este worker
+     * @returns {Promise<Object|null>} Rechazo, o null si este worker la termina
+     */
+    async _claimEnd(roomId, game, activeGames) {
+        game.endInFlight = true;
+        game.ending = true;
+        const outcome = await reserveGameEnd(roomId, game);
+        game.endInFlight = false;
+        if (outcome === 'stale' || outcome === 'unavailable') {
+            game.ending = false;
+            logger.info('EndGameUseCase: fin no reservado', { roomId, outcome });
+            return this._notEndable(roomId, outcome);
+        }
+        const gone = game.ended || activeGames.get(roomId) !== game;
+        if (outcome === 'taken' || gone) {
+            logger.info('EndGameUseCase: otro worker ya está terminando la partida', { roomId, outcome });
+            return this._alreadyEnded(roomId);
         }
         return null;
     }
@@ -273,8 +316,8 @@ class EndGameUseCase {
         return { ranking, maxPossibleScore };
     }
 
-    async _persistEndedSession({ roomId, game, ranking, reason, io }) {
-        const questionsSnapshot = buildQuestionsSnapshot(game);
+    async _persistEndedSession({ roomId, game, playedPath, ranking, reason, io }) {
+        const questionsSnapshot = buildQuestionsSnapshot(playedPath);
         const { mergedPlayerAnswers, redisStartTime, redisDbSessionId } = await this._loadRedisEndGameSnapshot(
             roomId,
             game
@@ -341,17 +384,22 @@ class EndGameUseCase {
             const rejection = this._rejectUnendableGame(roomId, game);
             if (rejection) return rejection;
 
+            const claimRefusal = await this._claimEnd(roomId, game, runtime.activeGames);
+            if (claimRefusal) return claimRefusal;
+
             game.ended = true;
+            // Resultados y resumen salen de esta foto: el camino ya no cambia aunque llegue tarde un avance
+            const playedPath = snapshotPlayedPath(game);
             await this._refreshCanonicalScores(roomId, game);
 
             const teamConfig = runtime.teamConfigs?.get(roomId);
             const { ranking, maxPossibleScore } = this._computeFinalRanking(game, teamConfig);
-            await this._persistEndedSession({ roomId, game, ranking, reason, io });
+            await this._persistEndedSession({ roomId, game, playedPath, ranking, reason, io });
 
             logger.info(`EndGameUseCase: Limpiando timer de partida: ${roomId}`);
             clearGameTimer(roomId);
 
-            this._emitGameEndedEvent({ roomId, game, ranking, reason, startedAt, maxPossibleScore });
+            this._emitGameEndedEvent({ roomId, game, playedPath, ranking, reason, startedAt, maxPossibleScore });
             await sendFinalPositions({ io, roomId, ranking, teamConfig });
 
             this._schedulePlayerAutoRedirect(io, roomId);
@@ -359,6 +407,7 @@ class EndGameUseCase {
             await this._publishSessionAbandoned(roomId);
             await this._releaseRoom(roomId, runtime);
 
+            await markGameEndDone(roomId, game);
             this._logGameEnded(roomId, reason, ranking);
             return { success: true, ranking, roomId, timestamp: Date.now() };
         } catch (error) {

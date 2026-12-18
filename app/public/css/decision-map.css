@@ -1,0 +1,197 @@
+/* Editor de caminos «Mapa de metro» (admin/decision-map/). Se carga solo al abrir el mapa.
+   Boceto: .impeccable/mocks/decision/metro.html. Colores de opción = teclas de respuesta.
+   Las alturas de .xdm-node (borde 2 + relleno 8 + cabecera 20 + 4 + título 22 = 56; filas de 26) son las
+   de decision-map-geometry.js: si cambian aquí, las líneas dejan de salir de su opción. */
+
+.xdm {
+    position: fixed; inset: 0; z-index: 9000;
+    display: grid; grid-template-rows: 64px minmax(0, 1fr) 34px; grid-template-columns: minmax(0, 1fr);
+    font-family: 'DM Sans', system-ui, sans-serif; color: #0f172a;
+    background: #f1f5f9 radial-gradient(rgba(100, 116, 139, 0.22) 1px, transparent 1px) 0 0 / 22px 22px;
+}
+/* Los modales que abre el mapa (diapositivas, instrucciones, errores) van por encima */
+body.xdm-open .xsce-overlay-dim,
+body.xdm-open .fixed.z-50,
+body.xdm-open #modalErrorGlobal { z-index: 9500; }
+
+.xdm-bar {
+    display: flex; align-items: center; gap: 12px; padding: 0 20px;
+    background: #fff; border-bottom: 1px solid #e2e8f0; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+}
+.xdm-bar h1 { margin: 0; font: 700 20px/1.2 Syne, 'DM Sans', sans-serif; }
+.xdm-bar__sub { margin: 0; font-size: 13px; color: #64748b; }
+.xdm-bar__name { min-width: 0; }
+.xdm-bar__tools { margin-left: auto; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.xdm-tool {
+    height: 38px; padding: 0 12px; border: 1px solid transparent; border-radius: 11px;
+    display: inline-flex; align-items: center; gap: 6px;
+    font: 700 13px 'DM Sans', sans-serif; color: #334155; background: #f8fafc; cursor: pointer;
+}
+.xdm-tool:hover:not(:disabled) { background: #eef2f7; }
+.xdm-tool:disabled { opacity: 0.45; cursor: default; }
+.xdm-tool:focus-visible, .xdm-node:focus-visible, .xdm-goto:focus-visible { outline: 3px solid #b05baa; outline-offset: 2px; }
+.xdm-tool--close { width: 38px; justify-content: center; padding: 0; }
+.xdm-tool--errors { background: #fef2f2; color: #b42d2c; border-color: #fecaca; }
+.xdm-tool--errors.xdm-tool--ok { background: #f0fdf4; color: #166534; border-color: #bbf7d0; }
+.xdm-tool--save { background: #557400; color: #fff; padding: 0 18px; }
+.xdm-tool--save:hover:not(:disabled) { background: #466000; }
+.xdm-zoom { display: inline-flex; align-items: center; gap: 2px; }
+.xdm-zoom .xdm-tool { width: 32px; justify-content: center; padding: 0; }
+.xdm-zoom__value { min-width: 52px; text-align: center; font: 500 13px 'JetBrains Mono', monospace; color: #64748b; }
+.xdm-warnings { position: relative; }
+.xdm-errors {
+    position: absolute; right: 0; top: 44px; z-index: 2; width: min(420px, 86vw); max-height: 60vh; overflow: auto;
+    margin: 0; padding: 6px; list-style: none; background: #fff; border: 1px solid #e2e8f0; border-radius: 14px;
+    box-shadow: 0 18px 40px -18px rgba(15, 23, 42, 0.45);
+}
+.xdm-errors__item {
+    width: 100%; text-align: left; padding: 9px 10px; border: 0; border-radius: 9px;
+    background: transparent; font: 500 14px/1.35 'DM Sans', sans-serif; color: #7f1d1d; cursor: pointer;
+}
+.xdm-errors__item:hover, .xdm-errors__item:focus-visible { background: #fef2f2; }
+
+.xdm-main {
+    display: grid; grid-template-columns: 280px minmax(0, 1fr) 330px; gap: 16px; padding: 16px; min-height: 0;
+}
+.xdm-content, .xdm-panel {
+    background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 16px; overflow: auto;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 10px 24px -14px rgba(15, 23, 42, 0.22);
+}
+.xdm-content__heading, .xdm-panel__title { margin: 0 0 12px; font: 700 16px Syne, 'DM Sans', sans-serif; }
+.xdm-content__tabs { display: flex; gap: 2px; padding: 3px; margin-bottom: 12px; background: #f1f5f9; border-radius: 10px; }
+.xdm-content__tab {
+    flex: 1; padding: 7px 0; border: 0; border-radius: 8px; background: transparent;
+    font: 700 13px 'DM Sans', sans-serif; color: #64748b; cursor: pointer;
+}
+.xdm-content__tab[aria-selected='true'] { background: #fff; color: #0f172a; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08); }
+.xdm-content__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.xdm-content__item, .xdm-content__add-question, .xdm-content__add-slide {
+    width: 100%; display: flex; gap: 10px; align-items: center; padding: 9px 10px; text-align: left;
+    border: 1px solid transparent; border-radius: 10px; background: transparent; font: 500 14px 'DM Sans', sans-serif; color: #0f172a; cursor: pointer;
+}
+.xdm-content__item:hover, .xdm-content__add-question:hover, .xdm-content__add-slide:hover { background: #f8fafc; }
+.xdm-content__item--loose { border: 1px dashed #94a3b8; }
+.xdm-content__add-slide { border-color: #e2e8f0; margin-bottom: 8px; font-weight: 700; }
+.xdm-content__chip, .xdm-node__type {
+    flex: none; padding: 3px 7px; border-radius: 6px; font: 700 11px 'DM Sans', sans-serif; background: #e0f2fe; color: #0369a1;
+}
+.xdm-content__bank { width: 100%; margin-bottom: 10px; padding: 9px 10px; border: 1px solid #cbd5e1; border-radius: 10px; font: inherit; }
+.xdm-content__hint, .xdm-panel__hint { margin: 10px 0 0; font-size: 12px; color: #64748b; }
+
+.xdm-stage { position: relative; min-height: 0; display: grid; }
+.xdm-viewport { position: relative; min-height: 0; overflow: auto; border-radius: 16px; cursor: grab; touch-action: none; }
+.xdm-mini {
+    position: absolute; right: 14px; bottom: 14px; padding: 4px; line-height: 0;
+    background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; box-shadow: 0 8px 18px -14px rgba(15, 23, 42, 0.4);
+}
+.xdm-mini svg { cursor: pointer; }
+.xdm-mini__node { fill: #e2e8f0; stroke: #0f172a; stroke-width: 6; }
+.xdm-mini__line { stroke: #64748b; stroke-width: 10; }
+.xdm-mini__view { fill: rgba(176, 91, 170, 0.08); stroke: #b05baa; stroke-width: 12; }
+.xdm-viewport:active { cursor: grabbing; }
+.xdm-desk { position: relative; transform-origin: 0 0; margin: 24px; }
+.xdm-lines { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.xdm-line { fill: none; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
+.xdm-line--single { stroke: #0f172a; }
+.xdm-line--option-0 { stroke: #dc2626; }
+.xdm-line--option-1 { stroke: #2563eb; }
+.xdm-line--option-2 { stroke: #eab308; }
+.xdm-line--option-3 { stroke: #16a34a; }
+.xdm-line--option-4 { stroke: #94438e; }
+.xdm-line--option-5 { stroke: #ec4899; }
+.xdm-line--draft { stroke: #b05baa; stroke-dasharray: 2 14; }
+.xdm-end { fill: #fff; stroke: #0f172a; stroke-width: 6; }
+
+.xdm-node {
+    position: absolute; box-sizing: border-box; padding: 8px 12px; background: #fff;
+    border: 2px solid #0f172a; border-radius: 14px; box-shadow: 0 8px 18px -12px rgba(15, 23, 42, 0.4);
+    cursor: pointer; user-select: none;
+}
+.xdm-node__head { display: flex; gap: 6px; align-items: center; height: 20px; margin-bottom: 4px; }
+.xdm-node__number { font: 500 12px 'JetBrains Mono', monospace; color: #64748b; }
+.xdm-node__title {
+    display: block; height: 22px; font-size: 14px; line-height: 22px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+}
+.xdm-node__option { position: relative; height: 26px; display: flex; align-items: center; font-size: 12px; color: #475569; }
+.xdm-node__option-text { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-right: 14px; }
+.xdm-port {
+    position: absolute; right: -22px; top: 50%; width: 16px; height: 16px; margin-top: -8px;
+    border: 3px solid #fff; border-radius: 50%; background: #0f172a; cursor: crosshair; box-shadow: 0 0 0 1px #cbd5e1;
+}
+.xdm-port--single { top: 50%; right: -9px; }
+.xdm-port--option-0 { background: #dc2626; }
+.xdm-port--option-1 { background: #2563eb; }
+.xdm-port--option-2 { background: #eab308; }
+.xdm-port--option-3 { background: #16a34a; }
+.xdm-port--option-4 { background: #94438e; }
+.xdm-port--option-5 { background: #ec4899; }
+.xdm-node--selected { outline: 3px solid #b05baa; outline-offset: 3px; }
+.xdm-node--start { border-width: 3px; }
+.xdm-node--loose { border-style: dashed; border-color: #64748b; }
+.xdm-node--error { border-color: #b42d2c; }
+.xdm-node--changed { border-color: #b45309; border-style: dashed; }
+
+.xdm-panel__text { margin: 0 0 14px; font-size: 14px; }
+.xdm-panel__option { padding: 10px 12px; margin-bottom: 10px; border: 1px solid #e2e8f0; border-radius: 12px; }
+.xdm-panel__label { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; font: 700 14px 'DM Sans', sans-serif; }
+.xdm-key { width: 14px; height: 14px; flex: none; border-radius: 4px; }
+.xdm-key--option-0 { background: #dc2626; }
+.xdm-key--option-1 { background: #2563eb; }
+.xdm-key--option-2 { background: #eab308; }
+.xdm-key--option-3 { background: #16a34a; }
+.xdm-key--option-4 { background: #94438e; }
+.xdm-key--option-5 { background: #ec4899; }
+.xdm-goto { width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 10px; font: 500 13px 'DM Sans', sans-serif; background: #fff; }
+.xdm-panel__start, .xdm-panel__refresh {
+    padding: 8px 14px; border: 1px solid #cbd5e1; border-radius: 10px; background: #fff;
+    font: 700 13px 'DM Sans', sans-serif; color: #334155; cursor: pointer;
+}
+.xdm-panel__changed { margin-bottom: 14px; padding: 12px; border: 1px dashed #b45309; border-radius: 12px; background: #fffbeb; font-size: 13px; }
+.xdm-panel__changed h3 { margin: 8px 0 4px; font-size: 12px; color: #92400e; }
+.xdm-panel__changed ul { margin: 0 0 8px; padding-left: 18px; }
+
+.xdm-foot { display: flex; gap: 22px; align-items: center; padding: 0 24px; font-size: 12px; color: #64748b; overflow: hidden; white-space: nowrap; }
+.xdm-toast {
+    position: fixed; left: 50%; bottom: 52px; z-index: 3; margin: 0; padding: 10px 16px; transform: translate(-50%, 12px);
+    border-radius: 12px; background: #0f172a; color: #fff; font-size: 14px; opacity: 0; pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.xdm-toast--visible { opacity: 1; transform: translate(-50%, 0); }
+
+/* «Crear con IA»: diálogo centrado sobre el mapa (solo con el juego vacío) */
+.xdm-ai {
+    position: fixed; left: 50%; top: 96px; z-index: 4; width: min(520px, 92vw); transform: translateX(-50%);
+    display: grid; gap: 12px; padding: 20px; background: #fff; border: 1px solid #e2e8f0; border-radius: 16px;
+    box-shadow: 0 24px 60px -20px rgba(15, 23, 42, 0.5);
+}
+.xdm-ai h2 { margin: 0; font: 700 18px Syne, 'DM Sans', sans-serif; }
+.xdm-ai__field { display: grid; gap: 6px; font: 700 13px 'DM Sans', sans-serif; color: #334155; }
+.xdm-ai textarea, .xdm-ai input {
+    padding: 9px 10px; border: 1px solid #cbd5e1; border-radius: 10px; font: 500 14px/1.4 'DM Sans', sans-serif; color: #0f172a;
+}
+.xdm-ai input { width: 96px; }
+.xdm-ai textarea:focus-visible, .xdm-ai input:focus-visible { outline: 3px solid #b05baa; outline-offset: 1px; }
+.xdm-ai__note { margin: 0; font-size: 13px; color: #64748b; }
+.xdm-ai__status { margin: 0; min-height: 1.4em; font-size: 14px; color: #334155; }
+.xdm-ai__status--error { color: #b42d2c; }
+.xdm-ai__actions { display: flex; justify-content: flex-end; gap: 8px; }
+.xdm-tool--primary { background: #557400; color: #fff; padding: 0 18px; }
+.xdm-tool--primary:hover:not(:disabled) { background: #466000; }
+
+/* Móvil y pantallas estrechas: el mapa ocupa el centro, «Contenido» arriba y el paso en hoja inferior */
+@media (max-width: 900px) {
+    .xdm { grid-template-rows: auto minmax(0, 1fr); }
+    .xdm-bar { flex-wrap: wrap; gap: 8px; padding: 8px 12px; }
+    .xdm-bar__tools { margin-left: 0; width: 100%; gap: 4px; }
+    .xdm-tool--undo .xdm-tool__label, .xdm-tool--redo .xdm-tool__label, .xdm-tool--layout .xdm-tool__label, .xdm-tool--ai .xdm-tool__label { display: none; }
+    .xdm-tool--save { margin-left: auto; }
+    .xdm-foot, .xdm-mini { display: none; }
+    .xdm-main { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; padding: 8px; gap: 8px; }
+    .xdm-content { max-height: 20vh; padding: 10px; }
+    .xdm-content__heading { display: none; }
+    .xdm-panel { max-height: 34vh; padding: 12px; border-radius: 16px 16px 0 0; }
+    .xdm-ai { top: auto; bottom: 0; left: 0; transform: none; box-sizing: border-box; width: 100%; max-height: 80vh; overflow: auto; border-radius: 16px 16px 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .xdm-toast { transition: none; }
+}

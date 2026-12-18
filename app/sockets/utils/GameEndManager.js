@@ -9,6 +9,7 @@ const EndGameUseCase = require('../../application/use-cases/EndGameUseCase');
 const { teamConfigs } = require('../../state/globalState');
 const { RedisSyncBus } = require('../sync/RedisSyncBus');
 const { applyQuestionTypeOverrides } = require('./RevealTypePayloads');
+const { attachDecision, mayReveal, statsAfterClose } = require('./DecisionReveal');
 const logger = require('../../config/logger');
 const { buildRankings, buildRankingFormatted } = require('./RevealRanking');
 const {
@@ -22,6 +23,7 @@ const {
 const { triggerAutoSaveSession } = require('./RevealAutoSave');
 const {
     markQuestionAsRevealed,
+    hasQuestionBeenRevealed,
     loadRevealPrerequisites,
     resolveRevealBase,
     resolveQuestionToReveal,
@@ -40,31 +42,47 @@ const {
     buildJustificationData,
     buildPresenterPayload
 } = require('./RevealPresenterPayload');
-const { markQuestionClosed, claimReveal } = require('./QuestionClosure');
+const { claimRevealAndClose, claimOwnerFor } = require('./QuestionClosure');
 const { questionSlot } = require('./QuestionSlot');
+const { isGameFinishing } = require('../../domain/services/GameLifecyclePolicy');
+const { scheduleRevealRetry } = require('./RevealRetry');
 
 const syncBus = RedisSyncBus.getInstance();
 
 /**
- * Reclama el revelado en Redis y marca la pregunta como revelada y cerrada.
- * @returns {Promise<boolean>} false si otro worker u otro camino ya la reveló
+ * Reclama el revelado en Redis (cierra la votación).
+ * @returns {Promise<'reveal'|'skip'|'retry'>} skip: otro worker u otro camino ya la reveló; retry: juego con
+ *   decisiones sin Redis (nadie pudo reclamarla)
  */
-async function claimAndMarkRevealed(game, roomId, revealIndex, revealTrigger) {
+async function claimReveal(game, roomId, revealIndex, revealTrigger) {
     const slot = questionSlot({ ...game, currentIndex: revealIndex });
-    if (!(await claimReveal(roomId, slot))) {
-        return false;
-    }
-    markQuestionAsRevealed(game, revealIndex, revealTrigger);
-    await markQuestionClosed(roomId, slot, revealTrigger);
-    return true;
+    const outcome = await claimRevealAndClose(roomId, slot, revealTrigger, claimOwnerFor(game));
+    if (!mayReveal(game, outcome)) return outcome === 'unavailable' ? 'retry' : 'skip';
+    return hasQuestionBeenRevealed(game, revealIndex) ? 'skip' : 'reveal';
+}
+
+/**
+ * Juego con decisiones sin reclamo o sin recuento cerrado: la votación queda cerrada, la pregunta sin revelar y
+ * se reintenta.
+ * El reclamo admite reintentos del mismo worker, así que el reintento puede volver a reclamarla.
+ */
+function retryLater({ game, roomId, revealIndex, retry }) {
+    setAnswerBlockingState(game);
+    logger.warn('Revelado aplazado: Redis no dio el recuento cerrado', { roomId, revealIndex });
+    scheduleRevealRetry({ roomId, game, revealIndex, reveal: retry });
 }
 
 /**
  * Carga lo necesario para revelar y marca la pregunta como revelada.
- * @returns {Promise<{revealIndex: number, revealTrigger: string, question: Object, statsResult: *}|null>}
- *   null si ya estaba revelada, el juego terminó o no hay pregunta
+ * @param {Object} game - Partida
+ * @param {string} roomId - ID de sesión
+ * @param {boolean} timeExpired - Revelado por tiempo
+ * @param {function(): Promise<boolean|undefined>} retry - Vuelve a revelar (si falta el recuento cerrado)
+ * @param {function(): boolean} isCurrent - Sigue abierta la misma pregunta o ronda
+ * @returns {Promise<{revealIndex: number, revealTrigger: string, question: Object, statsResult: *,
+ *   surveyMultipleStats?: Object}|null>} null si ya estaba revelada, el juego terminó, no hay pregunta o se aplazó
  */
-async function prepareReveal(game, roomId, timeExpired) {
+async function prepareReveal(game, roomId, timeExpired, retry, isCurrent) {
     const base = resolveRevealBase(game, roomId, timeExpired);
     if (!base) {
         return null;
@@ -74,8 +92,10 @@ async function prepareReveal(game, roomId, timeExpired) {
 
     const SessionSaveDebouncer = require('../../services/SessionSaveDebouncer');
     await SessionSaveDebouncer.flush(roomId);
+    if (!isCurrent()) return null;
 
     const [snapshotResult, statsResult, canonicalScoresResult] = await loadRevealPrerequisites(roomId, revealIndex);
+    if (!isCurrent()) return null;
     applySnapshotResult(game, snapshotResult);
     applyCanonicalScoresResult(game, canonicalScoresResult);
 
@@ -84,10 +104,23 @@ async function prepareReveal(game, roomId, timeExpired) {
         return null;
     }
 
-    if (!(await claimAndMarkRevealed(game, roomId, revealIndex, revealTrigger))) {
+    const claim = await claimReveal(game, roomId, revealIndex, revealTrigger);
+    if (!isCurrent()) return null;
+    if (claim !== 'reveal') {
+        // Juego con decisiones sin Redis: nadie pudo reclamarla; se cierra aquí y se reintenta
+        if (claim === 'retry') retryLater({ game, roomId, revealIndex, retry });
         return null;
     }
-    return { revealIndex, revealTrigger, question, statsResult };
+    const closed = await statsAfterClose({ game, roomId, revealIndex, question, statsResult });
+    if (!isCurrent()) return null;
+    if (!closed) {
+        retryLater({ game, roomId, revealIndex, retry });
+        return null;
+    }
+    // De dos revelados a la vez en este worker sigue uno: comprobar y marcar sin esperas entre medias
+    if (hasQuestionBeenRevealed(game, revealIndex)) return null;
+    markQuestionAsRevealed(game, revealIndex, revealTrigger);
+    return { revealIndex, revealTrigger, question, ...closed };
 }
 
 /**
@@ -112,7 +145,16 @@ function closeAnswers({ io, roomId, game, revealIndex, timeExpired, statsResult 
  * En modo equipos revela antes la pregunta a los equipos que aún no la veían.
  * @returns {Promise<{presenterPayload: Object, rankingFormatted: Array, correctIndex: *}>}
  */
-async function buildRevealPayload({ io, roomId, game, revealIndex, question, stats, timeExpired }) {
+async function buildRevealPayload({
+    io,
+    roomId,
+    game,
+    revealIndex,
+    question,
+    stats,
+    timeExpired,
+    surveyMultipleStats
+}) {
     // Unimos game.players (nicknames iniciales al start-game) con los nicknames
     // que aparecen en game.scores (pueden incluir jugadores que llegaron justo
     // antes del start-game pero no fueron detectados por fetchSockets, o
@@ -150,8 +192,10 @@ async function buildRevealPayload({ io, roomId, game, revealIndex, question, sta
         correctIndicesMultiple,
         roomId,
         revealIndex,
-        game
+        game,
+        surveyMultipleStats
     });
+    await attachDecision({ roomId, game, revealIndex, presenterPayload });
     addTeamScoresIfNeeded(isTeamMode, presenterPayload, teamConfigData, game.scores || {});
     return { presenterPayload, rankingFormatted, correctIndex };
 }
@@ -175,7 +219,12 @@ async function broadcastReveal({ io, roomId, game, revealIndex, revealTrigger, t
     // Sincronizar con otros workers (incluir payload para presentadores que reconecten en otro worker)
     await syncBus.publishQuestionRevealed(roomId, revealIndex, {
         trigger: revealTrigger,
-        presenterPayload
+        presenterPayload,
+        // Trivial reutiliza el índice 0 en cada ronda: la ronda deja descartar un revelado tardío
+        ...(game.isTrivial &&
+            Number.isInteger(game.trivialQuestionEpoch) && {
+                trivialQuestionEpoch: game.trivialQuestionEpoch
+            })
     });
 
     logger.info(`Respuesta revelada para ${roomId} (${timeExpired ? 'timeout' : 'all answered'})`);
@@ -198,18 +247,32 @@ async function broadcastReveal({ io, roomId, game, revealIndex, revealTrigger, t
  *   (no si ya estaba revelada, el juego terminó o no hay pregunta)
  */
 async function revealAnswer({ roomId, game, io, timeExpired = false }) {
-    const prepared = await prepareReveal(game, roomId, timeExpired);
-    if (!prepared) {
+    // Trivial reutiliza el índice cero. Fijar también la ronda antes de la primera espera.
+    const slot = questionSlot(game);
+    const isCurrent = () => questionSlot(game) === slot && !isGameFinishing(game) && !game?.reviewMode;
+    const retry = () => revealAnswer({ roomId, game, io, timeExpired });
+    const prepared = await prepareReveal(game, roomId, timeExpired, retry, isCurrent);
+    if (!prepared || !isCurrent()) {
         return;
     }
 
-    const { revealIndex, revealTrigger, question, statsResult } = prepared;
+    const { revealIndex, revealTrigger, question, statsResult, surveyMultipleStats } = prepared;
     logger.info(
         `Revelando respuesta para pregunta ${revealIndex + 1} en partida ${roomId}${timeExpired ? ' (tiempo agotado)' : ' (todos respondieron)'}`
     );
 
     const { stats } = closeAnswers({ io, roomId, game, revealIndex, timeExpired, statsResult });
-    const built = await buildRevealPayload({ io, roomId, game, revealIndex, question, stats, timeExpired });
+    const built = await buildRevealPayload({
+        io,
+        roomId,
+        game,
+        revealIndex,
+        question,
+        stats,
+        timeExpired,
+        surveyMultipleStats
+    });
+    if (!isCurrent()) return;
     await broadcastReveal({ io, roomId, game, revealIndex, revealTrigger, timeExpired, built });
     return true;
 }

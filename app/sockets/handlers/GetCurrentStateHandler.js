@@ -8,7 +8,7 @@ const { getAdapter } = require('../../domain/state/GameStateAdapter');
 const { sanitizeQuestionForPlayers } = require('../../services/payload.sanitizer');
 const { buildReconnectRandomPointsState } = require('../utils/RandomPointsRevealManager');
 const { buildReconnectIntroState } = require('../utils/GameIntroManager');
-const { closedWhileReviewing } = require('../../domain/services/SlideNavigationPolicy');
+const { answerAvailability } = require('../../domain/services/AnswerAvailabilityPolicy');
 
 function emitSessionNotFound(socket, { playerId, roomId, players, activeGames }) {
     const logger = require('../../config/logger');
@@ -55,7 +55,8 @@ function appendActiveGameState(currentState, roomId, activeGames) {
         currentIndex,
         totalQuestions: gameState.questionCount,
         // En revisión (juegos personalizados) la diapositiva ya se jugó
-        canAnswer: closedWhileReviewing(game, adapter ? adapter.canAcceptAnswers() : gameState.canAnswer),
+        // La misma regla que la reconexión: revelada, cerrada, en revisión o terminando, nadie responde
+        canAnswer: answerAvailability(game).canAcceptAnswers,
         reviewMode: Boolean(game.reviewMode),
         scores: gameState.scores,
         ...buildReconnectIntroState(game),

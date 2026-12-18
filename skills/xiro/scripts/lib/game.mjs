@@ -11,6 +11,7 @@ import { questionFrom } from './game-questions.mjs';
 import { simulateGameImport, describeGameError } from './game-check.mjs';
 import { isObj, clean, unknownKeys, enumValue, intValue } from './spec-values.mjs';
 import { gamePkg, howtoTopics } from './xiro.mjs';
+import { PATH_KEYS, pathSuffix, readPaths } from './game-paths.mjs';
 
 const ITEM_KEYS = ['slide', 'question', 'howto'];
 // Los demás ajustes (rachas, puntos al azar, tema…) pasan tal cual y los comprueba el validador de XiRo
@@ -20,7 +21,8 @@ const NOT_FOR_SPEC = { pin: 'el PIN lo crea XiRo! al importar', questions: 'las 
 function itemKind(item, where) {
     if (!isObj(item)) throw new SpecError(`${where}: debe ser un objeto con "slide", "question" o "howto"`);
     const input = clean(item);
-    unknownKeys(input, ITEM_KEYS, where);
+    PATH_KEYS.forEach(key => delete input[key]);
+    unknownKeys(input, [...ITEM_KEYS, ...PATH_KEYS], where);
     const kinds = Object.keys(input);
     if (kinds.length !== 1) throw new SpecError(`${where}: lleva ${kinds.length} clases y tiene que ser una sola: "slide", "question" o "howto"`);
     return kinds[0];
@@ -82,7 +84,16 @@ async function buildQuestions({ items, kinds }, media) {
 }
 
 /** Elementos del paquete y, para el resumen, qué es cada uno. */
-function assemble({ items, kinds }, canvases, questions) {
+function assemble({ items, kinds }, canvases, questions, paths) {
+    const { items: built, outline } = assembleItems({ items, kinds }, canvases, questions);
+    if (!paths) return { items: built, outline };
+    return {
+        items: built.map((item, i) => ({ ...item, node_key: paths.nodeKeys[i] })),
+        outline: outline.map((line, i) => line + pathSuffix(paths, paths.nodeKeys[i]))
+    };
+}
+
+function assembleItems({ items, kinds }, canvases, questions) {
     const next = { slide: 0, question: 0 };
     const outline = [];
     const built = items.map((item, i) => {
@@ -105,7 +116,7 @@ function assemble({ items, kinds }, canvases, questions) {
  * Spec → juego. Lanza SpecError con un mensaje claro si algo no vale.
  * @param {Object} spec
  * @param {{baseDir: string, raster: Object|null}} options - raster: createRaster() de raster.mjs, o null sin Chrome
- * @returns {Promise<{name: string, pkg: Object, text: string, bytes: number, outline: string[], areas: Object[], notes: string[],
+ * @returns {Promise<{name: string, pkg: Object, text: string, bytes: number, outline: string[], paths: Object|null, areas: Object[], notes: string[],
  *   slides: {canvases: Object[], imported: Object[], assets: Object[], warnings: string[]}}>}
  */
 export async function buildGame(spec, { baseDir, raster }) {
@@ -116,22 +127,27 @@ export async function buildGame(spec, { baseDir, raster }) {
     const media = new GameMedia({ baseDir, raster });
     const image = await coverRef(cover, built, media);
     const questions = await buildQuestions(checked, media);
-    const { items, outline } = assemble(checked, canvasesWithMedia(built, media), questions);
+    const questionOf = [];
+    questions.forEach(q => { questionOf[q.item - 1] = q.question; });
+    const paths = readPaths(checked.items, questionOf);
+    const { items, outline } = assemble(checked, canvasesWithMedia(built, media), questions, paths);
     const pkg = {
         format: gamePkg.FORMAT,
-        formatVersion: gamePkg.FORMAT_VERSION,
+        // Solo los juegos con decisiones usan el formato 2; los demás se importan también en XiRo anteriores
+        formatVersion: paths ? gamePkg.DECISION_FORMAT_VERSION : gamePkg.LINEAR_FORMAT_VERSION,
         generator: TOOL_MARK,
         exportedAt: new Date().toISOString(),
         game: { ...settings, ...(image ? { image_url: image } : {}) },
         bank: { questions: questions.map(q => q.question) },
         items,
+        ...(paths ? { decisionTree: paths.tree } : {}),
         media: media.table
     };
     const text = JSON.stringify(pkg);
     const { errors } = simulateGameImport(text);
-    if (errors.length) throw new SpecError(`XiRo no importaría el juego (${errors.length}):\n${errors.map(e => `  - ${describeGameError(e)}`).join('\n')}`);
+    if (errors.length) throw new SpecError(`XiRo no importaría el juego (${errors.length}):\n${errors.map(e => `  - ${describeGameError(e, paths && paths.labels)}`).join('\n')}`);
     return {
-        name: settings.name.trim(), pkg, text, bytes: Buffer.byteLength(text, 'utf8'), outline,
+        name: settings.name.trim(), pkg, text, bytes: Buffer.byteLength(text, 'utf8'), outline, paths,
         areas: questions.filter(q => q.area).map(q => ({ item: q.item, ...q.area })),
         notes: [...built.notes, ...media.notes],
         slides: { canvases: built.canvases, imported: built.imported, assets: built.assets.list, warnings: built.warnings }

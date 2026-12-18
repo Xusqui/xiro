@@ -66,6 +66,8 @@
     "manual_presenter.game.info_slide.text": "Ez dago tenporizadorerik edo erantzunik. Kontzeptuak azaltzeko edo testuingurua erakusteko balio du. Sakatu <strong>«Hurrengoa»</strong> zure azalpena amaitu ondoren.",
     "manual_presenter.game.comment_slide.title": "Iruzkin diapositiba",
     "manual_presenter.game.comment_slide.text": "Jokoa interakziorako gelditzen da. Galdera irekia edo eztabaida plantea dezakezu eta gero +1, +5, +10 botoiekin <strong>puntuak eskuz esleitu</strong>. Sakatu «Hurrengoa» amaitzean.",
+    "manual_presenter.game.decisions.title": "Erabakiak dituzten jokoak",
+    "manual_presenter.game.decisions.text": "Inkesta bakoitzean botorik gehien jasotzen duen aukerak hurrengo urratsa aukeratzen du. Goian «N. urratsa» ikusiko duzu, guztizkorik gabe. Berdinketa badago, <strong>Berdinketa hautsi</strong> botuak bigarren bozketa bat abiarazten du berdindutako aukerekin bakarrik; inork ez badu bozkatzen, <strong>Bozketa errepikatu</strong>. Berriz gertatzen bada, zuk aukeratzen duzu bidea koloretako botoiekin. Amaitzean, podiumaren ordez egindako bidea erakusten da. Joko hauek ez dute talde modurik.",
     "manual_presenter.trivial.intro.title": "Zer da Trivial Modua?",
     "manual_presenter.trivial.intro.text": "XiRo! <strong>Trivial XiRo!</strong> izeneko mahai-jokoaldia bihurtzen da. Jokalariek fitxak mugitzen dituzte taula zirkular batean kategorien arabera galderak erantzunez. Kategoria bakoitzeko <strong>tokena</strong> lortzen duenak irabazten du.",
     "manual_presenter.trivial.board.title": "Taula",

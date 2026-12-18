@@ -68,6 +68,7 @@ module.exports = {
         endGame: websocketGame.endGameSchema,
         abandonGame: websocketGame.abandonGameSchema,
         presenterTimerSync: websocketGame.presenterTimerSyncSchema,
+        choosePath: websocketGame.choosePathSchema,
 
         // Comunes
         dbId: primitives.dbIdSchema,

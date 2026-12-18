@@ -271,7 +271,15 @@ function htmlRejillaPINs() {
     return pinsFiltrados.map(p => pinCardHtml(p, pinsTextos[p.type] || p.type)).join('');
 }
 
-export function seleccionarPIN(selectedPin) {
+/**
+ * @param {string} selectedPin - PIN elegido
+ * @param {{hasDecisions?: boolean}} [options] - Juego con decisiones: sin modo equipos (decisión 18)
+ */
+export function seleccionarPIN(selectedPin, options = {}) {
+    if (options.hasDecisions === true) {
+        configurarModoIndividual(selectedPin);
+        return;
+    }
     mostrarSeleccionModo(selectedPin);
 }
 

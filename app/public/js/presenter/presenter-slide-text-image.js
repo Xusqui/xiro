@@ -3,7 +3,7 @@
  * Muestra texto e imagen en dos columnas con layout configurable.
  */
 
-import { getCurrentQuestionIndex, getTotalQuestions } from './presenter-state.js?v=20260922172926';
+import { isLastStep, lastStepLabel } from './presenter-decision.js?v=20261217120000';
 import { removeFloatingCards, showAbandonButton, showTerminateButton } from './presenter-utils.js?v=20260922172926';
 import { cleanupRevealElements } from './presenter-reveal.js?v=20260922172926';
 import { cleanupPodio } from './presenter-podio.js?v=20260922172926';
@@ -52,11 +52,11 @@ export function renderTextImageSlide(slide) {
     const leftCol = pos === 'left' ? imgCol : textCol;
     const rightCol = pos === 'left' ? textCol : imgCol;
 
-    const isLast = getCurrentQuestionIndex() >= getTotalQuestions() - 1;
+    const isLast = isLastStep();
     const btnLabel = window.isTrivialGame
         ? _t('presenter.slides.next_round', null, 'Siguiente Ronda')
         : isLast
-            ? _t('presenter.slides.view_ranking', null, 'Ver Ránking')
+            ? lastStepLabel(_t('presenter.slides.view_ranking', null, 'Ver Ránking'))
             : _t('presenter.slides.next', null, 'Siguiente');
     const btnIcon = window.isTrivialGame ? 'fa-rotate-right' : isLast ? 'fa-trophy' : 'fa-chevron-right';
 

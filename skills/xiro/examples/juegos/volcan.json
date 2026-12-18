@@ -1,0 +1,236 @@
+{
+  "_estilo": "Excursión al volcán: basalto casi negro, lava naranja y ceniza. Enseña un juego con decisiones: claves, next y to.",
+  "game": {
+    "name": "Excursión al volcán",
+    "language": "es",
+    "cover": {
+      "slide": 1
+    }
+  },
+  "items": [
+    {
+      "key": "salida",
+      "next": "ruta",
+      "slide": {
+        "background": {
+          "color": "#1c1a19"
+        },
+        "elements": [
+          {
+            "type": "rect",
+            "x": 0,
+            "y": 860,
+            "w": 1920,
+            "h": 220,
+            "props": {
+              "fill": "#ff5a1f",
+              "stroke": null
+            }
+          },
+          {
+            "type": "text",
+            "x": 120,
+            "y": 160,
+            "w": 1500,
+            "h": 300,
+            "props": {
+              "text": "Excursión al volcán",
+              "size": 150,
+              "color": "#d9d4cf",
+              "align": "left",
+              "valign": "middle",
+              "font": "condensed"
+            }
+          },
+          {
+            "type": "text",
+            "x": 120,
+            "y": 470,
+            "w": 1400,
+            "h": 200,
+            "props": {
+              "text": "Vosotros decidís por dónde sube el grupo",
+              "size": 64,
+              "color": "#d9d4cf",
+              "align": "left",
+              "valign": "middle"
+            }
+          },
+          {
+            "type": "text",
+            "x": 120,
+            "y": 900,
+            "w": 1600,
+            "h": 140,
+            "props": {
+              "text": "Votad en cada cruce: manda la mayoría",
+              "size": 54,
+              "color": "#1c1a19",
+              "align": "left",
+              "valign": "middle"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "ruta",
+      "to": [
+        "lava",
+        "cumbre"
+      ],
+      "question": {
+        "question_text": "¿Por dónde subimos?",
+        "type": "survey",
+        "time_limit": 20,
+        "options": [
+          {
+            "option_text": "Por la colada de lava",
+            "is_correct": false,
+            "order_index": null
+          },
+          {
+            "option_text": "Directos a la cumbre",
+            "is_correct": false,
+            "order_index": null
+          }
+        ]
+      }
+    },
+    {
+      "key": "lava",
+      "next": "crater",
+      "slide": {
+        "background": {
+          "color": "#ff5a1f"
+        },
+        "elements": [
+          {
+            "type": "text",
+            "x": 120,
+            "y": 140,
+            "w": 1680,
+            "h": 260,
+            "props": {
+              "text": "La colada de lava",
+              "size": 130,
+              "color": "#1c1a19",
+              "align": "left",
+              "valign": "middle",
+              "font": "condensed"
+            }
+          },
+          {
+            "type": "text",
+            "x": 120,
+            "y": 460,
+            "w": 1500,
+            "h": 300,
+            "props": {
+              "text": "Roca negra que aún guarda calor. Se ve cómo bajó el río de fuego hace siglos.",
+              "size": 60,
+              "color": "#1c1a19",
+              "align": "left",
+              "valign": "middle"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "cumbre",
+      "next": "crater",
+      "slide": {
+        "background": {
+          "color": "#1c1a19"
+        },
+        "elements": [
+          {
+            "type": "text",
+            "x": 1240,
+            "y": 700,
+            "w": 600,
+            "h": 260,
+            "props": {
+              "text": "2 300 m",
+              "size": 150,
+              "color": "#d9d4cf",
+              "align": "right",
+              "valign": "middle",
+              "font": "condensed"
+            }
+          },
+          {
+            "type": "text",
+            "x": 120,
+            "y": 140,
+            "w": 1040,
+            "h": 260,
+            "props": {
+              "text": "Directos a la cumbre",
+              "size": 120,
+              "color": "#ff5a1f",
+              "align": "left",
+              "valign": "middle",
+              "font": "condensed"
+            }
+          },
+          {
+            "type": "text",
+            "x": 120,
+            "y": 460,
+            "w": 1000,
+            "h": 360,
+            "props": {
+              "text": "Más pendiente y menos paradas.\nEl viento sopla fuerte\nen la ladera norte.",
+              "size": 60,
+              "color": "#d9d4cf",
+              "align": "left",
+              "valign": "middle"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "crater",
+      "next": null,
+      "slide": {
+        "background": {
+          "color": "#1c1a19"
+        },
+        "elements": [
+          {
+            "type": "text",
+            "x": 120,
+            "y": 300,
+            "w": 1680,
+            "h": 300,
+            "props": {
+              "text": "El cráter",
+              "size": 170,
+              "color": "#ff5a1f",
+              "align": "center",
+              "valign": "middle",
+              "font": "condensed"
+            }
+          },
+          {
+            "type": "text",
+            "x": 120,
+            "y": 640,
+            "w": 1680,
+            "h": 160,
+            "props": {
+              "text": "Por cualquier camino, aquí termina la excursión",
+              "size": 60,
+              "color": "#d9d4cf",
+              "align": "center",
+              "valign": "middle"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -82,6 +82,22 @@
     "xiro_results_viewer.evolution.trend.kept": "維持",
     "xiro_results_viewer.evolution.mark.correct": "正解",
     "xiro_results_viewer.evolution.mark.wrong": "不正解",
-    "xiro_results_viewer.evolution.mark.none": "未回答"
+    "xiro_results_viewer.evolution.mark.none": "未回答",
+    "xiro_results_viewer.decisions.title": "道のり",
+    "xiro_results_viewer.decisions.step": "ステップ",
+    "xiro_results_viewer.decisions.round": "ラウンド",
+    "xiro_results_viewer.decisions.question": "質問",
+    "xiro_results_viewer.decisions.choice": "選ばれた選択肢",
+    "xiro_results_viewer.decisions.percent": "割合",
+    "xiro_results_viewer.decisions.how": "決まり方",
+    "xiro_results_viewer.decisions.round_first": "1回目",
+    "xiro_results_viewer.decisions.round_runoff": "決選投票",
+    "xiro_results_viewer.decisions.round_repeat": "やり直し",
+    "xiro_results_viewer.decisions.how_votes": "投票",
+    "xiro_results_viewer.decisions.how_tie": "同票・同じ行き先",
+    "xiro_results_viewer.decisions.how_no_votes": "投票なし・同じ行き先",
+    "xiro_results_viewer.decisions.how_runoff": "同票：決選投票",
+    "xiro_results_viewer.decisions.how_repeat": "投票なし：やり直し",
+    "xiro_results_viewer.decisions.how_presenter": "プレゼンター"
   }
 }

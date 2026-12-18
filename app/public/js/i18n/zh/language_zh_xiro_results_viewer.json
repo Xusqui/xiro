@@ -82,6 +82,22 @@
     "xiro_results_viewer.evolution.trend.kept": "保持",
     "xiro_results_viewer.evolution.mark.correct": "正确",
     "xiro_results_viewer.evolution.mark.wrong": "错误",
-    "xiro_results_viewer.evolution.mark.none": "未回答"
+    "xiro_results_viewer.evolution.mark.none": "未回答",
+    "xiro_results_viewer.decisions.title": "路线",
+    "xiro_results_viewer.decisions.step": "步骤",
+    "xiro_results_viewer.decisions.round": "轮次",
+    "xiro_results_viewer.decisions.question": "问题",
+    "xiro_results_viewer.decisions.choice": "选中的选项",
+    "xiro_results_viewer.decisions.percent": "百分比",
+    "xiro_results_viewer.decisions.how": "决定方式",
+    "xiro_results_viewer.decisions.round_first": "第一轮",
+    "xiro_results_viewer.decisions.round_runoff": "决胜投票",
+    "xiro_results_viewer.decisions.round_repeat": "重新投票",
+    "xiro_results_viewer.decisions.how_votes": "投票",
+    "xiro_results_viewer.decisions.how_tie": "平票，目的地相同",
+    "xiro_results_viewer.decisions.how_no_votes": "无人投票，目的地相同",
+    "xiro_results_viewer.decisions.how_runoff": "平票：第二次投票",
+    "xiro_results_viewer.decisions.how_repeat": "无人投票：重新投票",
+    "xiro_results_viewer.decisions.how_presenter": "主持人"
   }
 }

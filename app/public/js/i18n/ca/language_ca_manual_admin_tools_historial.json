@@ -5,7 +5,7 @@
     "manual_admin.tools.historial.list": "Llistat de partides",
     "manual_admin.tools.historial.list_desc": "Cada partida mostra data, tipus, jugadors, preguntes, durada i estat (completada, finalitzada, abandonada o auto-desada).",
     "manual_admin.tools.historial.download": "Descàrrega i visor gràfic",
-    "manual_admin.tools.historial.download_desc": "Descarrega els resultats de qualsevol partida o obre’ls al <strong>visor gràfic</strong> per analitzar-los amb taules i gràfiques.",
+    "manual_admin.tools.historial.download_desc": "Descarrega els resultats de qualsevol partida o obre’ls al <strong>visor gràfic</strong> per analitzar-los amb taules i gràfiques. En els jocs amb decisions, el visor, el CSV i la impressió mostren el <strong>camí</strong> en lloc del rànquing: cada pas, l'opció triada, el seu percentatge de vots i com es va decidir.",
     "manual_admin.tools.historial.delete": "Esborrat",
     "manual_admin.tools.historial.delete_desc": "Pots esborrar partides individuals, una selecció o tot l'historial. Aquesta acció no es pot desfer."
   }

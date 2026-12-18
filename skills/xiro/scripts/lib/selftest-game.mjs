@@ -13,6 +13,7 @@ import { QUESTION_KEYS, PACKAGE_KEY_BY_FIELD } from './game-questions.mjs';
 import { simulateGameImport } from './game-check.mjs';
 import { createRaster } from './raster.mjs';
 import { checkGameMedia } from './selftest-game-media.mjs';
+import { checkGamePaths } from './selftest-game-paths.mjs';
 import { QUESTION_TYPES } from './bank.mjs';
 import { howtoTopics, questionSchema, questionTypes } from './xiro.mjs';
 
@@ -137,6 +138,7 @@ export async function checkGames(report, { gamesDir, bankSchema, withChrome }) {
         await checkGameErrors(report, dir);
         await checkEveryType(report, bankSchema, dir);
         await checkGameMedia(report);
+        await checkGamePaths(report, { baseDir: dir, raster: fakeRaster });
         const all = await buildGame(everyTypeSpec(bankSchema), { baseDir: dir, raster: fakeRaster });
         return [...(await checkExamples(report, gamesDir, withChrome)), ['todos-los-tipos', all.text]];
     } catch (err) {
@@ -169,7 +171,9 @@ const MUTATIONS = {
     imagen_enorme: p => { p.media.m1.data = Buffer.concat([PNG_1X1, Buffer.alloc(6 * 1024 * 1024)]).toString('base64'); },
     svg_en_pregunta: p => { p.media.m1 = { mime: 'image/svg+xml', data: Buffer.from(SVG.replace('<svg ', "<svg xmlns='http://www.w3.org/2000/svg' ")).toString('base64') }; },
     video_bueno: p => { p.items.push({ kind: 'slide', slide_type: 'video', slide_video: 'https://vimeo.com/123456' }); },
-    video_malo: p => { p.items.push({ kind: 'slide', slide_type: 'video', slide_video: 'https://example.com/v' }); }
+    video_malo: p => { p.items.push({ kind: 'slide', slide_type: 'video', slide_video: 'https://example.com/v' }); },
+    camino_sin_inicio: p => { if (p.decisionTree) p.decisionTree.start = 'n999'; },
+    camino_en_formato_1: p => { if (p.decisionTree) p.formatVersion = 1; }
 };
 
 /** Validador y comprobación de recursos: los dos pasos que hace XiRo antes de escribir nada. */

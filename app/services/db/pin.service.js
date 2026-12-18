@@ -257,7 +257,8 @@ const PRESENTER_PIN_QUERIES = {
     custom_games: `
             SELECT cg.pin, cg.name, cg.language, cg.image_url, COALESCE(q.question_count, 0) AS question_count,
                 (cg.launch_password_hash IS NOT NULL AND (cg.launch_released_at IS NULL OR cg.launch_released_at > NOW()))
-                    AS is_launch_protected
+                    AS is_launch_protected,
+                (cg.decision_tree IS NOT NULL) AS has_decisions
             FROM custom_games cg
             LEFT JOIN (
                 SELECT custom_game_id, COUNT(*) AS question_count
@@ -326,7 +327,10 @@ async function getPinsForPresenter() {
 
     return [
         ...games.rows.map(row => presenterPinEntry(row, 'Juego')),
-        ...customGames.rows.map(row => presenterPinEntry(row, 'Juego Personalizado')),
+        ...customGames.rows.map(row => ({
+            ...presenterPinEntry(row, 'Juego Personalizado'),
+            hasDecisions: row.has_decisions === true
+        })),
         ...banks.rows.map(row => presenterPinEntry(row, 'Banco')),
         ...quizzes.rows.map(row => ({
             pin: row.pin,

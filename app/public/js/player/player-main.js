@@ -29,6 +29,7 @@ import { enviarPalabrasNube } from './player-answer-wordcloud.js?v=2026112800000
 import { registerResultsEvents } from './player-results.js?v=20260922172926';
 import { registerReviewEvents } from './player-review.js?v=20261024180000';
 import { registerGameFlowEvents, salirDelLobby } from './player-game-flow.js?v=20260922172926';
+import { registerDecisionEvents } from './player-decision.js?v=20261217120000';
 import { registerReconnectionEvents } from './player-reconnection.js?v=20260922172926';
 import { registerTrivialPlayerSocketHandlers } from './player-trivial-socket.js?v=20260922172926';
 import { registerReactionEvents } from './player-reactions.js?v=20261030180000';
@@ -163,6 +164,8 @@ document.addEventListener('DOMContentLoaded', () => {
     registerReviewEvents();
     registerResultsEvents();
     registerGameFlowEvents();
+    // Después de las pantallas: el paso y el aviso se ponen encima de lo que acaban de pintar
+    registerDecisionEvents();
     // Mediciones de rendimiento para el panel de salud (solo escucha; envía en momentos tranquilos)
     registerPlayerHealth(registerPlayerTimer());
     registerTrivialPlayerSocketHandlers();

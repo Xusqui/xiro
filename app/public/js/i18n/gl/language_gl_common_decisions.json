@@ -1,0 +1,31 @@
+{
+  "keys": {
+    "common.decisions.step": "Paso {n}",
+    "common.decisions.round_runoff": "Desempate",
+    "common.decisions.round_repeat": "Repetición",
+    "common.decisions.and": "e",
+    "common.decisions.winner": "Gaña {option}",
+    "common.decisions.runoff": "Empate entre {options}: haberá segunda votación",
+    "common.decisions.repeat": "Ninguén votou: repítese a votación",
+    "common.decisions.advance_tie": "Empate, pero todas levan ao mesmo sitio",
+    "common.decisions.advance_no_votes": "Ninguén votou, pero todas levan ao mesmo sitio",
+    "common.decisions.manual_choose": "Segue sen decidirse: escolle ti o camiño",
+    "common.decisions.manual_waiting": "O presentador está escollendo o camiño",
+    "common.decisions.manual_chosen": "O presentador escolleu {option}",
+    "common.decisions.next_runoff": "Desempatar",
+    "common.decisions.next_repeat": "Repetir votación",
+    "common.decisions.next_summary": "Ver o camiño",
+    "common.decisions.summary_title": "O voso camiño",
+    "common.decisions.how_votes": "por votación",
+    "common.decisions.how_tie": "empate co mesmo destino",
+    "common.decisions.how_no_votes": "sen votos, co mesmo destino",
+    "common.decisions.how_runoff": "empate: segunda votación",
+    "common.decisions.how_repeat": "sen votos: repetiuse",
+    "common.decisions.how_presenter": "escolleuno o presentador",
+    "common.decisions.player_runoff": "Segunda votación: só entre as empatadas",
+    "common.decisions.player_repeat": "Ninguén votou: votade outra vez",
+    "common.decisions.summary_title_solo": "O teu camiño",
+    "common.decisions.how_player": "escolléchelo ti",
+    "common.decisions.solo_repeat": "Non votaches: vota outra vez"
+  }
+}

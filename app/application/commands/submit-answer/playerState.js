@@ -122,6 +122,14 @@ async function updateOptionAnswerStats(ctx) {
     // Solo quiz y encuesta responden con una opción
     if (getAnswerHandler(flags.questionType).answerShape !== 'option') return;
 
+    addLocalOptionVote(game, index);
+    // Encuesta de un juego con decisiones: su voto ya se contó en Redis, con la pregunta abierta (decisionVote)
+    const isCountedAsDecisionVote = Boolean(game.decisionTree) && flags.questionType === 'survey';
+    if (!isCountedAsDecisionVote) await answerStatsStore.increment(sPin, game.currentIndex, index);
+}
+
+/** Recuento local del worker (respaldo si Redis no responde al revelar). */
+function addLocalOptionVote(game, index) {
     if (!game.answerStats) game.answerStats = {};
     if (!game.answerStats[game.currentIndex]) game.answerStats[game.currentIndex] = {};
 
@@ -129,8 +137,6 @@ async function updateOptionAnswerStats(ctx) {
         game.answerStats[game.currentIndex],
         index
     );
-
-    await answerStatsStore.increment(sPin, game.currentIndex, index);
 }
 
 module.exports = {

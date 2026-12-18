@@ -159,6 +159,8 @@
     "admin.custom.package.error.media_unsupported": "A imaxe ou o audio non é válido",
     "admin.custom.package.error.media_too_large": "O recurso pasa de {maxMb} MB",
     "admin.custom.package.error.media_not_allowed_here": "Ese tipo de recurso non se admite aquí",
-    "admin.custom.package.error.media_unsafe_svg": "O SVG leva contido non permitido"
+    "admin.custom.package.error.media_unsafe_svg": "O SVG leva contido non permitido",
+    "admin.custom.package.error.bad_decision_tree": "«{step}»: o mapa de camiños non é válido",
+    "admin.custom.package.error.decision_tree_needs_v2": "O ficheiro trae camiños pero non é do formato 2"
   }
 }

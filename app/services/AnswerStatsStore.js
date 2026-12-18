@@ -38,20 +38,30 @@ class AnswerStatsStore {
         }
     }
 
+    /**
+     * Recuento de una pregunta, sin respaldo: lanza si Redis falla (lo usa quien no puede decidir con un
+     * recuento vacío, como los juegos con decisiones).
+     * @param {string} sessionId - ID de sesión
+     * @param {string|number} questionIndex - Pregunta (o `<pregunta>:sm`)
+     * @returns {Promise<Object<string, number>>} Votos por campo
+     * @throws {Error} Si falla Redis
+     */
+    async getStatsOrThrow(sessionId, questionIndex) {
+        const client = await getRedisClient();
+        const raw = await client.hGetAll(this._getKey(sessionId, questionIndex));
+        const stats = {};
+        Object.keys(raw || {}).forEach(k => {
+            const count = Number(raw[k]);
+            if (Number.isFinite(count)) {
+                stats[k] = count;
+            }
+        });
+        return stats;
+    }
+
     async getStats(sessionId, questionIndex) {
         try {
-            const client = await getRedisClient();
-            const key = this._getKey(sessionId, questionIndex);
-            const raw = await client.hGetAll(key);
-
-            const stats = {};
-            Object.keys(raw || {}).forEach(k => {
-                const count = Number(raw[k]);
-                if (Number.isFinite(count)) {
-                    stats[k] = count;
-                }
-            });
-            return stats;
+            return await this.getStatsOrThrow(sessionId, questionIndex);
         } catch (error) {
             logger.warn('Failed to get answer stats', {
                 sessionId,
@@ -59,6 +69,23 @@ class AnswerStatsStore {
                 error: error.message
             });
             return {};
+        }
+    }
+
+    /**
+     * Lectura que separa «sin votos» de «sin recuento»: getStats devuelve {} en los dos casos. Un juego con
+     * decisiones no puede tomar un fallo de Redis por una votación sin votos (fijaría el camino).
+     * @param {string} sessionId - ID de sesión
+     * @param {number|string} questionIndex - Posición o clave de la pregunta (QuestionSlot, `<índice>:sm`…)
+     * @returns {Promise<{status: 'votes'|'empty'|'unavailable', stats: Object|null}>}
+     */
+    async readStats(sessionId, questionIndex) {
+        try {
+            const stats = await this.getStatsOrThrow(sessionId, questionIndex);
+            return { status: Object.keys(stats).length > 0 ? 'votes' : 'empty', stats };
+        } catch (error) {
+            logger.warn('Answer stats unavailable', { sessionId, questionIndex, error: error.message });
+            return { status: 'unavailable', stats: null };
         }
     }
 

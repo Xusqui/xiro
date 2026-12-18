@@ -7,6 +7,7 @@
 const FB = require('../../public/js/core/fill-blanks-text.js');
 const { roundScore } = require('../../services/game.logic');
 const logger = require('../../config/logger');
+const { buildPathSummary } = require('../../domain/services/DecisionPathSummary');
 
 /**
  * Id de la pregunta del banco, o null en diapositivas y preguntas sin id válido. El visor de resultados
@@ -19,20 +20,28 @@ function snapshotQuestionId(id) {
     return Number.isInteger(numericId) && numericId > 0 ? numericId : null;
 }
 
+/** Datos del camino de un paso para el informe (historial, CSV e impresión). */
+function snapshotDecision(entry) {
+    return { step: entry.number, round: entry.round, how: entry.how, choice: entry.choice, percent: entry.percent };
+}
+
 /**
  * Resumen de preguntas para el informe. En Completa la frase, la frase con las palabras entre corchetes.
  * @param {Object} game - Partida activa
  * @returns {{question_text: string, correct_answer: string, question_type: string, question_id: number|null}[]}
  */
 function buildQuestionsSnapshot(game) {
-    return (game.questions || []).map(q => ({
+    // Juego con decisiones: cada paso guarda cómo siguió el camino (los lineales no llevan este campo)
+    const pathSummary = buildPathSummary(game);
+    return (game.questions || []).map((q, index) => ({
         question_text:
             q.question_type === 'fill_blanks'
                 ? FB.toEditorText(q.question_text || '', q.fb_words || FB.wordsFromOptions(q.options))
                 : q.question_text || q.text || '',
         correct_answer: q.correct_answer || q.correct_word || (q.ws_words || q.fb_words || []).join(', '),
         question_type: q.question_type || q.type || 'quiz',
-        question_id: snapshotQuestionId(q.id)
+        question_id: snapshotQuestionId(q.id),
+        ...(pathSummary?.[index] && { decision: snapshotDecision(pathSummary[index]) })
     }));
 }
 

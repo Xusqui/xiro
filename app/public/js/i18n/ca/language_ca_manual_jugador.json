@@ -27,7 +27,7 @@
     "manual_player.answer.quiz_music.title": "Quiz musical",
     "manual_player.answer.quiz_music.text": "Obre bé les orelles. Sonarà un fragment musical a la sala o al teu mòbil. Endevina de què es tracta.",
     "manual_player.answer.survey.title": "Enquesta",
-    "manual_player.answer.survey.text": "Mostra múltiples opcions. No hi ha respostes correctes o incorrectes. El teu vot aporta a l'estadística final.",
+    "manual_player.answer.survey.text": "Mostra múltiples opcions. No hi ha respostes correctes o incorrectes. El teu vot aporta a l'estadística final. En els jocs amb decisions, l'opció més votada tria el camí; si hi ha empat, es torna a votar només entre les empatades. En solitari decideix el teu vot; si no votes dues vegades, tries tu el camí.",
     "manual_player.answer.multiple.title": "Resposta múltiple",
     "manual_player.answer.multiple.text": "Entre 1 i 6 respostes són correctes. Marca totes les que consideris vàlides i prem Confirmar.",
     "manual_player.answer.survey_multiple.title": "Enquesta de selecció múltiple",

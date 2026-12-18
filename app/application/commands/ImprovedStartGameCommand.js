@@ -22,9 +22,17 @@ const { getPlayersInRoom, transitionPlayersToConnected } = require('../../socket
 const { initializeExpectedPlayers } = require('../../sockets/utils/AtomicAnswerCounter');
 const { claimGameStart, releaseGameStart } = require('../../sockets/utils/GameStartClaim');
 const { getOrCreateAdapter } = require('../../domain/state/GameStateAdapter');
+const { decisionLaunchProblem } = require('../helpers/DecisionLaunchCheck');
+const { startDecisionGame } = require('../../domain/services/DecisionPathEngine');
 const sessionStore = require('../../services/SessionStore');
 const { getRedisClient } = require('../../config/redis');
 const logger = require('../../config/logger');
+
+const DECISION_TEAMS_UNAVAILABLE = Object.freeze({
+    message: 'Los juegos con decisiones no se juegan por equipos',
+    reason: 'decision-teams-unavailable',
+    code: 'DECISION_GAME_TEAMS_UNAVAILABLE'
+});
 
 /**
  * Comando CQRS que arranca una partida: carga y prepara las preguntas, guarda la sesión y avisa a los clientes y a los
@@ -183,14 +191,17 @@ class ImprovedStartGameCommand extends Command {
         };
     }
 
-    async _prepareGameState({ pin, roomId, customGame, questions, playersInLobby }) {
+    async _prepareGameState({ pin, roomId, customGame, questions, playersInLobby, decisionTree }) {
         const { type, id } = customGame;
         const [streakConfig, randomPointsConfig, shuffleQuestions] = await Promise.all([
             getStreakConfig(type, id),
             getRandomPointsConfig(type, id),
             shouldShuffleQuestions(type, id)
         ]);
-        const preparedQuestions = prepareQuestions(questions, type, shuffleQuestions);
+        // Juego con decisiones: el orden lo da el árbol (nunca se baraja) y se empieza solo con el inicio
+        const prepared = prepareQuestions(questions, type, decisionTree ? false : shuffleQuestions);
+        const decisionStart = decisionTree ? startDecisionGame(decisionTree, prepared) : null;
+        const preparedQuestions = decisionStart ? decisionStart.questions : prepared;
         const gameState = this._buildGameState({
             pin,
             roomId,
@@ -200,6 +211,10 @@ class ImprovedStartGameCommand extends Command {
             streakConfig,
             randomPointsConfig
         });
+        if (decisionStart) {
+            gameState.decisionTree = decisionStart.decisionTree;
+            gameState.decisionPath = decisionStart.decisionPath;
+        }
         return { preparedQuestions, gameState };
     }
 
@@ -280,19 +295,39 @@ class ImprovedStartGameCommand extends Command {
         if (!questions || questions.length === 0) {
             return { success: false, error: 'No hay preguntas disponibles', code: 'NO_QUESTIONS_AVAILABLE' };
         }
+        const isTeamMode = teamConfigs?.get(roomId)?.isTeamMode === true;
+        const decision = await this._decisionLaunch(customGame, questions, isTeamMode);
+        if (decision.blocked) return { success: false, error: decision.blocked.message, ...decision.blocked };
 
         const { preparedQuestions, gameState } = await this._prepareGameState({
             pin,
             roomId,
             customGame,
             questions,
-            playersInLobby
+            playersInLobby,
+            decisionTree: decision.tree
         });
 
         const runtime = { activeGames, lobbyPlayers, metrics, syncBus };
         await this._activateGame({ pin, roomId, io, gameState, preparedQuestions, playersInLobby }, runtime);
 
         return { success: true, gameState, preparedQuestions, playersInLobby };
+    }
+
+    /**
+     * Juego con decisiones: se vuelve a comprobar al empezar, porque el banco puede cambiar después de
+     * abrir la sala.
+     * @private
+     * @returns {Promise<{blocked: ?Object, tree: ?Object}>} blocked: motivo si no se puede lanzar;
+     *   tree: el árbol del juego (null si es lineal)
+     */
+    async _decisionLaunch(customGame, questions, isTeamMode) {
+        if (customGame.type !== 'custom_game') return { blocked: null, tree: null };
+        const tree = await dbService.getCustomGameDecisionTree(customGame.id);
+        const problem = decisionLaunchProblem({ tree, items: questions });
+        // Sin puntos, el equipo no influye: estos juegos no se juegan por equipos (decisión 18)
+        const teamsProblem = tree && isTeamMode ? DECISION_TEAMS_UNAVAILABLE : null;
+        return { blocked: problem || teamsProblem, tree: tree || null };
     }
 
     /**

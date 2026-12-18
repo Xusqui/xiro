@@ -66,6 +66,8 @@
     "manual_presenter.game.info_slide.text": "Kein Timer oder Antworten. Dient zum Erklären von Konzepten oder Zeigen von Kontext. Drücke <strong>«Weiter»</strong>, wenn du deine Erklärung beendet hast.",
     "manual_presenter.game.comment_slide.title": "Kommentar-Folie",
     "manual_presenter.game.comment_slide.text": "Pausiert das Spiel für die Interaktion. Du kannst eine offene Frage stellen und dann mit den Schaltflächen +1, +5, +10 <strong>manuell Punkte vergeben</strong>. Drücke «Weiter», wenn du fertig bist.",
+    "manual_presenter.game.decisions.title": "Spiele mit Entscheidungen",
+    "manual_presenter.game.decisions.text": "Die meistgewählte Option jeder Umfrage bestimmt den nächsten Schritt. Oben siehst du «Schritt N», ohne Gesamtzahl. Bei Gleichstand startet <strong>Stichwahl starten</strong> eine zweite Abstimmung nur zwischen den gleichauf liegenden Optionen; stimmt niemand ab, <strong>Abstimmung wiederholen</strong>. Passiert es noch einmal, wählst du den Weg mit den farbigen Knöpfen. Am Ende wird statt des Podiums der zurückgelegte Weg gezeigt. Diese Spiele haben keinen Teammodus.",
     "manual_presenter.trivial.intro.title": "Was ist der Trivia-Modus?",
     "manual_presenter.trivial.intro.text": "XiRo! wird zu <strong>Trivial XiRo!</strong>, einem Brettspiel. Spieler bewegen Spielfiguren auf einem kreisförmigen Brett und beantworten Fragen nach Kategorien. Wer den <strong>Token</strong> jeder Kategorie sammelt, gewinnt.",
     "manual_presenter.trivial.board.title": "Das Spielbrett",

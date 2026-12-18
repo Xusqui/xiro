@@ -63,9 +63,11 @@ export function renderControlPanel(data, handlers) {
     const inLobby = data.state === 'lobby';
     const primaryLabel = inLobby ? 'Empezar' : 'Siguiente';
     const primaryIcon = inLobby ? 'fa-play' : 'fa-chevron-right';
+    // Juegos con decisiones: solo el paso, sin total (decisión 11)
+    const stepLabel = data.decisionStep && _t('common.decisions.step', { n: data.decisionStep.number }, 'Paso {n}');
     const stateLabel = inLobby
         ? 'En lobby'
-        : `Pregunta ${(data.currentIndex ?? 0) + 1} / ${data.totalQuestions ?? '?'}`;
+        : stepLabel || `Pregunta ${(data.currentIndex ?? 0) + 1} / ${data.totalQuestions ?? '?'}`;
 
     document.body.innerHTML = _tHtml(`
     <div id="remote-app" class="remote-app">

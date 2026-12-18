@@ -66,6 +66,8 @@
     "manual_presenter.game.info_slide.text": "Non hai temporizador nin respostas. Serve para explicar conceptos ou mostrar contexto. Preme <strong>«Seguinte»</strong> cando remates a túa explicación.",
     "manual_presenter.game.comment_slide.title": "Slide de comentario",
     "manual_presenter.game.comment_slide.text": "Pausa o xogo para a interacción. Podes plantexar unha pregunta aberta ou debate e logo <strong>asignar puntos manualmente</strong> usando os botóns +1, +5, +10. Preme «Seguinte» cando remates.",
+    "manual_presenter.game.decisions.title": "Xogos con decisións",
+    "manual_presenter.game.decisions.text": "A opción máis votada de cada enquisa escolle o paso seguinte. Arriba verás «Paso N», sen total. Se hai empate, <strong>Desempatar</strong> lanza unha segunda votación só coas empatadas; se ninguén vota, <strong>Repetir votación</strong>. Se volve pasar, escolles ti o camiño cos botóns de cores. Ao rematar, no canto do podio amósase o camiño percorrido. Estes xogos non teñen modo equipos.",
     "manual_presenter.trivial.intro.title": "Que é o Modo Trivial?",
     "manual_presenter.trivial.intro.text": "XiRo! convértese en <strong>Trivial XiRo!</strong>, un xogo de taboleiro. Os xogadores moven fichas sobre un taboleiro circular respondendo preguntas por categorías. Quen consiga o <strong>token</strong> de cada categoría gaña a partida.",
     "manual_presenter.trivial.board.title": "O taboleiro",

@@ -128,6 +128,7 @@ async function renderVistaPersonalizados() {
 function prepararNuevoJuegoPersonalizado() {
     currentCustomGameQuestions = [];
     window.XiroCanvasEditor.gameTheme.load(null);
+    XiroCustomDecisions.load(null);
     activeView = null; // Salir de la vista de grid
     renderEditorJuegoPersonalizado({ name: '', pin: '', id: null });
 }
@@ -176,11 +177,13 @@ async function cargarEditorJuegoPersonalizado(id) {
             slide_footer: q.slide_footer,
             slide_video: q.slide_video,
             slide_howto: q.slide_howto || null,
+            node_key: q.node_key || undefined,
             position: q.position,
             tipo_contenido: q.tipo_contenido,
             url_recurso: q.url_recurso
         }));
         window.XiroCanvasEditor.gameTheme.load(data.game.slide_theme);
+        XiroCustomDecisions.load(data.game.decision_tree);
         await renderEditorJuegoPersonalizado(data.game, banksRequest);
     } catch (err) {
         console.error('Error cargando juego personalizado:', err);
@@ -221,6 +224,7 @@ function _customGameHeaderConfig(game) {
             help: _t('admin.games.help_visible', null, 'Si está marcado, el presentador podrá ver y usar este juego')
         },
         languageId: 'customGameLanguage',
+        questionsHtml: XiroCustomDecisions.toggleHtml(),
         coverKind: 'customGame',
         randomPrefix: 'customGame',
         streaks: {
@@ -317,6 +321,7 @@ async function renderEditorJuegoPersonalizado(game, banksRequest = _fetchCustomE
 
     dibujarPreguntasPersonalizadas();
     _syncPersonalizadosToolbarOffset();
+    XiroCustomDecisions.applyVisibility();
     bindSaveBar({
         guard: 'personalizados',
         root: 'editorArea',
@@ -368,6 +373,7 @@ function _customGameEditorSnapshot() {
         ),
         image_url: document.getElementById('customGameImageUrl')?.value || '',
         slide_theme: window.XiroCanvasEditor.gameTheme.current(),
+        decision_tree: XiroCustomDecisions.snapshot(),
         ...snapshotRandomPoints('customGame'),
         questions: currentCustomGameQuestions
     };
@@ -631,7 +637,8 @@ function _customSlideForSave(q) {
         slide_canvas: q.slide_canvas || null,
         slide_footer: q.slide_footer || null,
         slide_video: q.slide_video || null,
-        slide_howto: q.slide_howto || null
+        slide_howto: q.slide_howto || null,
+        ...(XiroCustomDecisions.nodeKeyFor(q) ? { node_key: XiroCustomDecisions.nodeKeyFor(q) } : {})
     };
 }
 
@@ -666,6 +673,7 @@ async function guardarJuegoPersonalizado() {
         return { ok: false, message: _t('admin.savebar.error_ownership') };
     }
 
+    const decisionTree = await XiroCustomDecisions.prepareForSave(currentCustomGameQuestions);
     const payload = {
         name: form.name,
         pin: form.pin || Math.floor(100000 + Math.random() * 900000).toString(),
@@ -674,6 +682,7 @@ async function guardarJuegoPersonalizado() {
         ..._readCustomGameStreaks(),
         image_url: form.imageUrl,
         slide_theme: window.XiroCanvasEditor.gameTheme.forSave(),
+        decision_tree: decisionTree,
         ...randomPoints,
         questions: currentCustomGameQuestions.map(_customSlideForSave)
     };
@@ -690,7 +699,8 @@ async function guardarJuegoPersonalizado() {
 
         if (res.ok) return _afterCustomGameSaved(form.id, await res.json());
         const err = await res.json().catch(() => ({}));
-        return { ok: false, message: escapeHtml(err.message || err.error || _t('admin.tools.error_unknown')) };
+        const message = XiroCustomDecisions.saveErrorMessage(err) || err.message || err.error || _t('admin.tools.error_unknown');
+        return { ok: false, message: escapeHtml(message) };
     } catch {
         return { ok: false, message: _t('admin.common.error_server', null, 'Error de conexión con el servidor') };
     }

@@ -1,0 +1,31 @@
+{
+  "keys": {
+    "common.decisions.step": "Étape {n}",
+    "common.decisions.round_runoff": "Départage",
+    "common.decisions.round_repeat": "Répétition",
+    "common.decisions.and": "et",
+    "common.decisions.winner": "{option} l'emporte",
+    "common.decisions.runoff": "Égalité entre {options} : il y aura un second vote",
+    "common.decisions.repeat": "Personne n'a voté : le vote est répété",
+    "common.decisions.advance_tie": "Égalité, mais toutes mènent au même endroit",
+    "common.decisions.advance_no_votes": "Personne n'a voté, mais toutes mènent au même endroit",
+    "common.decisions.manual_choose": "Toujours indécis : à toi de choisir le chemin",
+    "common.decisions.manual_waiting": "Le présentateur choisit le chemin",
+    "common.decisions.manual_chosen": "Le présentateur a choisi {option}",
+    "common.decisions.next_runoff": "Départager",
+    "common.decisions.next_repeat": "Refaire le vote",
+    "common.decisions.next_summary": "Voir le chemin",
+    "common.decisions.summary_title": "Votre chemin",
+    "common.decisions.how_votes": "par vote",
+    "common.decisions.how_tie": "égalité, même destination",
+    "common.decisions.how_no_votes": "aucun vote, même destination",
+    "common.decisions.how_runoff": "égalité : second vote",
+    "common.decisions.how_repeat": "aucun vote : répété",
+    "common.decisions.how_presenter": "choisi par le présentateur",
+    "common.decisions.player_runoff": "Second vote : seulement entre les options à égalité",
+    "common.decisions.player_repeat": "Personne n'a voté : votez à nouveau",
+    "common.decisions.summary_title_solo": "Ton chemin",
+    "common.decisions.how_player": "choisi par toi",
+    "common.decisions.solo_repeat": "Tu n'as pas voté : vote à nouveau"
+  }
+}

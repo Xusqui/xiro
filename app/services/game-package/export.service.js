@@ -60,33 +60,41 @@ function slideItem(row) {
 
 const isSlide = row => Object.hasOwn(SLIDE_INSERTS, row.slide_type);
 
+/** Juego con decisiones: cada elemento lleva la clave de su paso en el árbol. */
+function withNodeKey(item, row, hasTree) {
+    return hasTree && typeof row.node_key === 'string' ? { ...item, node_key: row.node_key } : item;
+}
+
 /** Elementos en orden; cada pregunta distinta va una vez al banco y los elementos apuntan a ella. */
-function buildContent(rows) {
+function buildContent(rows, hasTree) {
     const questions = [];
     const indexById = new Map();
     const items = rows
         .filter(row => isSlide(row) || (row.question_id !== null && row.question_id !== undefined))
         .map(row => {
-            if (isSlide(row)) return slideItem(row);
+            if (isSlide(row)) return withNodeKey(slideItem(row), row, hasTree);
             if (!indexById.has(row.question_id)) {
                 indexById.set(row.question_id, questions.length);
                 questions.push(questionFromRow(row));
             }
-            return { kind: 'question', index: indexById.get(row.question_id) };
+            return withNodeKey({ kind: 'question', index: indexById.get(row.question_id) }, row, hasTree);
         });
     return { questions, items };
 }
 
 function draftPackage(data, { appVersion, now }) {
-    const { questions, items } = buildContent(data.rows);
+    const tree = data.game.decision_tree || null;
+    const { questions, items } = buildContent(data.rows, tree !== null);
     return {
         format: GP.FORMAT,
-        formatVersion: GP.FORMAT_VERSION,
+        // Solo los juegos con decisiones usan el formato 2; los lineales los leen también instalaciones anteriores
+        formatVersion: tree ? GP.DECISION_FORMAT_VERSION : GP.LINEAR_FORMAT_VERSION,
         generator: `XiRo! ${appVersion}`,
         exportedAt: now().toISOString(),
         game: gameSettings(data.game),
         ...(questions.length > 0 ? { bank: { questions } } : {}),
-        items
+        items,
+        ...(tree ? { decisionTree: tree } : {})
     };
 }
 

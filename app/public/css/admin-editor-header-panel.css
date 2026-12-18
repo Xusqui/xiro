@@ -64,7 +64,16 @@
     font-weight: 600;
 }
 
-.xeh-row__label .fa-eye { color: #64748b; }
+.xeh-row__label .fa-eye,
+.xeh-row__label .fa-code-branch { color: #64748b; }
+/* «Abrir el mapa de caminos» del juego con decisiones (custom-decisions.js) */
+.xeh-link-button {
+    display: inline-flex; align-items: center; gap: 8px; margin: 4px 0 8px; padding: 8px 14px;
+    border: 1px solid #cbd5e1; border-radius: 10px; background: #fff; color: #334155;
+    font-size: 14px; font-weight: 700; cursor: pointer;
+}
+.xeh-link-button:hover { background: #f8fafc; }
+.xeh-link-button:focus-visible { outline: 3px solid #b05baa; outline-offset: 2px; }
 .xeh-row__hint { max-width: 60ch; margin: 2px 0 0; color: #475569; font-size: 13px; line-height: 1.45; }
 
 .xeh-field { margin: 10px 0; }

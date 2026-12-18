@@ -1212,3 +1212,23 @@ body:has(#xiro-unlicensed-badge) .standalone-shell.is-fullscreen>.standalone-clo
         font-size: 12px;
     }
 }
+
+/* Juego con decisiones: el camino jugado en lugar de puntos y nota (standalone-decision.js).
+   La lista de core/decision-step-view.js está pensada sobre fondo oscuro. */
+.standalone-path-summary {
+    background: #140d22;
+    color: #fff;
+    text-align: left;
+}
+
+.standalone-path-summary .xds-summary {
+    padding: 0;
+}
+
+.standalone-path-summary .xds-summary__heading {
+    font-size: 30px;
+}
+
+.standalone-path-summary .btn-primary {
+    margin-top: 24px;
+}

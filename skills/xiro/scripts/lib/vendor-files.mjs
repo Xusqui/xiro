@@ -63,7 +63,11 @@ export const VENDORED_FILES = [
     'services/audio-type.js',
     'services/image-store.js',
     'services/bank-media-store.js',
-    'services/game-package/import-media.js'
+    'services/game-package/import-media.js',
+    // Juegos con decisiones (.xirogame formato 2): reglas del árbol y su validación en el paquete
+    'public/js/core/decision-tree.js',
+    'validation/decision-tree-schema.js',
+    'application/validators/game-package-decisions.js'
 ];
 
 // Familias de FONTS (slide-canvas-model.js); fonts.css de XiRo trae también las de la interfaz

@@ -16,7 +16,7 @@
     "instructions.question_types.quiz.title": "Potser",
     "instructions.question_types.quiz.description": "Pregunta clàssica amb diverses respostes possibles, però només una és la correcta.",
     "instructions.question_types.survey.title": "Enquesta (Survey)",
-    "instructions.question_types.survey.description": "Sense respostes correctes o incorrectes. Serveix per recollir l´opinió de l´audiència presentant diferents opcions.",
+    "instructions.question_types.survey.description": "Sense respostes correctes o incorrectes. Serveix per recollir l´opinió de l´audiència presentant diferents opcions. En els jocs amb decisions, l'opció més votada tria el pas següent; si hi ha empat, es torna a votar només entre les empatades. En solitari decideix el teu vot; si no votes dues vegades, tries tu el camí.",
     "instructions.question_types.survey_multiple.title": "Enquesta de selecció múltiple",
     "instructions.question_types.survey_multiple.description": "Una enquesta en què cada jugador marca totes les opcions que vulgui, o cap. Al final es veu el percentatge de jugadors que ha triat cadascuna, així que la suma pot passar del 100 %.",
     "instructions.question_types.numeric.title": "Aproximació Numèrica",

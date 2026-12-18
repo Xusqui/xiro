@@ -49,7 +49,14 @@ const StandaloneResults = (() => {
         `;
     }
 
+    function _backToLobby() {
+        StandaloneSocket.abandonAndDisconnect();
+        window.location.href = '/standalone.html';
+    }
+
     function render(container, ranking) {
+        // Juego con decisiones: el camino jugado en lugar de puntos y nota
+        if (StandaloneDecision.renderPathSummary(container, { onPlayAgain: _backToLobby })) return;
         const nickname = StandaloneState.get().nickname;
         const maxPossibleScore = StandaloneState.get().maxPossibleScore;
         const list = Array.isArray(ranking) ? ranking : [];
@@ -68,10 +75,7 @@ const StandaloneResults = (() => {
             </div>
         `;
 
-        container.querySelector('[data-standalone-action="back-to-lobby"]').addEventListener('click', () => {
-            StandaloneSocket.abandonAndDisconnect();
-            window.location.href = '/standalone.html';
-        });
+        container.querySelector('[data-standalone-action="back-to-lobby"]').addEventListener('click', _backToLobby);
     }
 
     return { render };

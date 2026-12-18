@@ -141,7 +141,8 @@ class GameEndedEvent extends DomainEvent {
         stats,
         reason,
         timestamp,
-        maxPossibleScore
+        maxPossibleScore,
+        decisionSummary
     }) {
         super('game.ended', {
             roomId: roomId || gameId,
@@ -156,7 +157,8 @@ class GameEndedEvent extends DomainEvent {
             stats,
             reason,
             timestamp: timestamp || Date.now(),
-            maxPossibleScore
+            maxPossibleScore,
+            decisionSummary
         });
     }
 }

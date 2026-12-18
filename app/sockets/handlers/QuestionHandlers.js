@@ -61,7 +61,13 @@ function createNextQuestionHandler(dependencies) {
                 message: result.reason || 'Error al avanzar pregunta',
                 ...(result.code && { code: result.code }),
                 // Avance rechazado: el presentador vuelve a la pregunta del servidor
-                ...(Number.isInteger(result.currentIndex) && { currentIndex: result.currentIndex })
+                ...(Number.isInteger(result.currentIndex) && { currentIndex: result.currentIndex }),
+                // Juego con decisiones: empate recalculado al avanzar (no llegó con el revelado), para elegir
+                ...(result.decision && {
+                    decision: result.decision,
+                    decisionLabels: result.decisionLabels,
+                    isFinalStep: result.isFinalStep
+                })
             });
         }
     };

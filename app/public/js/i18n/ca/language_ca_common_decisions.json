@@ -1,0 +1,31 @@
+{
+  "keys": {
+    "common.decisions.step": "Pas {n}",
+    "common.decisions.round_runoff": "Desempat",
+    "common.decisions.round_repeat": "Repetició",
+    "common.decisions.and": "i",
+    "common.decisions.winner": "Guanya {option}",
+    "common.decisions.runoff": "Empat entre {options}: hi haurà una segona votació",
+    "common.decisions.repeat": "Ningú no ha votat: es repeteix la votació",
+    "common.decisions.advance_tie": "Empat, però totes porten al mateix lloc",
+    "common.decisions.advance_no_votes": "Ningú no ha votat, però totes porten al mateix lloc",
+    "common.decisions.manual_choose": "Encara no s'ha decidit: tria tu el camí",
+    "common.decisions.manual_waiting": "El presentador està triant el camí",
+    "common.decisions.manual_chosen": "El presentador va triar {option}",
+    "common.decisions.next_runoff": "Desempatar",
+    "common.decisions.next_repeat": "Repetir la votació",
+    "common.decisions.next_summary": "Veure el camí",
+    "common.decisions.summary_title": "El vostre camí",
+    "common.decisions.how_votes": "per votació",
+    "common.decisions.how_tie": "empat amb el mateix destí",
+    "common.decisions.how_no_votes": "sense vots, amb el mateix destí",
+    "common.decisions.how_runoff": "empat: segona votació",
+    "common.decisions.how_repeat": "sense vots: es va repetir",
+    "common.decisions.how_presenter": "ho va triar el presentador",
+    "common.decisions.player_runoff": "Segona votació: només entre les empatades",
+    "common.decisions.player_repeat": "Ningú no ha votat: torneu a votar",
+    "common.decisions.summary_title_solo": "El teu camí",
+    "common.decisions.how_player": "ho vas triar tu",
+    "common.decisions.solo_repeat": "No has votat: torna a votar"
+  }
+}

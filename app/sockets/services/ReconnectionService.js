@@ -11,9 +11,11 @@ const { RedisSyncBus } = require('../sync/RedisSyncBus');
 const TrivialReconnectService = require('./TrivialReconnectService');
 const { buildReconnectRandomPointsState } = require('../utils/RandomPointsRevealManager');
 const { buildReconnectIntroState } = require('../utils/GameIntroManager');
-const { closedWhileReviewing, canGoBack } = require('../../domain/services/SlideNavigationPolicy');
+const { canGoBack } = require('../../domain/services/SlideNavigationPolicy');
+const { answerAvailability } = require('../../domain/services/AnswerAvailabilityPolicy');
 const { canReact } = require('../../domain/services/ReactionPolicy');
 const { resolveTeamDone } = require('../utils/ReactionTeamGate');
+const { decisionStepState } = require('../utils/DecisionStepInfo');
 
 // Lazy-loaded to avoid circular dependencies (GameStateAdapter ↔ services)
 let _getAdapter = null;
@@ -167,19 +169,6 @@ function hasAnsweredCurrentRound(game, player, currentQuestionIndex) {
     return hasPlayerAnsweredCurrentQuestion(player, currentQuestionIndex);
 }
 
-function resolveAnswerAvailability(game, adapter, hasAnswered) {
-    if (adapter) {
-        // CRITICAL: If player hasn't answered this question, they should be able to
-        // answer regardless of adapter state (adapter may say false because other
-        // players finished while this player was disconnected)
-        return { canAcceptAnswers: adapter.canAcceptAnswers(), canAnswer: !hasAnswered };
-    }
-
-    // No adapter yet (game just started, before first next-question): fallback to game state
-    const canAcceptAnswers = game.canAnswer !== undefined ? game.canAnswer : true;
-    return { canAcceptAnswers, canAnswer: canAcceptAnswers && !hasAnswered };
-}
-
 /**
  * Construye snapshot de gameState para reconexión de jugador
  */
@@ -197,12 +186,8 @@ function buildGameStateSnapshot(game, player, roomId) {
     const currentQuestion = game.questions[currentQuestionIndex];
 
     const hasAnswered = hasAnsweredCurrentRound(game, player, currentQuestionIndex);
-    const availability = resolveAnswerAvailability(game, adapter, hasAnswered);
-    const { canAcceptAnswers } = availability;
-
-    // Juegos personalizados: la diapositiva revisada ya se jugó (el jugador pide su
-    // revisión con 'get-review-state')
-    const canAnswer = closedWhileReviewing(game, availability.canAnswer);
+    // La misma regla que el presentador y el mando: revelada, cerrada, en revisión o terminando, nadie responde
+    const { canAcceptAnswers, canAnswer } = answerAvailability(game, { hasAnswered });
 
     logger.debug('[RECONNECT DEBUG BACKEND] buildGameStateSnapshot:', {
         roomId,
@@ -225,14 +210,17 @@ function buildGameStateSnapshot(game, player, roomId) {
         canAnswer: canAnswer,
         reviewMode: Boolean(game.reviewMode),
         timeRemaining:
-            adapter && canAcceptAnswers
+            // Pista del temporizador: solo con la cuenta atrás en marcha en este worker
+            adapter?.canAcceptAnswers() && canAcceptAnswers
                 ? Math.max(0, runtimeConfig.get('QUESTION_TIME_LIMIT') - (Date.now() - game.questionStartTime) / 1000)
                 : null,
         ...buildReconnectIntroState(game),
         ...buildReconnectRandomPointsState(game),
         // Para recolocar la cuenta atrás y la música del presentador al reconectar
         questionStartedAt: game.questionStartTime || null,
-        serverNow: Date.now()
+        serverNow: Date.now(),
+        // Juegos con decisiones: «Paso N» y el aviso de la decisión pendiente
+        ...decisionStepState(game, currentQuestionIndex)
     };
 }
 
@@ -465,16 +453,16 @@ function resolvePresenterCurrentQuestion(game, roomId) {
         }
     }
 
-    return { adapter, currentQuestionIndex };
+    return { currentQuestionIndex };
 }
 
 function buildPresenterGameState(game, roomId) {
-    const { adapter, currentQuestionIndex } = resolvePresenterCurrentQuestion(game, roomId);
+    const { currentQuestionIndex } = resolvePresenterCurrentQuestion(game, roomId);
     const gameState = {
         currentQuestionIndex,
         totalQuestions: game.questions.length,
         isGameActive: game.questions && game.questions.length > 0,
-        canAnswer: adapter ? adapter.canAcceptAnswers() : false,
+        canAnswer: answerAvailability(game).canAcceptAnswers,
         // Juegos personalizados: revisión (sin cuenta atrás) y botón «Anterior»
         reviewMode: Boolean(game.reviewMode),
         canGoBack: canGoBack(game),
@@ -484,7 +472,9 @@ function buildPresenterGameState(game, roomId) {
         ...buildReconnectRandomPointsState(game),
         // Para recolocar la cuenta atrás y la música del presentador al reconectar
         questionStartedAt: game.questionStartTime || null,
-        serverNow: Date.now()
+        serverNow: Date.now(),
+        // Juegos con decisiones: paso, decisión y elección pendiente
+        ...decisionStepState(game, currentQuestionIndex)
     };
 
     if (game.questions && game.questions[currentQuestionIndex]) {

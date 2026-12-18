@@ -16,7 +16,7 @@
     "instructions.question_types.quiz.title": "Galdetegia",
     "instructions.question_types.quiz.description": "Galdera klasikoa hainbat erantzun posible dituena, baina bakarra da zuzena.",
     "instructions.question_types.survey.title": "Inkesta",
-    "instructions.question_types.survey.description": "Ez dago erantzun zuzen edo okerrik. Entzuleen iritzia jasotzeko balio du aukera desberdinak aurkeztuz.",
+    "instructions.question_types.survey.description": "Ez dago erantzun zuzen edo okerrik. Entzuleen iritzia jasotzeko balio du aukera desberdinak aurkeztuz. Erabakiak dituzten jokoetan, botorik gehien jasotzen duen aukerak hurrengo urratsa aukeratzen du; berdinketa badago, berdindutakoen artean bakarrik bozkatzen da berriz. Bakarka zure botoak erabakitzen du; bi aldiz bozkatzen ez baduzu, zuk aukeratzen duzu bidea.",
     "instructions.question_types.survey_multiple.title": "Aukera anitzeko inkesta",
     "instructions.question_types.survey_multiple.description": "Inkesta bat, non jokalari bakoitzak nahi dituen aukera guztiak markatzen dituen, edo bat ere ez. Amaieran, aukera bakoitza zenbat jokalarik aukeratu duen ikusten da ehunekotan; beraz, batura % 100 baino handiagoa izan daiteke.",
     "instructions.question_types.numeric.title": "Zenbakizko Hurbilketa",

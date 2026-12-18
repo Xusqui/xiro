@@ -94,6 +94,22 @@ function syncedScoringSettings(gameState, existing) {
 }
 
 /**
+ * Inicio de la partida y de la pregunta actual: lo que llega o, en su defecto, ahora.
+ * @param {Object} gameState - Estado de la partida
+ * @returns {{gameStartTime: number, questionStartTime: number}}
+ */
+function startTimesOf(gameState) {
+    const gameStartTime = firstDefined(gameState.gameStartTime, gameState.startTime, Date.now());
+    const questionStartTime = firstDefined(
+        gameState.questionStartTime,
+        gameState.gameStartTime,
+        gameState.startTime,
+        Date.now()
+    );
+    return { gameStartTime, questionStartTime };
+}
+
+/**
  * Construye la partida local de un worker a partir del estado recibido por `game-started`.
  * Los campos que no llegan se toman de la copia local previa (`existing`) o de los valores por defecto.
  * @param {string} roomId - ID de sesión
@@ -102,13 +118,7 @@ function syncedScoringSettings(gameState, existing) {
  * @returns {Object} Partida lista para guardar en activeGames
  */
 function buildSyncedGameState(roomId, gameState, existing) {
-    const gameStartTime = firstDefined(gameState.gameStartTime, gameState.startTime, Date.now());
-    const questionStartTime = firstDefined(
-        gameState.questionStartTime,
-        gameState.gameStartTime,
-        gameState.startTime,
-        Date.now()
-    );
+    const { gameStartTime, questionStartTime } = startTimesOf(gameState);
 
     return {
         pin: gameState.pin,
@@ -139,6 +149,9 @@ function buildSyncedGameState(roomId, gameState, existing) {
         answeredCurrent: new Set(),
         ...syncedScoringSettings(gameState, existing),
         currentRandomPoints: firstDefined(gameState.currentRandomPoints, existing?.currentRandomPoints, null),
+        // Juegos con decisiones: catálogo de pasos y camino jugado (null en los lineales)
+        decisionTree: firstDefined(gameState.decisionTree, existing?.decisionTree, null),
+        decisionPath: firstDefined(gameState.decisionPath, existing?.decisionPath, null),
         _epoch: firstDefined(gameState._epoch, 1)
     };
 }
@@ -150,13 +163,7 @@ function buildSyncedGameState(roomId, gameState, existing) {
  * @returns {Object} Estado serializable sin Sets ni respuestas de jugadores
  */
 function buildLightGameState(roomId, gameState) {
-    const gameStartTime = firstDefined(gameState.gameStartTime, gameState.startTime, Date.now());
-    const questionStartTime = firstDefined(
-        gameState.questionStartTime,
-        gameState.gameStartTime,
-        gameState.startTime,
-        Date.now()
-    );
+    const { gameStartTime, questionStartTime } = startTimesOf(gameState);
 
     return {
         pin: gameState.pin,
@@ -195,6 +202,8 @@ function buildLightGameState(roomId, gameState) {
         random_points_min: firstDefined(gameState.random_points_min, SCORING.RANDOM_POINTS.DEFAULT_MIN),
         random_points_max: firstDefined(gameState.random_points_max, SCORING.RANDOM_POINTS.DEFAULT_MAX),
         currentRandomPoints: firstDefined(gameState.currentRandomPoints, null),
+        decisionTree: gameState.decisionTree ?? null,
+        decisionPath: gameState.decisionPath ?? null,
         gameStartTime,
         questionStartTime,
         _epoch: 1

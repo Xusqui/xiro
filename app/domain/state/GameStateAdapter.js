@@ -71,6 +71,16 @@ class GameStateAdapter {
     }
 
     /**
+     * Juegos con decisiones: amplía las preguntas (y su total) al añadir un paso al camino.
+     * @param {Array} questions - Preguntas jugadas hasta ahora
+     */
+    syncQuestions(questions) {
+        if (!this.actor) return;
+
+        this.actor.send({ type: 'SYNC_QUESTIONS', questions });
+    }
+
+    /**
      * Jugador se une al lobby
      */
     playerJoin(playerNickname) {

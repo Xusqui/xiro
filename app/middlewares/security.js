@@ -57,7 +57,7 @@ const BASE_SCRIPT_SRC = [
     "'sha256-crohukbLplnIHj8edMMOcYjlkk4PvtIugzYuH+gMzSQ='", // tv.html: playerId
     "'sha256-cxxpClMEX/wv6RWwz6Y1F0amAkNF0A1RcbfTz0sbqg0='", // juego-concluido.html / juego-finalizado-presentador.html
     "'sha256-ul/v0CisU7Zqw8SY+9SvXyoYEdITat4Z8gaRKnu25ak='", // fireworks-preview.html
-    "'sha256-/bNMT1FX1R60pDTXWy84z5jdEX41AQQ9t5YR6nUppi0='", // xiro-results-viewer.html
+    "'sha256-x3KgtT1xl5XV8VkBJ2xUpFa+j5k/sB79cqxy+WnzTGg='", // xiro-results-viewer.html
 ];
 
 // Orígenes WS permitidos a partir de CORS

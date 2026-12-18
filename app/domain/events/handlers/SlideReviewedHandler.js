@@ -17,6 +17,8 @@ const { buildReviewRevealPayload } = require('../../../sockets/utils/ReviewRevea
 const { buildPlayerRevealPayload } = require('../../../sockets/utils/RevealTypePayloads');
 const { sanitizeQuestionForPlayers } = require('../../../services/payload.sanitizer');
 const { teamConfigs } = require('../../../state/globalState');
+const { decisionStepInfo } = require('../../../sockets/utils/DecisionStepInfo');
+const { isStillReviewing } = require('../../../sockets/utils/SlideReviewState');
 
 /**
  * Reacciona a 'slide.reviewed': vuelve a mostrar la diapositiva al presentador y avisa a los jugadores, sin puntuar.
@@ -35,8 +37,17 @@ class SlideReviewedHandler extends EventHandler {
             this.log('debug', 'Slide reviewed for a game not in this worker', { roomId, questionIndex });
             return;
         }
+        // Una revisión que llega cuando el presentador ya está en otra diapositiva no se muestra
+        if (!isStillReviewing(game, questionIndex)) {
+            this.log('debug', 'Slide review arrived after the slide changed', { roomId, questionIndex });
+            return;
+        }
 
-        const base = { currentIndex: questionIndex, totalQuestions: totalQuestions || game.questions.length };
+        const base = {
+            currentIndex: questionIndex,
+            totalQuestions: totalQuestions || game.questions.length,
+            ...decisionStepInfo(game, questionIndex)
+        };
         const playersRoom = this.io.to(`${roomId}:players`);
 
         this.io.to(`${roomId}:presenter`).emit('new-question', {
@@ -57,6 +68,11 @@ class SlideReviewedHandler extends EventHandler {
             index: questionIndex,
             teamConfig: teamConfigs.get(roomId)
         });
+        // Dos revisiones seguidas: los resultados de la anterior pueden llegar después de los de esta
+        if (!isStillReviewing(game, questionIndex)) {
+            this.log('debug', 'Reviewed results arrived after the slide changed', { roomId, questionIndex });
+            return;
+        }
 
         if (payload) {
             this.io.to(`${roomId}:presenter`).emit('reveal-answer', payload);

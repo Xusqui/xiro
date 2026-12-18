@@ -18,7 +18,7 @@ const { pickName, takenNames, newUniquePin } = require('./import-names');
 const { storeHashedBuffer } = require('../image-store');
 const { createBankWithQuestions, bankSettings } = require('../db/bank.service');
 const { insertCustomGame } = require('../db/custom-game.service');
-const { normalizeCreatorRole } = require('../db/resource-ownership.service');
+const { creatorOf } = require('../db/resource-ownership.service');
 const { applyLaunchProtection } = require('../db/launch-protection.service');
 const pinCache = require('../pin-cache.service');
 const { pool } = require('../../config/database');
@@ -85,13 +85,7 @@ async function writeFiles(files, writeMedia) {
 
 const defaultWriteMedia = (buffer, extension) => storeHashedBuffer(buffer, { prefix: 'import', extension });
 
-function ownerOf(owner) {
-    const userId = Number(owner && owner.userId);
-    return {
-        ownerRole: normalizeCreatorRole(owner && owner.role),
-        ownerUserId: Number.isInteger(userId) && userId > 0 ? userId : null
-    };
-}
+
 
 async function createBank(client, pkg, { owner, pin }) {
     const { questions } = pkg.bank;
@@ -108,7 +102,7 @@ async function createBank(client, pkg, { owner, pin }) {
         pin,
         questions,
         settings,
-        owner: ownerOf(owner)
+        owner: creatorOf(owner)
     });
     return { bankId, bankName, questionIds };
 }
@@ -116,7 +110,10 @@ async function createBank(client, pkg, { owner, pin }) {
 /** Elementos para custom_game_questions: cada index pasa a ser el id nuevo de la pregunta. */
 function gameRows(items, questionIds) {
     return items.map(entry => {
-        if (entry.kind === 'question') return { slide_type: 'question', question_id: questionIds[entry.index] };
+        if (entry.kind === 'question') {
+            const question = { slide_type: 'question', question_id: questionIds[entry.index] };
+            return entry.node_key ? { ...question, node_key: entry.node_key } : question;
+        }
         const { kind: _kind, ...slide } = entry;
         return slide;
     });
@@ -125,13 +122,15 @@ function gameRows(items, questionIds) {
 async function createGame(client, pkg, { owner, pin, questionIds }) {
     const base = pkg.game.name;
     const name = pickName(base, await takenNames(client, 'custom_game', base));
-    const { ownerRole, ownerUserId } = ownerOf(owner);
+    const { ownerRole, ownerUserId } = creatorOf(owner);
     const row = await insertCustomGame(client, {
         ...pkg.game,
         name,
         pin,
         created_by_role: ownerRole,
         created_by_user_id: ownerUserId,
+        // Formato 2: el árbol del juego con decisiones (undefined en los lineales: no se escribe)
+        decision_tree: pkg.decisionTree || undefined,
         questions: gameRows(pkg.items, questionIds)
     });
     return { gameId: row.id, gameName: name };

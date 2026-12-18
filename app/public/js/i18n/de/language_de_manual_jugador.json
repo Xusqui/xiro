@@ -27,7 +27,7 @@
     "manual_player.answer.quiz_music.title": "Musik-Quiz",
     "manual_player.answer.quiz_music.text": "Hör gut hin. Ein Musikausschnitt wird im Raum oder auf deinem Handy abgespielt. Rate, was es ist.",
     "manual_player.answer.survey.title": "Umfrage",
-    "manual_player.answer.survey.text": "Zeigt mehrere Optionen. Es gibt keine richtigen oder falschen Antworten. Deine Stimme trägt zur Endstatistik bei.",
+    "manual_player.answer.survey.text": "Zeigt mehrere Optionen. Es gibt keine richtigen oder falschen Antworten. Deine Stimme trägt zur Endstatistik bei. In Spielen mit Entscheidungen bestimmt die meistgewählte Option den Weg; bei Gleichstand wird nur zwischen den gleichauf liegenden Optionen erneut abgestimmt. Allein entscheidet deine Stimme; stimmst du zweimal nicht ab, wählst du den Weg selbst.",
     "manual_player.answer.multiple.title": "Mehrfachantwort",
     "manual_player.answer.multiple.text": "Zwischen 1 und 6 Antworten sind richtig. Markiere alle, die du für gültig hältst, und tippe auf Bestätigen.",
     "manual_player.answer.survey_multiple.title": "Umfrage mit Mehrfachauswahl",

@@ -81,6 +81,7 @@ export function pinCardHtml(game, typeLabel) {
     const isProtected = Boolean(game.isLaunchProtected);
     return `
         <div data-presenter-action="select-pin" data-pin="${escapeHtml(game.pin)}" data-launch-protected="${isProtected}"
+             data-has-decisions="${game.hasDecisions === true}"
              role="button" tabindex="0" class="${CARD_CLASSES}"
              style="background:${cardBackground(colors, imageUrl)};border-bottom:4px solid ${colors.border};position:relative;">
             <div class="mb-4">
@@ -125,14 +126,16 @@ export function selectPinCard(card, selectPin) {
     const pin = card.dataset.pin;
     if (!pin) return;
     const cardForm = window.XiroLaunchCardForm;
+    // Juego con decisiones: se juega solo en individual, sin pantalla de modo
+    const choose = () => (card.dataset.hasDecisions === 'true' ? selectPin(pin, { hasDecisions: true }) : selectPin(pin));
     // Sin el formulario de tarjeta, el servidor la pedirá al crear la sala (ventana de respaldo)
     if (card.dataset.launchProtected !== 'true' || !cardForm) {
-        selectPin(pin);
+        choose();
         return;
     }
     // Ya abierta: un clic fuera del formulario no borra lo escrito
     if (card.classList.contains('launch-card-open')) return;
-    cardForm.open({ card, pin, role: 'presenter', texts: launchCardTexts(), onUnlocked: () => selectPin(pin) });
+    cardForm.open({ card, pin, role: 'presenter', texts: launchCardTexts(), onUnlocked: choose });
 }
 
 /**

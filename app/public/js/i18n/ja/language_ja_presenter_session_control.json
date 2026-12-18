@@ -24,6 +24,8 @@
     "presenter.session.start_error.NO_PLAYERS_IN_LOBBY": "ロビーにプレイヤーがいません",
     "presenter.session.start_error.TEAM_WITHOUT_PLAYERS": "チーム「{teamName}」にプレイヤーがいません",
     "presenter.session.start_error.NO_QUESTIONS_AVAILABLE": "このゲームには問題がありません",
-    "presenter.session.start_error.GAME_START_FAILED": "ゲームを開始できませんでした。もう一度お試しください。"
+    "presenter.session.start_error.GAME_START_FAILED": "ゲームを開始できませんでした。もう一度お試しください。",
+    "presenter.session.start_error.DECISION_TREE_INVALID": "起動する前に、エディターでゲームの分岐を確認してください",
+    "presenter.session.start_error.DECISION_GAME_TEAMS_UNAVAILABLE": "分岐ゲームはチーム戦では遊べません"
   }
 }

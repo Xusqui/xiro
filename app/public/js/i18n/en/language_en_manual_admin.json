@@ -69,6 +69,7 @@
     "manual_admin.games.custom.select": "Select questions from any bank using the side panel selector.",
     "manual_admin.games.custom.comment": "Interleave <strong>comment slides</strong> to add debates or pauses with manual scoring.",
     "manual_admin.games.custom.pdf": "<strong>Export to PDF</strong> — Generates a printable PDF with all questions and correct answers. Available from the games list and from the editor.",
+    "manual_admin.games.custom.decisions": "<strong>Game with decisions</strong> (Settings → Questions): the most-voted option of each poll picks the next step. It only accepts polls, word clouds and slides, and hides streaks and random points. When you turn it on, the items are linked in a straight line; with <strong>Open the path map</strong> you decide where each option leads, by dragging from the option to the step or with its dropdown. A link that closes a loop is rejected. You can save it unfinished, but not launch it while there are warnings; if a poll changes in the bank, the map shows its old and new options so you can reassign them. With an empty game, <strong>Create with AI</strong> (in the map) writes the whole game from a description: slides, surveys and paths; the surveys are saved in a new bank and nothing is saved in the game until you press Save.",
     "manual_admin.games.trivial.title": "Trivial mode",
     "manual_admin.games.trivial.intro": "A trivial game is organised into up to <strong>6 categories</strong>, each with a different colour (represented as a wedge of the pie). Teams accumulate wedges by answering correctly.",
     "manual_admin.games.trivial.create_title": "Create",
@@ -219,7 +220,7 @@
     "manual_admin.games.launch.remove": "«Remove password» deletes it at once: anyone can launch it.",
     "manual_admin.games.launch.export": "When you export something protected, the file is encrypted with its password: you must type it to export and to import it, and the imported item keeps the password.",
     "manual_admin.export.package.title": "Whole game (.xirogame)",
-    "manual_admin.export.package.intro": "A <code>.xirogame</code> file carries a whole custom game: settings, questions, every slide in order, and images and audio (videos go as links). Up to 100 MB.",
+    "manual_admin.export.package.intro": "A <code>.xirogame</code> file carries a whole custom game: settings, questions, every slide in order, and images and audio (videos go as links). Up to 100 MB. Decision games carry their path map and can only be imported into installations that already support them.",
     "manual_admin.export.package.export_text": "<strong>Export</strong>: «Export game» button on the game card or in its editor. If there are unsaved changes, it offers to save them first. If an image or audio cannot be included, the file says which one and where.",
     "manual_admin.export.package.import_text": "<strong>Import</strong>: «Import game» button in the custom games list; drag the file or select it. The game and a bank with its questions are created, and a summary shows the PIN and «Open game».",
     "manual_admin.export.package.errors_text": "If the file has errors, <strong>nothing is imported</strong>: every error is listed with its location (question, slide, resource…) so you can fix it, and you can copy them."

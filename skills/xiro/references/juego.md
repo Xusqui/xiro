@@ -71,3 +71,30 @@ Otras claves opcionales de cualquier pregunta: `hint` y `justification`.
 - Vista previa en `<carpeta del spec>/<nombre>-preview/`: `index.html`, `slide-N.png` y `elemento-N-area.png`. Cada construcción borra las de la anterior que ya no correspondan.
 - `--no-preview` no pinta ni mide las diapositivas; `--no-write` solo comprueba.
 - Límite: 100 MB por archivo. Un recurso repetido se guarda una sola vez.
+
+## Juegos con decisiones
+
+La opción más votada de una encuesta decide qué paso viene después (en XiRo: interruptor «Juego con decisiones» del juego personalizado). Ejemplo que pasa el selftest: `../examples/juegos/volcan.json`.
+
+```json
+{ "game": { "name": "Excursión al volcán", "language": "es" },
+  "items": [
+    { "key": "salida", "next": "ruta", "slide": { "elements": [] } },
+    { "key": "ruta", "to": ["lava", "cumbre"], "question": { "question_text": "¿Por dónde subimos?", "type": "survey", "time_limit": 20,
+        "options": [{ "option_text": "Por la colada", "is_correct": false, "order_index": null },
+                    { "option_text": "A la cumbre", "is_correct": false, "order_index": null }] } },
+    { "key": "lava", "next": "crater", "slide": { "elements": [] } },
+    { "key": "cumbre", "next": "crater", "slide": { "elements": [] } },
+    { "key": "crater", "next": null, "slide": { "elements": [] } }
+  ] }
+```
+
+- En cuanto un elemento lleva `key`, `next` o `to`, el juego es con decisiones y **todos** llevan `key`: letras, números, `-` y `_`, hasta 40, sin repetir. El primer elemento es el inicio.
+- `to`: solo en las encuestas que deciden (`survey` y `survey_multiple`). Una lista con un destino por opción, en el orden de `options`.
+- `next`: en todo lo demás (diapositivas, instrucciones y `word_cloud`). Un solo destino.
+- Un destino es la `key` de otro elemento, o `null` para terminar la partida.
+- Solo admite encuestas, nubes de palabras, diapositivas e instrucciones: nada que puntúe. Cada opción de una encuesta que decide lleva texto.
+- Las ramas se pueden reunir (dos opciones que acaban en el mismo paso), pero nunca vuelven a un paso anterior, y todos los pasos tienen que alcanzarse desde el primero.
+- El orden de `items` es el del editor; el que se juega lo deciden los votos. La orden numera los pasos `n1`, `n2`… en ese orden y coloca el mapa sola.
+- Sale en el formato 2 de `.xirogame` (las instalaciones de XiRo anteriores no lo importan). La vista previa deja `camino.png` (o `camino.svg` sin Chrome): cada `key` en un recuadro, el inicio en naranja, una flecha por opción con su texto y «FIN» donde termina.
+

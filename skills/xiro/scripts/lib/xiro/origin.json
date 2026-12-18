@@ -1,8 +1,8 @@
 {
-  "xiro": "3.22.10",
-  "commit": "e0d23c07 2026-12-13",
+  "xiro": "3.23.2",
+  "commit": "0100828b 2026-12-15",
   "joi": "18.3.1",
-  "syncedAt": "2026-12-13T20:00:16.745Z",
+  "syncedAt": "2026-12-18T07:36:00.882Z",
   "files": [
     "public/js/core/slide-package.js",
     "public/js/core/slide-canvas-model.js",
@@ -62,6 +62,9 @@
     "services/audio-type.js",
     "services/image-store.js",
     "services/bank-media-store.js",
-    "services/game-package/import-media.js"
+    "services/game-package/import-media.js",
+    "public/js/core/decision-tree.js",
+    "validation/decision-tree-schema.js",
+    "application/validators/game-package-decisions.js"
   ]
 }

@@ -19,6 +19,7 @@
     <script src="/js/core/word-cloud-layout.js"></script>
     <script src="/js/core/word-cloud-render.js"></script>
     <script src="/js/results-viewer/word-cloud-section.js"></script>
+    <script src="/js/results-viewer/decision-path-section.js"></script>
 </head>
 
 <body>
@@ -214,7 +215,9 @@
                 wedges: wedges,
                 isTrivial: isTrivial,
                 isTeamGame: isTeamGame,
-                categories: categories
+                categories: categories,
+                // Juego con decisiones: pasos del camino (null en las demás partidas)
+                decisionPath: XiroDecisionPathSection.fromSnapshot(questionsArray)
             };
         }
 
@@ -259,6 +262,7 @@
                 if (line === 'PREGUNTAS') { mode = 'questions'; continue; }
                 if (line === 'DETALLE POR PREGUNTA') { mode = 'detail'; continue; }
                 if (line === 'CATEGORÍAS OBTENIDAS') { mode = 'wedges'; data.isTrivial = true; continue; }
+                if (line === 'CAMINO') { mode = 'path'; data.decisionPath = []; continue; }
                 if (line === 'XIRO! - Resultados de partida') { mode = 'meta'; continue; }
 
                 const cols = splitCsv(line);
@@ -276,6 +280,8 @@
                     data.ranking.push({ pos: cols[0], name: cols[1], score: cols[2] });
                 } else if (mode === 'questions') {
                     data.questions.push({ n: cols[0], type: cols[1], text: cols[2], correct: cols[3] });
+                } else if (mode === 'path') {
+                    data.decisionPath.push(XiroDecisionPathSection.fromCsvRow(cols));
                 } else if (mode === 'wedges') {
                     data.wedges.push({ name: cols[0], cats: cols[1] ? cols[1].split(',').map(s => s.trim()).filter(Boolean) : [], total: cols[2] });
                 } else if (mode === 'detail') {
@@ -346,8 +352,12 @@
             // 1) Stats rápidas
             sections.push(renderStats(data));
 
-            // 2) Podio / Ranking
-            sections.push(renderPodium(data));
+            // 2) Podio / Ranking; en un juego con decisiones, el camino (no hay puntos)
+            if (data.decisionPath && data.decisionPath.length) {
+                sections.push(XiroDecisionPathSection.renderSection(data.decisionPath));
+            } else {
+                sections.push(renderPodium(data));
+            }
 
             // 3) Categorías Trivial
             if (data.isTrivial && data.wedges.length) {

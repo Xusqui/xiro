@@ -50,6 +50,8 @@ const StandaloneSocket = (() => {
         // el manejo con datos incompletos.
         socket.on('ranking-update', data => handlers.onRankingUpdate && handlers.onRankingUpdate(data));
         socket.on('game-max-score', data => handlers.onMaxScore && handlers.onMaxScore(data));
+        // Juego con decisiones: el camino jugado llega antes de 'game-ended'
+        socket.on('decision-path-summary', data => handlers.onPathSummary && handlers.onPathSummary(data));
         socket.on('game-ended', ranking => handlers.onGameEnded && handlers.onGameEnded(ranking));
         socket.on('blocked-answer', data => handlers.onBlockedAnswer && handlers.onBlockedAnswer(data));
         socket.on('answer-error', data => handlers.onError && handlers.onError('answer-error', data));
@@ -57,8 +59,9 @@ const StandaloneSocket = (() => {
     }
 
     function _wirePresenterEvents(socket) {
-        socket.on('game-start-error', data => handlers.onError && handlers.onError('game-start-error', data));
-        socket.on('next-question-error', data => handlers.onError && handlers.onError('next-question-error', data));
+        for (const errorEvent of ['game-start-error', 'next-question-error', 'choose-path-error']) {
+            socket.on(errorEvent, data => handlers.onError && handlers.onError(errorEvent, data));
+        }
         // Payload completo (correctIndex/correctIndices/correctWord/correctMatches/
         // correctOrder/stats/...), ver nota en _wirePlayerEvents.
         socket.on('reveal-answer', data => handlers.onRevealAnswer && handlers.onRevealAnswer(data));
@@ -98,7 +101,8 @@ const StandaloneSocket = (() => {
      * Crea la sesión, une presentador (HOST oculto) y jugador real, y arranca el juego.
      * @param {{pin:string, nickname:string}} params
      * @param {Object} eventHandlers - callbacks: onGameStarted, onNewQuestion, onAnswerResult,
-     *   onGameIntro, onRevealAnswer, onRankingUpdate, onMaxScore, onGameEnded, onBlockedAnswer, onJoinError, onError, onDisconnected
+     *   onGameIntro, onRevealAnswer, onRankingUpdate, onMaxScore, onPathSummary, onGameEnded, onBlockedAnswer, onJoinError,
+     *   onError, onDisconnected
      * @returns {Promise<{sessionId:string}>}
      */
     async function startSession({ pin, nickname }, eventHandlers) {
@@ -196,6 +200,12 @@ const StandaloneSocket = (() => {
         }
     }
 
+    /** Juego con decisiones: el jugador elige el camino (solo lo acepta el presentador oculto). */
+    function choosePath(option) {
+        const { sessionId, currentIndex } = StandaloneState.get();
+        if (presenterSocket && sessionId) presenterSocket.emit('choose-path', { roomIdOrPin: sessionId, fromIndex: currentIndex, option });
+    }
+
     const CLOSE_TIMEOUT_MS = 2000;
 
     // El esquema Joi de abandon-game (validation.js → abandonGameSchema) exige
@@ -276,6 +286,7 @@ const StandaloneSocket = (() => {
         requestWordSearchHint,
         requestFillBlanksHint,
         nextQuestion,
+        choosePath,
         abandonOnUnload,
         abandonAndDisconnect,
         closeSession

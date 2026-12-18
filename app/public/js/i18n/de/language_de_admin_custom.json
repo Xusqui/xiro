@@ -159,6 +159,8 @@
     "admin.custom.package.error.media_unsupported": "Das Bild oder Audio ist ungültig",
     "admin.custom.package.error.media_too_large": "Die Ressource ist größer als {maxMb} MB",
     "admin.custom.package.error.media_not_allowed_here": "Dieser Ressourcentyp ist hier nicht erlaubt",
-    "admin.custom.package.error.media_unsafe_svg": "Das SVG enthält nicht erlaubte Inhalte"
+    "admin.custom.package.error.media_unsafe_svg": "Das SVG enthält nicht erlaubte Inhalte",
+    "admin.custom.package.error.bad_decision_tree": "„{step}“: Die Wegkarte ist ungültig",
+    "admin.custom.package.error.decision_tree_needs_v2": "Die Datei enthält Wege, ist aber nicht im Format 2"
   }
 }

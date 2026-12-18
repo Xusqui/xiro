@@ -10,6 +10,7 @@ const { runRandomPointsReveal } = require('../utils/RandomPointsRevealManager');
 const { runGameIntro } = require('../utils/GameIntroManager');
 const StartGameUseCase = require('../../application/use-cases/StartGameUseCase');
 const { pushSessionLog } = require('../../services/game-logs.service');
+const { decisionStepInfo } = require('../utils/DecisionStepInfo');
 
 // Intro y pantalla de puntos aleatorios: si alguna se interrumpe, la partida no arranca
 async function passStartGates({ activeGames, roomId, io, syncBus, firstQuestion }) {
@@ -41,7 +42,8 @@ function emitGameStarted({ io, roomId, game, preparedQuestions, playersInLobby }
         randomPoints: game?.currentRandomPoints ?? null,
         // Reloj de la primera pregunta para la música del presentador
         questionStartedAt: game?.questionStartTime || Date.now(),
-        serverNow: Date.now()
+        serverNow: Date.now(),
+        ...decisionStepInfo(game, 0)
     };
 
     io.to(roomId + ':presenter').emit('game-started', fullPayload);

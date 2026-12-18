@@ -1,0 +1,31 @@
+{
+  "keys": {
+    "common.decisions.step": "Step {n}",
+    "common.decisions.round_runoff": "Runoff",
+    "common.decisions.round_repeat": "Repeat",
+    "common.decisions.and": "and",
+    "common.decisions.winner": "{option} wins",
+    "common.decisions.runoff": "Tie between {options}: there will be a second vote",
+    "common.decisions.repeat": "Nobody voted: the vote will be repeated",
+    "common.decisions.advance_tie": "Tie, but they all lead to the same place",
+    "common.decisions.advance_no_votes": "Nobody voted, but they all lead to the same place",
+    "common.decisions.manual_choose": "Still undecided: you choose the path",
+    "common.decisions.manual_waiting": "The presenter is choosing the path",
+    "common.decisions.manual_chosen": "The presenter chose {option}",
+    "common.decisions.next_runoff": "Break the tie",
+    "common.decisions.next_repeat": "Repeat the vote",
+    "common.decisions.next_summary": "See the path",
+    "common.decisions.summary_title": "Your path",
+    "common.decisions.how_votes": "by vote",
+    "common.decisions.how_tie": "tie with the same destination",
+    "common.decisions.how_no_votes": "no votes, same destination",
+    "common.decisions.how_runoff": "tie: second vote",
+    "common.decisions.how_repeat": "no votes: repeated",
+    "common.decisions.how_presenter": "chosen by the presenter",
+    "common.decisions.player_runoff": "Second vote: only between the tied options",
+    "common.decisions.player_repeat": "Nobody voted: vote again",
+    "common.decisions.summary_title_solo": "Your path",
+    "common.decisions.how_player": "chosen by you",
+    "common.decisions.solo_repeat": "You didn't vote: vote again"
+  }
+}

@@ -5,10 +5,9 @@
 import {
     getIsTeamMode,
     getTeamConfig,
-    getCurrentQuestionIndex,
-    getTotalQuestions,
     getPlayersData
 } from './presenter-state.js?v=20260922172926';
+import { isLastStep, lastStepLabel } from './presenter-decision.js?v=20261217120000';
 import { removeFloatingCards, showAbandonButton, showTerminateButton } from './presenter-utils.js?v=20260922172926';
 import { cleanupRevealElements } from './presenter-reveal.js?v=20260922172926';
 import { cleanupPodio } from './presenter-podio.js?v=20260922172926';
@@ -134,8 +133,8 @@ export function renderCommentSlide(slide) {
             </div>
             
             <button id="btn-next" data-presenter-action="next-question" class="fixed bottom-10 right-10 bg-white text-slate-900 px-10 py-5 rounded-3xl font-black text-2xl shadow-2xl hover:bg-plum-600 hover:text-white transition italic uppercase" style="z-index: 10000;">
-                ${window.isTrivialGame ? _t('presenter.slides.next_round', null, 'Siguiente Ronda') : getCurrentQuestionIndex() >= getTotalQuestions() - 1 ? _t('presenter.slides.view_ranking', null, 'Ver Ránking') : _t('presenter.slides.next', null, 'Siguiente')}
-                <i class="fas ${window.isTrivialGame ? 'fa-rotate-right' : getCurrentQuestionIndex() >= getTotalQuestions() - 1 ? 'fa-trophy' : 'fa-chevron-right'} ml-2"></i>
+                ${window.isTrivialGame ? _t('presenter.slides.next_round', null, 'Siguiente Ronda') : isLastStep() ? lastStepLabel(_t('presenter.slides.view_ranking', null, 'Ver Ránking')) : _t('presenter.slides.next', null, 'Siguiente')}
+                <i class="fas ${window.isTrivialGame ? 'fa-rotate-right' : isLastStep() ? 'fa-trophy' : 'fa-chevron-right'} ml-2"></i>
             </button>
         </div>
     `);
@@ -174,8 +173,8 @@ export function renderInfoSlide(slide) {
             </div>
             
             <button id="btn-next" data-presenter-action="next-question" class="fixed bottom-10 right-10 bg-white text-slate-900 px-10 py-5 rounded-3xl font-black text-2xl shadow-2xl hover:bg-blue-600 hover:text-white transition italic uppercase" style="z-index: 10000;">
-                ${window.isTrivialGame ? _t('presenter.slides.next_round', null, 'Siguiente Ronda') : getCurrentQuestionIndex() >= getTotalQuestions() - 1 ? _t('presenter.slides.view_ranking', null, 'Ver Ránking') : _t('presenter.slides.next', null, 'Siguiente')}
-                <i class="fas ${window.isTrivialGame ? 'fa-rotate-right' : getCurrentQuestionIndex() >= getTotalQuestions() - 1 ? 'fa-trophy' : 'fa-chevron-right'} ml-2"></i>
+                ${window.isTrivialGame ? _t('presenter.slides.next_round', null, 'Siguiente Ronda') : isLastStep() ? lastStepLabel(_t('presenter.slides.view_ranking', null, 'Ver Ránking')) : _t('presenter.slides.next', null, 'Siguiente')}
+                <i class="fas ${window.isTrivialGame ? 'fa-rotate-right' : isLastStep() ? 'fa-trophy' : 'fa-chevron-right'} ml-2"></i>
             </button>
         </div>
     `);
@@ -219,8 +218,8 @@ export function renderTextSlide(slide) {
             </div>
 
             <button id="btn-next" data-presenter-action="next-question" class="fixed bottom-10 right-10 bg-white text-slate-900 px-10 py-5 rounded-3xl font-black text-2xl shadow-2xl hover:bg-aubergine-600 hover:text-white transition italic uppercase" style="z-index: 10000;">
-                ${window.isTrivialGame ? _t('presenter.slides.next_round', null, 'Siguiente Ronda') : getCurrentQuestionIndex() >= getTotalQuestions() - 1 ? _t('presenter.slides.view_ranking', null, 'Ver Ránking') : _t('presenter.slides.next', null, 'Siguiente')}
-                <i class="fas ${window.isTrivialGame ? 'fa-rotate-right' : getCurrentQuestionIndex() >= getTotalQuestions() - 1 ? 'fa-trophy' : 'fa-chevron-right'} ml-2"></i>
+                ${window.isTrivialGame ? _t('presenter.slides.next_round', null, 'Siguiente Ronda') : isLastStep() ? lastStepLabel(_t('presenter.slides.view_ranking', null, 'Ver Ránking')) : _t('presenter.slides.next', null, 'Siguiente')}
+                <i class="fas ${window.isTrivialGame ? 'fa-rotate-right' : isLastStep() ? 'fa-trophy' : 'fa-chevron-right'} ml-2"></i>
             </button>
         </div>
     `);
@@ -258,8 +257,8 @@ export function renderImageSlide(slide) {
         : '<div style="color: rgba(255,255,255,0.3); text-align: center;"><i class="fas fa-image fa-6x"></i></div>'
 }
             <button id="btn-next" data-presenter-action="next-question" class="fixed bottom-10 right-10 bg-white text-slate-900 px-10 py-5 rounded-3xl font-black text-2xl shadow-2xl hover:bg-aubergine-600 hover:text-white transition italic uppercase" style="z-index: 10000;">
-                ${window.isTrivialGame ? _t('presenter.slides.next_round', null, 'Siguiente Ronda') : getCurrentQuestionIndex() >= getTotalQuestions() - 1 ? _t('presenter.slides.view_ranking', null, 'Ver Ránking') : _t('presenter.slides.next', null, 'Siguiente')}
-                <i class="fas ${window.isTrivialGame ? 'fa-rotate-right' : getCurrentQuestionIndex() >= getTotalQuestions() - 1 ? 'fa-trophy' : 'fa-chevron-right'} ml-2"></i>
+                ${window.isTrivialGame ? _t('presenter.slides.next_round', null, 'Siguiente Ronda') : isLastStep() ? lastStepLabel(_t('presenter.slides.view_ranking', null, 'Ver Ránking')) : _t('presenter.slides.next', null, 'Siguiente')}
+                <i class="fas ${window.isTrivialGame ? 'fa-rotate-right' : isLastStep() ? 'fa-trophy' : 'fa-chevron-right'} ml-2"></i>
             </button>
         </div>
     `);

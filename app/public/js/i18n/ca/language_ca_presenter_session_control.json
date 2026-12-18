@@ -24,6 +24,8 @@
     "presenter.session.start_error.NO_PLAYERS_IN_LOBBY": "No hi ha jugadors a la sala d'espera",
     "presenter.session.start_error.TEAM_WITHOUT_PLAYERS": "L'equip «{teamName}» no té jugadors",
     "presenter.session.start_error.NO_QUESTIONS_AVAILABLE": "Aquest joc no té preguntes",
-    "presenter.session.start_error.GAME_START_FAILED": "No s'ha pogut iniciar la partida. Torna-ho a provar."
+    "presenter.session.start_error.GAME_START_FAILED": "No s'ha pogut iniciar la partida. Torna-ho a provar.",
+    "presenter.session.start_error.DECISION_TREE_INVALID": "Revisa els camins del joc a l'editor abans de llançar-lo",
+    "presenter.session.start_error.DECISION_GAME_TEAMS_UNAVAILABLE": "Els jocs amb decisions no es juguen per equips"
   }
 }

@@ -80,22 +80,10 @@ function forwardMode(game) {
     return game.currentIndex + 1 <= shownFrontier(game) ? 'review' : 'play';
 }
 
-/**
- * Mientras se revisa una diapositiva ya mostrada no se responde.
- *
- * @param {Object} game
- * @param {boolean} canAnswer - Lo que se permitiría fuera de revisión
- * @returns {boolean}
- */
-function closedWhileReviewing(game, canAnswer) {
-    return game?.reviewMode ? false : canAnswer;
-}
-
 module.exports = {
     isNavigable,
     shownFrontier,
     isSettled,
     canGoBack,
-    forwardMode,
-    closedWhileReviewing
+    forwardMode
 };

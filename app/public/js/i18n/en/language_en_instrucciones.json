@@ -16,7 +16,7 @@
     "instructions.question_types.quiz.title": "Quiz",
     "instructions.question_types.quiz.description": "Classic question with several possible answers, but only one is correct.",
     "instructions.question_types.survey.title": "Survey",
-    "instructions.question_types.survey.description": "No right or wrong answers. It serves to collect the opinion of the audience by presenting different options.",
+    "instructions.question_types.survey.description": "No right or wrong answers. It serves to collect the opinion of the audience by presenting different options. In games with decisions, the most-voted option picks the next step; on a tie, you vote again among the tied options only. In solo mode your vote decides; if you don't vote twice, you pick the path yourself.",
     "instructions.question_types.survey_multiple.title": "Multiple-choice survey",
     "instructions.question_types.survey_multiple.description": "A survey where each player ticks every option they like, or none. At the end you see the share of players who chose each one, so the total can go over 100%.",
     "instructions.question_types.numeric.title": "Numerical Approximation",

@@ -82,6 +82,22 @@
     "xiro_results_viewer.evolution.trend.kept": "Inchangé",
     "xiro_results_viewer.evolution.mark.correct": "Bonne réponse",
     "xiro_results_viewer.evolution.mark.wrong": "Mauvaise réponse",
-    "xiro_results_viewer.evolution.mark.none": "Pas de réponse"
+    "xiro_results_viewer.evolution.mark.none": "Pas de réponse",
+    "xiro_results_viewer.decisions.title": "Chemin",
+    "xiro_results_viewer.decisions.step": "Étape",
+    "xiro_results_viewer.decisions.round": "Tour",
+    "xiro_results_viewer.decisions.question": "Question",
+    "xiro_results_viewer.decisions.choice": "Option choisie",
+    "xiro_results_viewer.decisions.percent": "Pourcentage",
+    "xiro_results_viewer.decisions.how": "Comment cela a été décidé",
+    "xiro_results_viewer.decisions.round_first": "Premier",
+    "xiro_results_viewer.decisions.round_runoff": "Départage",
+    "xiro_results_viewer.decisions.round_repeat": "Répétition",
+    "xiro_results_viewer.decisions.how_votes": "Vote",
+    "xiro_results_viewer.decisions.how_tie": "Égalité, même destination",
+    "xiro_results_viewer.decisions.how_no_votes": "Aucun vote, même destination",
+    "xiro_results_viewer.decisions.how_runoff": "Égalité : second vote",
+    "xiro_results_viewer.decisions.how_repeat": "Aucun vote : répété",
+    "xiro_results_viewer.decisions.how_presenter": "Présentateur"
   }
 }

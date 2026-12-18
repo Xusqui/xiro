@@ -15,6 +15,7 @@ const startGameSchema = Joi.object({
 
 // Next question
 const nextQuestionSchema = Joi.object({
+    fromIndex: Joi.number().integer().min(0).max(10000).strict().optional(),
     roomIdOrPin: Joi.alternatives().try(pinSchema, sessionIdSchema).required().messages({
         'alternatives.match': 'Se requiere un PIN o session ID válido'
     })
@@ -80,6 +81,13 @@ const presenterTimerSyncSchema = Joi.object({
     paused: Joi.boolean().strict().required()
 });
 
+// Juego con decisiones: el presentador elige el camino (option = índice en la encuesta original, máximo 6)
+const choosePathSchema = Joi.object({
+    roomIdOrPin: Joi.alternatives().try(pinSchema, sessionIdSchema).required(),
+    fromIndex: Joi.number().integer().min(0).max(10000).required(),
+    option: Joi.number().integer().min(0).max(5).required()
+});
+
 module.exports = {
     startGameSchema,
     nextQuestionSchema,
@@ -89,5 +97,6 @@ module.exports = {
     reconnectPresenterSchema,
     endGameSchema,
     abandonGameSchema,
-    presenterTimerSyncSchema
+    presenterTimerSyncSchema,
+    choosePathSchema
 };

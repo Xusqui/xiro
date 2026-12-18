@@ -58,8 +58,15 @@ function buildPlayerRevealPayload(presenterPayload) {
         // Triángulo: la receta; su propio reparto ya lo tiene cada jugador
         ...(triangle ? { triangle: { labels: triangle.labels, parts: triangle.parts, source: triangle.source } } : {}),
         // Nube de palabras: tras cerrar, el jugador ve la nube final (palabras visibles y total)
-        ...(wordCloud ? { wordCloud } : {})
+        ...(wordCloud ? { wordCloud } : {}),
+        ...decisionRevealFields(presenterPayload)
     };
+}
+
+/** Juegos con decisiones: aviso de desempate, repetición o elección del presentador en el móvil. */
+function decisionRevealFields(presenterPayload) {
+    if (!presenterPayload.decision) return {};
+    return { decision: presenterPayload.decision, decisionLabels: presenterPayload.decisionLabels ?? [] };
 }
 
 /**
@@ -111,8 +118,8 @@ async function applyFillBlanksReveal({ presenterPayload, question, roomId, slot 
 }
 
 // Sin correcta: porcentaje de encuestados por opción (la suma puede pasar del 100 %)
-async function applySurveyMultipleReveal({ presenterPayload, question, roomId, slot }) {
-    const surveyMultiple = await buildSurveyMultipleReveal(roomId, slot, question);
+async function applySurveyMultipleReveal({ presenterPayload, question, roomId, slot, surveyMultipleStats }) {
+    const surveyMultiple = await buildSurveyMultipleReveal(roomId, slot, question, surveyMultipleStats);
     presenterPayload.surveyMultiple = surveyMultiple;
     presenterPayload.percentages = surveyMultiple.options.map(({ count, percentage }) => ({ count, percentage }));
     presenterPayload.isSurvey = true;
@@ -179,13 +186,21 @@ async function applyQuestionTypeOverrides({
     correctIndicesMultiple,
     roomId,
     revealIndex,
-    game
+    game,
+    surveyMultipleStats
 }) {
     const type = question?.question_type;
     if (!Object.prototype.hasOwnProperty.call(TYPE_OVERRIDES, type)) return;
     // Clave de las estadísticas por pregunta: en Trivial, por época (QuestionSlot)
     const slot = game ? questionSlot(game) : revealIndex;
-    await TYPE_OVERRIDES[type]({ presenterPayload, question, correctIndicesMultiple, roomId, slot });
+    await TYPE_OVERRIDES[type]({
+        presenterPayload,
+        question,
+        correctIndicesMultiple,
+        roomId,
+        slot,
+        surveyMultipleStats
+    });
 }
 
 module.exports = {

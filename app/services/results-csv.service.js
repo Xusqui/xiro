@@ -3,6 +3,7 @@
  */
 
 const { escapeCsv, formatDateTime, formatDuration, formatGameType } = require('./results-format');
+const { appendPathLines, hasDecisionPath } = require('./results-csv-path');
 
 function appendMetadataLines(lines, session) {
     lines.push('XIRO! - Resultados de partida');
@@ -159,7 +160,9 @@ function buildCsv(session) {
     const { trivialMeta, questionsArray } = resolveQuestionsContext(session);
 
     appendMetadataLines(lines, session);
-    appendRankingLines(lines, ranking);
+    // Juego con decisiones: el camino sustituye al ranking (no hay puntos)
+    if (hasDecisionPath(questionsArray)) appendPathLines(lines, questionsArray);
+    else appendRankingLines(lines, ranking);
     appendQuestionsLines(lines, questionsArray);
     appendTrivialWedgesLines(lines, ranking, trivialMeta);
     appendQuestionDetails(lines, session, questionsArray, trivialMeta);

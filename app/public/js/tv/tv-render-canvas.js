@@ -45,9 +45,7 @@ window.TVApp.RenderCanvas = (function () {
         window.TVApp.RenderSlides.resetTimers();
         window.TVApp.Audio.stopQuestionAudio();
 
-        var state = window.TVApp.State;
-        var isLast = state.totalQuestions > 0 && state.currentQuestionIndex >= state.totalQuestions - 1;
-        var nextBtnText = isLast && !window.isTrivialGame ? 'Ver Ránking ★' : 'Siguiente →';
+        var nextBtnText = window.TVApp.Decisions ? window.TVApp.Decisions.nextButtonText() : 'Siguiente →';
 
         if (mounted) mounted.destroy();
         mounted = null;

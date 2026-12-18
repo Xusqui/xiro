@@ -12,6 +12,21 @@ const pinCache = require('../pin-cache.service');
 const { assertEditorCanModifyResource, normalizeCreatorRole } = require('./resource-ownership.service');
 const { DEFAULTS: RANDOM_POINTS_DEFAULTS } = require('./random-points-config.service');
 const { insertCustomGameQuestion, keepExistingQuestions } = require('./custom-game-slides');
+const {
+    writeDecisionTree,
+    writeNodeKeys,
+    assertDecisionContent,
+    assertEditorSendsTree,
+    getCustomGameDecisionTree
+} = require('./custom-game-decision-tree');
+
+/**
+ * Las listas no piden el árbol (puede ocupar mucho; las columnas van una a una, sin cg.*), solo si el
+ * juego lo tiene: has_decisions, calculado en la consulta.
+ */
+function hideDecisionTreeInRows(rows) {
+    return rows.map(row => ({ ...row, has_decisions: row.has_decisions === true }));
+}
 
 /**
  * Obtiene todos los juegos personalizados
@@ -19,7 +34,14 @@ const { insertCustomGameQuestion, keepExistingQuestions } = require('./custom-ga
  */
 async function getAllCustomGames() {
     const result = await pool.query(`
-        SELECT cg.*, au.username AS created_by_username,
+        SELECT cg.id, cg.name, cg.pin, cg.created_at, cg.visible_to_presenter, cg.language, cg.image_url,
+            cg.use_streaks, cg.streak_threshold, cg.streak_bonus_percentage,
+            cg.use_double_streaks, cg.double_streak_threshold, cg.double_streak_bonus_percentage,
+            cg.use_random_points, cg.random_points_min, cg.random_points_max, cg.slide_theme,
+            cg.created_by_role, cg.created_by_user_id, cg.license_exempt,
+            cg.launch_password_hash, cg.launch_released_at,
+            (cg.decision_tree IS NOT NULL) AS has_decisions,
+            au.username AS created_by_username,
             COALESCE(q.question_count, 0) AS question_count
         FROM custom_games cg
         LEFT JOIN admin_users au ON au.id = cg.created_by_user_id
@@ -31,7 +53,7 @@ async function getAllCustomGames() {
         ) q ON q.custom_game_id = cg.id
         ORDER BY cg.created_at DESC
     `);
-    return hideLaunchPasswordHashInRows(result.rows);
+    return hideLaunchPasswordHashInRows(hideDecisionTreeInRows(result.rows));
 }
 
 /**
@@ -45,7 +67,14 @@ async function getAllCustomGamesPaginated({ page = 1, limit = 50 } = {}) {
     const [result, countResult] = await Promise.all([
         pool.query(
             `
-            SELECT cg.*, au.username AS created_by_username,
+            SELECT cg.id, cg.name, cg.pin, cg.created_at, cg.visible_to_presenter, cg.language, cg.image_url,
+                cg.use_streaks, cg.streak_threshold, cg.streak_bonus_percentage,
+                cg.use_double_streaks, cg.double_streak_threshold, cg.double_streak_bonus_percentage,
+                cg.use_random_points, cg.random_points_min, cg.random_points_max, cg.slide_theme,
+                cg.created_by_role, cg.created_by_user_id, cg.license_exempt,
+                cg.launch_password_hash, cg.launch_released_at,
+                (cg.decision_tree IS NOT NULL) AS has_decisions,
+                au.username AS created_by_username,
                 COALESCE(q.question_count, 0) AS question_count
             FROM custom_games cg
             LEFT JOIN admin_users au ON au.id = cg.created_by_user_id
@@ -71,7 +100,7 @@ async function getAllCustomGamesPaginated({ page = 1, limit = 50 } = {}) {
         total,
         duration: `${Date.now() - startTime}ms`
     });
-    return { games: hideLaunchPasswordHashInRows(result.rows), total, page, limit };
+    return { games: hideLaunchPasswordHashInRows(hideDecisionTreeInRows(result.rows)), total, page, limit };
 }
 
 // Mismo orden en el INSERT y en el UPDATE: rachas, imagen y puntuación aleatoria
@@ -105,6 +134,7 @@ async function insertKeptQuestions(client, customGameId, questions) {
     for (let i = 0; i < kept.questions.length; i++) {
         await insertCustomGameQuestion(client, customGameId, i, kept.questions[i]);
     }
+    await writeNodeKeys(client, customGameId, kept.questions);
     return kept;
 }
 
@@ -160,8 +190,10 @@ async function insertCustomGame(client, data) {
     );
     const customGameId = result.rows[0].id;
 
+    await assertDecisionContent(client, data.decision_tree, Array.isArray(questions) ? questions : []);
     const kept = await insertKeptQuestions(client, customGameId, questions);
     await writeSlideTheme(client, customGameId, data.slide_theme);
+    await writeDecisionTree(client, customGameId, data.decision_tree);
     return { ...hideLaunchPasswordHash(result.rows[0]), removedQuestions: kept.removed };
 }
 
@@ -198,7 +230,7 @@ async function getCustomGameWithQuestions(customGameId) {
 
         const questions = await pool.query(
             `
-            SELECT cgq.position, cgq.slide_type, cgq.comment_text, cgq.slide_title, cgq.slide_body, cgq.slide_image, cgq.slide_image_position, cgq.slide_footer, cgq.slide_video, cgq.slide_canvas, cgq.slide_howto,
+            SELECT cgq.position, cgq.node_key, cgq.slide_type, cgq.comment_text, cgq.slide_title, cgq.slide_body, cgq.slide_image, cgq.slide_image_position, cgq.slide_footer, cgq.slide_video, cgq.slide_canvas, cgq.slide_howto,
                 q.id as question_id, q.question_text, q.bank_id,
                 q.question_type,
                 q.tipo_contenido, q.url_recurso, q.question_image_url,
@@ -241,9 +273,14 @@ async function readPinChange(client, customGameId, upperPin) {
     const pinCheckRows = Array.isArray(pinCheck?.rows) ? pinCheck.rows : [];
     if (pinCheckRows.length > 0) return { taken: true, previousPin: null };
 
-    const currentGameRes = await client.query('SELECT pin FROM custom_games WHERE id = $1', [customGameId]);
+    // FOR UPDATE: otro guardado del mismo juego espera aquí y lee el árbol ya confirmado (si no, un editor
+    // antiguo podría reinsertar los elementos sin clave de nodo bajo un árbol recién activado)
+    const currentGameRes = await client.query(
+        'SELECT pin, (decision_tree IS NOT NULL) AS has_decisions FROM custom_games WHERE id = $1 FOR UPDATE',
+        [customGameId]
+    );
     const currentRows = Array.isArray(currentGameRes?.rows) ? currentGameRes.rows : [];
-    return { taken: false, previousPin: currentRows[0]?.pin || null };
+    return { taken: false, previousPin: currentRows[0]?.pin || null, hasDecisions: currentRows[0]?.has_decisions };
 }
 
 function invalidateCustomGameCaches(customGameId, upperPin, previousPin) {
@@ -282,8 +319,7 @@ async function updateCustomGame(customGameId, data, actorUserId = null) {
     try {
         await client.query('BEGIN');
         await assertEditorCanModifyResource('custom_game', customGameId, actorUserId, client);
-
-        const { taken, previousPin } = await readPinChange(client, customGameId, upperPin);
+        const { taken, previousPin, hasDecisions } = await readPinChange(client, customGameId, upperPin);
         if (taken) {
             await client.query('ROLLBACK');
             return {
@@ -292,6 +328,8 @@ async function updateCustomGame(customGameId, data, actorUserId = null) {
                 code: 'PIN_DUPLICATE'
             };
         }
+        assertEditorSendsTree(hasDecisions, data);
+        await assertDecisionContent(client, data.decision_tree, questions);
 
         await client.query(
             `UPDATE custom_games SET
@@ -307,6 +345,7 @@ async function updateCustomGame(customGameId, data, actorUserId = null) {
 
         const kept = await insertKeptQuestions(client, customGameId, questions);
         await writeSlideTheme(client, customGameId, data.slide_theme);
+        await writeDecisionTree(client, customGameId, data.decision_tree);
 
         await client.query('COMMIT');
 
@@ -353,6 +392,7 @@ async function deleteCustomGame(customGameId, actorUserId = null) {
 const CUSTOM_GAME_QUESTIONS_SQL = `
             SELECT 
                 cgq.position,
+                cgq.node_key,
                 cgq.slide_type, 
                 cgq.comment_text,
                 cgq.slide_title,
@@ -450,5 +490,6 @@ module.exports = {
     getCustomGameWithQuestions,
     updateCustomGame,
     deleteCustomGame,
-    getCustomGameQuestionsForPlay
+    getCustomGameQuestionsForPlay,
+    getCustomGameDecisionTree
 };

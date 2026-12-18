@@ -25,6 +25,19 @@ function normalizeCreatorRole(role) {
     return role === 'editor' ? 'editor' : 'admin';
 }
 
+/**
+ * Propietario de un recurso nuevo a partir de la sesión (importar un juego, generar uno con IA).
+ * @param {{role?: string, userId?: number}} owner - Usuario de la sesión
+ * @returns {{ownerRole: 'admin'|'editor', ownerUserId: number|null}}
+ */
+function creatorOf(owner) {
+    const userId = Number(owner && owner.userId);
+    return {
+        ownerRole: normalizeCreatorRole(owner && owner.role),
+        ownerUserId: Number.isInteger(userId) && userId > 0 ? userId : null
+    };
+}
+
 function resolveTable(resourceType) {
     const table = Object.hasOwn(RESOURCE_TABLES, resourceType) ? RESOURCE_TABLES[resourceType] : null;
     if (!table) {
@@ -140,5 +153,6 @@ module.exports = {
     assertEditorCanModifyResource,
     getResourceOwner,
     getResourceLicenseInfo,
-    normalizeCreatorRole
+    normalizeCreatorRole,
+    creatorOf
 };

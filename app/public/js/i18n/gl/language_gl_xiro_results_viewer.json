@@ -82,6 +82,22 @@
     "xiro_results_viewer.evolution.trend.kept": "Manteveu",
     "xiro_results_viewer.evolution.mark.correct": "Acertou",
     "xiro_results_viewer.evolution.mark.wrong": "Fallou",
-    "xiro_results_viewer.evolution.mark.none": "Non respondeu"
+    "xiro_results_viewer.evolution.mark.none": "Non respondeu",
+    "xiro_results_viewer.decisions.title": "Camiño",
+    "xiro_results_viewer.decisions.step": "Paso",
+    "xiro_results_viewer.decisions.round": "Rolda",
+    "xiro_results_viewer.decisions.question": "Pregunta",
+    "xiro_results_viewer.decisions.choice": "Opción escollida",
+    "xiro_results_viewer.decisions.percent": "Porcentaxe",
+    "xiro_results_viewer.decisions.how": "Como se decidiu",
+    "xiro_results_viewer.decisions.round_first": "Primeira",
+    "xiro_results_viewer.decisions.round_runoff": "Desempate",
+    "xiro_results_viewer.decisions.round_repeat": "Repetición",
+    "xiro_results_viewer.decisions.how_votes": "Votación",
+    "xiro_results_viewer.decisions.how_tie": "Empate, mesmo destino",
+    "xiro_results_viewer.decisions.how_no_votes": "Sen votos, mesmo destino",
+    "xiro_results_viewer.decisions.how_runoff": "Empate: segunda votación",
+    "xiro_results_viewer.decisions.how_repeat": "Sen votos: repetiuse",
+    "xiro_results_viewer.decisions.how_presenter": "Presentador"
   }
 }

@@ -16,7 +16,7 @@
     "instructions.question_types.quiz.title": "测验",
     "instructions.question_types.quiz.description": "经典问题，有多种可能的答案，但只有一个是正确的。",
     "instructions.question_types.survey.title": "民意调查",
-    "instructions.question_types.survey.description": "没有正确或错误的答案。它通过提出不同的选项来收集观众的意见。",
+    "instructions.question_types.survey.description": "没有正确或错误的答案。它通过提出不同的选项来收集观众的意见。在带分支的游戏中，得票最多的选项决定下一步；若出现平票，只在平票选项之间重新投票。单人模式下由你的投票决定；如果你连续两次没有投票，就由你自己选择路线。",
     "instructions.question_types.survey_multiple.title": "多选调查",
     "instructions.question_types.survey_multiple.description": "每位玩家可以勾选任意多个选项（或都不选）的调查。最后显示选择每个选项的玩家比例，因此总和可能超过 100%。",
     "instructions.question_types.numeric.title": "数值近似",

@@ -27,7 +27,7 @@
     "manual_player.answer.quiz_music.title": "Quiz musical",
     "manual_player.answer.quiz_music.text": "Abre ben os oídos. Soará un fragmento musical na sala ou no teu móbil. Adiviña de que se trata.",
     "manual_player.answer.survey.title": "Enquisa",
-    "manual_player.answer.survey.text": "Mostra múltiples opcións. Non hai respostas correctas ou incorrectas. O teu voto aporta á estatística final.",
+    "manual_player.answer.survey.text": "Mostra múltiples opcións. Non hai respostas correctas ou incorrectas. O teu voto aporta á estatística final. Nos xogos con decisións, a opción máis votada escolle o camiño; se hai empate, vólvese votar só entre as empatadas. En solitario decide o teu voto; se non votas dúas veces, escolles ti o camiño.",
     "manual_player.answer.multiple.title": "Resposta múltiple",
     "manual_player.answer.multiple.text": "Entre 1 e 6 respostas son correctas. Marca todas as que consideres válidas e preme Confirmar.",
     "manual_player.answer.survey_multiple.title": "Enquisa de selección múltiple",

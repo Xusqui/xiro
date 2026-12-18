@@ -14,6 +14,7 @@ const AnswerProcessingService = require('../../../domain/services/AnswerProcessi
 const { isSurveyType } = require('../../../domain/services/SurveyMultipleAnswerService');
 const { clearStaleAnswers } = require('../../../sockets/handlers/trivial/TrivialAnswerGuard');
 const { tryAcquireAnswerLock } = require('./distributedLock');
+const { countDecisionVote } = require('./decisionVote');
 
 const MIN_RESPONSE_MS = 300;
 
@@ -95,11 +96,17 @@ async function runEarlyChecks(ctx) {
         return { shouldStop: true, result: { success: false, reason: 'too-fast' } };
     }
 
+    // Juego con decisiones: el voto se cuenta antes del cerrojo (una vez por jugador, con la pregunta abierta).
+    // Si no cuenta no se toma el cerrojo, y el jugador puede reintentar
+    const decisionVote = await countDecisionVote(ctx);
+    if (decisionVote.rejection) return { shouldStop: true, result: decisionVote.rejection };
+
     if (await isBlockedByAnswerLock(ctx)) {
         return { shouldStop: true, result: { success: true, duplicate: true } };
     }
 
-    return { shouldStop: false };
+    if (!decisionVote.isCounted) return { shouldStop: false };
+    return { shouldStop: false, isDecisionVoteCounted: true, countedSelection: decisionVote.countedSelection };
 }
 
 module.exports = {

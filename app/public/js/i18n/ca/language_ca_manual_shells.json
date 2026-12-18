@@ -66,6 +66,8 @@
     "manual_presenter.game.info_slide.text": "No hi ha temporitzador ni respostes. Serveix per explicar conceptes o mostrar context. Prem <strong>«Següent»</strong> quan hagis acabat la teva explicació.",
     "manual_presenter.game.comment_slide.title": "Slide de comentari",
     "manual_presenter.game.comment_slide.text": "Pausa el joc per a la interacció. Pots plantejar una pregunta oberta o debat i després <strong>assignar punts manualment</strong> usant els botons +1, +5, +10. Prem «Següent» quan acabis.",
+    "manual_presenter.game.decisions.title": "Jocs amb decisions",
+    "manual_presenter.game.decisions.text": "L'opció més votada de cada enquesta tria el pas següent. A dalt veuràs «Pas N», sense total. Si hi ha empat, <strong>Desempatar</strong> llança una segona votació només amb les empatades; si ningú no vota, <strong>Repetir la votació</strong>. Si torna a passar, tries tu el camí amb els botons de colors. En acabar, en lloc del podi es mostra el camí recorregut. Aquests jocs no tenen mode equips.",
     "manual_presenter.trivial.intro.title": "Què és el Mode Trivial?",
     "manual_presenter.trivial.intro.text": "XiRo! es converteix en <strong>Trivial XiRo!</strong>, un joc de tauler. Els jugadors mouen fitxes sobre un tauler circular responent preguntes per categories. Qui aconsegueixi el <strong>token</strong> de cada categoria guanya la partida.",
     "manual_presenter.trivial.board.title": "El tauler",

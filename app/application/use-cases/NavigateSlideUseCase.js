@@ -15,7 +15,9 @@
 const EventBus = require('../../domain/events/EventBus');
 const SlideReviewedEvent = require('../../domain/events/SlideReviewedEvent');
 const { canGoBack, forwardMode, shownFrontier } = require('../../domain/services/SlideNavigationPolicy');
-const { enterReview } = require('../../sockets/utils/SlideReviewState');
+const { enterReview, isStillReviewing } = require('../../sockets/utils/SlideReviewState');
+const { reserveNavigation } = require('../../sockets/utils/NavigationOrder');
+const { isGameFinishing, GAME_ENDED_REFUSAL } = require('../../domain/services/GameLifecyclePolicy');
 const { validateSocket, schemas } = require('../../validation');
 const logger = require('../../config/logger');
 
@@ -30,11 +32,24 @@ const REFUSALS = {
     forward: { success: false, reason: 'not-in-review' }
 };
 
+/**
+ * Reclama la revisión de `target` en el orden global de la navegación (NavigationOrder).
+ * @returns {Promise<Object|null>} Rechazo si otro movimiento ganó, Redis falta en un juego con decisiones o la
+ *   partida empezó a terminar mientras tanto; null si se puede revisar
+ */
+async function reviewRefusal(game, roomId, target) {
+    const reservation = await reserveNavigation(game, roomId, `${target}:r`);
+    if (reservation === 'stale') return { success: false, reason: 'stale-question', currentIndex: game.currentIndex };
+    if (reservation === 'unavailable') return { success: false, reason: 'redis-unavailable' };
+    return isGameFinishing(game) ? { ...GAME_ENDED_REFUSAL } : null;
+}
+
 async function publishReview(syncBus, roomId, game) {
     try {
         await syncBus?.publishSlideReview(roomId, {
             currentIndex: game.currentIndex,
-            maxShownIndex: game.maxShownIndex
+            maxShownIndex: game.maxShownIndex,
+            navRevision: game.navRevision
         });
     } catch (err) {
         logger.warn('slide-review sync failed', { roomId, error: err.message });
@@ -67,6 +82,7 @@ class NavigateSlideUseCase {
             if (!game) {
                 return { success: false, reason: 'game-not-found' };
             }
+            if (isGameFinishing(game)) return { ...GAME_ENDED_REFUSAL };
 
             if (!Object.prototype.hasOwnProperty.call(TARGETS, direction)) {
                 return { success: false, reason: 'invalid-direction' };
@@ -76,12 +92,16 @@ class NavigateSlideUseCase {
             if (target === null) {
                 return { ...REFUSALS[direction] };
             }
+            const refusal = await reviewRefusal(game, roomId, target);
+            if (refusal) return refusal;
 
             if (typeof clearGameTimer === 'function') {
                 clearGameTimer(roomId);
             }
             enterReview(game, { currentIndex: target, maxShownIndex: shownFrontier(game) });
             await publishReview(syncBus, roomId, game);
+            // Otra navegación pudo mover la partida mientras se publicaba: no se anuncia una revisión ya pasada
+            if (!isStillReviewing(game, target)) return { success: false, reason: 'stale-review' };
 
             EventBus.emit(
                 'slide.reviewed',

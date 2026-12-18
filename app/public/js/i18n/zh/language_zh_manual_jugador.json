@@ -27,7 +27,7 @@
     "manual_player.answer.quiz_music.title": "音乐问答",
     "manual_player.answer.quiz_music.text": "仔细聆听。房间里或您的手机上会播放一段音乐片段。猜猜是什么。",
     "manual_player.answer.survey.title": "调查",
-    "manual_player.answer.survey.text": "显示多个选项。没有正确或错误的答案。您的投票将纳入最终统计。",
+    "manual_player.answer.survey.text": "显示多个选项。没有正确或错误的答案。您的投票将纳入最终统计。在带分支的游戏中，得票最多的选项决定路线；若出现平票，只在平票选项之间重新投票。单人模式下由你的投票决定；如果你连续两次没有投票，就由你自己选择路线。",
     "manual_player.answer.multiple.title": "多选题",
     "manual_player.answer.multiple.text": "1 到 6 个答案是正确的。勾选所有您认为有效的答案，然后点击确认。",
     "manual_player.answer.survey_multiple.title": "多选调查",

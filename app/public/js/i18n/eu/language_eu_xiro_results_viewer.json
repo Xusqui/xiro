@@ -82,6 +82,22 @@
     "xiro_results_viewer.evolution.trend.kept": "Mantendu du",
     "xiro_results_viewer.evolution.mark.correct": "Asmatu du",
     "xiro_results_viewer.evolution.mark.wrong": "Huts egin du",
-    "xiro_results_viewer.evolution.mark.none": "Ez du erantzun"
+    "xiro_results_viewer.evolution.mark.none": "Ez du erantzun",
+    "xiro_results_viewer.decisions.title": "Bidea",
+    "xiro_results_viewer.decisions.step": "Urratsa",
+    "xiro_results_viewer.decisions.round": "Txanda",
+    "xiro_results_viewer.decisions.question": "Galdera",
+    "xiro_results_viewer.decisions.choice": "Aukeratutako aukera",
+    "xiro_results_viewer.decisions.percent": "Ehunekoa",
+    "xiro_results_viewer.decisions.how": "Nola erabaki zen",
+    "xiro_results_viewer.decisions.round_first": "Lehena",
+    "xiro_results_viewer.decisions.round_runoff": "Berdinketa haustea",
+    "xiro_results_viewer.decisions.round_repeat": "Errepikapena",
+    "xiro_results_viewer.decisions.how_votes": "Bozketa",
+    "xiro_results_viewer.decisions.how_tie": "Berdinketa, helmuga bera",
+    "xiro_results_viewer.decisions.how_no_votes": "Botorik ez, helmuga bera",
+    "xiro_results_viewer.decisions.how_runoff": "Berdinketa: bigarren bozketa",
+    "xiro_results_viewer.decisions.how_repeat": "Botorik ez: errepikatu zen",
+    "xiro_results_viewer.decisions.how_presenter": "Aurkezlea"
   }
 }

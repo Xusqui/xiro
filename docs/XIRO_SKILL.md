@@ -61,6 +61,7 @@ Formato del spec: `skills/xiro/references/formato.md`. Reglas de diseño: `skill
 - Las preguntas se escriben como en un banco y las diapositivas como en un `.xiroslide`. Los SVG de preguntas y portada se pasan a PNG con Chrome (XiRo! solo admite SVG en el lienzo), y la portada puede ser una diapositiva del juego (`"cover": { "slide": 1 }`).
 - `hotspot_area` va en píxeles de la imagen; la vista previa deja `elemento-N-area.png` con el área pintada.
 - Antes de escribir el archivo lo pasa por `GamePackageValidator` e `import-media` (copiados del repo): si XiRo! no lo importaría, no se genera. `check archivo.xirogame` hace la misma comprobación con cualquier archivo y dice dónde está cada error.
+- Juegos con decisiones: cada elemento lleva `key` y `next`, y las encuestas que deciden, `to` (un destino por opción). Sale el formato 2 con `decisionTree`, validado con `core/decision-tree.js` (copiado) y con los nodos colocados con `layoutTree`; la vista previa deja `camino.png`. Ejemplo: `skills/xiro/examples/juegos/volcan.json`. Código: `scripts/lib/game-paths.mjs` y `game-paths-map.mjs`; pruebas en `selftest-game-paths.mjs`.
 - No genera las diapositivas antiguas (`text`, `image`, `video`…) ni desempaqueta un `.xirogame`: para cambiar un juego se edita su `juego.json`.
 
 Código: `scripts/lib/game.mjs` (montaje), `game-questions.mjs` (pregunta de banco → `questionSchema`), `game-media.mjs` (tabla `media`), `game-check.mjs` (comprobación), `raster.mjs` (PNG con Chrome), `cli-game.mjs` (órdenes) y `selftest-game.mjs` (pruebas).

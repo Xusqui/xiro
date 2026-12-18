@@ -28,6 +28,7 @@ import { injectStreakBadge } from './player-streak-ui.js?v=20260922172926';
 import { syncTrivialBadgesFromSnapshot } from './player-trivial-badges-ui.js?v=20260922172926';
 import { escapeHtml } from '../core/sanitize.js?v=20260922172926';
 import { requestReviewState } from './player-review.js?v=20261024180000';
+import { applyDecisionState } from './player-decision.js?v=20261217120000';
 
 /**
  * Restore player UI based on the snapshot sent by the server
@@ -96,6 +97,7 @@ function handleReconnectedSuccess(snapshot) {
     if (snapshot.gameState) {
         const gs = snapshot.gameState;
         const question = gs.currentQuestion;
+        applyDecisionState(gs);
 
         // Si la intro de la partida sigue en pantalla, mostrar lo que le queda
         if (gs.gameIntro) {

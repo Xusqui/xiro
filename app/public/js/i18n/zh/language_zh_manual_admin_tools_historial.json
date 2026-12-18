@@ -5,7 +5,7 @@
     "manual_admin.tools.historial.list": "游戏列表",
     "manual_admin.tools.historial.list_desc": "每场游戏显示日期、类型、玩家数、题目数、时长和状态（已完成、已结束、已放弃或自动保存）。",
     "manual_admin.tools.historial.download": "下载与图形查看器",
-    "manual_admin.tools.historial.download_desc": "下载任意游戏的结果，或在<strong>图形查看器</strong>中打开，通过表格和图表进行分析。",
+    "manual_admin.tools.historial.download_desc": "下载任意游戏的结果，或在<strong>图形查看器</strong>中打开，通过表格和图表进行分析。在分支决策游戏中，查看器、CSV 和打印内容显示<strong>路线</strong>而不是排名：每一步、选中的选项、其得票百分比以及决定方式。",
     "manual_admin.tools.historial.delete": "删除",
     "manual_admin.tools.historial.delete_desc": "可以删除单场游戏、所选游戏或全部历史记录。此操作无法撤销。"
   }

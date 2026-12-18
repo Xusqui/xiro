@@ -34,7 +34,8 @@ class GameEndedHandler extends EventHandler {
             stats,
             duration,
             playerCount,
-            maxPossibleScore
+            maxPossibleScore,
+            decisionSummary
         } = event.payload || event;
         const actualRoomId = roomId || gameId;
         const actualRanking = finalRanking || ranking;
@@ -53,7 +54,8 @@ class GameEndedHandler extends EventHandler {
                 return;
             }
 
-            // 1. Emitir resultados finales a todos
+            // 1. Emitir resultados finales a todos (el resumen del camino, antes que el ranking)
+            this.broadcastPathSummary(actualRoomId, decisionSummary);
             await this.broadcastFinalResults(actualRoomId, actualRanking, stats, duration, maxPossibleScore);
 
             // 2. Persistir estadísticas finales
@@ -76,6 +78,19 @@ class GameEndedHandler extends EventHandler {
             });
             throw error;
         }
+    }
+
+    /**
+     * Juegos con decisiones: el resumen del camino sustituye al podio (decisión 12) y llega antes que
+     * 'game-ended', como 'game-max-score'. Los juegos lineales no lo reciben.
+     * @param {string} roomId - ID de sesión
+     * @param {?Array<Object>} decisionSummary - Pasos de buildPathSummary
+     */
+    broadcastPathSummary(roomId, decisionSummary) {
+        if (!Array.isArray(decisionSummary)) return;
+        const payload = { steps: decisionSummary };
+        this.io.to(`${roomId}:players`).emit('decision-path-summary', payload);
+        this.io.to(`${roomId}:presenter`).emit('decision-path-summary', payload);
     }
 
     /**

@@ -3,12 +3,13 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { assetResolver, buildGame } from './game.mjs';
+import { pathMapSvg } from './game-paths.mjs';
 import { describeGameError, simulateGameImport } from './game-check.mjs';
 import { createRaster } from './raster.mjs';
 import { dataUri, designWarnings, kb, outputFile, printWarnings, readJson, say } from './cli-common.mjs';
 import { gamePkg } from './xiro.mjs';
 
-const AREA_FILE_RE = /^elemento-\d+-area\.png$/;
+const AREA_FILE_RE = /^elemento-\d+-area\.png$|^camino\.(svg|png)$/;
 const SLIDE_FILE_RE = /^slide-\d+\.png$|^index\.html$/;
 
 /**
@@ -35,6 +36,17 @@ function writeAreaPreviews(areas, raster, dir) {
     });
 }
 
+/** Mapa de caminos (camino.svg y, con Chrome, camino.png), para ver de un vistazo a dónde lleva cada opción. */
+function writePathMap(paths, raster, dir) {
+    mkdirSync(dir, { recursive: true });
+    const svg = pathMapSvg(paths);
+    writeFileSync(path.join(dir, 'camino.svg'), svg);
+    const [, width, height] = /width="(\d+)" height="(\d+)"/.exec(svg);
+    const file = path.join(dir, raster ? 'camino.png' : 'camino.svg');
+    if (raster) writeFileSync(file, raster.svg(svg, Number(width), Number(height)));
+    say('', `  Mapa de caminos: ${file}`);
+}
+
 /**
  * game <juego.json>: construye el juego, lo comprueba con las reglas de XiRo y lo deja en Descargas.
  * @param {string} specPath
@@ -58,6 +70,7 @@ export async function runGame(specPath, opts) {
     const { canvases, assets, warnings } = game.slides;
     if (measured) removeStalePreviews(dir, { hasSlides: canvases.length > 0 });
     if (measured && raster && game.areas.length) writeAreaPreviews(game.areas, raster, dir);
+    if (measured && game.paths) writePathMap(game.paths, raster, dir);
     if (!canvases.length) return;
     printWarnings(designWarnings({ canvases, resolve: assetResolver(assets), title: game.name, dir, notes: warnings, preview: measured }), measured);
 }

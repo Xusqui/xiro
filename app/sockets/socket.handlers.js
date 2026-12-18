@@ -54,6 +54,7 @@ const {
     createReviewStateHandler,
     registerSlideNavigationEvents
 } = require('./handlers/SlideNavigationHandler');
+const { createChoosePathHandler, registerChoosePathEvents } = require('./handlers/ChoosePathHandler');
 const { registerReactionEvents } = require('./handlers/ReactionHandler');
 const { createWordCloudHandlers, registerWordCloudEvents } = require('./handlers/WordCloudHandler');
 const { hideWord } = require('./utils/WordCloudRevealStats');
@@ -188,6 +189,7 @@ function createHandlerSet(dependencies) {
         handleManualPoints: createManualPointsHandler(dependencies),
         handlePreviousSlide: createPreviousSlideHandler(dependencies),
         handleGetReviewState: createReviewStateHandler(dependencies),
+        handleChoosePath: createChoosePathHandler(dependencies),
         handleLeaveLobby: createLeaveLobbyHandler(dependencies),
         handleEndGame: createEndGameHandler(dependencies),
         handleAbandonGame: createAbandonGameHandler(dependencies),
@@ -389,6 +391,7 @@ function onSocketConnection(socket, handlers, ackManager) {
     registerGeneralSocketEvents(socket, handlers);
     registerPresenterSocketEvents(socket, handlers);
     registerSlideNavigationEvents(socket, { handlers, assertIsPresenter });
+    registerChoosePathEvents(socket, { handlers, assertIsPresenter });
     registerTrivialSocketEvents(socket, handlers);
     registerReactionEvents(socket, handlers.reactions);
     registerWordCloudEvents(socket, handlers.wordCloud);
@@ -418,6 +421,7 @@ function logConfiguredSocketHandlers() {
             'next-question',
             'previous-slide',
             'get-review-state',
+            'choose-path',
             'reveal-answer',
             'manual-points',
             'send-reaction',

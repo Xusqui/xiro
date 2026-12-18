@@ -189,9 +189,9 @@ window.TVApp.RenderQuestion = (function () {
         return '<div class="options-grid" id="options-grid">' + optionsHtml(q) + '</div>';
     }
 
-    function nextButtonText(state) {
-        var isLast = state.totalQuestions > 0 && state.currentQuestionIndex >= state.totalQuestions - 1;
-        return isLast && !window.isTrivialGame ? 'Ver Ránking ★' : 'Siguiente →';
+    // El botón «Siguiente» lo decide tv-decisions.js (último paso, desempate, repetición)
+    function nextButtonText() {
+        return window.TVApp.Decisions ? window.TVApp.Decisions.nextButtonText() : 'Siguiente →';
     }
 
     function renderPregunta(q) {
@@ -221,7 +221,7 @@ window.TVApp.RenderQuestion = (function () {
 
         var questionTimeLimit = q.time_limit || 30;
         var answerAreaHTML = answerAreaHtml(q, tieneImagen);
-        var nxtText = nextButtonText(state);
+        var nxtText = nextButtonText();
         var mainHtml =
             '<div class="question-container"><div class="question-header"><table><tr><td style="width:150px"><img src="/images/logo.svg" alt="XiRo!" style="max-width:100px"></td><td style="text-align:center"><div class="timer" id="timer" data-tv-action="toggle-pause-timer" style="cursor:pointer" title="Clic para pausar/reanudar">' +
             questionTimeLimit +

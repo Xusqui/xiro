@@ -3,7 +3,7 @@
  */
 
 const { getRedisClient } = require('../../config/redis');
-const { revealClaimKey } = require('./QuestionClosure');
+const { revealClaimKey, questionClosedKey } = require('./QuestionClosure');
 
 const DEFAULT_TTL_SECONDS = 2 * 60 * 60; // 2h
 
@@ -32,6 +32,7 @@ const slotKeyOf = roomId => `game:slot:${roomId}`;
 function openQuestionSlot(tx, { roomId, slot, ttlSeconds }) {
     tx.set(slotKeyOf(roomId), String(slot), { EX: ttlSeconds });
     tx.del(`game:closed:${roomId}`);
+    tx.del(questionClosedKey(roomId, slot));
     tx.del(revealClaimKey(roomId, slot));
 }
 

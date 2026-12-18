@@ -40,11 +40,15 @@ function optionText(option) {
 
 /**
  * Datos del reveal: encuestados y, por opción, texto, votos y porcentaje.
+ * @param {string} roomId - Sala
+ * @param {string|number} slot - Índice de la pregunta (QuestionSlot)
+ * @param {Object} question - Pregunta (sus opciones)
+ * @param {Object} [closedStats] - Recuento ya leído al cerrar la pregunta (juego con decisiones): no se relee
  * @returns {Promise<{ respondents: number, options: Array<{ text: string, count: number, percentage: number }> }>}
  */
-async function buildSurveyMultipleReveal(roomId, slot, question) {
+async function buildSurveyMultipleReveal(roomId, slot, question, closedStats) {
     const options = question.options || [];
-    const stats = (await answerStatsStore.getStats(roomId, statsSlot(slot))) || {};
+    const stats = closedStats || (await answerStatsStore.getStats(roomId, statsSlot(slot))) || {};
     const respondents = Number(stats[ANSWERS_FIELD]) || 0;
     const percentages = buildPercentages(
         options.map((_, index) => stats[index]),

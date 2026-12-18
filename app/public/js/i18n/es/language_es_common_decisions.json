@@ -1,0 +1,31 @@
+{
+  "keys": {
+    "common.decisions.step": "Paso {n}",
+    "common.decisions.round_runoff": "Desempate",
+    "common.decisions.round_repeat": "Repetición",
+    "common.decisions.and": "y",
+    "common.decisions.winner": "Gana {option}",
+    "common.decisions.runoff": "Empate entre {options}: habrá segunda votación",
+    "common.decisions.repeat": "Nadie ha votado: se repite la votación",
+    "common.decisions.advance_tie": "Empate, pero todas llevan al mismo sitio",
+    "common.decisions.advance_no_votes": "Nadie ha votado, pero todas llevan al mismo sitio",
+    "common.decisions.manual_choose": "Sigue sin decidirse: elige tú el camino",
+    "common.decisions.manual_waiting": "El presentador está eligiendo el camino",
+    "common.decisions.manual_chosen": "El presentador eligió {option}",
+    "common.decisions.next_runoff": "Desempatar",
+    "common.decisions.next_repeat": "Repetir votación",
+    "common.decisions.next_summary": "Ver el camino",
+    "common.decisions.summary_title": "Vuestro camino",
+    "common.decisions.how_votes": "por votación",
+    "common.decisions.how_tie": "empate con el mismo destino",
+    "common.decisions.how_no_votes": "sin votos, con el mismo destino",
+    "common.decisions.how_runoff": "empate: segunda votación",
+    "common.decisions.how_repeat": "sin votos: se repitió",
+    "common.decisions.how_presenter": "eligió el presentador",
+    "common.decisions.player_runoff": "Segunda votación: solo entre las empatadas",
+    "common.decisions.player_repeat": "Nadie ha votado: votad otra vez",
+    "common.decisions.summary_title_solo": "Tu camino",
+    "common.decisions.how_player": "lo elegiste tú",
+    "common.decisions.solo_repeat": "No has votado: vota otra vez"
+  }
+}

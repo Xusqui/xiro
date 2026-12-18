@@ -34,6 +34,12 @@ import {
 } from './presenter-game-ui.js?v=20260922172926';
 import { registerWordCloudSocket } from './presenter-wordcloud-socket.js?v=20260922172926';
 import { handleRevealAnswer, cleanupRevealElements } from './presenter-reveal.js?v=20260922172926';
+import {
+    registerDecisionSocket,
+    hasPathSummary,
+    renderPathSummary,
+    isStaleReviewReveal
+} from './presenter-decision.js?v=20261217120000';
 import { updateAnswerCounter } from './presenter-answer-counter.js?v=20260922172926';
 import { hideWaitingPanelNow, renderWaitingPanel } from './presenter-waiting-panel.js?v=20260922172926';
 import { mostrarModalMensaje } from '../shared/modal.js?v=20260922172926';
@@ -108,12 +114,25 @@ function registerNextQuestionError(socket) {
     });
 }
 
+/** Al terminar: sin datos de sesión ni ?session= en la URL, para que al reabrir no intente reconectar. */
+function forgetFinishedSession() {
+    localStorage.removeItem('xiro_presenter_sessionId');
+    localStorage.removeItem('xiro_presenter_pin');
+    sessionStorage.removeItem('xiro_presenter_sessionId');
+    sessionStorage.removeItem('xiro_presenter_pin');
+    const cleanUrl = new URL(window.location.href);
+    cleanUrl.searchParams.delete('session');
+    window.history.replaceState({}, '', cleanUrl);
+    console.log('🧹 Sesión limpiada tras fin de juego');
+}
+
 /**
  * Registrar manejadores de socket para el juego
  */
 export function registerGameSocketHandlers() {
     const socket = getSocket();
-    [registerWordCloudSocket, registerNextQuestionError].forEach(register => register(socket));
+    // Los juegos con decisiones van primero: el paso queda guardado antes de pintar
+    [registerDecisionSocket, registerWordCloudSocket, registerNextQuestionError].forEach(register => register(socket));
 
     // Error al iniciar juego
     socket.on('game-start-error', data => {
@@ -246,6 +265,7 @@ export function registerGameSocketHandlers() {
 
     // Revelar respuesta
     socket.on('reveal-answer', data => {
+        if (isStaleReviewReveal(data)) return;
         handleRevealAnswer(data);
         syncPrevButton(data.canGoBack);
     });
@@ -294,20 +314,11 @@ export function registerGameSocketHandlers() {
         cleanupRevealElements();
         syncPrevButton(false);
 
-        // CRÍTICO: Limpiar datos de sesión para que al reabrir no intente reconectar
-        localStorage.removeItem('xiro_presenter_sessionId');
-        localStorage.removeItem('xiro_presenter_pin');
-        sessionStorage.removeItem('xiro_presenter_sessionId');
-        sessionStorage.removeItem('xiro_presenter_pin');
+        forgetFinishedSession();
 
-        // Limpiar URL — quitar parámetro ?session=... para evitar reconexión
-        const cleanUrl = new URL(window.location.href);
-        cleanUrl.searchParams.delete('session');
-        window.history.replaceState({}, '', cleanUrl);
-
-        console.log('🧹 Sesión limpiada tras fin de juego');
-
-        renderPodio(ranking);
+        // Juegos con decisiones: el resumen del camino sustituye al podio
+        if (hasPathSummary()) renderPathSummary();
+        else renderPodio(ranking);
 
         if (typeof ack === 'function') ack();
     });

@@ -9,8 +9,12 @@
     'use strict';
 
     const FORMAT = 'xiro-game';
-    // Una instalación anterior responde GAME_PACKAGE_TOO_NEW en vez de perder datos
-    const FORMAT_VERSION = 1;
+    // Una instalación anterior responde GAME_PACKAGE_TOO_NEW en vez de perder datos. Los juegos lineales
+    // se escriben en la 1 (la leen todas las instalaciones); solo los juegos con decisiones, en la 2,
+    // que añade `decisionTree` y la clave de nodo (`node_key`) de cada elemento.
+    const LINEAR_FORMAT_VERSION = 1;
+    const DECISION_FORMAT_VERSION = 2;
+    const FORMAT_VERSION = DECISION_FORMAT_VERSION;
     const FILE_EXTENSION = '.xirogame';
     const MAX_PACKAGE_BYTES = 100 * 1024 * 1024;
     const MAX_ITEMS = 1000;
@@ -170,6 +174,8 @@
     const api = {
         FORMAT: FORMAT,
         FORMAT_VERSION: FORMAT_VERSION,
+        LINEAR_FORMAT_VERSION: LINEAR_FORMAT_VERSION,
+        DECISION_FORMAT_VERSION: DECISION_FORMAT_VERSION,
         FILE_EXTENSION: FILE_EXTENSION,
         MAX_PACKAGE_BYTES: MAX_PACKAGE_BYTES,
         MAX_ITEMS: MAX_ITEMS,

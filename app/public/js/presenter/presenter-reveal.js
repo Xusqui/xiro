@@ -4,7 +4,8 @@
  * presenter-reveal-numeric.js y la rejilla de opciones en presenter-reveal-options.js.
  */
 
-import { getPlayersData, getCurrentQuestionIndex, getTotalQuestions } from './presenter-state.js?v=20260922172926';
+import { getPlayersData } from './presenter-state.js?v=20260922172926';
+import { isLastStep, lastStepLabel, decisionNextLabel } from './presenter-decision.js?v=20261217120000';
 import { removeFloatingCards, fitSplitOptionText, fitSplitSolutionCards } from './presenter-utils.js?v=20260922172926';
 import { updatePlayersPanel } from './presenter-players-panel.js?v=20260922172926';
 import { getWordScrambleRevealHTML, revealWordScramble } from './presenter-wordscramble-layout.js?v=20260922172926';
@@ -230,9 +231,11 @@ export function nextButtonLabel() {
     if (window.isTrivialGame) {
         return [_t('presenter.game.next_round', null, 'Siguiente Ronda'), 'fa-rotate-right'];
     }
-    const isLast = getCurrentQuestionIndex() >= getTotalQuestions() - 1;
-    return isLast
-        ? [_t('presenter.game.view_ranking', null, 'Ver Ránking'), 'fa-trophy']
+    // Juegos con decisiones: tras un empate o sin votos, «Desempatar» o «Repetir votación»
+    const decisionLabel = decisionNextLabel();
+    if (decisionLabel) return decisionLabel;
+    return isLastStep()
+        ? [lastStepLabel(_t('presenter.game.view_ranking', null, 'Ver Ránking')), 'fa-trophy']
         : [_t('presenter.game.next_question', null, 'Siguiente Pregunta'), 'fa-chevron-right'];
 }
 

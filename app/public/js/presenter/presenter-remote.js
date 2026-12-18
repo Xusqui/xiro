@@ -9,6 +9,7 @@ import { mostrarModalConfirmacion } from '../shared/modal.js?v=20260922172926';
 import { emitPreviousSlide } from './presenter-slide-nav.js?v=20261026120000';
 import { syncRemotePrevButton } from './presenter-remote-nav.js?v=20261024180000';
 import { createRemoteWakeLockController } from './presenter-remote-wake-lock.js?v=20260922172926';
+import { createRemoteDecision } from './presenter-remote-decision.js?v=20261217120000';
 import {
     applyRemoteCSS,
     renderLoadingUI,
@@ -54,6 +55,13 @@ const state = {
     scores: {},
     teamConfig: null
 };
+
+// Juegos con decisiones: «Paso N», aviso de la decisión y elección del camino desde el mando
+const remoteDecision = createRemoteDecision({
+    socket,
+    getSessionId: () => state.sessionId,
+    getCurrentIndex: () => state.currentIndex
+});
 
 const timerState = {
     interval: null,
@@ -116,6 +124,12 @@ function rememberQuestionIndex(data) {
     if (Number.isInteger(data?.currentIndex)) state.currentIndex = data.currentIndex;
 }
 
+/** Avance rechazado: la pregunta del servidor y, si trae un empate recalculado, sus botones para elegir. */
+function handleRemoteNextError(data) {
+    rememberQuestionIndex(data);
+    remoteDecision.applyAdvanceError(data);
+}
+
 /** Binds all socket listeners used by remote mode. */
 function bindSocketEvents() {
     socket.off('remote-join-success', handleJoinSuccess);
@@ -132,7 +146,8 @@ function bindSocketEvents() {
     socket.off('game-start-error', handleRemoteStartError);
     socket.off('trivial-error', handleRemoteStartError);
     socket.off('trivial-game-started', handleRemoteTrivialStarted);
-    socket.off('next-question-error', rememberQuestionIndex);
+    socket.off('next-question-error', handleRemoteNextError);
+    socket.off('choose-path-error', handleRemoteNextError);
 
     socket.on('remote-join-success', handleJoinSuccess);
     socket.on('remote-join-failed', d =>
@@ -155,7 +170,8 @@ function bindSocketEvents() {
     socket.on('game-start-error', handleRemoteStartError);
     socket.on('trivial-error', handleRemoteStartError);
     socket.on('trivial-game-started', handleRemoteTrivialStarted);
-    socket.on('next-question-error', rememberQuestionIndex);
+    socket.on('next-question-error', handleRemoteNextError);
+    socket.on('choose-path-error', handleRemoteNextError);
     socket.on('disconnect', () => setStatusBadge(false));
     socket.on('connect', () => {
         setStatusBadge(true);
@@ -202,6 +218,7 @@ function handleJoinSuccess(data) {
         onTimer: remoteToggleTimer
     });
     mountRemoteReactions(socket);
+    remoteDecision.applyStep(data);
 
     // Registrar callback de asignacion de puntos para el panel de comentarios remoto.
     setRemotePointsHandler((nameOrTeam, points, isTeam) => {
@@ -343,6 +360,7 @@ function handleRemoteNewQuestion(data) {
     if (state.isFinal) return;
     const question = data.question || data;
     rememberQuestionIndex(data);
+    remoteDecision.applyStep(data);
 
     updateRemoteRandomPoints(data.randomPoints);
 
@@ -452,6 +470,7 @@ function updateRemoteTimerUI() {
 /** Marks reveal phase when reveal-answer is received. */
 function handleRemoteRevealEvent(data) {
     if (state.isLobby || state.isFinal) return;
+    if (data?.review && Number.isInteger(data.reviewIndex) && data.reviewIndex !== state.currentIndex) return;
     state.canGoBack = Boolean(data?.canGoBack);
     // Parar el timer local — la respuesta ya se reveló (todos contestaron o tiempo agotado)
     clearInterval(timerState.interval);
@@ -459,6 +478,7 @@ function handleRemoteRevealEvent(data) {
     const bar = document.getElementById('remote-timer-bar');
     if (bar) bar.style.display = 'none';
     state.isReveal = true;
+    remoteDecision.applyReveal(data);
     syncUI();
 }
 
@@ -469,6 +489,7 @@ function handleRemoteGameStarted(data) {
     state.isReveal = false;
     state.isFinal = false;
     rememberQuestionIndex(data);
+    remoteDecision.applyStep(data);
     setStateLabel(_t('presenter.remote.game_started', null, 'Partida iniciada'));
     syncUI();
 
@@ -496,8 +517,16 @@ function handleRemoteGameEnded() {
     state.isLobby = false;
     state.isReveal = false;
     setStateLabel(_t('presenter.remote.final_podium', null, 'Podio final'));
+    window.XiroDecisionStep?.clear();
     syncUI();
     showEndedBanner(_t('presenter.remote.game_finished', null, 'La partida ha finalizado'));
+}
+
+/** Juegos con decisiones: tras un empate o sin votos, el botón principal dice «Desempatar» o «Repetir votación». */
+function applyDecisionPrimaryLabel() {
+    const label = state.isReveal ? remoteDecision.primaryLabel() : null;
+    const span = label && document.querySelector('#btn-remote-primary span');
+    if (span) span.textContent = label;
 }
 
 /** Synchronizes button visibility and main-label/icon according to phase. */
@@ -509,6 +538,7 @@ function syncUI() {
         isCommentSlide: state.isCommentSlide
     });
     updatePrimaryButton({ isLobbyState: state.isLobby, isRevealPhase: state.isReveal });
+    applyDecisionPrimaryLabel();
     syncLobbyStartButton(state.isLobby);
     syncRemotePrevButton({ canGoBack: state.canGoBack, isLobby: state.isLobby, isFinal: state.isFinal });
 }

@@ -27,7 +27,7 @@
     "manual_player.answer.quiz_music.title": "Music Quiz",
     "manual_player.answer.quiz_music.text": "Listen carefully. A musical clip will play in the room or on your phone. Guess what it is.",
     "manual_player.answer.survey.title": "Survey",
-    "manual_player.answer.survey.text": "Shows multiple options. There are no right or wrong answers. Your vote contributes to the final statistics.",
+    "manual_player.answer.survey.text": "Shows multiple options. There are no right or wrong answers. Your vote contributes to the final statistics. In games with decisions, the most-voted option picks the path; on a tie, you vote again among the tied options only. In solo mode your vote decides; if you don't vote twice, you pick the path yourself.",
     "manual_player.answer.multiple.title": "Multiple Answer",
     "manual_player.answer.multiple.text": "Between 1 and 6 answers are correct. Check all the ones you think are valid and tap Confirm.",
     "manual_player.answer.survey_multiple.title": "Multiple-choice survey",

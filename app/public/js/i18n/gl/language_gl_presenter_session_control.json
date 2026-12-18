@@ -24,6 +24,8 @@
     "presenter.session.start_error.NO_PLAYERS_IN_LOBBY": "Non hai xogadores na sala de espera",
     "presenter.session.start_error.TEAM_WITHOUT_PLAYERS": "O equipo «{teamName}» non ten xogadores",
     "presenter.session.start_error.NO_QUESTIONS_AVAILABLE": "Este xogo non ten preguntas",
-    "presenter.session.start_error.GAME_START_FAILED": "Non se puido iniciar a partida. Téntao de novo."
+    "presenter.session.start_error.GAME_START_FAILED": "Non se puido iniciar a partida. Téntao de novo.",
+    "presenter.session.start_error.DECISION_TREE_INVALID": "Revisa os camiños do xogo no editor antes de lanzalo",
+    "presenter.session.start_error.DECISION_GAME_TEAMS_UNAVAILABLE": "Os xogos con decisións non se xogan por equipos"
   }
 }

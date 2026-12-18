@@ -44,6 +44,13 @@ const gameStateMachine = createMachine({
             actions: assign({
                 currentQuestionIndex: ({ event }) => event.index
             })
+        },
+        // Juegos con decisiones: el camino jugado crece al avanzar y amplía el total
+        SYNC_QUESTIONS: {
+            actions: assign({
+                questions: ({ event }) => event.questions,
+                totalQuestions: ({ event }) => event.questions.length
+            })
         }
     },
     states: {

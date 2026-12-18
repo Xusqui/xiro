@@ -24,6 +24,8 @@
     "presenter.session.start_error.NO_PLAYERS_IN_LOBBY": "Ez dago jokalaririk itxaron-gelan",
     "presenter.session.start_error.TEAM_WITHOUT_PLAYERS": "«{teamName}» taldeak ez du jokalaririk",
     "presenter.session.start_error.NO_QUESTIONS_AVAILABLE": "Joko honek ez du galderarik",
-    "presenter.session.start_error.GAME_START_FAILED": "Ezin izan da partida hasi. Saiatu berriro."
+    "presenter.session.start_error.GAME_START_FAILED": "Ezin izan da partida hasi. Saiatu berriro.",
+    "presenter.session.start_error.DECISION_TREE_INVALID": "Berrikusi jokoaren bideak editorean abiarazi aurretik",
+    "presenter.session.start_error.DECISION_GAME_TEAMS_UNAVAILABLE": "Erabakiak dituzten jokoak ez dira taldeka jokatzen"
   }
 }

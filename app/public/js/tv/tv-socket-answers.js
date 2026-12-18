@@ -78,6 +78,7 @@ window.TVApp.SocketAnswers = (function () {
         });
 
         socket.on('reveal-answer', function (data) {
+            if (window.TVApp.Decisions && window.TVApp.Decisions.isStaleReview(data)) return;
             if (data.stopAudio) stopQuestionAudio();
             window.TVApp.RenderSlides.resetTimers(); // Detiene timer
 

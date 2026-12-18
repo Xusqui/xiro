@@ -462,9 +462,10 @@ Manage it with `./manage.sh start | stop | restart | status | logs | backup | re
 - **Question Bank** — a bank's questions, in random or sequential order (set in each bank's settings).
 - **Question Mix** — choose how many random questions to draw from each bank.
 - **Custom Game** — hand-picked questions in your order, with text, image and activity slides. Exportable to PDF.
+  - **Decision game** — a custom game where the most-voted survey option picks the next step, drawn on a path map (or written by AI). Ends with the path the group chose instead of a podium; also playable solo.
 - **Trivial** — board with categories, die, wedges and headquarters. All players answer every question; the first to collect every wedge wins.
 
-All modes support **team play**.
+All modes support **team play** (except decision games, which have no points).
 
 ---
 

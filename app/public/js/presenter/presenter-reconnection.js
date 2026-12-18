@@ -7,6 +7,7 @@
  */
 
 import { socket, presenterPlayerId } from './presenter-socket-config.js?v=20260922172926';
+import { applyDecisionSnapshot } from './presenter-decision.js?v=20261217120000';
 import {
     setSessionId,
     setPin,
@@ -218,6 +219,7 @@ function restoreGameScreen(snapshot) {
     const gs = snapshot.gameState;
     setCurrentQuestionIndex(gs.currentQuestionIndex || 0);
     setTotalQuestions(gs.totalQuestions || 0);
+    applyDecisionSnapshot(gs);
 
     const question = gs.currentQuestion;
     if (!question) {

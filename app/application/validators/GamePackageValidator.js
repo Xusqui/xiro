@@ -12,6 +12,7 @@ const GP = require('../../public/js/core/game-package');
 const { LIMITS } = require('../../validation/primitives');
 const { questionSchema } = require('../../validation/questions');
 const { createCustomGameSchema, customGameQuestionSchema } = require('../../validation/banks-games');
+const { checkDecisionTree, nodeKeyOf } = require('./game-package-decisions');
 
 // Base64 estándar sin saltos de línea
 const BASE64_RE = /^[A-Za-z0-9+/]*={0,2}$/;
@@ -30,6 +31,8 @@ const envelopeSchema = Joi.object({
         questions: Joi.array().max(LIMITS.MAX_QUESTIONS_PER_BANK).default([])
     }).allow(null),
     items: Joi.array().items(Joi.object().unknown(true)).min(1).max(GP.MAX_ITEMS).required(),
+    // Formato 2: juego con decisiones (la forma la comprueba game-package-decisions.js)
+    decisionTree: Joi.object().unknown(true).allow(null),
     media: Joi.object().default({})
 }).unknown(true);
 
@@ -90,8 +93,10 @@ function validateSlide(ctx, entry, number) {
     const slide = mapItemMedia(entry, toPlaceholder);
     delete slide.kind;
     delete slide.question_id;
+    // La clave de nodo solo cuenta con árbol (la valida game-package-decisions.js)
+    delete slide.node_key;
     const { value, error } = customGameQuestionSchema.validate(slide, ALL_ERRORS);
-    if (!error) return mapItemMedia({ kind: 'slide', ...value }, fromPlaceholder);
+    if (!error) return mapItemMedia({ kind: 'slide', ...value, ...nodeKeyOf(entry, ctx.hasTree) }, fromPlaceholder);
     pushJoiErrors(ctx, 'bad_slide', error, { item: number, slide_type: entry.slide_type });
     return null;
 }
@@ -103,7 +108,7 @@ function validateItem(ctx, entry, i) {
         if (!Number.isInteger(index) || index < 0 || index >= ctx.questions.length) {
             ctx.errors.push(fail('missing_question', { item: number }, { index }));
         }
-        return { kind: 'question', index };
+        return { kind: 'question', index, ...nodeKeyOf(entry, ctx.hasTree) };
     }
     if (entry.kind !== 'slide' || !GP.SLIDE_TYPES.includes(entry.slide_type)) {
         ctx.errors.push(fail('unknown_item', { item: number }, { kind: entry.kind, slide_type: entry.slide_type }));
@@ -133,10 +138,10 @@ function checkMediaRefs(ctx, pkg, media) {
 /** Sobre: formato, versión y forma general. Devuelve el sobre validado, o sus errores. */
 function checkEnvelope(data) {
     if (!isObject(data) || data.format !== GP.FORMAT) return { errors: [fail('not_a_game_package')] };
-    if (Number.isInteger(data.formatVersion) && data.formatVersion > GP.FORMAT_VERSION) {
-        return { errors: [fail('too_new', {}, { version: data.formatVersion, supported: GP.FORMAT_VERSION })] };
-    }
     const { value, error } = envelopeSchema.validate(data, ALL_ERRORS);
+    if (Number.isInteger(value.formatVersion) && value.formatVersion > GP.FORMAT_VERSION) {
+        return { errors: [fail('too_new', {}, { version: value.formatVersion, supported: GP.FORMAT_VERSION })] };
+    }
     if (!error) return { envelope: value, errors: [] };
     return { errors: error.details.map(d => fail('bad_envelope', pathWhere(d.path), { message: d.message })) };
 }
@@ -151,16 +156,19 @@ function validateGamePackage(data) {
     const { envelope, errors } = checkEnvelope(data);
     if (!envelope) return { value: null, errors };
     const questions = envelope.bank ? envelope.bank.questions : [];
-    const ctx = { errors: [], questions, pkg: envelope };
+    const hasTree = envelope.decisionTree !== undefined && envelope.decisionTree !== null;
+    const ctx = { errors: [], questions, pkg: envelope, hasTree };
     const game = validateGame(ctx, envelope.game);
     const bankQuestions = questions.map((q, i) => validateQuestion(ctx, q, i));
     const items = envelope.items.map((entry, i) => validateItem(ctx, entry, i));
     validateMediaTable(ctx, envelope.media);
     checkMediaRefs(ctx, envelope, envelope.media);
+    const decisionTree = checkDecisionTree(envelope, ctx.errors);
     if (ctx.errors.length > 0) return { value: null, errors: ctx.errors };
     const { format, formatVersion, generator, exportedAt, media } = envelope;
+    const bank = { questions: bankQuestions };
     return {
-        value: { format, formatVersion, generator, exportedAt, game, bank: { questions: bankQuestions }, items, media },
+        value: { format, formatVersion, generator, exportedAt, game, bank, items, decisionTree, media },
         errors: []
     };
 }

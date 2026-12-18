@@ -24,6 +24,8 @@
     "presenter.session.start_error.NO_PLAYERS_IN_LOBBY": "Não há jogadores na sala de espera",
     "presenter.session.start_error.TEAM_WITHOUT_PLAYERS": "A equipa «{teamName}» não tem jogadores",
     "presenter.session.start_error.NO_QUESTIONS_AVAILABLE": "Este jogo não tem perguntas",
-    "presenter.session.start_error.GAME_START_FAILED": "Não foi possível iniciar o jogo. Tenta de novo."
+    "presenter.session.start_error.GAME_START_FAILED": "Não foi possível iniciar o jogo. Tenta de novo.",
+    "presenter.session.start_error.DECISION_TREE_INVALID": "Revise os caminhos do jogo no editor antes de iniciá-lo",
+    "presenter.session.start_error.DECISION_GAME_TEAMS_UNAVAILABLE": "Jogos com decisões não podem ser jogados em equipes"
   }
 }

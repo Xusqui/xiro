@@ -44,6 +44,7 @@ const aiGeneratorConfigRoutes = require('./ai-generator/config-routes');
 const aiGeneratorOllamaRoutes = require('./ai-generator/ollama-routes');
 const aiGeneratorCanvasRoutes = require('./ai-generator/canvas-slides/routes');
 const aiGeneratorMusicSongRoutes = require('./ai-generator/music-song/routes');
+const aiGeneratorDecisionRoutes = require('./ai-generator/decision-paths/routes');
 const healthRoutes = require('./routes/health.routes');
 const deviceStatsRoutes = require('./routes/device-stats.routes');
 const pageSpeedRoutes = require('./routes/page-speed.routes');
@@ -201,6 +202,7 @@ app.use(aiGeneratorConfigRoutes);
 app.use(aiGeneratorOllamaRoutes);
 app.use(aiGeneratorCanvasRoutes);
 app.use(aiGeneratorMusicSongRoutes);
+app.use(aiGeneratorDecisionRoutes);
 
 // ===== MANEJO DE ERRORES =====
 app.use(notFoundHandler);

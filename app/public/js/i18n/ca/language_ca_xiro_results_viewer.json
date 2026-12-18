@@ -82,6 +82,22 @@
     "xiro_results_viewer.evolution.trend.kept": "Ha mantingut",
     "xiro_results_viewer.evolution.mark.correct": "Ha encertat",
     "xiro_results_viewer.evolution.mark.wrong": "Ha fallat",
-    "xiro_results_viewer.evolution.mark.none": "No ha respost"
+    "xiro_results_viewer.evolution.mark.none": "No ha respost",
+    "xiro_results_viewer.decisions.title": "Camí",
+    "xiro_results_viewer.decisions.step": "Pas",
+    "xiro_results_viewer.decisions.round": "Ronda",
+    "xiro_results_viewer.decisions.question": "Pregunta",
+    "xiro_results_viewer.decisions.choice": "Opció triada",
+    "xiro_results_viewer.decisions.percent": "Percentatge",
+    "xiro_results_viewer.decisions.how": "Com es va decidir",
+    "xiro_results_viewer.decisions.round_first": "Primera",
+    "xiro_results_viewer.decisions.round_runoff": "Desempat",
+    "xiro_results_viewer.decisions.round_repeat": "Repetició",
+    "xiro_results_viewer.decisions.how_votes": "Votació",
+    "xiro_results_viewer.decisions.how_tie": "Empat, mateix destí",
+    "xiro_results_viewer.decisions.how_no_votes": "Sense vots, mateix destí",
+    "xiro_results_viewer.decisions.how_runoff": "Empat: segona votació",
+    "xiro_results_viewer.decisions.how_repeat": "Sense vots: es va repetir",
+    "xiro_results_viewer.decisions.how_presenter": "Presentador"
   }
 }

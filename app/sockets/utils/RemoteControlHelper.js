@@ -12,6 +12,8 @@ const { JWT_SECRET } = require('../../config/constants');
 const logger = require('../../config/logger');
 const { validatePinCached } = require('../validators/GameValidators');
 const { canGoBack } = require('../../domain/services/SlideNavigationPolicy');
+const { answerAvailability } = require('../../domain/services/AnswerAvailabilityPolicy');
+const { decisionStepState } = require('./DecisionStepInfo');
 
 /** @type {Map<string, Set<string>>} roomId → Set de socketIds remotos */
 const remotePresenterSockets = new Map();
@@ -136,12 +138,14 @@ function buildRemoteSnapshot(sessionId, game, lobbyPlayers, gameType = null, tea
         currentIndex: game.currentIndex ?? 0,
         totalQuestions: game.questions?.length ?? 0,
         playerCount: game.players?.length ?? lobbyCount,
-        canAnswer: game.canAnswer ?? false,
+        canAnswer: answerAvailability(game).canAcceptAnswers,
         // Juegos personalizados: revisión y botón «Anterior»
         reviewMode: Boolean(game.reviewMode),
         canGoBack: canGoBack(game),
         scores: game.scores || {},
-        teamConfig: teamConfigs?.get(sessionId) || null
+        teamConfig: teamConfigs?.get(sessionId) || null,
+        // Juegos con decisiones: paso y elección pendiente en el mando
+        ...decisionStepState(game, game.currentIndex ?? 0)
     };
 }
 

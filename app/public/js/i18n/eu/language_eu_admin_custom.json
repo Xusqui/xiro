@@ -159,6 +159,8 @@
     "admin.custom.package.error.media_unsupported": "Irudia edo audioa ez da baliozkoa",
     "admin.custom.package.error.media_too_large": "Baliabideak {maxMb} MB baino gehiago ditu",
     "admin.custom.package.error.media_not_allowed_here": "Baliabide mota hori ez da hemen onartzen",
-    "admin.custom.package.error.media_unsafe_svg": "SVGak baimendu gabeko edukia du"
+    "admin.custom.package.error.media_unsafe_svg": "SVGak baimendu gabeko edukia du",
+    "admin.custom.package.error.bad_decision_tree": "«{step}»: bide-mapa ez da baliozkoa",
+    "admin.custom.package.error.decision_tree_needs_v2": "Fitxategiak bideak ditu, baina ez da 2. formatukoa"
   }
 }

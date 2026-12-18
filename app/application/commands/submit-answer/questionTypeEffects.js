@@ -58,9 +58,12 @@ const QUESTION_TYPE_STATS = Object.freeze({
         await recordFillBlanksStats(sPin, questionSlot(game), answerResult.details);
         notifyTeamFirstSubmit({ io, sPin, nickname, shared: fillBlanksShared, words: payload.words });
     },
-    // Encuesta de selección múltiple: encuestados y votos por opción
+    // Encuesta de selección múltiple: encuestados y votos por opción (en un juego con decisiones ya se
+    // contaron antes, con la pregunta abierta: decisionVote)
     survey_multiple: ({ game, sPin, answerResult }) =>
-        recordSurveyMultipleStats(sPin, questionSlot(game), answerResult.selectedIndices),
+        game.decisionTree
+            ? undefined
+            : recordSurveyMultipleStats(sPin, questionSlot(game), answerResult.selectedIndices),
     // Toca la imagen: cada toque, para pintarlos todos al revelar
     hotspot: ({ game, sPin, answerResult }) =>
         recordHotspotTap(sPin, questionSlot(game), answerResult.details, answerResult.pointsEarned),

@@ -23,6 +23,7 @@ const {
     buildSuccessResponse
 } = require('./submitAnswerFlow');
 const { createQuestionView, checkQuestionGate } = require('./questionGate');
+const { acknowledgeCountedRetry } = require('./decisionVote');
 
 async function respondAndAutoReveal({ flowResult, game, isStale, nickname, sPin, io, players, clearGameTimer }) {
     const successResponse = buildSuccessResponse({
@@ -73,9 +74,16 @@ async function submitScoredAnswer(ctx) {
     }
 
     const rejection = await checkQuestionGate({ game, isStale, sPin, flags });
+    // Un voto de un juego con decisiones que Redis ya contó (con la pregunta abierta) cuenta en la decisión:
+    // si la pregunta cierra o avanza justo después, el jugador lo ve aceptado, sin guardar nada más
+    if (rejection && earlyResult.isDecisionVoteCounted) return { success: true, late: true };
     if (rejection) return rejection;
 
-    const flowResult = await runAnswerPipeline(ctx);
+    // Se guarda del jugador el voto que contó en Redis (un reintento o un envío a la vez puede traer otro)
+    const pipelineCtx = earlyResult.countedSelection
+        ? { ...ctx, payload: { ...ctx.payload, ...earlyResult.countedSelection } }
+        : ctx;
+    const flowResult = await runAnswerPipeline(pipelineCtx);
 
     return respondAndAutoReveal({
         flowResult,
@@ -135,15 +143,17 @@ async function executeSubmitAnswer(payload, dependencies) {
 
     const { player, nickname } = identity;
 
+    const acknowledgeRetry = (rejection) =>
+        acknowledgeCountedRetry({ liveGame, payload, sPin, nickname, rejection });
     if (targetsOtherQuestion(payload, liveGame)) {
-        return { success: false, reason: 'stale-question' };
+        return acknowledgeRetry({ success: false, reason: 'stale-question' });
     }
     const { view: game, isStale } = createQuestionView(liveGame);
 
     const flags = await applyTimerStateToLateWindow(buildQuestionContext(game), sPin);
     const answerValidation = validateAnswerByType({ payload, question: flags.currentQuestion, flags });
     if (!answerValidation.valid) {
-        return buildAnswerValidationFailure(answerValidation, sPin, game);
+        return acknowledgeRetry(buildAnswerValidationFailure(answerValidation, sPin, game));
     }
 
     return submitByType({

@@ -159,6 +159,8 @@
     "admin.custom.package.error.media_unsupported": "图片或音频无效",
     "admin.custom.package.error.media_too_large": "资源超过 {maxMb} MB",
     "admin.custom.package.error.media_not_allowed_here": "此处不允许使用该类型的资源",
-    "admin.custom.package.error.media_unsafe_svg": "SVG 包含不允许的内容"
+    "admin.custom.package.error.media_unsafe_svg": "SVG 包含不允许的内容",
+    "admin.custom.package.error.bad_decision_tree": "“{step}”：路线图无效",
+    "admin.custom.package.error.decision_tree_needs_v2": "文件包含路线，但不是格式 2"
   }
 }

@@ -19,6 +19,11 @@ const { slideVideoSchema } = require('../application/validators/VideoSlideValida
 const { slideCanvasSchema } = require('../application/validators/CanvasSlideValidator');
 const { themeSchema } = require('../application/validators/CanvasThemeValidator');
 const { slideHowToSchema } = require('../application/validators/HowToSlideValidator');
+const { decisionTreeSchema, nodeKeySchema } = require('./decision-tree-schema');
+
+// Dos elementos no pueden ocupar el mismo nodo del árbol; los que no tienen nodo no cuentan
+const customGameItemsSchema = () =>
+    Joi.array().items(customGameQuestionSchema).unique('node_key', { ignoreUndefined: true });
 
 // Banco de preguntas (guardar)
 const saveBankSchema = Joi.object({
@@ -155,7 +160,9 @@ const customGameQuestionSchema = Joi.object({
     // Diapositiva de instrucciones (howto): solo elige un tema de una lista cerrada
     slide_howto: slideHowToSchema,
     // Pie opcional de las diapositivas especiales (texto plano; los clientes lo escapan)
-    slide_footer: Joi.string().max(LIMITS.SLIDE_FOOTER_MAX).trim().allow(null, '').optional()
+    slide_footer: Joi.string().max(LIMITS.SLIDE_FOOTER_MAX).trim().allow(null, '').optional(),
+    // Juegos con decisiones: nodo del árbol que ocupa este elemento
+    node_key: nodeKeySchema.optional()
 });
 
 // Crear juego personalizado
@@ -173,7 +180,9 @@ const createCustomGameSchema = Joi.object({
     double_streak_bonus_percentage: Joi.number().min(0).max(2).default(1.0).optional(),
     ...randomPointsFields,
     slide_theme: themeSchema.allow(null).optional(),
-    questions: Joi.array().items(customGameQuestionSchema).min(0).optional().messages({
+    // Árbol del juego con decisiones; null = lineal, sin el campo = no se toca
+    decision_tree: decisionTreeSchema.allow(null).optional(),
+    questions: customGameItemsSchema().min(0).optional().messages({
         'array.min': 'Debe haber al menos una pregunta o comentario'
     })
 });
@@ -193,7 +202,8 @@ const updateCustomGameSchema = Joi.object({
     double_streak_bonus_percentage: Joi.number().min(0).max(2).default(1.0).optional(),
     ...randomPointsFields,
     slide_theme: themeSchema.allow(null).optional(),
-    questions: Joi.array().items(customGameQuestionSchema).min(1).required().messages({
+    decision_tree: decisionTreeSchema.allow(null).optional(),
+    questions: customGameItemsSchema().min(1).required().messages({
         'array.min': 'Debe haber al menos una pregunta o comentario'
     })
 });

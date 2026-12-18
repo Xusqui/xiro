@@ -6,13 +6,15 @@
  * - 'get-review-state' (jugador, con ack): la diapositiva revisada y, si es una
  *   pregunta, la solución y su propio resultado. Lo pide al recibir
  *   'question-review' y al reconectar en revisión.
- *   Respuesta: { ok: true, question, currentIndex, totalQuestions, reveal, result } | { ok: false, reason }.
+ *   Respuesta: { ok: true, question, currentIndex, totalQuestions, reveal, result } | { ok: false, reason }
+ *   (reason 'stale-review': el presentador ya revisa otra diapositiva).
  */
 
 'use strict';
 
 const NavigateSlideUseCase = require('../../application/use-cases/NavigateSlideUseCase');
 const { buildPlayerReviewState } = require('../utils/ReviewPlayerState');
+const { isStillReviewing } = require('../utils/SlideReviewState');
 const { pushSessionLog } = require('../../services/game-logs.service');
 const logger = require('../../config/logger');
 
@@ -69,12 +71,15 @@ function createReviewStateHandler(dependencies) {
         if (!game.reviewMode) return reply({ ok: false, reason: 'not-in-review' });
 
         try {
+            const reviewedIndex = game.currentIndex;
             const state = await buildPlayerReviewState({
                 roomId,
                 game,
                 nickname,
                 teamConfig: teamConfigs?.get(roomId)
             });
+            // El presentador pudo pasar a otra diapositiva mientras se preparaba: el móvil no la pinta
+            if (!isStillReviewing(game, reviewedIndex)) return reply({ ok: false, reason: 'stale-review' });
             return reply({ ok: true, ...state });
         } catch (error) {
             logger.error('Error al preparar la revisión del jugador', { socketId: socket?.id, error: error.message });

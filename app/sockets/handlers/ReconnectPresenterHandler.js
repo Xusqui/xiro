@@ -6,6 +6,7 @@ const { validateSocket, schemas } = require('../../validation');
 const ReconnectionService = require('../services/ReconnectionService');
 const { validateAdminToken } = require('../utils/RemoteControlHelper');
 const { buildReviewRevealPayload } = require('../utils/ReviewRevealPayload');
+const { isStillReviewing } = require('../utils/SlideReviewState');
 const { flushActiveWordCloud } = require('../utils/WordCloudLiveBroadcast');
 const logger = require('../../config/logger');
 
@@ -181,7 +182,8 @@ async function maybeRestoreRevealState(socket, roomId, game, teamConfigs) {
             index: questionIndex,
             teamConfig: teamConfigs?.get(roomId)
         });
-        if (payload) socket.emit('reveal-answer', payload);
+        // El presentador pudo cambiar de diapositiva (desde otro mando) mientras se preparaban
+        if (payload && isStillReviewing(game, questionIndex)) socket.emit('reveal-answer', payload);
         return;
     }
 

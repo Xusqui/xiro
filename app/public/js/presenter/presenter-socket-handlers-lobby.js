@@ -145,9 +145,11 @@ export function registerLobbySocketHandlers() {
             return;
         }
 
+        // Como en game-start-error: se traduce por código; sin clave, el texto del servidor
+        const fallback = data.message || data.reason || _t('presenter.session.error_unknown', null, 'Error desconocido');
         mostrarModalMensaje(
             _t('presenter.session.error_title', null, 'Error del presentador'),
-            data.message || data.reason || _t('presenter.session.error_unknown', null, 'Error desconocido'),
+            data.code ? _t(`presenter.session.start_error.${data.code}`, data.params || null, fallback) : fallback,
             'error'
         );
 

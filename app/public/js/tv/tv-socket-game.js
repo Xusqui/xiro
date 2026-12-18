@@ -26,6 +26,9 @@ window.TVApp.SocketGame = (function () {
             return;
         }
 
+        // Juegos con decisiones: van primero para que el paso quede guardado antes de pintar
+        if (window.TVApp.Decisions) window.TVApp.Decisions.register(socket);
+
         socket.on('game-start-error', function (data) {
             console.log('Error al iniciar juego:', data);
             var msg = data.message || 'No se pudo iniciar el juego';
@@ -160,7 +163,9 @@ window.TVApp.SocketGame = (function () {
             var ctrlPartida = document.getElementById('ctrl-partida');
             if (ctrlPartida) ctrlPartida.style.display = 'none';
             window.TVApp.RenderSlides.resetTimers(); // Detiene timer
-            if (window.TVApp.Podio) {
+            var showsPathSummary = window.TVApp.Decisions && window.TVApp.Decisions.renderEndSummary();
+            // Juego con decisiones: el resumen del camino sustituye al podio
+            if (!showsPathSummary && window.TVApp.Podio) {
                 window.TVApp.Podio.renderPodio(ranking);
             }
             if (typeof ack === 'function') ack();

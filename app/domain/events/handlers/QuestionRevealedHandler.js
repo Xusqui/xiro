@@ -11,6 +11,7 @@
 
 const EventHandler = require('./EventHandler');
 const { canGoBack } = require('../../services/SlideNavigationPolicy');
+const { decisionStepInfo } = require('../../../sockets/utils/DecisionStepInfo');
 
 /**
  * Reacciona a 'question.revealed': envía 'new-question' a jugadores (sin datos de solución) y presentador.
@@ -118,7 +119,9 @@ class QuestionRevealedHandler extends EventHandler {
             sentAt: Date.now(),
             ...(typeof randomPoints === 'number' && { randomPoints }),
             // En Trivial el índice es siempre 0: el móvil devuelve la ronda al responder
-            ...(game?.isTrivial && Number.isInteger(game.trivialQuestionEpoch) && { questionEpoch: game.trivialQuestionEpoch })
+            ...(game?.isTrivial && Number.isInteger(game.trivialQuestionEpoch) && { questionEpoch: game.trivialQuestionEpoch }),
+            // Juegos con decisiones: «Paso N» y si es el último (los lineales no llevan nada)
+            ...decisionStepInfo(game, questionIndex)
         };
 
         // Broadcast via Redis Adapter (multi-worker compatible)
@@ -150,7 +153,8 @@ class QuestionRevealedHandler extends EventHandler {
             questionStartedAt: game?.questionStartTime || serverNow,
             serverNow,
             // Juegos personalizados: botón "Anterior" (slides sin respuesta; las preguntas, al revelar)
-            canGoBack: canGoBack(game)
+            canGoBack: canGoBack(game),
+            ...decisionStepInfo(game, questionIndex)
         };
 
         // Broadcast via Redis Adapter (multi-worker compatible)

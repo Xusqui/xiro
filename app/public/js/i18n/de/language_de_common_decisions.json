@@ -1,0 +1,31 @@
+{
+  "keys": {
+    "common.decisions.step": "Schritt {n}",
+    "common.decisions.round_runoff": "Stichwahl",
+    "common.decisions.round_repeat": "Wiederholung",
+    "common.decisions.and": "und",
+    "common.decisions.winner": "{option} gewinnt",
+    "common.decisions.runoff": "Gleichstand zwischen {options}: Es gibt eine zweite Abstimmung",
+    "common.decisions.repeat": "Niemand hat abgestimmt: Die Abstimmung wird wiederholt",
+    "common.decisions.advance_tie": "Gleichstand, aber alle führen zum selben Ziel",
+    "common.decisions.advance_no_votes": "Niemand hat abgestimmt, aber alle führen zum selben Ziel",
+    "common.decisions.manual_choose": "Immer noch unentschieden: Wähle du den Weg",
+    "common.decisions.manual_waiting": "Der Moderator wählt den Weg",
+    "common.decisions.manual_chosen": "Der Moderator hat {option} gewählt",
+    "common.decisions.next_runoff": "Stichwahl starten",
+    "common.decisions.next_repeat": "Abstimmung wiederholen",
+    "common.decisions.next_summary": "Weg ansehen",
+    "common.decisions.summary_title": "Euer Weg",
+    "common.decisions.how_votes": "per Abstimmung",
+    "common.decisions.how_tie": "Gleichstand mit demselben Ziel",
+    "common.decisions.how_no_votes": "keine Stimmen, dasselbe Ziel",
+    "common.decisions.how_runoff": "Gleichstand: zweite Abstimmung",
+    "common.decisions.how_repeat": "keine Stimmen: wiederholt",
+    "common.decisions.how_presenter": "vom Moderator gewählt",
+    "common.decisions.player_runoff": "Zweite Abstimmung: nur zwischen den gleichauf liegenden Optionen",
+    "common.decisions.player_repeat": "Niemand hat abgestimmt: Stimmt noch einmal ab",
+    "common.decisions.summary_title_solo": "Dein Weg",
+    "common.decisions.how_player": "von dir gewählt",
+    "common.decisions.solo_repeat": "Du hast nicht abgestimmt: Stimm noch einmal ab"
+  }
+}

@@ -159,6 +159,8 @@
     "admin.custom.package.error.media_unsupported": "画像または音声が正しくありません",
     "admin.custom.package.error.media_too_large": "リソースが {maxMb} MB を超えています",
     "admin.custom.package.error.media_not_allowed_here": "この種類のリソースはここでは使えません",
-    "admin.custom.package.error.media_unsafe_svg": "SVG に許可されていない内容が含まれています"
+    "admin.custom.package.error.media_unsafe_svg": "SVG に許可されていない内容が含まれています",
+    "admin.custom.package.error.bad_decision_tree": "「{step}」：道のりマップが正しくありません",
+    "admin.custom.package.error.decision_tree_needs_v2": "ファイルに道のりがありますが、形式 2 ではありません"
   }
 }

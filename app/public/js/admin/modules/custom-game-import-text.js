@@ -41,7 +41,8 @@ const _XIROGAME_ERROR_TEXTS = {
     media_unsupported: 'La imagen o el audio no es válido',
     media_too_large: 'El recurso pasa de {maxMb} MB',
     media_not_allowed_here: 'Ese tipo de recurso no se admite aquí',
-    media_unsafe_svg: 'El SVG lleva contenido no permitido'
+    media_unsafe_svg: 'El SVG lleva contenido no permitido',
+    decision_tree_needs_v2: 'El archivo trae caminos pero no es del formato 2'
 };
 
 const _xgT = (key, params, fallback) => _t(_XG_KEY + key, params, fallback);
@@ -79,10 +80,23 @@ function _xirogameErrorMessage(error) {
 }
 
 /**
+ * Error del mapa de caminos (formato 2): el mismo texto que da el mapa del editor, con el paso nombrado
+ * por su elemento del archivo («Elemento 3») o, si no lo tiene, por su clave.
+ */
+function _xirogameTreeLine(error) {
+    const where = error.where || {};
+    const step = where.item ? _xgT('where.item', { n: where.item }, 'Elemento {n}') : where.node || '';
+    const params = { ...(error.params || {}), step, option: where.option };
+    const fallback = _xgT('error.bad_decision_tree', null, '«{step}»: el mapa de caminos no es válido');
+    return _t(`admin.decisions.error.${params.reason}`, params, fallback.replace('{step}', step));
+}
+
+/**
  * @param {{code: string, params?: Object, where?: Object}} error - Error de GAME_PACKAGE_REJECTED
  * @returns {string} «dónde: qué» en texto plano (quien lo pinta lo escapa)
  */
 function xirogameErrorLine(error) {
+    if (error && error.code === 'bad_decision_tree') return _xirogameTreeLine(error);
     const parts = _xirogameWhereParts(error && error.where);
     const message = _xirogameErrorMessage(error || {});
     return parts.length > 0 ? `${parts.join(' · ')}: ${message}` : message;

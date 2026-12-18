@@ -12,6 +12,7 @@ const { generateForGame } = require('../../domain/services/RandomPointsGenerator
 const { persistRandomPoints } = require('../../application/commands/submit-answer/randomPointsResolution');
 const { markShown } = require('./SlideReviewState');
 const { questionSlot } = require('./QuestionSlot');
+const { isGameFinishing, GAME_ENDED_REFUSAL } = require('../../domain/services/GameLifecyclePolicy');
 
 /**
  * Sortea los puntos base de la pregunta que se va a mostrar, si procede.
@@ -160,11 +161,10 @@ async function prepareNextQuestion({ game, players, syncBus, clearGameTimer, io 
 
     // Reset all player states (local Map only — cross-worker via AtomicAnswerCounter)
     await resetPlayerStatesForNextQuestion(players, game);
+    if (isGameFinishing(game)) return { ...GAME_ENDED_REFUSAL };
 
     // Transition state machine
-    const stateMachineReady = transitionStateMachine(roomId, game.questions, game.teamMode);
-
-    if (!stateMachineReady) {
+    if (!transitionStateMachine(roomId, game.questions, game.teamMode)) {
         logger.warn('State machine no sincronizada, continuando en modo legacy');
     }
 
@@ -186,6 +186,11 @@ async function prepareNextQuestion({ game, players, syncBus, clearGameTimer, io 
         Promise.resolve(getRedisClient())
             .then(r => r.del(`game:answered:${roomId}`))
             .catch(() => {});
+    }
+    // El final pudo llegar mientras se esperaba a Redis: la pregunta no se abre ni se anuncia a los demás
+    if (isGameFinishing(game)) {
+        game.canAnswer = false;
+        return { ...GAME_ENDED_REFUSAL };
     }
 
     // Broadcast to other workers via Redis.
