@@ -82,7 +82,15 @@ export function renderLastRankingSince(since) {
  */
 export function registerResultsEvents() {
     // ===== RANKING UPDATE =====
+    let latestRankingTime = 0;
+    socket.on('new-question', () => {
+        latestRankingTime = 0;
+        _lastRanking = null;
+        _lastRankingAt = 0;
+    });
     socket.on('ranking-update', data => {
+        if (data.timestamp < latestRankingTime) return;
+        if (Number.isFinite(data.timestamp)) latestRankingTime = data.timestamp;
         console.log('📊 ranking-update recibido');
         _lastRanking = data;
         _lastRankingAt = Date.now();

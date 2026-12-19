@@ -5,7 +5,7 @@
  */
 
 const FB = require('../../public/js/core/fill-blanks-text.js');
-const { roundScore } = require('../../services/game.logic');
+const { roundScore } = require('../../domain/services/ScoringService');
 const logger = require('../../config/logger');
 const { buildPathSummary } = require('../../domain/services/DecisionPathSummary');
 
@@ -47,7 +47,7 @@ function buildQuestionsSnapshot(game) {
 
 /**
  * Añade a `mergedAnswers` las respuestas del hash `game:playeranswers:<sala>` (campo `<índice>:<nick>`).
- * Lo que ya hay en memoria tiene prioridad; las entradas malformadas se descartan.
+ * Mantiene los detalles locales, pero los puntos de la respuesta en Redis tienen prioridad.
  * @param {Object} mergedAnswers - { [índice]: { [nick]: respuesta } }, se modifica
  * @param {Object<string, string>} entries - Resultado de HGETALL
  * @param {string} roomId - Sala, para el log
@@ -60,15 +60,18 @@ function mergeRedisPlayerAnswers(mergedAnswers, entries, roomId) {
         const nick = field.substring(colonIdx + 1);
 
         if (!mergedAnswers[qIdx]) mergedAnswers[qIdx] = {};
-        if (mergedAnswers[qIdx][nick]) continue;
-
         try {
-            mergedAnswers[qIdx][nick] = JSON.parse(value);
+            const shared = JSON.parse(value);
+            const local = mergedAnswers[qIdx][nick];
+            if (!local) mergedAnswers[qIdx][nick] = shared;
+            else if (Number.isFinite(shared?.pointsEarned)) {
+                mergedAnswers[qIdx][nick] = { ...local, pointsEarned: shared.pointsEarned };
+            }
         } catch (err) {
             logger.debug('SessionSnapshot: respuesta malformada en Redis, se descarta', {
                 roomId,
-                field,
-                error: err.message
+                questionIndex: qIdx,
+                error: err.name
             });
         }
     }
@@ -85,7 +88,7 @@ function mergeCanonicalScores(scores, redisScores) {
     const merged = { ...(scores || {}) };
     for (const [nick, value] of Object.entries(redisScores || {})) {
         const num = Number(value);
-        if (!Number.isNaN(num)) merged[nick] = roundScore(num);
+        if (Number.isFinite(num)) merged[nick] = roundScore(num);
     }
     return merged;
 }

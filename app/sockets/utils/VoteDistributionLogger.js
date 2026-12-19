@@ -60,7 +60,7 @@ function buildVoteDistribution({ question, stats }) {
  */
 function logVoteDistribution({ roomId, questionIndex, question, stats, trigger }) {
     if (!question || !Array.isArray(question.options) || question.options.length === 0) {
-        logger.info('Question vote distribution skipped (no options)', {
+        logger.debug('Question vote distribution skipped (no options)', {
             roomId,
             questionIndex: questionIndex + 1,
             trigger
@@ -69,12 +69,12 @@ function logVoteDistribution({ roomId, questionIndex, question, stats, trigger }
     }
 
     // Order questions don't track per-option vote stats
-    if (question.question_type === 'order') {
-        logger.info('Question vote distribution skipped (order type)', {
+    if (['order', 'survey_multiple', 'word_search', 'fill_blanks', 'matching'].includes(question.question_type)) {
+        logger.debug('Question vote distribution skipped (no option stats)', {
             roomId,
             questionIndex: questionIndex + 1,
             questionId: question.id || null,
-            questionType: 'order',
+            questionType: question.question_type,
             trigger
         });
         return null;

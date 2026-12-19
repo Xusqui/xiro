@@ -6,7 +6,7 @@
 
 'use strict';
 
-const { roundScore } = require('../../services/game.logic');
+const { mergeCanonicalScores } = require('./SessionSnapshot');
 const { getRedisClient } = require('../../config/redis');
 const logger = require('../../config/logger');
 
@@ -21,12 +21,7 @@ async function loadCanonicalScores(roomId) {
         const client = await getRedisClient();
         const raw = await client.hGetAll(`game:scores:${roomId}`);
         if (!raw || Object.keys(raw).length === 0) return null;
-        const parsed = {};
-        for (const [nick, val] of Object.entries(raw)) {
-            const num = Number(val);
-            if (!Number.isNaN(num)) parsed[nick] = roundScore(num);
-        }
-        return parsed;
+        return mergeCanonicalScores({}, raw);
     } catch (err) {
         logger.warn('loadCanonicalScores failed', { roomId, error: err.message });
         return null;

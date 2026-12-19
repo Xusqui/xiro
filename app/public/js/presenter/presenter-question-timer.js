@@ -75,7 +75,10 @@ export function startQuestionCountdown(seconds, total = seconds) {
     window.timerInterval = setInterval(() => {
         // También en pausa: al reanudar, el siguiente segundo cae en este mismo compás
         shownSince = Date.now();
-        if (window.timerPaused) return;
+        if (window.timerPaused) {
+            if (++ticks % RESYNC_EVERY_TICKS === 0) publishCurrentCountdown();
+            return;
+        }
 
         window.currentSeconds--;
         ticks++;

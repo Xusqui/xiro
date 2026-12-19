@@ -130,9 +130,7 @@ async function executeSubmitAnswer(payload, dependencies) {
     const { playerId, socket } = payload;
     const claimedNickname = payload.nickname;
     const { roomId, sPin, game: liveGame } = resolveGameContext(payload, activeGames);
-    if (!liveGame) {
-        return { success: false, reason: 'game-not-found' };
-    }
+    if (!liveGame) return { success: false, reason: 'game-not-found' };
 
     // Security hardening: authoritative identity comes from playerId/server state,
     // not from nickname sent by client payload.
@@ -148,7 +146,8 @@ async function executeSubmitAnswer(payload, dependencies) {
     if (targetsOtherQuestion(payload, liveGame)) {
         return acknowledgeRetry({ success: false, reason: 'stale-question' });
     }
-    const { view: game, isStale } = createQuestionView(liveGame);
+    const { view: game, isStale, loadPause } = createQuestionView(liveGame);
+    await loadPause(sPin);
 
     const flags = await applyTimerStateToLateWindow(buildQuestionContext(game), sPin);
     const answerValidation = validateAnswerByType({ payload, question: flags.currentQuestion, flags });

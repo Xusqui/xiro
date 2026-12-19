@@ -103,10 +103,8 @@ async function triggerAutoSaveSession(roomId, game, ranking) {
             const SessionSaveDebouncer = require('../../services/SessionSaveDebouncer');
             SessionSaveDebouncer.save(roomId, game);
             await SessionSaveDebouncer.flush(roomId);
-            logger.info('Partida auto-guardada por primera vez', { roomId, dbId: id });
         } else if (id) {
             game.dbSessionId = id;
-            logger.debug('Partida auto-guardada actualizada', { roomId, dbId: id });
         }
     } catch (err) {
         logger.error('Error en triggerAutoSaveSession', { roomId, error: err.message });

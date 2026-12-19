@@ -58,10 +58,13 @@ export function enviarRespuestaFillBlanks(isAuto = false, teamWords = null) {
     setPendingAnswer({ payload, words, isAuto });
 
     if (!isAuto) {
+        const message = teamWords
+            ? _t('player.answer.waiting_team', null, 'Esperando a tu equipo...')
+            : _t('player.answer.sending_answer', null, 'Enviando tu respuesta...');
         setBodyHTML(`
             <div class="answer-loading-container">
                 <div class="spinner spinner-purple"></div>
-                <h2>${_t('player.answer.sending_answer', null, 'Enviando tu respuesta...')}</h2>
+                <h2>${message}</h2>
             </div>
         `);
     }

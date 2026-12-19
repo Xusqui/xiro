@@ -26,6 +26,7 @@ async function loadTimerState(roomId, timerPausedState, action) {
         }
 
         const timerState = {
+            ...(redisState.slot !== undefined && { slot: redisState.slot }),
             isPaused: redisState.isPaused === '1',
             startTime: Number(redisState.startTime),
             remainingTime: Number(redisState.remainingTime)

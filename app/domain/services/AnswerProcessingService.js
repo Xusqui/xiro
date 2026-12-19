@@ -3,6 +3,7 @@
  * Centraliza la lógica de manejo de respuestas individuales y por equipos
  */
 
+const { scoringStart } = require('./EffectiveTime');
 const ScoringService = require('./ScoringService');
 const AnswerStateService = require('./AnswerStateService');
 
@@ -57,7 +58,7 @@ class AnswerProcessingService {
         const answerState = AnswerStateService.buildCompleteAnswerState({
             answerIndex,
             option: optionSelected,
-            gameStartTime: game.questionStartTime,
+            gameStartTime: scoringStart(game),
             currentTime: Date.now(),
             questionTimeLimit,
             pointsEarned: 0, // Se actualiza después

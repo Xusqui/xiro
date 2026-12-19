@@ -8,13 +8,15 @@
     overflow-y: auto;
     overscroll-behavior: contain;
     padding-top: 0.25rem;
+    /* max-w-sm (384 px) dejaba tres columnas de 120 px en tablet y ordenador */
+    max-width: 48rem;
 }
 
-/* minmax(0, 1fr): con 1fr la columna crece hasta el ancho del nombre más largo
-   y la rejilla se salía por la derecha. */
+/* Tantas columnas de al menos 10rem como quepan: dos en el móvil y una por equipo
+   en pantallas anchas, sin columnas vacías. min(100%, …) evita que se salga. */
 .team-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
     gap: 0.75rem;
     width: 100%;
     max-width: 48rem;
@@ -27,12 +29,18 @@
     font-size: clamp(0.875rem, 4.2vw, 1.125rem);
     line-height: 1.2;
     color: inherit;
-    overflow-wrap: anywhere;
-    hyphens: auto;
+    /* Las palabras no se parten: si la más larga no cabe, baja la letra.
+       --team-letters lo pone player-team.js (letras de la palabra más larga). */
+    overflow-wrap: normal;
+    -webkit-hyphens: none;
+    hyphens: none;
+    font-size: min(1.125rem, calc(100cqi / (var(--team-letters, 12) * 0.8)));
 }
 
 .team-button {
     min-width: 0;
+    min-height: 5.5rem;
+    container-type: inline-size;
     padding: 0.875rem 0.5rem;
     border-radius: 1rem;
     font-weight: 800;
@@ -110,6 +118,7 @@
 
 .team-grid:has(> .team-button:nth-child(7)) .team-name {
     font-size: clamp(0.8125rem, 3.8vw, 1rem);
+    font-size: min(1rem, calc(100cqi / (var(--team-letters, 12) * 0.8)));
 }
 
 .team-grid:has(> .team-button:nth-child(7)) .team-players-count {

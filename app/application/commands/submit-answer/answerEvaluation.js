@@ -8,6 +8,7 @@
  * - Build rich multiple-choice details for downstream consumers.
  */
 
+const { scoringStart } = require('../../../domain/services/EffectiveTime');
 const { getRedisClient } = require('../../../config/redis');
 const logger = require('../../../config/logger');
 const { getAnswerHandler } = require('../../question-types/AnswerHandlerRegistry');
@@ -59,7 +60,7 @@ async function resolveCanonicalQuestionStartTime(ctx) {
         }
     }
 
-    return resolvedStartTime;
+    return scoringStart(game, resolvedStartTime);
 }
 
 /**

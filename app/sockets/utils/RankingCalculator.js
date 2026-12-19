@@ -5,7 +5,7 @@
  * Separado de GameEndManager para evitar dependencias circulares
  */
 
-const { roundScore } = require('../../services/game.logic');
+const { roundScore } = require('../../domain/services/ScoringService');
 const { calculateTeamScore } = require('../../services/game.logic');
 const { teamScoreParams } = require('../../domain/services/TeamScoreParams');
 const runtimeConfig = require('../../config/runtime-config');

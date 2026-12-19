@@ -40,8 +40,8 @@ class BroadcastOptimizer {
         };
     }
 
-        _flushPending(eventKey, eventType, targetRoom, pending) {
-        this._executeBroadcast(eventType, targetRoom, pending.data);
+    _flushPending(eventKey, pending) {
+        this._executeBroadcast(pending);
         this.pendingBroadcasts.delete(eventKey);
         this.stats.optimizedBroadcasts++;
     }
@@ -74,7 +74,7 @@ class BroadcastOptimizer {
             const oldestKey = this.pendingBroadcasts.keys().next().value;
             const oldest = this.pendingBroadcasts.get(oldestKey);
             clearTimeout(oldest.timeout);
-            this._executeBroadcast(oldest.eventType, oldest.targetRoom, oldest.data);
+            this._executeBroadcast(oldest);
             this.pendingBroadcasts.delete(oldestKey);
             this.stats.optimizedBroadcasts++;
         }
@@ -106,15 +106,18 @@ class BroadcastOptimizer {
         // Obtener debounce configurado
         const debounceMs = options.debounceMs || DEBOUNCE_CONFIG[eventType] || DEBOUNCE_CONFIG.default;
 
-        const finalPayload = await this._preparePayload(payload, options);
+        const isRanking = eventType === 'ranking-update' && Array.isArray(payload.ranking);
+        const finalPayload = isRanking ? payload : await this._preparePayload(payload, options);
         this._trackPending(eventKey, eventType, targetRoom);
 
         const pending = this.pendingBroadcasts.get(eventKey);
         pending.data = finalPayload;
+        pending.roomId = roomId;
+        pending.options = options;
 
         // Smart flush: si hay >10 broadcasts pendientes del mismo tipo, flush inmediato
         if (pending.count >= this.SMART_FLUSH_THRESHOLD) {
-            this._flushPending(eventKey, eventType, targetRoom, pending);
+            this._flushPending(eventKey, pending);
             this.stats.smartFlushes++;
             return;
         }
@@ -124,7 +127,7 @@ class BroadcastOptimizer {
         const maxRemaining = 250 - elapsed;
 
         if (maxRemaining <= 0) {
-            this._flushPending(eventKey, eventType, targetRoom, pending);
+            this._flushPending(eventKey, pending);
             return;
         }
 
@@ -132,7 +135,7 @@ class BroadcastOptimizer {
 
         // Programar broadcast con debouncing
         pending.timeout = setTimeout(() => {
-            this._flushPending(eventKey, eventType, targetRoom, pending);
+            this._flushPending(eventKey, pending);
         }, actualDelay);
     }
 
@@ -140,7 +143,13 @@ class BroadcastOptimizer {
      * Ejecutar broadcast
      * @private
      */
-    _executeBroadcast(eventType, targetRoom, payload) {
+    async _executeBroadcast({ eventType, targetRoom, roomId, options, data }) {
+        let payload = data;
+        if (eventType === 'ranking-update' && Array.isArray(payload.ranking)) {
+            const { liveRanking } = require('../utils/LiveRanking');
+            const ranking = await liveRanking(roomId, payload.ranking);
+            payload = await this._preparePayload({ ...payload, ...ranking }, options);
+        }
         this.io.to(targetRoom).emit(eventType, payload);
     }
 
@@ -175,7 +184,7 @@ class BroadcastOptimizer {
     flushPending() {
         for (const [, pending] of this.pendingBroadcasts.entries()) {
             clearTimeout(pending.timeout);
-            this._executeBroadcast(pending.eventType, pending.targetRoom, pending.data);
+            this._executeBroadcast(pending);
             this.stats.optimizedBroadcasts++;
         }
         this.pendingBroadcasts.clear();
@@ -193,7 +202,7 @@ class BroadcastOptimizer {
             if (eventKey.startsWith(`${roomId}:`)) {
                 toFlush.push(eventKey);
                 clearTimeout(pending.timeout);
-                this._executeBroadcast(pending.eventType, pending.targetRoom, pending.data);
+                this._executeBroadcast(pending);
                 this.stats.optimizedBroadcasts++;
             }
         }

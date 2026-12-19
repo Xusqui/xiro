@@ -51,11 +51,9 @@ export function createPercentageHTML(percentage, optionIndex) {
     // Outline negro de 2px + tamaños responsivos usando vmin para mejor adaptabilidad
     const textStyle =
         'text-shadow: -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 2px 2px 0 #000; font-size: clamp(1.5rem, 3.5vmin, 4rem); line-height: 1;';
-    const iconStyle = 'font-size: clamp(0.75rem, 1.5vmin, 1.75rem); margin-right: clamp(0.25rem, 0.5vmin, 0.75rem);';
-
-    return `<div class="absolute ${positionClass} pointer-events-none">
+    return `<div class="survey-percentage absolute ${positionClass} pointer-events-none">
         <div class="text-white font-black" style="${textStyle}">
-            <i class="fas fa-percentage" style="${iconStyle}"></i>${percentage}%
+            ${percentage}%
         </div>
     </div>`;
 }

@@ -9,6 +9,7 @@
  *   (application/question-types/AnswerHandlerRegistry).
  */
 
+const { computeEffectiveElapsedMs } = require('../../../domain/services/EffectiveTime');
 const { getRedisClient } = require('../../../config/redis');
 const { getAnswerHandler } = require('../../question-types/AnswerHandlerRegistry');
 
@@ -69,7 +70,7 @@ function buildQuestionContext(game) {
     const currentQuestion = game.questions?.[game.currentIndex];
     const questionType = currentQuestion?.question_type;
     const questionTimeLimit = currentQuestion?.time_limit || 30;
-    const elapsedMs = Date.now() - (game.questionStartTime || Date.now());
+    const elapsedMs = computeEffectiveElapsedMs(game) || 0;
 
     return {
         currentQuestion,

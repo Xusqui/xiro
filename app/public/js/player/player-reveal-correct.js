@@ -135,9 +135,19 @@ export function appendCorrectAnswerToResult(data) {
     if (data && data.hotspot && applyHotspotReveal(data.hotspot.area)) return;
     if (data && data.triangle && applyTriangleReveal(data.triangle)) return;
     const result = document.querySelector('[data-result-screen]');
-    if (!result || result.hasAttribute('data-correct-shown')) return;
+    if (!result) return;
+    if (data?.justification && !result.querySelector('[data-justification]')) {
+        const explanation = document.createElement('p');
+        explanation.dataset.justification = '1';
+        explanation.className = 'mt-2 bg-black/30 rounded-xl p-4 w-full max-w-sm text-sm leading-relaxed';
+        explanation.textContent = data.justification;
+        result.appendChild(explanation);
+    }
+    if (result.hasAttribute('data-correct-shown')) return;
     const block = correctAnswerBlockHtml(data);
     if (!block) return;
-    result.insertAdjacentHTML('beforeend', block);
+    const note = result.querySelector('[data-justification]');
+    if (note) note.insertAdjacentHTML('beforebegin', block);
+    else result.insertAdjacentHTML('beforeend', block);
     result.setAttribute('data-correct-shown', '1');
 }

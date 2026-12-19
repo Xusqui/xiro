@@ -24,6 +24,12 @@ const TEAM_COLORS = {
 
 // ===== FUNCIONES DE EQUIPOS =====
 
+// Letras de la palabra más larga: con --team-letters el CSS baja la letra para que
+// quepa sin partirla, sin impedir saltos entre palabras.
+function longestWordLength(name) {
+    return Math.max(1, ...name.toUpperCase().split(/\s+/).map(word => word.length));
+}
+
 /**
  * Mostrar selector de equipos
  */
@@ -37,7 +43,7 @@ export function mostrarSeleccionEquipo() {
         <button data-player-action="select-team" data-team-index="${index}" 
                 id="team-btn-${index}"
                 class="team-button ${TEAM_COLORS[team.color] || 'team-purple'}">
-            <span class="team-name">${escapeHtml(team.name.toUpperCase())}</span>
+            <span class="team-name" style="--team-letters:${Number(longestWordLength(team.name))}">${escapeHtml(team.name.toUpperCase())}</span>
             <div class="team-players-count">
                 ${
     team.players.length > 0

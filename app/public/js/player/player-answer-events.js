@@ -25,6 +25,7 @@ import { teamRosterHtml } from './player-team-roster-view.js?v=20261212120000';
 import {
     appendCorrectAnswerToResult,
     rememberReveal,
+    getRememberedReveal,
     timeUpScreenHtml
 } from './player-reveal-correct.js?v=20261119180000';
 import {
@@ -206,6 +207,7 @@ function onAnswerPending(data) {
 }
 
 function onAnswerResult(data, ack) {
+    const receivedAt = Date.now();
     console.log('📥 answer-result recibido', {
         hasMultipleChoiceDetails: !!data.multipleChoiceDetails,
         correct: data.correct,
@@ -222,7 +224,11 @@ function onAnswerResult(data, ack) {
     if (typeof ack === 'function') ack();
 
     // Mostrar resultado (con animación de racha si corresponde)
-    applyStreakToResult(data.streak, resultHTML);
+    applyStreakToResult(data.streak, resultHTML, () => {
+        renderLastRankingSince(receivedAt);
+        const reveal = getRememberedReveal();
+        if (reveal?.at >= receivedAt) appendCorrectAnswerToResult(reveal.data);
+    });
 }
 
 /**

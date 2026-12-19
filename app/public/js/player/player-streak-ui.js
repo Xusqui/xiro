@@ -113,14 +113,15 @@ export function cancelStreakAnimation(markAsCancelled = true) {
  *
  * @param {Object|null} streakInfo - Datos de racha del payload answer-result
  * @param {string}      resultHTML - HTML completo para asignar a document.body.innerHTML
+ * @param {Function|null} [onRendered] - Aplica las novedades recibidas durante la animación
  */
-export function applyStreakToResult(streakInfo, resultHTML) {
+export function applyStreakToResult(streakInfo, resultHTML, onRendered = null) {
     if (streakInfo) setStreakInfo(streakInfo);
 
     // Resetear flag de cancelación al iniciar nueva animación
     _animationCancelled = false;
     _pendingResultHTML = resultHTML;
-    _afterResultRender = null;
+    _afterResultRender = onRendered;
 
     const _render = () => {
         // Capturar el estado actual de la flag antes de resetearla

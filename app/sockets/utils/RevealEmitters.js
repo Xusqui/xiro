@@ -4,7 +4,8 @@
  * anuncio de las estadísticas. Lo usa GameEndManager.revealAnswer.
  */
 
-const { roundScore } = require('../../services/game.logic');
+const { enrichStreakInfo } = require('../../domain/services/GameStreakApplicator');
+const { liveRanking } = require('./LiveRanking');
 const { revealToUnrevealedTeams, addTeamScoresToPayload } = require('./TeamManager');
 const EventBus = require('../../domain/events/EventBus');
 const { AnswerRevealedEvent } = require('../../domain/events/GameEvents');
@@ -53,6 +54,19 @@ function addTeamScoresIfNeeded(isTeamMode, presenterPayload, teamConfigData, sco
     }
 }
 
+// La memoria de este worker puede conservar la racha de otra ronda para las
+// respuestas procesadas por otros workers. En ese caso manda el answer-result.
+function withCurrentStreaks(game, payload) {
+    if (!game.use_streaks || !Array.isArray(payload.ranking)) return payload;
+    const ranking = payload.ranking.map(row => {
+        const info = game.playerStreakInfos?.[row.name];
+        if (!info || !game.answeredCurrent?.has?.(row.name)) return row;
+        const { current, isInStreak, isInDoubleStreak } = enrichStreakInfo(info, game);
+        return { ...row, streakInfo: { current, isInStreak, isInDoubleStreak } };
+    });
+    return { ...payload, ranking };
+}
+
 /**
  * Emite 'reveal-answer' al presentador (payload completo) y a los jugadores (reducido). Guarda el payload en la partida
  * y en Redis para revisarlo o reconectar desde otro worker.
@@ -76,7 +90,7 @@ function emitRevealPayloads(io, roomId, game, revealIndex, presenterPayload) {
     // Para revisar la pregunta desde un worker que no la tenga en memoria
     saveRevealPayload(roomId, revealIndex, presenterPayload);
 
-    io.to(roomId + ':presenter').emit('reveal-answer', presenterPayload);
+    io.to(roomId + ':presenter').emit('reveal-answer', withCurrentStreaks(game, presenterPayload));
     io.to(roomId + ':players').emit('reveal-answer', buildPlayerRevealPayload(presenterPayload));
 }
 
@@ -87,13 +101,10 @@ function emitRevealPayloads(io, roomId, game, revealIndex, presenterPayload) {
  * @param {Object<string, number>} scores - Puntuaciones por apodo
  * @returns {void}
  */
-function emitRankingUpdates(io, roomId, scores) {
-    const rankingUpdate = Object.entries(scores || {})
-        .map(([nickname, score]) => ({ nickname, score: roundScore(score) }))
-        .sort((a, b) => b.score - a.score);
-
-    io.to(roomId + ':presenter').emit('ranking-update', { ranking: rankingUpdate });
-    io.to(roomId + ':players').emit('ranking-update', { ranking: rankingUpdate });
+async function emitRankingUpdates(io, roomId, scores) {
+    const payload = await liveRanking(roomId, scores);
+    io.to(roomId + ':presenter').emit('ranking-update', payload);
+    io.to(roomId + ':players').emit('ranking-update', payload);
 }
 
 /**

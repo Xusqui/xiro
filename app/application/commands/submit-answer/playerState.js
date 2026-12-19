@@ -8,6 +8,7 @@
  * - Update option statistics for classic single-choice questions.
  */
 
+const { computeEffectiveElapsedMs, scoringStart } = require('../../../domain/services/EffectiveTime');
 const AnswerStateService = require('../../../domain/services/AnswerStateService');
 const OrderAnswerStateService = require('../../../domain/services/OrderAnswerStateService');
 const MatchingAnswerStateService = require('../../../domain/services/MatchingAnswerStateService');
@@ -37,7 +38,7 @@ function persistFreeInputAnswer({ player, socket, game, questionTimeLimit }, nor
         player.answers[game.currentIndex] = {
             playerAnswer: normalizedAnswer,
             timestamp: Date.now(),
-            timeLeft: Math.max(0, questionTimeLimit - (Date.now() - game.questionStartTime) / 1000),
+            timeLeft: Math.max(0, questionTimeLimit - (computeEffectiveElapsedMs(game)) / 1000),
             pointsEarned: 0,
             isCorrect: false
         };
@@ -66,7 +67,7 @@ function persistPlayerAnswerState(ctx) {
     const { payload, flags, player, socket, game, currentQuestion, questionTimeLimit } = ctx;
 
     const { index, order, matches, selectedIndices } = payload;
-    const timing = { gameStartTime: game.questionStartTime, currentTime: Date.now(), questionTimeLimit };
+    const timing = { gameStartTime: scoringStart(game), currentTime: Date.now(), questionTimeLimit };
     const { answerShape } = getAnswerHandler(flags.questionType);
 
     if (answerShape === 'order') {

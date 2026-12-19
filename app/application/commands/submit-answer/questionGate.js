@@ -5,6 +5,7 @@
 
 'use strict';
 
+const { readPause } = require('../../../sockets/utils/QuestionPause');
 const { readClosure } = require('../../../sockets/utils/QuestionClosure');
 
 const PINNED_FIELDS = Object.freeze(['currentIndex', 'questionStartTime', 'trivialQuestionEpoch']);
@@ -23,7 +24,10 @@ function createQuestionView(game) {
     const isStale = () =>
         game.currentIndex !== pinned.currentIndex || game.trivialQuestionEpoch !== pinned.trivialQuestionEpoch;
 
-    return { view, isStale };
+    async function loadPause(room) {
+        pinned.pauseState = await readPause(room, view);
+    }
+    return { view, isStale, loadPause };
 }
 
 /**

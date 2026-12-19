@@ -12,7 +12,7 @@ function verdictText(isCorrect) {
     return _t('player.review.answered', null, 'Respondiste');
 }
 
-function resultHtml(result, escapeHtml) {
+export function resultHtml(result, escapeHtml) {
     if (!result) return '';
     if (!result.answered) {
         return `<p class="text-2xl font-black mt-4">${_t('player.review.not_answered', null, 'No respondiste')}</p>`;

@@ -10,23 +10,18 @@
  */
 
 const Command = require('./Command');
-const EventBus = require('../../domain/events/EventBus');
-const { GameStartedEvent } = require('../../domain/events/GameEvents');
 const dbService = require('../../services/db.service');
 const { getStreakConfig } = require('../../services/db/streak-config.service');
 const { getRandomPointsConfig } = require('../../services/db/random-points-config.service');
 const { shouldShuffleQuestions } = require('../../services/db/question-order.service');
-const { assignRandomPointsForCurrentQuestion } = require('../../sockets/utils/QuestionTransitionManager');
 const { prepareQuestions } = require('../../sockets/utils/QuestionPreparation');
 const { getPlayersInRoom, transitionPlayersToConnected } = require('../../sockets/utils/GameUtils');
-const { initializeExpectedPlayers } = require('../../sockets/utils/AtomicAnswerCounter');
 const { claimGameStart, releaseGameStart } = require('../../sockets/utils/GameStartClaim');
-const { getOrCreateAdapter } = require('../../domain/state/GameStateAdapter');
 const { decisionLaunchProblem } = require('../helpers/DecisionLaunchCheck');
 const { startDecisionGame } = require('../../domain/services/DecisionPathEngine');
 const sessionStore = require('../../services/SessionStore');
-const { getRedisClient } = require('../../config/redis');
 const logger = require('../../config/logger');
+const { buildGameState, persistStartTimestamps, initializeExpectedCounters, startStateMachine, emitGameStarted } = require('./GameStartSetup');
 
 const DECISION_TEAMS_UNAVAILABLE = Object.freeze({
     message: 'Los juegos con decisiones no se juegan por equipos',
@@ -83,95 +78,6 @@ class ImprovedStartGameCommand extends Command {
         return playersInLobby;
     }
 
-    _buildGameState({ pin, roomId, customGame, preparedQuestions, playersInLobby, streakConfig, randomPointsConfig }) {
-        const now = Date.now();
-
-        const gameState = {
-            pin,
-            roomId,
-            gameType: customGame.type || null,
-            // «Juegos en curso» del admin: partida con sala o en modo solitario
-            playMode: this.payload.isStandalone === true ? 'standalone' : 'lobby',
-            questions: preparedQuestions,
-            currentIndex: 0,
-            // Navegación de los juegos personalizados (SlideNavigationPolicy)
-            maxShownIndex: 0,
-            reviewMode: false,
-            scores: {},
-            players: playersInLobby,
-            answerStats: {},
-            canAnswer: true,
-            startTime: now,
-            gameStartTime: now,
-            questionStartTime: now,
-            playerAnswers: {},
-            teamRevealed: {},
-            answeredCurrent: new Set(),
-            ...streakConfig,
-            ...randomPointsConfig,
-            currentRandomPoints: null
-        };
-
-        // La primera pregunta no pasa por AdvanceQuestionUseCase: se sortea aquí
-        assignRandomPointsForCurrentQuestion(gameState, roomId);
-
-        playersInLobby.forEach(nickname => {
-            if (nickname !== 'HOST') {
-                gameState.scores[nickname] = 0;
-            }
-        });
-
-        return gameState;
-    }
-
-    _persistStartTimestamps(roomId, questionStartTime) {
-        Promise.resolve(getRedisClient())
-            .then(rc =>
-                Promise.all([
-                    rc.set(`game:started:${roomId}`, String(Date.now()), { EX: 86400 }),
-                    rc.set(`game:questionstart:${roomId}`, String(questionStartTime), { EX: 7200 })
-                ])
-            )
-            .catch(() => {});
-    }
-
-    async _initializeExpectedCounters(roomId, io, playersInLobby) {
-        try {
-            await initializeExpectedPlayers({ roomId, io, nicknames: playersInLobby, slot: 0 });
-        } catch (counterErr) {
-            logger.warn('Failed to initialize expected answer counters', {
-                roomId,
-                error: counterErr.message
-            });
-        }
-    }
-
-    _startStateMachine(roomId, preparedQuestions) {
-        try {
-            const adapter = getOrCreateAdapter(roomId, preparedQuestions, false);
-            adapter.startGame();
-            const validation = adapter.validateSync();
-            if (!validation.valid) {
-                logger.warn('State validation after START:', { errors: validation.errors });
-            }
-        } catch (err) {
-            logger.error('State machine error (non-blocking):', { error: err.message });
-        }
-    }
-
-    _emitGameStarted(roomId, pin, preparedQuestions, playersInLobby) {
-        EventBus.emit(
-            'game.started',
-            new GameStartedEvent({
-                gameId: roomId,
-                pin,
-                mode: 'individual',
-                questionCount: preparedQuestions.length,
-                playerCount: playersInLobby.length
-            })
-        );
-    }
-
     _findEmptyTeam(roomId, teamConfigs) {
         const teamConfig = teamConfigs?.get(roomId);
         if (!teamConfig || !teamConfig.isTeamMode || !Array.isArray(teamConfig.teams)) {
@@ -202,7 +108,8 @@ class ImprovedStartGameCommand extends Command {
         const prepared = prepareQuestions(questions, type, decisionTree ? false : shuffleQuestions);
         const decisionStart = decisionTree ? startDecisionGame(decisionTree, prepared) : null;
         const preparedQuestions = decisionStart ? decisionStart.questions : prepared;
-        const gameState = this._buildGameState({
+        const gameState = buildGameState({
+            isStandalone: this.payload.isStandalone,
             pin,
             roomId,
             customGame,
@@ -219,21 +126,21 @@ class ImprovedStartGameCommand extends Command {
     }
 
     async _activateGame(
-        { pin, roomId, io, gameState, preparedQuestions, playersInLobby },
+        { pin, roomId, io, gameState, preparedQuestions, playersInLobby, isTeamMode },
         { activeGames, lobbyPlayers, metrics, syncBus }
     ) {
         activeGames.set(roomId, gameState);
 
-        this._persistStartTimestamps(roomId, gameState.questionStartTime);
+        persistStartTimestamps(roomId, gameState.questionStartTime);
         lobbyPlayers.delete(roomId);
         metrics.incrementGames();
         await sessionStore.save(roomId, gameState);
 
-        await this._initializeExpectedCounters(roomId, io, playersInLobby);
+        await initializeExpectedCounters(roomId, io, playersInLobby);
         transitionPlayersToConnected(roomId);
 
-        this._startStateMachine(roomId, preparedQuestions);
-        this._emitGameStarted(roomId, pin, preparedQuestions, playersInLobby);
+        startStateMachine(roomId, preparedQuestions);
+        emitGameStarted(roomId, pin, preparedQuestions, playersInLobby, isTeamMode);
 
         if (syncBus) {
             await syncBus.publishGameStarted(roomId, gameState);
@@ -309,7 +216,7 @@ class ImprovedStartGameCommand extends Command {
         });
 
         const runtime = { activeGames, lobbyPlayers, metrics, syncBus };
-        await this._activateGame({ pin, roomId, io, gameState, preparedQuestions, playersInLobby }, runtime);
+        await this._activateGame({ pin, roomId, io, gameState, preparedQuestions, playersInLobby, isTeamMode }, runtime);
 
         return { success: true, gameState, preparedQuestions, playersInLobby };
     }

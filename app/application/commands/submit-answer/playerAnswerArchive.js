@@ -8,6 +8,7 @@
  * - Preserve the existing export payload shape.
  */
 
+const { computeEffectiveElapsedMs } = require('../../../domain/services/EffectiveTime');
 const { getRedisClient } = require('../../../config/redis');
 const OrderAnswerService = require('../../../domain/services/OrderAnswerService');
 const FB = require('../../../public/js/core/fill-blanks-text.js');
@@ -188,7 +189,7 @@ function buildSnapshot(ctx) {
         answer: answerDetails.answerGiven,
         isCorrect: answerResult.isSurvey ? null : isCorrect,
         pointsEarned: answerResult.isSurvey ? 0 : finalPointsEarned,
-        responseTimeMs: Date.now() - game.questionStartTime,
+        responseTimeMs: computeEffectiveElapsedMs(game),
         questionText: snapshotQuestionText(currentQuestion),
         categoryName: game.isTrivial ? game.trivialCategoryName || null : null,
         matchingPairs: answerDetails.matchingPairs || undefined,
@@ -263,7 +264,7 @@ function persistWordCloudAnswer({ game, sPin, nickname, question, words }) {
         answer: words.join(', '),
         isCorrect: null,
         pointsEarned: 0,
-        responseTimeMs: game.questionStartTime ? Date.now() - game.questionStartTime : null,
+        responseTimeMs: game.questionStartTime ? computeEffectiveElapsedMs(game) : null,
         questionText: snapshotQuestionText(question)
     };
     game.playerAnswers[slot][nickname] = snapshot;

@@ -211,12 +211,8 @@ function createManualPointsHandler(dependencies) {
             playersToUpdate.forEach(nick => publishManualScore(game, sPin, nick, syncBus));
         }
 
-        const ranking = Object.entries(game.scores)
-            .map(([nickname, score]) => ({ nickname, score: roundScore(score) }))
-            .sort((a, b) => b.score - a.score);
-
-        // Solo enviar ranking al presentador
-        io.to(sPin + ':presenter').emit('ranking-update', { ranking });
+        const { liveRanking } = require('../utils/LiveRanking');
+        io.to(sPin + ':presenter').emit('ranking-update', await liveRanking(sPin, game.scores));
     };
 }
 

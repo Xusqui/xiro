@@ -6,7 +6,7 @@
 
 import { getPlayersData } from './presenter-state.js?v=20260922172926';
 import { isLastStep, lastStepLabel, decisionNextLabel } from './presenter-decision.js?v=20261217120000';
-import { removeFloatingCards, fitSplitOptionText, fitSplitSolutionCards } from './presenter-utils.js?v=20260922172926';
+import { removeFloatingCards } from './presenter-utils.js?v=20260922172926';
 import { updatePlayersPanel } from './presenter-players-panel.js?v=20260922172926';
 import { getWordScrambleRevealHTML, revealWordScramble } from './presenter-wordscramble-layout.js?v=20260922172926';
 import { revealWordSearchOnStage } from './presenter-wordsearch-layout.js?v=20260922172926';
@@ -17,6 +17,7 @@ import { numericRevealCardHtml, markNumericAnswerRevealed } from './presenter-re
 import { revealOptionCards } from './presenter-reveal-options.js?v=20260922172926';
 import { revealHotspotOnStage, hotspotRevealCardHtml } from './presenter-hotspot.js?v=20261119180000';
 import { revealTriangleOnStage, showTriangleCount } from './presenter-triangle.js?v=20261207120000';
+import { insertHtml, insertSidebarRanking, insertBelowTitle, enableSplitReveal, insertTopAnswersCard } from './presenter-reveal-placement.js';
 
 /**
  * Limpiar elementos de reveal (ranking y justificación)
@@ -53,10 +54,6 @@ export function cleanupRevealElements() {
     }
 }
 
-function insertHtml(html) {
-    document.body.insertAdjacentHTML('beforeend', _tHtml(html));
-}
-
 function stopQuestionAudio() {
     const audioElement = document.getElementById('question-audio');
     if (audioElement) {
@@ -69,8 +66,12 @@ function stopQuestionAudio() {
 function applyRevealScores(data) {
     const playersData = getPlayersData();
     (data.ranking || []).forEach(player => {
-        if (playersData[player.name]) {
-            playersData[player.name].score = player.pts;
+        const entry = playersData[player.name];
+        if (!entry) return;
+        entry.score = player.pts;
+        if (!data.review && player.streakInfo) {
+            entry.answered = true;
+            entry.streakInfo = player.streakInfo;
         }
     });
     // Revisión (juegos personalizados): la pregunta ya se jugó y aquí no se sabe quién
@@ -79,67 +80,11 @@ function applyRevealScores(data) {
         Object.keys(playersData).forEach(nick => {
             if (!playersData[nick].answered) {
                 playersData[nick].correct = false;
+                playersData[nick].streakInfo = null;
             }
         });
     }
     updatePlayersPanel();
-}
-
-/**
- * Escenario por zonas: el ranking del revelado va dentro de la columna derecha
- * (sustituye a la lista de jugadores mientras está; ver presenter.css) en vez de
- * flotar encima de las opciones o de la solución.
- */
-function insertSidebarRanking(html) {
-    const header = document.getElementById('players-sidebar')?.firstElementChild;
-    if (header) {
-        header.insertAdjacentHTML('afterend', _tHtml(html));
-        return;
-    }
-    insertHtml(html);
-}
-
-/** La respuesta (numérica, palabra) va bajo el enunciado, sin taparlo. */
-function insertBelowTitle(html) {
-    const title = document.getElementById('question-title');
-    if (title) {
-        title.insertAdjacentHTML('afterend', _tHtml(html));
-        return;
-    }
-    insertHtml(html);
-}
-
-/**
- * Revelado con tarjeta de solución: las opciones pasan a una columna a la izquierda
- * y la solución ocupa la mitad derecha de la zona central (presenter.css, .stage-split).
- */
-function enableSplitReveal() {
-    // Con las opciones solo en los móviles la rejilla está oculta (offsetParent
-    // null): la solución se ancla bajo el enunciado para no taparlo
-    const grid = document.getElementById('options-grid');
-    const title = document.getElementById('question-title');
-    let top = grid?.offsetParent ? grid.getBoundingClientRect().top : 0;
-    if (!top && title) top = title.getBoundingClientRect().bottom + 16;
-    if (top) {
-        document.documentElement.style.setProperty('--stage-content-top', `${Math.round(top)}px`);
-    }
-    document.body.classList.add('stage-split');
-    // Una columna = otras proporciones: el texto se reajusta a cada tarjeta
-    requestAnimationFrame(() => {
-        fitSplitOptionText();
-        fitSplitSolutionCards();
-    });
-}
-
-/** Tarjeta "Top Respuestas" (numérica, anagrama, selección múltiple). */
-function insertTopAnswersCard(data) {
-    insertSidebarRanking(
-        rankingCardHtml(data.ranking, {
-            top: '0',
-            sideCss: '',
-            title: _t('presenter.reveal.top_answers', null, 'Top Respuestas')
-        })
-    );
 }
 
 function revealNumeric(data, showTopAnswers) {
@@ -250,9 +195,12 @@ function showNextButton() {
     btnNext.classList.remove('hidden');
 }
 
-/**
- * Manejar evento de revelar respuesta
- */
+function displayExpiredTime() {
+    window.currentSeconds = 0;
+    const timer = document.getElementById('timer');
+    if (timer) timer.innerText = '0';
+}
+
 export function handleRevealAnswer(data) {
     console.log('📩 reveal-answer recibido');
 
@@ -277,6 +225,7 @@ export function handleRevealAnswer(data) {
     applyRevealScores(data);
 
     clearInterval(window.timerInterval);
+    if (data.timeExpired) displayExpiredTime();
     document.getElementById('countdown-overlay').classList.add('hidden');
 
     // Ya revelada, el botón no hace nada y confunde sobre la fase de la pregunta.

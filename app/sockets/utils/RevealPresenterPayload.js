@@ -104,13 +104,7 @@ function buildJustificationData(currentQuestion, correctIndex) {
     const isOrder = solution === 'order';
     const correctOption = ARRANGED_SOLUTIONS.has(solution) ? null : currentQuestion.options?.[correctIndex];
 
-    const orderJustification = isOrder
-        ? currentQuestion.justification ||
-          currentQuestion.options?.find(option => option?.justification)?.justification ||
-          null
-        : null;
-
-    const justificationText = isOrder ? orderJustification : correctOption?.justification || null;
+    const justificationText = (isOrder ? currentQuestion.justification : correctOption?.justification) || null;
 
     const correctOrder = isOrder ? buildCorrectOrderPayload(currentQuestion) : null;
     const correctMatches = solution === 'pairs' ? buildCorrectMatchesPayload(currentQuestion) : null;

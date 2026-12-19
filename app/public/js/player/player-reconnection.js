@@ -27,6 +27,8 @@ import { renderQuestionScreen } from './player-question-renderers.js?v=202611191
 import { injectStreakBadge } from './player-streak-ui.js?v=20260922172926';
 import { syncTrivialBadgesFromSnapshot } from './player-trivial-badges-ui.js?v=20260922172926';
 import { escapeHtml } from '../core/sanitize.js?v=20260922172926';
+import { correctAnswerBlockHtml } from './player-reveal-correct.js?v=20261119180000';
+import { resultHtml } from './player-review-view.js?v=20261024180000';
 import { requestReviewState } from './player-review.js?v=20261024180000';
 import { applyDecisionState } from './player-decision.js?v=20261217120000';
 
@@ -35,10 +37,6 @@ import { applyDecisionState } from './player-decision.js?v=20261217120000';
  * after a successful reconnection.
  */
 function handleReconnectedSuccess(snapshot) {
-    console.log('✅ reconnected-success recibido:', snapshot);
-    console.log('[RECONNECT DEBUG] ✅ reconnected-success procesado, estableciendo isReconnecting = false');
-    console.log('[RECONNECT DEBUG] snapshot completo:', JSON.stringify(snapshot, null, 2));
-
     // Cancela el timeout de seguridad de emitJoinLobby: si llegamos aquí es
     // porque el join-lobby de reclamación automática (ver validarSession)
     // resolvió como reconexión, no como alta nueva (que sí limpia su propio
@@ -59,7 +57,6 @@ function handleReconnectedSuccess(snapshot) {
     // The game state may have advanced, so old pendingAnswer is invalid
     setPendingAnswer(null);
     setSendingAnswer(false);
-    console.log('[RECONNECT DEBUG] Cleared pendingAnswer and sendingAnswer');
 
     // Update core state from snapshot
     if (snapshot.nickname) setNickname(snapshot.nickname);
@@ -72,24 +69,18 @@ function handleReconnectedSuccess(snapshot) {
         }
     }
 
-    // Team info
-    if (snapshot.teamMode && snapshot.teamMode.isTeamMode) {
-        setTeamMode(snapshot.teamMode);
+    // Las pantallas colaborativas se suscriben al equipo al renderizar la pregunta.
+    if (!snapshot.gameState?.isTrivialBoardPhase) {
+        setTeamMode(snapshot.teamMode?.isTeamMode ? snapshot.teamMode : null);
     }
 
     // Restaurar información de racha si existe
     if (snapshot.streakInfo) {
         setStreakInfo(snapshot.streakInfo);
-        console.log('[RECONNECT DEBUG] Racha restaurada:', snapshot.streakInfo);
     }
 
     // Activate wake lock
     activarWakeLock();
-
-    console.log('[RECONNECT DEBUG] Analizando gameState:', {
-        hasGameState: !!snapshot.gameState,
-        gameState: snapshot.gameState
-    });
 
     // --- Decide which screen to show ---
 
@@ -112,16 +103,7 @@ function handleReconnectedSuccess(snapshot) {
             });
         }
 
-        console.log('[RECONNECT DEBUG] Procesando gameState:', {
-            hasCurrentQuestion: !!question,
-            canAnswer: gs.canAnswer,
-            currentQuestionIndex: gs.currentQuestionIndex,
-            totalQuestions: gs.totalQuestions,
-            question: question
-        });
-
         if (!question) {
-            console.log('[RECONNECT DEBUG] No hay pregunta actual → mostrando pantalla de espera');
             showWaitingScreen(
                 snapshot.nickname,
                 _t('player.reconnection.waiting_next', null, 'Esperando siguiente pregunta...')
@@ -134,7 +116,6 @@ function handleReconnectedSuccess(snapshot) {
         // trivial-dice-rolled / trivial-choose-category) right after reconnected-success.
         // Show a brief transition screen so the "ya has contestado" path is never reached.
         if (gs.isTrivialBoardPhase) {
-            console.log('[RECONNECT DEBUG] Trivial board phase → waiting for board event from server');
             showWaitingScreen(snapshot.nickname, 'Restaurando tablero...');
             return;
         }
@@ -149,21 +130,28 @@ function handleReconnectedSuccess(snapshot) {
         // If canAnswer is explicitly false, player already answered
         // If canAnswer is null/undefined/true, allow player to answer (optimistic)
         if (gs.canAnswer === false) {
-            // Player already answered or time expired — show waiting
-            console.log('[RECONNECT DEBUG] canAnswer === false → jugador ya respondió');
             setHaRespondido(true);
             setCanAnswer(false);
-            showWaitingForResults(snapshot.nickname, gs.currentQuestionIndex + 1, gs.totalQuestions);
+            if (gs.teamResult) {
+                const { result, reveal } = gs.teamResult;
+                document.body.innerHTML = _tHtml(`
+                    <div class="time-up-container" data-reveal-shown="1">
+                        ${resultHtml(result, escapeHtml)}
+                        ${reveal ? correctAnswerBlockHtml(reveal) : ''}
+                    </div>
+                `);
+            } else if (snapshot.teamMode?.isTeamMode && question.question_type === 'fill_blanks') {
+                showWaitingScreen(snapshot.nickname, _t('player.answer.waiting_team', null, 'Esperando a tu equipo...'));
+            } else {
+                showWaitingForResults(snapshot.nickname, gs.currentQuestionIndex + 1, gs.totalQuestions);
+            }
         } else {
-            // canAnswer is true, null, or undefined → show question (optimistic)
-            console.log('[RECONNECT DEBUG] ✅ Renderizando pregunta (canAnswer =', gs.canAnswer, ')');
             renderQuestion(question);
         }
         return;
     }
 
     // Case 2: Still in lobby — show lobby screen
-    console.log('[RECONNECT DEBUG] No hay gameState → mostrando lobby reconectado');
     showLobbyReconnected(snapshot.nickname);
 }
 
@@ -171,8 +159,6 @@ function handleReconnectedSuccess(snapshot) {
  * Handle failed reconnection from the server.
  */
 function handleReconnectFailed(data) {
-    console.warn('❌ reconnect-failed recibido:', data);
-    console.log('[RECONNECT DEBUG] ❌ reconnect-failed procesado, estableciendo isReconnecting = false');
 
     // Defensivo: si algún camino futuro llega aquí tras un emitJoinLobby
     // pendiente, no dejar el timeout de 10s colgado (ver reconnected-success).
@@ -185,7 +171,6 @@ function handleReconnectFailed(data) {
     setIsReconnecting(false);
 
     const reason = data.reason || 'unknown';
-    const message = data.message || 'No se pudo reconectar.';
 
     // Session expired or not found → clean up and show error
     if (reason === 'not-found' || reason === 'invalid-state' || reason === 'expired') {
@@ -201,7 +186,7 @@ function handleReconnectFailed(data) {
         <div class="text-center p-8">
             <i class="fas fa-exclamation-triangle text-6xl text-red-400 mb-6"></i>
             <h2 class="text-3xl font-black italic mb-4 text-white">NO SE PUDO RECONECTAR</h2>
-            <p class="text-xl text-white/80 mb-6">${message}</p>
+            <p class="text-xl text-white/80 mb-6">${escapeHtml(data.message || 'No se pudo reconectar.')}</p>
             <button data-player-action="reload-page"
                 class="bg-plum-600 hover:bg-plum-500 px-8 py-4 rounded-2xl text-white font-black text-xl transition shadow-lg">
                 <i class="fas fa-redo mr-2"></i>REINTENTAR
@@ -213,8 +198,7 @@ function handleReconnectFailed(data) {
 /**
  * Handle presenter-reconnected broadcast (host came back).
  */
-function handlePresenterReconnected(data) {
-    console.log('📢 Presentador reconectado:', data.message);
+function handlePresenterReconnected() {
     removeDisconnectOverlay();
 }
 
@@ -304,5 +288,4 @@ export function registerReconnectionEvents() {
     socket.on('reconnect-failed', handleReconnectFailed);
     socket.on('presenter-reconnected', handlePresenterReconnected);
 
-    console.log('✅ Eventos de reconexión del jugador registrados');
 }

@@ -8,6 +8,7 @@
  * - Preserve existing response/event payload semantics.
  */
 
+const { computeEffectiveElapsedMs } = require('../../../domain/services/EffectiveTime');
 const EventBus = require('../../../domain/events/EventBus');
 const { AnswerSubmittedEvent, PlayerScoredEvent } = require('../../../domain/events/GameEvents');
 const AnswerProcessingService = require('../../../domain/services/AnswerProcessingService');
@@ -35,7 +36,7 @@ function emitAnswerSubmitted(ctx) {
             // Solo quiz y encuesta responden con una opción
             answerIndex: getAnswerHandler(flags.questionType).answerShape === 'option' ? payload.index : null,
             isCorrect: answerResult.isSurvey ? null : isCorrect,
-            timeElapsed: Date.now() - game.questionStartTime
+            timeElapsed: computeEffectiveElapsedMs(game)
         })
     );
 }

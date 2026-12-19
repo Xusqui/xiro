@@ -6,6 +6,7 @@
  * Sirve de base para la exportación CSV y el futuro historial de partidas.
  */
 
+const { persistOnce } = require('./session-row-id');
 const { pool } = require('../../config/database');
 const logger = require('../../config/logger');
 const { resolveSessionLogsForSave } = require('../game-logs.service');
@@ -133,7 +134,7 @@ function buildSessionInsertParams(session) {
  * @returns {Promise<number|null>} ID insertado/actualizado, o null si falló
  */
 async function saveGameSession(params) {
-    const { pin, sessionId, dbId, playerCount, sessionLogs, reason = 'completed' } = params;
+    const { pin, sessionId, playerCount, sessionLogs, reason = 'completed' } = params;
     const isTest = await detectIsTestSession(pin);
     try {
         const persistedSessionLogs = await resolveSessionLogsForSave({
@@ -142,9 +143,10 @@ async function saveGameSession(params) {
         });
         const insertParams = buildSessionInsertParams({ ...params, reason, persistedSessionLogs, isTest });
 
-        const result = await persistGameSessionRow(insertParams, pin, dbId);
+        const result = await persistOnce(params, id => persistGameSessionRow(insertParams, pin, id));
 
         const id = result.rows[0].id;
+        if (reason === 'auto-saved') return id;
         logger.info('Game session saved', {
             id,
             pin,

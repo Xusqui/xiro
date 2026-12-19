@@ -86,6 +86,10 @@ function updateOptionUI(index) {
         overlay.innerHTML = _tHtml(
             '<i class="fas fa-check text-white" style="font-size: 8rem; text-shadow: 0 0 20px rgba(34, 197, 94, 0.8), 0 0 40px rgba(34, 197, 94, 0.6), 0 0 60px rgba(34, 197, 94, 0.4), 0 4px 10px rgba(0,0,0,0.3); -webkit-text-stroke: 3px rgba(34, 197, 94, 0.9);"></i>'
         );
+        if (activeConfig.answerType === 'survey_multiple') {
+            overlay.className = 'check-overlay survey-check';
+            overlay.innerHTML = '<i class="fas fa-check" style="font-size:1.125rem" aria-hidden="true"></i>';
+        }
         button.appendChild(overlay);
         button.classList.add('ring-4', 'ring-green-400', 'shadow-lg', 'shadow-green-400/50');
     } else {

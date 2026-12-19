@@ -13,6 +13,25 @@ const { getRedisClient } = require('../config/redis');
 const logger = require('../config/logger');
 const { revokeLaunchGrant } = require('./LaunchGrantStore');
 
+// Una operación incluso cuando dos workers guardan a la vez. No recodificar el
+// documento con cjson: un array vacío se convertiría en un objeto vacío.
+const SAVE_SESSION = `
+local id = tonumber(redis.call('GET', KEYS[2])) or tonumber(ARGV[3])
+if not id then
+    local previous = redis.call('GET', KEYS[1])
+    if previous and string.find(previous, '"dbSessionId":', 1, true) then
+        local ok, session = pcall(cjson.decode, previous)
+        if ok and type(session) == 'table' then id = tonumber(session.dbSessionId) end
+    end
+end
+local data = ARGV[2]
+if id then
+    redis.call('SET', KEYS[2], id, 'EX', ARGV[1])
+    data = '{"dbSessionId":' .. id .. ',' .. string.sub(data, 2)
+end
+return redis.call('SETEX', KEYS[1], ARGV[1], data)
+`;
+
 /**
  * Persistencia de sesiones de partida en Redis (`session:<id>`, TTL 6 h) para reconectar desde cualquier worker.
  */
@@ -42,12 +61,12 @@ class SessionStore {
             const client = await getRedisClient();
             const key = this._getKey(sessionId);
 
-            const data = JSON.stringify({
-                ...gameState,
-                savedAt: Date.now()
+            const { dbSessionId, ...snapshot } = gameState;
+            const data = JSON.stringify({ ...snapshot, savedAt: Date.now() });
+            await client.eval(SAVE_SESSION, {
+                keys: [key, `game:dbsessionid:${sessionId}`],
+                arguments: [String(ttl), data, String(dbSessionId || '')]
             });
-
-            await client.setEx(key, ttl, data);
 
             logger.debug('Session saved', { sessionId, ttl });
             return true;
@@ -147,7 +166,10 @@ class SessionStore {
             const client = await getRedisClient();
             const key = this._getKey(sessionId);
 
-            const result = await client.expire(key, ttl);
+            const [result] = await Promise.all([
+                client.expire(key, ttl),
+                client.expire(`game:dbsessionid:${sessionId}`, ttl)
+            ]);
 
             if (result) {
                 logger.debug('Session TTL refreshed', { sessionId, ttl });
