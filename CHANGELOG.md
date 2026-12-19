@@ -2,6 +2,25 @@
 
 ## 3.24.x
 
+### 3.24.1 — 2026-12-19 · `v3.24.1`
+- **fix(partidas):** arreglos de las partidas de prueba del 18 y 19 de diciembre
+  - Pausa, puntuaciones y guardado:
+  - Pausar el temporizador congela también el bonus por tiempo: se calcula con el tiempo efectivo de la pregunta, no con el reloj de pared.
+  - El ranking se envía con marca de tiempo y con las puntuaciones de Redis, así un worker no pisa un ranking nuevo con uno antiguo.
+  - La autoguarda ya no inserta una segunda fila en game_sessions cuando un worker no encuentra el id de la sesión.
+  - El podio por equipos y el guardado usan las puntuaciones de Redis con dos decimales; antes se redondeaban a uno antes de la media (1221,3 en vez de 1221,2 con equipos de 3 y 1).
+  - El aviso de respuesta corrupta en Redis ya no lleva el apodo en el log.
+  - Jugador:
+  - El ranking y el revelado que llegan durante la animación de racha se pintan al terminarla.
+  - Al reconectar en plena partida por equipos el móvil recupera el modo equipo: en «Completa la frase» ve los huecos resueltos, el envío del compañero y el resultado si ya se reveló.
+  - Tras pedir una pista el teclado vuelve a la siguiente casilla vacía.
+  - Las tarjetas de equipo ponen tantas columnas como quepan y no partenlos nombres: si la palabra no cabe, baja la letra.
+  - Retoques de anagrama, ordenar y encuesta múltiple.
+  - Presentador:
+  - La insignia de racha se actualiza al revelar y desaparece para quien no contestó.
+  - En «Ordenar» la explicación general es solo la de la pregunta, no la de un elemento al azar.
+  - El círculo del temporizador llega a 0 y revela solo; los porcentajes de encuesta no se salen de la tarjeta.
+
 ### 3.24.0 — 2026-12-18 · `v3.24.0`
 - **fix(admin):** el panel no deja guardar un CORS_ORIGIN que te dejaría fuera
 - **feat(presenter):** los filtros del selector de juegos explican qué contiene cada uno
