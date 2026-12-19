@@ -8,6 +8,7 @@ const { validateAdminToken } = require('../utils/RemoteControlHelper');
 const { buildReviewRevealPayload } = require('../utils/ReviewRevealPayload');
 const { isStillReviewing } = require('../utils/SlideReviewState');
 const { flushActiveWordCloud } = require('../utils/WordCloudLiveBroadcast');
+const { restorePresenterBoard } = require('../services/TrivialReconnectService');
 const logger = require('../../config/logger');
 
 function emitReconnectFailed(socket, payload) {
@@ -284,6 +285,9 @@ async function runPresenterReconnectFlow({ socket, playerId, sessionId, dependen
 
     await maybeRestoreRevealState(socket, roomId, game, teamConfigs);
     await restoreLiveWordCloud(io, roomId, game);
+    // Without a local game, it may be a Trivial not yet synced to this worker (that happens at the first question);
+    // its board is already in Redis, and restorePresenterBoard sends nothing when there is no Trivial state.
+    if (!game || game.isTrivial) await restorePresenterBoard(socket, roomId);
 
     io.to(roomId + ':players').emit('presenter-reconnected', {
         message: 'El presentador se ha reconectado',

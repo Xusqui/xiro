@@ -27,6 +27,7 @@ const createMoveHandler = require('./trivial/TrivialMoveHandler');
 const createRevealHandlers = require('./trivial/TrivialRevealHandler');
 const createCenterHandler = require('./trivial/TrivialCenterHandler');
 const { withTurnMutex } = require('./trivial/TrivialTurnMutex');
+const { rollDie } = require('./trivial/TrivialDice');
 
 function getRoomIdFromPayload(data) {
     return String(data?.roomId || '').trim();
@@ -286,19 +287,14 @@ function validateRollActor(state, actor, nickname) {
     return null;
 }
 
-function validateDiceValue(clientValue) {
-    if (!Number.isInteger(clientValue) || clientValue < 1 || clientValue > 6) {
-        return 'Valor de dado inválido';
-    }
-    return null;
-}
-
 function buildPositionLabels(availablePositions) {
     return availablePositions.map((_, idx) => String.fromCharCode(65 + idx));
 }
 
 function applyRollToState(state, nickname, diceValue) {
     state.diceValue = diceValue;
+    // En equipos el turno es del equipo: guardar quién tiró para devolverle las casillas si recarga
+    state.rollerNickname = nickname;
     state.phase = 'waiting_move';
 
     const rollerPosition = state.players[nickname]?.position || 'center';
@@ -364,7 +360,6 @@ function createRollDiceHandler({ io }) {
         const roomId = getRoomIdFromPayload(data);
         const claimedNickname = String(data?.nickname || '').trim();
         const socketNickname = String(socket.data?.nickname || '').trim();
-        const clientValue = Number(data?.diceValue);
         const state = await trivialState.getTrivialState(roomId);
 
         logRollRequest(roomId, claimedNickname, socketNickname, state);
@@ -382,13 +377,8 @@ function createRollDiceHandler({ io }) {
             return;
         }
 
-        const diceError = validateDiceValue(clientValue);
-        if (diceError) {
-            socket.emit('trivial-error', { message: diceError });
-            return;
-        }
-
-        const { rollerPosition, positionLabels } = applyRollToState(state, nickname, clientValue);
+        // El número lo sortea el servidor; el que envíe el móvil no cuenta
+        const { rollerPosition, positionLabels } = applyRollToState(state, nickname, rollDie());
         await trivialState.setTrivialState(roomId, state);
 
         const positionColors = buildPositionColors(state, roomId);

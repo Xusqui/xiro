@@ -184,6 +184,44 @@ async function setTrivialState(roomId, state) {
     }
 }
 
+// Escribe el estado solo si nadie ha reclamado el ganador: comprobar y escribir en un solo paso
+const SET_UNLESS_WINNER_SCRIPT = `
+if redis.call('EXISTS', KEYS[2]) == 1 then return 0 end
+redis.call('SET', KEYS[1], ARGV[1], 'EX', tonumber(ARGV[2]))
+return 1`;
+
+/**
+ * Guarda el estado salvo que el ganador ya esté reclamado (`winnerKey`), comprobándolo y escribiendo de forma atómica:
+ * pasar de turno no puede pisar el game_over que otra ruta acaba de escribir. Si el script falla, hace el guardado
+ * normal (setTrivialState) y devuelve true, como antes.
+ * @param {string} roomId - ID de sesión
+ * @param {Object} state - Estado Trivial
+ * @param {string} winnerKey - Clave del reclamo del ganador
+ * @returns {Promise<boolean>} false si no se escribió porque ya hay ganador
+ */
+async function setTrivialStateUnlessWinner(roomId, state, winnerKey) {
+    try {
+        if (state.answerTimer !== undefined) {
+            if (state.answerTimer) _answerTimers.set(roomId, state.answerTimer);
+            else _answerTimers.delete(roomId);
+        }
+        const client = await getRedisClient();
+        const written = await client.eval(SET_UNLESS_WINNER_SCRIPT, {
+            keys: [_redisKey(roomId), winnerKey],
+            arguments: [_serialize(state), String(REDIS_TTL)]
+        });
+        return Number(written) === 1;
+    } catch (err) {
+        // Sin la escritura condicionada, el guardado de siempre: nunca dejar el turno sin guardar
+        logger.warn('TrivialGameState: escritura condicionada no disponible, guardado normal', {
+            roomId,
+            error: err.message
+        });
+        await setTrivialState(roomId, state);
+        return true;
+    }
+}
+
 /**
  * Borra el estado Trivial y cancela su temporizador de respuesta. Si Redis falla lo registra y no lanza.
  * @param {string} roomId - ID de sesión
@@ -269,6 +307,7 @@ module.exports = {
     createTrivialState,
     getTrivialState,
     setTrivialState,
+    setTrivialStateUnlessWinner,
     deleteTrivialState,
     isTrivialGame,
     getCurrentTurnActor,

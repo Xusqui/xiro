@@ -309,10 +309,8 @@ class EndGameUseCase {
     _computeFinalRanking(game, teamConfig) {
         const ranking = calculateFinalRanking(game, teamConfig);
         const maxPossibleScore = calculateMaxPossibleScore(game);
-        logger.info(
-            `EndGameUseCase: Ranking calculado (${ranking.length} entradas):`,
-            JSON.stringify(ranking.slice(0, 5), null, 2)
-        );
+        // Sin apodos en el log: solo cuántas filas tiene el ranking.
+        logger.info(`EndGameUseCase: Ranking calculado (${ranking.length} entradas)`);
         return { ranking, maxPossibleScore };
     }
 
@@ -358,10 +356,7 @@ class EndGameUseCase {
 
     _logGameEnded(roomId, reason, ranking) {
         logger.info(`EndGameUseCase: Partida ${roomId} finalizada (${reason})`);
-        logger.info(
-            `Ranking final top 3:`,
-            ranking.slice(0, 3).map(p => `${p.name}: ${p.pts}`)
-        );
+        logger.info('Ranking final top 3', { roomId, topScores: ranking.slice(0, 3).map(row => row.pts) });
     }
 
     /**

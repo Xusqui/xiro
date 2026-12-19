@@ -9,7 +9,7 @@
 const { persistOnce } = require('./session-row-id');
 const { pool } = require('../../config/database');
 const logger = require('../../config/logger');
-const { resolveSessionLogsForSave } = require('../game-logs.service');
+const { resolveSessionLogsForSave, expireFinishedSessionLogs } = require('../game-logs.service');
 const { validatePinInDatabase } = require('./pin.service');
 
 function isMissingSessionLogsColumnError(error) {
@@ -36,6 +36,16 @@ async function detectIsTestSession(pin) {
     return !valid;
 }
 
+/** Si el autoguardado no tocó la fila (ya estaba cerrada), la sesión sigue siendo la misma: su id. */
+function keepIdWhenAutoSaveSkipped(result, insertParams, dbId) {
+    const isAutoSave = insertParams[6] === 'auto-saved';
+    if (!isAutoSave || result.rows.length > 0) return result;
+    return pool.query(
+        `SELECT id FROM game_sessions WHERE id = $1 AND reason <> 'auto-saved'`,
+        [dbId]
+    );
+}
+
 /**
  * Inserta o actualiza la fila de game_sessions, con fallback si la columna session_logs
  * no existe todavía (migración pendiente).
@@ -49,13 +59,16 @@ async function persistGameSessionRow(insertParams, pin, dbId = null) {
         if (dbId) {
             // Es un update. insertParams tiene 12 elementos.
             // (pin, game_type, duration_ms, started_at, player_count, question_count, reason, final_ranking, questions_snapshot, player_answers, session_logs, is_test)
-            return await pool.query(
+            const result = await pool.query(
                 `UPDATE game_sessions
                  SET pin = $1, game_type = $2, duration_ms = $3, started_at = $4, player_count = $5, question_count = $6, reason = $7, final_ranking = $8, questions_snapshot = $9, player_answers = $10, session_logs = $11, is_test = $12, played_at = NOW()
                  WHERE id = $13
+                   -- Un autoguardado tardío ($7 = reason) no pisa una fila ya cerrada
+                   AND ($7 <> 'auto-saved' OR reason = 'auto-saved')
                  RETURNING id`,
                 [...insertParams, dbId]
             );
+            return keepIdWhenAutoSaveSkipped(result, insertParams, dbId);
         }
 
         return await pool.query(
@@ -78,13 +91,15 @@ async function persistGameSessionRow(insertParams, pin, dbId = null) {
         const fallbackParams = insertParams.slice(0, 10).concat(insertParams[11]); // quita session_logs
 
         if (dbId) {
-            return pool.query(
+            const result = await pool.query(
                 `UPDATE game_sessions
                  SET pin = $1, game_type = $2, duration_ms = $3, started_at = $4, player_count = $5, question_count = $6, reason = $7, final_ranking = $8, questions_snapshot = $9, player_answers = $10, is_test = $11, played_at = NOW()
                  WHERE id = $12
+                   AND ($7 <> 'auto-saved' OR reason = 'auto-saved')
                  RETURNING id`,
                 [...fallbackParams, dbId]
             );
+            return keepIdWhenAutoSaveSkipped(result, insertParams, dbId);
         }
 
         return pool.query(
@@ -137,16 +152,17 @@ async function saveGameSession(params) {
     const { pin, sessionId, playerCount, sessionLogs, reason = 'completed' } = params;
     const isTest = await detectIsTestSession(pin);
     try {
-        const persistedSessionLogs = await resolveSessionLogsForSave({
-            sessionId: sessionId || String(pin).toUpperCase(),
-            sessionLogs
-        });
+        const logSessionId = sessionId || String(pin).toUpperCase();
+        const persistedSessionLogs = await resolveSessionLogsForSave({ sessionId: logSessionId, sessionLogs });
         const insertParams = buildSessionInsertParams({ ...params, reason, persistedSessionLogs, isTest });
 
         const result = await persistOnce(params, id => persistGameSessionRow(insertParams, pin, id));
 
         const id = result.rows[0].id;
         if (reason === 'auto-saved') return id;
+        // Only now, with the final row stored: if the write had failed, the log keeps its 6 h for a retry
+        const isLogReadFromRedis = !(Array.isArray(sessionLogs) && sessionLogs.length > 0);
+        if (isLogReadFromRedis) await expireFinishedSessionLogs(logSessionId);
         logger.info('Game session saved', {
             id,
             pin,

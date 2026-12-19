@@ -21,6 +21,7 @@ const { getRedisClient } = require('../../../config/redis');
 const { nextTurnAction } = require('./TrivialRollMechanic');
 const { buildPlayers } = require('./TrivialMoveHandler');
 const { checkAndEmitWinner } = require('./TrivialWinnerDetector');
+const { winnerClaimKey } = require('./TrivialWinnerClaim');
 const { readWasCorrect, awardWedgesForPosition } = require('./TrivialWedgeAwarder');
 
 // ── helpers internos ─────────────────────────────────────────────────────────
@@ -76,6 +77,17 @@ async function _acquireNextTurnLock(roomId) {
         logger.warn('trivial handleNextTurn: lock check failed, proceeding', { roomId, error: lockErr.message });
     }
     return true;
+}
+
+/** true si checkAndEmitWinner ya reclamó el ganador de la sala (ver TrivialWinnerDetector). */
+async function _winnerAlreadyDeclared(roomId) {
+    try {
+        const redis = await getRedisClient();
+        return (await redis.exists(winnerClaimKey(roomId))) === 1;
+    } catch (err) {
+        logger.debug('trivial handleNextTurn: winner check failed, proceeding', { roomId, error: err.message });
+        return false;
+    }
 }
 
 async function _loadPlayableState(roomId) {
@@ -183,10 +195,13 @@ function createHandleNextTurn(io) {
 
         const { wedgeEarned, won } = await _awardWedgesOnNextTurn(io, roomId, state, actorNick);
         if (won) return; // Stop: do not advance turn after win
+        // La ruta de revelar pudo declarar el ganador mientras tanto: no pisar game_over
+        if (await _winnerAlreadyDeclared(roomId)) return;
 
         const action = _applyTurnAction(roomId, state, actorNick, wasCorrect);
         state.phase = 'waiting_roll';
-        await trivialState.setTrivialState(roomId, state);
+        // Atómico frente al revelado: si reclamó el ganador después de la comprobación de arriba, no se pisa game_over
+        if (!(await trivialState.setTrivialStateUnlessWinner(roomId, state, winnerClaimKey(roomId)))) return;
 
         // Emit token-update immediately if wedge was earned this turn (before turn-changed).
         // Idempotent: anyEarned=false if handlePostReveal already ran (manual reveal path).
@@ -235,13 +250,12 @@ function createHandlePostReveal(io) {
         }
 
         if (wedgeEarned) {
+            if (await checkAndEmitWinner({ io, roomId, state })) return;
             await trivialState.setTrivialState(roomId, state);
             const tokenPayload = { players: buildPlayers(state), teamTokens: state.teamTokens };
             /* Both roles join roomId (shared) — single emit reaches all */
             io.to(roomId).emit('trivial-token-update', tokenPayload);
             logger.debug('trivial handlePostReveal: trivial-token-update emitted', { roomId, actorNick });
-
-            await checkAndEmitWinner({ io, roomId, state });
         }
     };
 }

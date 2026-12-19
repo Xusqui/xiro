@@ -3,8 +3,9 @@
  *
  * API:
  *   initDice(wrapper)      -> inyecta la estructura HTML del dado en el contenedor
- *   startRoll(onComplete)  -> sortea valor 1-6, anima CSS transition 1.2 s,
- *                             llama onComplete(value) al terminar
+ *   startRoll(onComplete, value) -> gira hasta la cara `value` (la que sorteó el servidor; sin ella, una al azar),
+ *                             anima CSS transition 1.2 s, llama onComplete(value) al terminar.
+ *                             Devuelve false si no hay dado que animar
  *   destroy()              -> limpia referencias internas
  */
 
@@ -57,10 +58,14 @@ export function initDice(wrapper) {
     _diceEl.style.transform = 'rotateX(0deg) rotateY(0deg)';
 }
 
-export function startRoll(onComplete) {
-    if (!_diceEl) return;
+// El giro dura 1,2 s; si el navegador no avisa del final, se da por terminado un poco después
+const ROLL_FALLBACK_MS = 1600;
+let _rollFallbackTimer = null;
 
-    const value = Math.floor(Math.random() * 6) + 1;
+export function startRoll(onComplete, forcedValue) {
+    if (!_diceEl) return false;
+
+    const value = FACE_TARGETS[forcedValue] ? forcedValue : Math.floor(Math.random() * 6) + 1;
     const spins = Math.floor(Math.random() * 3) + 3; // 3-5 vueltas completas
     const { x, y } = FACE_TARGETS[value];
     const finalX = spins * 360 + x;
@@ -78,17 +83,28 @@ export function startRoll(onComplete) {
             dice.style.transition = 'transform 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
             dice.style.transform = `rotateX(${finalX}deg) rotateY(${finalY}deg)`;
 
-            const onEnd = e => {
-                if (e.propertyName !== 'transform') return;
+            // transitionend puede no llegar (transición cancelada o suprimida): la reserva cierra el giro igual
+            let isRollFinished = false;
+            const finishRoll = () => {
+                if (isRollFinished) return;
+                isRollFinished = true;
+                clearTimeout(_rollFallbackTimer);
                 dice.removeEventListener('transitionend', onEnd);
                 if (typeof onComplete === 'function') onComplete(value);
             };
+            const onEnd = e => {
+                if (e.propertyName === 'transform') finishRoll();
+            };
             dice.addEventListener('transitionend', onEnd);
+            clearTimeout(_rollFallbackTimer);
+            _rollFallbackTimer = setTimeout(finishRoll, ROLL_FALLBACK_MS);
         });
     });
+    return true;
 }
 
 export function destroy() {
+    clearTimeout(_rollFallbackTimer);
     if (_diceEl) _diceEl.style.transition = 'none';
     _diceEl = null;
 }

@@ -6,6 +6,7 @@ import { cleanupRevealElements } from './presenter-reveal.js?v=20260922172926';
 import { hasPathSummary, renderPathSummary } from './presenter-decision.js?v=20261217120000';
 import { updateAnswerCounter } from './presenter-answer-counter.js?v=20260922172926';
 import { renderWaitingPanel } from './presenter-waiting-panel.js?v=20260922172926';
+import { forgetFinishedSession } from './presenter-session-end.js?v=20260922172926';
 
 /** Marca la respuesta del jugador; false si no está en playersData. */
 function applyAnswerResult(playersData, answer) {
@@ -21,18 +22,6 @@ function applyAnswerResult(playersData, answer) {
         player.streakInfo = streakInfo;
     }
     return true;
-}
-
-/** Al terminar: sin datos de sesión ni ?session= en la URL, para que al reabrir no intente reconectar. */
-function forgetFinishedSession() {
-    localStorage.removeItem('xiro_presenter_sessionId');
-    localStorage.removeItem('xiro_presenter_pin');
-    sessionStorage.removeItem('xiro_presenter_sessionId');
-    sessionStorage.removeItem('xiro_presenter_pin');
-    const cleanUrl = new URL(window.location.href);
-    cleanUrl.searchParams.delete('session');
-    window.history.replaceState({}, '', cleanUrl);
-    console.log('🧹 Sesión limpiada tras fin de juego');
 }
 
 export function registerRoundEvents(socket) {

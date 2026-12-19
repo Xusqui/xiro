@@ -15,7 +15,8 @@ import {
     showDiceScreen,
     showMoveSelection,
     showTrivialWaiting,
-    registerTrivialPlayerActions
+    registerTrivialPlayerActions,
+    playPendingRoll
 } from './player-trivial-ui.js?v=20260922172926';
 import { showTrivialWinnerScreen } from './player-trivial-winner.js?v=20260922172926';
 import {
@@ -40,6 +41,8 @@ function myNickname() {
 // Timer handle for the delayed showMoveSelection call after dice roll.
 // Cleared when trivial-player-moved arrives to avoid overwriting the question UI.
 let _pendingMoveSelectionTimer = null;
+// Sube con cada tirada y con cada movimiento: una selección de casillas de una tirada ya movida no se muestra
+let _rollGeneration = 0;
 
 // Categories received at game start — { category_name, color }[]
 // Persisted in sessionStorage to survive iOS Safari page reloads between turns.
@@ -60,11 +63,34 @@ function _saveCategories(cats) {
     }
 }
 
+/**
+ * Drops the squares about to be shown after a roll (spin still running or 700 ms pause): the token moved, the turn
+ * changed or the game ended, and they would cover the newer screen.
+ */
+function cancelPendingMoveSelection() {
+    _rollGeneration++;
+    if (_pendingMoveSelectionTimer) {
+        clearTimeout(_pendingMoveSelectionTimer);
+        _pendingMoveSelectionTimer = null;
+    }
+}
+
 export function registerTrivialPlayerSocketHandlers() {
     registerTrivialPlayerActions();
     const socket = getSocket();
+    let _turnChangeTimer = null;
+
+    function cancelBoardTransitions() {
+        clearTimeout(_turnChangeTimer);
+        _turnChangeTimer = null;
+        cancelPendingMoveSelection();
+    }
+
+    socket.on('new-question', cancelBoardTransitions);
+    socket.on('game-ended', cancelBoardTransitions);
 
     socket.on('trivial-game-started', data => {
+        cancelBoardTransitions();
         window.XiroGameIntro?.release(); // abrir el iris de la intro sobre lo que se pinta ahora
         _saveCategories(data.categories || []);
         setTrivialBadgeCategories(data.categories || []);
@@ -74,34 +100,44 @@ export function registerTrivialPlayerSocketHandlers() {
         showDiceScreen(data.currentTurn, isMe);
     });
 
-    socket.on('trivial-dice-rolled', ({ nickname, availablePositions, positionLabels, positionColors, categories }) => {
-        setTrivialBadgesVisible(true);
-        const isMe = nickname === myNickname();
-        // Si el servidor envía categorías frescas, actualizar las locales
-        if (categories && categories.length > 0) {
-            _saveCategories(categories);
-            setTrivialBadgeCategories(categories);
+    socket.on(
+        'trivial-dice-rolled',
+        ({ nickname, diceValue, availablePositions, positionLabels, positionColors, categories }) => {
+            cancelBoardTransitions();
+            setTrivialBadgesVisible(true);
+            const isMe = nickname === myNickname();
+            // Si el servidor envía categorías frescas, actualizar las locales
+            if (categories && categories.length > 0) {
+                _saveCategories(categories);
+                setTrivialBadgeCategories(categories);
+            }
+            // Mostramos las casillas tras una breve pausa para que el jugador aprecie el resultado.
+            // We store the timer so it can be cancelled if the move happens before it fires
+            // (race condition: presenter clicks board before 700ms → question shown → timer fires →
+            // question destroyed).
+            const generation = _rollGeneration;
+            const showMoves = () => {
+                if (generation !== _rollGeneration) return; // selección cancelada (ficha movida, turno nuevo o fin)
+                _pendingMoveSelectionTimer = setTimeout(() => {
+                    _pendingMoveSelectionTimer = null;
+                    showMoveSelection(
+                        availablePositions,
+                        positionLabels || [],
+                        isMe,
+                        positionColors || [],
+                        _trivialCategories
+                    );
+                }, 700);
+            };
+            // El que tiró ve antes girar su dado hasta el número que sorteó el servidor
+            if (!(isMe && playPendingRoll(diceValue, showMoves))) showMoves();
         }
-        // La cara del dado ya está visible en la pantalla del que lanzó
-        // (la animación completa ANTES de emitir). Mostramos las casillas
-        // disponibles tras una breve pausa para que el jugador aprecie el resultado.
-        // We store the timer so it can be cancelled if the move happens before it fires
-        // (race condition: presenter clicks board before 700ms → question shown → timer fires → question destroyed).
-        if (_pendingMoveSelectionTimer) clearTimeout(_pendingMoveSelectionTimer);
-        _pendingMoveSelectionTimer = setTimeout(() => {
-            _pendingMoveSelectionTimer = null;
-            showMoveSelection(availablePositions, positionLabels || [], isMe, positionColors || [], _trivialCategories);
-        }, 700);
-    });
+    );
 
     socket.on('trivial-player-moved', ({ nickname, movedPlayers }) => {
         setTrivialBadgesVisible(true);
-        // Cancel any pending showMoveSelection timer – the move already happened and the
-        // question will arrive soon; firing showMoveSelection now would destroy that UI.
-        if (_pendingMoveSelectionTimer) {
-            clearTimeout(_pendingMoveSelectionTimer);
-            _pendingMoveSelectionTimer = null;
-        }
+        // The move already happened and the question will arrive soon; showing the squares now would destroy that UI
+        cancelBoardTransitions();
         const displayName = movedPlayers?.length > 1 ? 'El equipo' : nickname;
         if (nickname === myNickname() || movedPlayers?.includes(myNickname())) {
             showTrivialWaiting('Moviendo... Preparando pregunta.');
@@ -111,6 +147,7 @@ export function registerTrivialPlayerSocketHandlers() {
     });
 
     socket.on('trivial-choose-category', ({ categories, actorNick }) => {
+        cancelBoardTransitions();
         setTrivialBadgesVisible(true);
         if (isMyTeamActor(actorNick, myNickname())) {
             // Soy el actor — muestro los botones para elegir categoría
@@ -152,6 +189,7 @@ export function registerTrivialPlayerSocketHandlers() {
     // trivial-answer-result is no longer sent. Standard answer-result handles it.
 
     socket.on('trivial-winner', () => {
+        cancelBoardTransitions();
         clearTrivialBadges();
         showTrivialWinnerScreen();
     });
@@ -161,16 +199,9 @@ export function registerTrivialPlayerSocketHandlers() {
         syncTrivialBadgesFromPayload(data);
     });
 
-    // Cancel token: prevents a delayed showDiceScreen from a stale turn-changed
-    // event from overwriting a newer one that arrived immediately after.
-    let _turnChangeTimer = null;
-
     socket.on('trivial-turn-changed', ({ currentTurn, rollAgain, players, teamTokens }) => {
         // Always cancel any pending deferred screen transition first
-        if (_turnChangeTimer) {
-            clearTimeout(_turnChangeTimer);
-            _turnChangeTimer = null;
-        }
+        cancelBoardTransitions();
 
         // Cancel any pending streak animation render. If the presenter advances before
         // the 2000ms streak overlay finishes, the deferred _render() inside
@@ -211,6 +242,7 @@ export function registerTrivialPlayerSocketHandlers() {
     });
 
     socket.on('trivial-game-ended', () => {
+        cancelBoardTransitions();
         clearTrivialTeamState();
         _saveCategories([]);
         clearTrivialBadges();

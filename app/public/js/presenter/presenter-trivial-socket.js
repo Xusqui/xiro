@@ -22,6 +22,9 @@ import { cleanupRevealElements } from './presenter-reveal.js?v=20260922172926';
 import { mostrarModalConfirmacion, mostrarModalMensaje } from '../shared/modal.js?v=20260922172926';
 import { showTrivialWinnerOverlay, isWinnerOverlayActive } from './presenter-trivial-winner.js?v=20260922172926';
 import { escapeHtml } from '../core/sanitize.js?v=20260922172926';
+import { forgetFinishedSession } from './presenter-session-end.js?v=20260922172926';
+
+const BOARD_PHASES = new Set(['waiting_roll', 'waiting_move', 'choosing_category']);
 
 function getSession() {
     return new URLSearchParams(window.location.search).get('session');
@@ -193,6 +196,23 @@ function standingRowHtml({ pos, posColor, name, isTurn, wedges, members }) {
     );
 }
 
+/**
+ * Presentador recargado a mitad de partida: el tablero solo llegaba con trivial-game-started.
+ * Con una pregunta en pantalla solo se guarda; el siguiente trivial-turn-changed pinta el tablero.
+ */
+function restoreBoard(data) {
+    window.isTrivialGame = true;
+    setTrivialGameState({ ...data });
+    if (!BOARD_PHASES.has(data.phase)) return;
+    buildTrivialLayout();
+    const boardEl = document.getElementById('trivial-board-svg');
+    if (boardEl) renderBoardBackground(boardEl, data);
+    const state = getTrivialGameState();
+    callUpdateBoardTokens(state);
+    refreshPlayerScores(state);
+    buildCategoryLegend(state);
+}
+
 export function registerTrivialSocketHandlers() {
     const socket = getSocket();
 
@@ -213,6 +233,8 @@ export function registerTrivialSocketHandlers() {
         buildCategoryLegend(stateAfterStart);
         setStatus(data.currentTurn, _t('presenter.trivial.waiting_dice', null, 'Esperando que tire el dado'));
     });
+
+    socket.on('trivial-board-restore', restoreBoard);
 
     socket.on('trivial-dice-rolled', ({ nickname, diceValue, availablePositions, positionLabels }) => {
         setStatus(
@@ -273,6 +295,7 @@ export function registerTrivialSocketHandlers() {
 
     socket.on('trivial-winner', ({ ranking }) => {
         window.isTrivialGame = false;
+        forgetFinishedSession();
         clearTrivialGameState();
         removeSidebarStandings();
         updateBoardHighlights([], null);

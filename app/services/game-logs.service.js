@@ -7,6 +7,7 @@ const logger = require('../config/logger');
 
 const SESSION_LOG_PREFIX = 'logs:session:';
 const SESSION_LOG_TTL_SECONDS = 6 * 60 * 60;
+const FINISHED_SESSION_LOG_TTL_SECONDS = 15 * 60;
 const DEFAULT_LOG_LIMIT = 5000;
 const MAX_METADATA_CHARS = 8000;
 
@@ -115,28 +116,23 @@ async function readSessionLogs(sessionId, limit = DEFAULT_LOG_LIMIT) {
 }
 
 /**
- * Lee el registro de eventos de la sesión y borra la clave de Redis (al guardar la sesión en la base de datos).
+ * Acorta la vida en Redis del registro de una sesión ya guardada. No lo borra: un autoguardado tardío todavía lo lee
+ * entero y no deja la fila sin registro.
  * @param {string} sessionId - ID de sesión
- * @param {number} [limit=5000] - Máximo de entradas
- * @returns {Promise<Object[]>} Entradas leídas
+ * @returns {Promise<void>}
  */
-async function drainSessionLogs(sessionId, limit = DEFAULT_LOG_LIMIT) {
+async function expireFinishedSessionLogs(sessionId) {
     const key = buildSessionLogKey(sessionId);
-    if (!key) return [];
-
-    const client = await getRedisClientSafe();
-    if (!client) return [];
-
-    const logs = await readSessionLogs(sessionId, limit);
+    const client = key ? await getRedisClientSafe() : null;
+    if (!client) return;
     try {
-        await client.del(key);
+        await client.expire(key, FINISHED_SESSION_LOG_TTL_SECONDS);
     } catch (error) {
-        logger.warn('Failed to cleanup session logs key', {
+        logger.warn('Failed to shorten session logs ttl', {
             sessionId,
             error: error.message
         });
     }
-    return logs;
 }
 
 function normalizeSessionLogs(logs) {
@@ -145,7 +141,9 @@ function normalizeSessionLogs(logs) {
 }
 
 /**
- * Registro que se guarda con la sesión: el que llega ya normalizado o, si no, el que había en Redis (que se vacía).
+ * Registro que se guarda con la sesión: el que llega ya normalizado o, si no, todo el que hay en Redis. Cada guardado
+ * reescribe la columna entera, así que leer nunca vacía ni acorta Redis: el guardado final acorta la caducidad
+ * (expireFinishedSessionLogs) solo cuando la fila ya está en la base de datos.
  * @param {Object} input
  * @param {string} [input.sessionId] - ID de sesión
  * @param {Object[]} [input.sessionLogs] - Entradas ya recogidas
@@ -158,7 +156,7 @@ function resolveSessionLogsForSave({ sessionId, sessionLogs }) {
     if (!sessionId) {
         return [];
     }
-    return drainSessionLogs(sessionId, DEFAULT_LOG_LIMIT);
+    return readSessionLogs(sessionId, DEFAULT_LOG_LIMIT);
 }
 
 /**
@@ -199,7 +197,7 @@ function formatSessionLogsAsText(session, logs) {
 module.exports = {
     pushSessionLog,
     readSessionLogs,
-    drainSessionLogs,
     resolveSessionLogsForSave,
+    expireFinishedSessionLogs,
     formatSessionLogsAsText
 };

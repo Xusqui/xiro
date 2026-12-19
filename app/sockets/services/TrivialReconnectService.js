@@ -38,46 +38,7 @@ const BOARD_PHASES = new Set(['waiting_roll', 'waiting_move', 'choosing_category
 async function getTrivialBoardInfo(roomId) {
     try {
         const state = await trivialGameState.getTrivialState(roomId);
-        if (!state) return null;
-
-        const phase = state.phase;
-        const isBoardPhase = BOARD_PHASES.has(phase);
-        const actorNick = trivialGameState.getCurrentTurnActor(state) || null;
-
-        // Compute position colors (same logic as TrivialSocketHandler.handleRollDice)
-        let positionColors = [];
-        if (phase === 'waiting_move' && state.availablePositions?.length) {
-            try {
-                const { N, M, cgPositions } = state.board;
-                positionColors = state.availablePositions.map(p => {
-                    const catIdx = getCategoryForPosition(p, N, M, cgPositions);
-                    if (catIdx === null || !state.categories[catIdx]) return '#6b7280';
-                    return state.categories[catIdx].color;
-                });
-            } catch (e) {
-                positionColors = [];
-            }
-        }
-
-        // Build categories list for choosing_category phase
-        let categories = null;
-        if (phase === 'choosing_category' && state.categories) {
-            categories = state.categories.map((cat, idx) => ({
-                index: idx,
-                name: cat.bank_name || cat.category_name || cat.name || `Categoría ${idx + 1}`,
-                color: cat.color || '#888'
-            }));
-        }
-
-        return {
-            isBoardPhase,
-            phase,
-            actorNick,
-            diceValue: state.diceValue ?? null,
-            availablePositions: state.availablePositions || [],
-            positionColors,
-            categories
-        };
+        return state ? buildBoardInfo(state) : null;
     } catch (err) {
         logger.error('TrivialReconnectService.getTrivialBoardInfo: error', {
             roomId,
@@ -85,6 +46,55 @@ async function getTrivialBoardInfo(roomId) {
         });
         return null;
     }
+}
+
+/**
+ * Board info from a state already read, so a caller that needs the state for something else reads Redis once.
+ * While a team has to move, the actor is the member who rolled: only that phone shows the squares.
+ *
+ * @param {Object} state - Trivial state from Redis
+ * @returns {Object} Same shape as getTrivialBoardInfo()
+ */
+function buildBoardInfo(state) {
+    const phase = state.phase;
+    const isBoardPhase = BOARD_PHASES.has(phase);
+    const turnActor = trivialGameState.getCurrentTurnActor(state) || null;
+    const actorNick = phase === 'waiting_move' && state.rollerNickname ? state.rollerNickname : turnActor;
+
+    // Compute position colors (same logic as TrivialSocketHandler.handleRollDice)
+    let positionColors = [];
+    if (phase === 'waiting_move' && state.availablePositions?.length) {
+        try {
+            const { N, M, cgPositions } = state.board;
+            positionColors = state.availablePositions.map(p => {
+                const catIdx = getCategoryForPosition(p, N, M, cgPositions);
+                if (catIdx === null || !state.categories[catIdx]) return '#6b7280';
+                return state.categories[catIdx].color;
+            });
+        } catch (e) {
+            positionColors = [];
+        }
+    }
+
+    // Build categories list for choosing_category phase
+    let categories = null;
+    if (phase === 'choosing_category' && state.categories) {
+        categories = state.categories.map((cat, idx) => ({
+            index: idx,
+            name: cat.bank_name || cat.category_name || cat.name || `Categoría ${idx + 1}`,
+            color: cat.color || '#888'
+        }));
+    }
+
+    return {
+        isBoardPhase,
+        phase,
+        actorNick,
+        diceValue: state.diceValue ?? null,
+        availablePositions: state.availablePositions || [],
+        positionColors,
+        categories
+    };
 }
 
 /**
@@ -120,4 +130,48 @@ function emitBoardEventToSocket(socket, boardInfo) {
     }
 }
 
-module.exports = { getTrivialBoardInfo, emitBoardEventToSocket };
+/** Players as the presenter board draws them (same shape as in `trivial-game-started`). */
+function buildBoardPlayers(players) {
+    const out = {};
+    for (const [nick, player] of Object.entries(players || {})) {
+        out[nick] = { position: player.position, token: player.token, teamName: player.teamName };
+    }
+    return out;
+}
+
+/** Same fields as `trivial-game-started`, with the current phase instead of the first one. */
+function buildPresenterBoardPayload(state) {
+    return {
+        categories: state.categories,
+        outerCasillas: state.board.M,
+        players: buildBoardPlayers(state.players),
+        teamTokens: state.teamTokens,
+        currentTurn: trivialGameState.getCurrentTurnActor(state),
+        phase: state.phase,
+        turnOrder: state.turnOrder,
+        teamMode: !!state.teamMode,
+        teamConfig: state.teamConfig || null
+    };
+}
+
+/**
+ * Gives a presenter that reloads mid-game the whole board back (`trivial-board-restore`) and, in a board phase, the
+ * event of that phase, both from one read of the state. Only `trivial-game-started` carried the board, so after a
+ * reload it stayed empty. Never throws.
+ *
+ * @param {Object} socket - Socket.IO socket of the reconnecting presenter
+ * @param {string} roomId
+ * @returns {Promise<void>}
+ */
+async function restorePresenterBoard(socket, roomId) {
+    try {
+        const state = await trivialGameState.getTrivialState(roomId);
+        if (!state || state.phase === 'game_over') return;
+        socket.emit('trivial-board-restore', buildPresenterBoardPayload(state));
+        emitBoardEventToSocket(socket, buildBoardInfo(state));
+    } catch (err) {
+        logger.warn('TrivialReconnectService.restorePresenterBoard: error', { roomId, error: err.message });
+    }
+}
+
+module.exports = { getTrivialBoardInfo, emitBoardEventToSocket, restorePresenterBoard };

@@ -9,6 +9,8 @@ import { compactDiceHeader } from './player-trivial-compact.js?v=20261024120000'
 import { escapeHtml } from '../core/sanitize.js?v=20260922172926';
 
 let _waitingMove = false;
+// Este móvil tocó el dado y espera el número que sortea el servidor
+let _rollPending = false;
 
 function getGameArea() {
     return (
@@ -40,6 +42,7 @@ function showScreen(html) {
 
 export function showDiceScreen(currentTurn, isMyTurn, customTitle = null) {
     _waitingMove = false;
+    _rollPending = false;
     destroyDice();
     const title =
         customTitle ||
@@ -170,20 +173,26 @@ export function showTrivialWaiting(message, { icon = '', subtitle = '', color = 
 
 // ===== GLOBAL ONCLICK HANDLERS =====
 
+/**
+ * Si este móvil pidió la tirada, gira el dado hasta la cara que sorteó el servidor.
+ * @param {number} diceValue - Número de la tirada
+ * @param {Function} onDone - Se llama cuando la cara ya se ve
+ * @returns {boolean} true si anima (onDone llegará después); false si no hay nada que animar
+ */
+export function playPendingRoll(diceValue, onDone) {
+    if (!_rollPending) return false;
+    _rollPending = false;
+    return startRoll(onDone, diceValue) === true;
+}
+
 export function registerTrivialPlayerActions() {
     window.trivialRollDice = () => {
         const wrapper = document.getElementById('dice-wrapper');
         if (wrapper) wrapper.classList.add('disabled');
-        // El valor se determina aquí en el cliente; se emite al servidor
-        // solo cuando la animación termina y la cara ya es visible.
-        startRoll(diceValue => {
-            const socket = getSocket();
-            socket.emit('trivial-roll-dice', {
-                roomId: getSessionId(),
-                nickname: getNickname(),
-                diceValue
-            });
-        });
+        // El número lo sortea el servidor: aquí solo se pide la tirada. El dado gira
+        // cuando llega trivial-dice-rolled (playPendingRoll).
+        _rollPending = true;
+        getSocket().emit('trivial-roll-dice', { roomId: getSessionId(), nickname: getNickname() });
     };
 
     window.trivialMove = position => {
