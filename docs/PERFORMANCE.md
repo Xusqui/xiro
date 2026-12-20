@@ -6,7 +6,7 @@ Qué hace XiRo! para cargar rápido, cómo se comprueba y qué no hay que romper
 
 | Pieza (`app/middlewares/`) | Qué hace |
 |---|---|
-| `assetVersioning.js` | Pone `?v=<hash del contenido>` a cada JS, CSS y JSON de textos. Cambia el fichero, cambia la dirección. |
+| `assetVersioning.js` | Pone `?v=<hash del contenido>` a cada JS, CSS y JSON de textos. Cambia el fichero, cambia la dirección. Solo reescribe `import`/`import()` con la ruta escrita como literal entre comillas: nunca una versión a mano ni una plantilla (`?v=${…}`), que el navegador guardaría con el contenido viejo. |
 | `staticCacheControl.js` | Un año de caché para lo que lleva versión y para las subidas con nombre único; el HTML, sin caché. |
 | `compressedAssetCache.js` + `compressedAssetStore.js` | Brotli al máximo (o gzip sin HTTPS) una sola vez por fichero y en memoria. Mientras se prepara, responde `compression` como siempre. |
 | `moduleBundles.js` + `moduleBundler.js` | Junta con esbuild los módulos ES de jugador y presentador en `/js/bundles/modules/<entrada>.js`; la música y el podio 3D, que se cargan bajo demanda, en su propio fichero. |

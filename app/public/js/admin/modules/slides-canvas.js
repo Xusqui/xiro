@@ -158,8 +158,10 @@ function _lienzoApply() {
         question_id: null
     });
     if (Number.isInteger(index)) {
+        // node_key: su paso en el mapa de un juego con decisiones; sin él se desconecta del árbol
         currentCustomGameQuestions[index] = Object.assign(item, {
-            position: currentCustomGameQuestions[index].position
+            position: currentCustomGameQuestions[index].position,
+            node_key: currentCustomGameQuestions[index].node_key
         });
     } else {
         // Diapositiva nueva: entra en la posición elegida en el menú «+» de la barra

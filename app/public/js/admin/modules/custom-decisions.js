@@ -11,21 +11,17 @@
 (function (root) {
     'use strict';
 
-    const VERSION = '20261218233000';
-    const TREE_URL = `/js/core/decision-tree.js?v=${VERSION}`;
-    const MODEL_URL = `/js/admin/decision-map/decision-map-model.js?v=${VERSION}`;
-    const EDITOR_URL = `/js/admin/decision-map/decision-map-editor.js?v=${VERSION}`;
-
     const state = { tree: null, previousTree: null, tone: 'calm' };
     const END_TONES = ['calm', 'celebrate'];
     const normalizeTone = tone => (END_TONES.includes(tone) ? tone : 'calm');
     const hooks = {
         getItems: () => (typeof currentCustomGameQuestions === 'undefined' ? [] : currentCustomGameQuestions),
         loadModel: async () => {
-            await import(TREE_URL);
-            return import(MODEL_URL);
+            // Literales a propósito: assetVersioning les añade ?v=<hash del contenido> al servirlos
+            await import('/js/core/decision-tree.js');
+            return import('/js/admin/decision-map/decision-map-model.js');
         },
-        loadEditor: () => import(EDITOR_URL)
+        loadEditor: () => import('/js/admin/decision-map/decision-map-editor.js')
     };
 
     const text = (key, fallback, vars) => _t(`admin.decisions.${key}`, vars || null, fallback);

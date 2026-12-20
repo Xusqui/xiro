@@ -49,11 +49,29 @@ export function errorText(error, titleOf) {
     return _t(`admin.decisions.error.${code}`, vars, ERROR_FALLBACKS[code] ?? code);
 }
 
+const singleLine = value => String(value || '').replace(/\s+/g, ' ').trim();
+
+/**
+ * Título de una diapositiva libre sacado de su lienzo, porque estas no guardan slide_title: el texto
+ * visible con rol de título o, si no hay, el de letra más grande (a igualdad, el primero).
+ * @param {{elements?: Array<Object>}|null|undefined} canvas - slide_canvas del elemento
+ * @returns {string} '' si el lienzo no tiene ningún texto visible
+ */
+function canvasTextTitle(canvas) {
+    const texts = (canvas?.elements || []).filter(el => el?.type === 'text' && !el.hidden && singleLine(el.props?.text));
+    const titled = texts.find(el => el.role === 'title');
+    const biggest = texts.reduce((best, el) => (!best || (el.props.size || 0) > (best.props.size || 0) ? el : best), null);
+    const chosen = titled || biggest;
+    return chosen ? singleLine(chosen.props.text) : '';
+}
+
 /** Título que el editor muestra de un elemento del juego. */
 export function itemTitle(item) {
     if (!item) return '?';
     const own = (item.slide_type === 'question' ? item.question_text : item.slide_title) || '';
     if (own.trim()) return own.trim();
+    const canvasTitle = canvasTextTitle(item.slide_canvas);
+    if (canvasTitle) return canvasTitle;
     if (item.slide_type === 'howto') return text('type_howto', 'Instrucciones');
     if (item.slide_type === 'video') return text('type_video', 'Vídeo');
     return text('untitled', 'Diapositiva sin título');
