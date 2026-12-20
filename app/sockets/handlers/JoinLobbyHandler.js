@@ -61,7 +61,6 @@ async function emitJoinSuccess({ socket, nickname, result, avatar }) {
         nickname,
         roomId,
         playerId,
-        playersInLobby,
         playersInLobbyLength: playersInLobby?.length,
         teamMode
     });
@@ -80,8 +79,7 @@ async function emitJoinSuccess({ socket, nickname, result, avatar }) {
     logger.info('Emitting player-joined event', {
         nickname,
         roomId,
-        playersCount: playersInLobby?.length || 0,
-        players: playersInLobby
+        playersCount: playersInLobby?.length || 0
     });
 
     socket.to(roomId).emit('player-joined', {

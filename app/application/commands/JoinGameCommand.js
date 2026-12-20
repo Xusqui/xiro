@@ -469,7 +469,6 @@ class JoinGameCommand extends Command {
         logger.info('Players in lobby after join', {
             roomId: context.roomId,
             nickname: context.nickname,
-            playersInLobby,
             totalPlayers: playersInLobby.length
         });
 
