@@ -2,6 +2,17 @@
 
 ## 3.24.x
 
+### 3.24.4 — 2026-12-20 · `v3.24.4`
+- **fix(decisiones):** títulos de diapositivas libres en el mapa, editor sin caché vieja y node_key al editar
+  - El mapa nombra cada diapositiva libre por su texto con rol de título o el más grande.
+  - custom-decisions.js importa el mapa con rutas literales para que assetVersioning les ponga la versión del contenido.
+  - Aplicar una diapositiva libre editada o convertida conserva su node_key.
+- **feat(decisiones):** paradas nombradas por su pregunta o diapositiva en el mapa y en el resumen del camino
+  - Regla compartida del título de una diapositiva libre (core/slide-canvas-title.js): rol de título o letra más grande.
+  - El resumen del camino nombra cada parada con su pregunta o diapositiva; «Paso N» solo sin título.
+  - custom-decisions.js importa el mapa con rutas literales para que assetVersioning les ponga la versión.
+  - Aplicar una diapositiva libre editada o convertida conserva su node_key.
+
 ### 3.24.3 — 2026-12-20 · `v3.24.3`
 - **feat(admin):** «Tono del final» como radio en fila en vez de lista desplegable
   - Sobrio y Celebración en una fila de radios: anillo gris grueso; la opción elegida pinta anillo, punto y texto con el color del editor.
