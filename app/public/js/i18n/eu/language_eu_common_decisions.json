@@ -26,6 +26,12 @@
     "common.decisions.player_repeat": "Inork ez du bozkatu: bozkatu berriro",
     "common.decisions.summary_title_solo": "Zure bidea",
     "common.decisions.how_player": "zuk aukeratu zenuen",
-    "common.decisions.solo_repeat": "Ez duzu bozkatu: bozkatu berriro"
+    "common.decisions.solo_repeat": "Ez duzu bozkatu: bozkatu berriro",
+    "common.decisions.how_percent": "botoen % {percent}",
+    "common.decisions.final": "Amaiera",
+    "common.decisions.mine_won": "Zure botoak irabazi du",
+    "common.decisions.mine_other": "Zure botoa: {option}",
+    "common.decisions.summary_end_note": "Partida amaitu da",
+    "common.decisions.summary_exit": "Irten"
   }
 }

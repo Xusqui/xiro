@@ -84,6 +84,10 @@
     "admin.decisions.ai_working": "Generando… puede tardar un minuto",
     "admin.decisions.ai_failed": "No se ha podido generar",
     "admin.decisions.ai_only_empty": "La IA crea el juego entero: úsala con el juego vacío",
-    "admin.decisions.ai_done": "Listo: {n} pasos. Las encuestas están en el banco «{bank}»."
+    "admin.decisions.ai_done": "Listo: {n} pasos. Las encuestas están en el banco «{bank}».",
+    "admin.decisions.end_tone": "Tono del final",
+    "admin.decisions.end_tone_help": "Cómo se cierra el camino recorrido al terminar",
+    "admin.decisions.end_tone_calm": "Sobrio",
+    "admin.decisions.end_tone_celebrate": "Celebración"
   }
 }

@@ -28,6 +28,7 @@ Las claves que empiezan por `_` son comentarios. Cualquier otra clave desconocid
 | `use_random_points`, `random_points_min`, `random_points_max` | Puntuación al azar. |
 | `visible_to_presenter` | `true` por defecto. |
 | `slide_theme` | Tema de las diapositivas nuevas, o `null`. Normalmente no hace falta: las del archivo ya llevan sus colores. |
+| `decision_end_tone` | Solo en juegos con decisiones: cómo se cierra el camino al terminar, `"calm"` (sobrio, por defecto) o `"celebrate"` (la última parada llega con un golpe y suena el cierre del podio). Sale como `decisionEndTone` del paquete. |
 
 No lleva PIN (XiRo crea uno al importar) ni contraseña de lanzamiento (se pone en el panel).
 

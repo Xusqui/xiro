@@ -84,6 +84,10 @@
     "admin.decisions.ai_working": "Génération… cela peut prendre une minute",
     "admin.decisions.ai_failed": "Impossible de générer",
     "admin.decisions.ai_only_empty": "L'IA crée le jeu entier : utilisez-la avec un jeu vide",
-    "admin.decisions.ai_done": "Terminé : {n} étapes. Les sondages sont dans la banque « {bank} »."
+    "admin.decisions.ai_done": "Terminé : {n} étapes. Les sondages sont dans la banque « {bank} ».",
+    "admin.decisions.end_tone": "Ton de la fin",
+    "admin.decisions.end_tone_help": "Comment se termine le chemin parcouru",
+    "admin.decisions.end_tone_calm": "Sobre",
+    "admin.decisions.end_tone_celebrate": "Célébration"
   }
 }

@@ -12,16 +12,8 @@
     var PANEL_ID = 'decision-step-panel';
     var SUMMARY_ID = 'decision-path-summary';
     var ROUND_TEXT = { runoff: ['round_runoff', 'Desempate'], repeat: ['round_repeat', 'Repetición'] };
-    var HOW_TEXT = {
-        votes: ['how_votes', 'por votación'],
-        tie: ['how_tie', 'empate con el mismo destino'],
-        'no-votes': ['how_no_votes', 'sin votos, con el mismo destino'],
-        runoff: ['how_runoff', 'empate: segunda votación'],
-        repeat: ['how_repeat', 'sin votos: se repitió'],
-        presenter: ['how_presenter', 'eligió el presentador']
-    };
-    // En solitario no hay presentador ni público: el jugador elige y el texto le habla a él
-    var SOLO_HOW_PRESENTER = ['how_player', 'lo elegiste tú'];
+    // Juego con decisiones en pantalla: la columna de puntos se oculta (estos juegos no dan puntos)
+    var DECISION_GAME_CLASS = 'xds-decision-game';
 
     function fillVars(text, vars) {
         if (!vars) return text;
@@ -53,12 +45,25 @@
         return round ? label + ' · ' + tr(round[0], round[1]) : label;
     }
 
+    /** Pone o quita la marca de juego con decisiones en body (className: tv.html no tiene classList fiable). */
+    function markDecisionGame(isDecisionGame) {
+        var classes = (document.body.className || '').split(/\s+/);
+        var kept = [];
+        for (var i = 0; i < classes.length; i++) {
+            if (classes[i] && classes[i] !== DECISION_GAME_CLASS) kept.push(classes[i]);
+        }
+        if (isDecisionGame) kept.push(DECISION_GAME_CLASS);
+        document.body.className = kept.join(' ');
+    }
+
     /** Muestra «Paso N» (y la ronda); sin datos de paso (juego lineal) lo quita. */
     function showStep(info) {
         if (!info || !info.number) {
             removeById(BADGE_ID);
+            markDecisionGame(false);
             return;
         }
+        markDecisionGame(true);
         var badge = document.getElementById(BADGE_ID);
         if (!badge) {
             badge = element('div', 'xds-badge');
@@ -198,38 +203,18 @@
         return null;
     }
 
-    function summaryItem(step, isSolo) {
-        var item = element('li', 'xds-summary__item');
-        item.appendChild(element('span', 'xds-summary__step', stepLabel(step)));
-        item.appendChild(element('span', 'xds-summary__title', step.title || ''));
-        var how = isSolo && step.how === 'presenter' ? SOLO_HOW_PRESENTER : HOW_TEXT[step.how];
-        if (how) {
-            var howText = tr(how[0], how[1]);
-            item.appendChild(element('span', 'xds-summary__how', step.choice ? step.choice + ' · ' + howText : howText));
-        }
-        return item;
-    }
-
     /**
      * Resumen del camino (en lugar del podio): dentro del contenedor dado o, sin él, a pantalla completa.
-     * @param {{steps: Array<Object>}} summary
+     * Lo pinta core/decision-summary-view.js; ver allí las opciones (solo, stage, mine, tone).
+     * @param {{steps: Array<Object>, title?: string, tone?: string}} summary
      * @param {HTMLElement} [container]
-     * @param {{solo?: boolean}} [options] - solo: partida en solitario (texto para un jugador)
+     * @param {Object} [options]
+     * @returns {?HTMLElement}
      */
     function showSummary(summary, container, options) {
-        removeById(SUMMARY_ID);
-        var isSolo = Boolean(options && options.solo);
-        var steps = (summary && summary.steps) || [];
-        var box = element('section', 'xds-summary');
-        box.id = SUMMARY_ID;
-        var heading = isSolo ? tr('summary_title_solo', 'Tu camino') : tr('summary_title', 'Vuestro camino');
-        box.appendChild(element('h2', 'xds-summary__heading', heading));
-        var list = element('ol', 'xds-summary__list');
-        for (var i = 0; i < steps.length; i++) list.appendChild(summaryItem(steps[i], isSolo));
-        box.appendChild(list);
-        (container || document.body).appendChild(box);
-        if (container) box.className += ' xds-summary--inline';
-        return box;
+        // core/decision-summary-view.js se carga antes que este script en cada página
+        var view = root.XiroDecisionSummary;
+        return view ? view.render(summary, container, options) : null;
     }
 
     function clear() {

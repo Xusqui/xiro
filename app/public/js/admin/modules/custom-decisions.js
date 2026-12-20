@@ -3,7 +3,7 @@
  * editor de caminos (admin/decision-map/, módulos ES cargados con import() solo cuando hacen falta).
  * Al activarlo, los elementos se unen en línea recta; no se activa si hay preguntas que puntúan o la
  * actividad; oculta rachas y puntos aleatorios; al guardar da el árbol al día (o null) y la clave de
- * nodo de cada elemento. Formato y reglas: docs/DECISION_GAMES.md.
+ * nodo de cada elemento, y el tono del final (sobrio o celebración). Formato y reglas: docs/DECISION_GAMES.md.
  * Global: XiroCustomDecisions; para la barra de acciones del admin, alternarJuegoConDecisiones(this) y
  * abrirMapaDecisiones().
  */
@@ -16,7 +16,9 @@
     const MODEL_URL = `/js/admin/decision-map/decision-map-model.js?v=${VERSION}`;
     const EDITOR_URL = `/js/admin/decision-map/decision-map-editor.js?v=${VERSION}`;
 
-    const state = { tree: null, previousTree: null };
+    const state = { tree: null, previousTree: null, tone: 'calm' };
+    const END_TONES = ['calm', 'celebrate'];
+    const normalizeTone = tone => (END_TONES.includes(tone) ? tone : 'calm');
     const hooks = {
         getItems: () => (typeof currentCustomGameQuestions === 'undefined' ? [] : currentCustomGameQuestions),
         loadModel: async () => {
@@ -34,10 +36,33 @@
         Object.assign(hooks, overrides);
     }
 
-    /** Árbol del juego recién cargado (null = juego lineal). */
-    function load(tree) {
+    /**
+     * Árbol y tono del final del juego recién cargado.
+     * @param {Object|null} tree - Árbol (null = juego lineal)
+     * @param {string} [tone] - Tono del final: calm (sobrio) o celebrate (celebración)
+     */
+    function load(tree, tone) {
         state.tree = tree || null;
         state.previousTree = null;
+        state.tone = normalizeTone(tone);
+    }
+
+    /** Tono del final elegido en el panel (o el cargado, si el panel no está pintado). */
+    function endTone() {
+        const select = document.getElementById('customGameDecisionEndTone');
+        return normalizeTone(select ? select.value : state.tone);
+    }
+
+    function toneHtml() {
+        const option = (value, label) => `<option value="${value}"${state.tone === value ? ' selected' : ''}>${escapeHtml(label)}</option>`;
+        return `
+                        <div class="xeh-row" id="customGameDecisionEndToneRow" title="${escapeHtml(text('end_tone_help', 'Cómo se cierra el camino recorrido al terminar'))}"${isOn() ? '' : ' hidden'}>
+                            <label class="xeh-row__label" for="customGameDecisionEndTone"><i class="fas fa-flag-checkered" aria-hidden="true"></i>${escapeHtml(text('end_tone', 'Tono del final'))}</label>
+                            <select id="customGameDecisionEndTone" class="xeh-input xeh-row__select">
+                                ${option('calm', text('end_tone_calm', 'Sobrio'))}
+                                ${option('celebrate', text('end_tone_celebrate', 'Celebración'))}
+                            </select>
+                        </div>`;
     }
 
     function toggleHtml() {
@@ -49,7 +74,7 @@
                         </div>
                         <button type="button" id="customGameOpenMap" class="xeh-link-button" data-admin-click="abrirMapaDecisiones()"${isOn() ? '' : ' hidden'}>
                             <i class="fas fa-route" aria-hidden="true"></i> ${escapeHtml(text('open_map', 'Abrir el mapa de caminos'))}
-                        </button>`;
+                        </button>${toneHtml()}`;
     }
 
     /** Rachas y puntos aleatorios no existen en estos juegos: se ocultan mientras está activado. */
@@ -58,6 +83,8 @@
         if (scoring) scoring.hidden = isOn();
         const openMap = document.getElementById('customGameOpenMap');
         if (openMap) openMap.hidden = !isOn();
+        const toneRow = document.getElementById('customGameDecisionEndToneRow');
+        if (toneRow) toneRow.hidden = !isOn();
     }
 
     function changed() {
@@ -126,7 +153,8 @@
         changed();
     }
 
-    const snapshot = () => (isOn() ? JSON.stringify(state.tree) : null);
+    // Foto para «cambios sin guardar»: el árbol y el tono del final (los lineales no tienen)
+    const snapshot = () => (isOn() ? JSON.stringify({ tree: state.tree, tone: endTone() }) : null);
 
     /** Texto de un error del guardado que es de estos juegos; null si no lo es. */
     function saveErrorMessage(error) {
@@ -140,6 +168,6 @@
         return null;
     }
 
-    root.XiroCustomDecisions = { configure, load, isOn, toggleHtml, applyVisibility, onToggle, prepareForSave, nodeKeyFor, updateTree, snapshot, saveErrorMessage, hooks, state };
+    root.XiroCustomDecisions = { configure, load, isOn, endTone, toggleHtml, applyVisibility, onToggle, prepareForSave, nodeKeyFor, updateTree, snapshot, saveErrorMessage, hooks, state };
     if (typeof module !== 'undefined' && module.exports) module.exports = root.XiroCustomDecisions;
 })(typeof window !== 'undefined' ? window : globalThis);

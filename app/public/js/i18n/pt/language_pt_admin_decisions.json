@@ -84,6 +84,10 @@
     "admin.decisions.ai_working": "Gerando… pode levar um minuto",
     "admin.decisions.ai_failed": "Não foi possível gerar",
     "admin.decisions.ai_only_empty": "A IA cria o jogo inteiro: use com o jogo vazio",
-    "admin.decisions.ai_done": "Pronto: {n} passos. As enquetes estão no banco «{bank}»."
+    "admin.decisions.ai_done": "Pronto: {n} passos. As enquetes estão no banco «{bank}».",
+    "admin.decisions.end_tone": "Tom do final",
+    "admin.decisions.end_tone_help": "Como o caminho percorrido se encerra no fim",
+    "admin.decisions.end_tone_calm": "Sóbrio",
+    "admin.decisions.end_tone_celebrate": "Celebração"
   }
 }

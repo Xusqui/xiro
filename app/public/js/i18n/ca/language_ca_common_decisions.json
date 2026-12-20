@@ -26,6 +26,12 @@
     "common.decisions.player_repeat": "Ningú no ha votat: torneu a votar",
     "common.decisions.summary_title_solo": "El teu camí",
     "common.decisions.how_player": "ho vas triar tu",
-    "common.decisions.solo_repeat": "No has votat: torna a votar"
+    "common.decisions.solo_repeat": "No has votat: torna a votar",
+    "common.decisions.how_percent": "{percent} % dels vots",
+    "common.decisions.final": "Final",
+    "common.decisions.mine_won": "El teu vot ha guanyat",
+    "common.decisions.mine_other": "El teu vot: {option}",
+    "common.decisions.summary_end_note": "La partida ha acabat",
+    "common.decisions.summary_exit": "Surt"
   }
 }

@@ -26,6 +26,12 @@
     "common.decisions.player_repeat": "Ninguém votou: votem de novo",
     "common.decisions.summary_title_solo": "O seu caminho",
     "common.decisions.how_player": "escolhido por você",
-    "common.decisions.solo_repeat": "Você não votou: vote de novo"
+    "common.decisions.solo_repeat": "Você não votou: vote de novo",
+    "common.decisions.how_percent": "{percent}% dos votos",
+    "common.decisions.final": "Fim",
+    "common.decisions.mine_won": "Seu voto venceu",
+    "common.decisions.mine_other": "Seu voto: {option}",
+    "common.decisions.summary_end_note": "A partida terminou",
+    "common.decisions.summary_exit": "Sair"
   }
 }

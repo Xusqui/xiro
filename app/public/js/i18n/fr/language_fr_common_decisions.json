@@ -26,6 +26,12 @@
     "common.decisions.player_repeat": "Personne n'a voté : votez à nouveau",
     "common.decisions.summary_title_solo": "Ton chemin",
     "common.decisions.how_player": "choisi par toi",
-    "common.decisions.solo_repeat": "Tu n'as pas voté : vote à nouveau"
+    "common.decisions.solo_repeat": "Tu n'as pas voté : vote à nouveau",
+    "common.decisions.how_percent": "{percent} % des votes",
+    "common.decisions.final": "Fin",
+    "common.decisions.mine_won": "Votre vote a gagné",
+    "common.decisions.mine_other": "Votre vote : {option}",
+    "common.decisions.summary_end_note": "La partie est terminée",
+    "common.decisions.summary_exit": "Quitter"
   }
 }

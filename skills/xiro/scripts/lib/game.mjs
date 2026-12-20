@@ -44,6 +44,13 @@ function checkSpec(spec) {
     return { game, items: top.items, kinds: top.items.map((item, i) => itemKind(item, `Elemento ${i + 1}`)) };
 }
 
+/** Tono del final de un juego con caminos: calm (sobrio, por defecto) o celebrate. */
+function decisionEndTone(value, paths) {
+    if (value === undefined) return 'calm';
+    if (!paths) throw new SpecError('game: "decision_end_tone" solo vale en juegos con decisiones (elementos con "key")');
+    return enumValue(value, ['calm', 'celebrate'], 'game', 'decision_end_tone');
+}
+
 /** Lienzos con cada asset:aN cambiado por su media:<clave>. */
 function canvasesWithMedia(built, media) {
     const refs = new Map(built.assets.list.map(asset => [R.assetRef(asset.id), media.add(asset.mime, asset.buffer)]));
@@ -121,7 +128,7 @@ function assembleItems({ items, kinds }, canvases, questions) {
  */
 export async function buildGame(spec, { baseDir, raster }) {
     const checked = checkSpec(spec);
-    const { cover, ...settings } = checked.game;
+    const { cover, decision_end_tone: endToneSpec, ...settings } = checked.game;
     const slideSpecs = checked.items.filter((_item, i) => checked.kinds[i] === 'slide').map(item => item.slide);
     const built = await buildCanvases(slideSpecs, { baseDir, seed: settings.name });
     const media = new GameMedia({ baseDir, raster });
@@ -130,6 +137,7 @@ export async function buildGame(spec, { baseDir, raster }) {
     const questionOf = [];
     questions.forEach(q => { questionOf[q.item - 1] = q.question; });
     const paths = readPaths(checked.items, questionOf);
+    const endTone = decisionEndTone(endToneSpec, paths);
     const { items, outline } = assemble(checked, canvasesWithMedia(built, media), questions, paths);
     const pkg = {
         format: gamePkg.FORMAT,
@@ -140,7 +148,8 @@ export async function buildGame(spec, { baseDir, raster }) {
         game: { ...settings, ...(image ? { image_url: image } : {}) },
         bank: { questions: questions.map(q => q.question) },
         items,
-        ...(paths ? { decisionTree: paths.tree } : {}),
+        // El tono va fuera de "game", como lo exporta XiRo (las instalaciones sin el ajuste lo ignoran)
+        ...(paths ? { decisionTree: paths.tree, decisionEndTone: endTone } : {}),
         media: media.table
     };
     const text = JSON.stringify(pkg);

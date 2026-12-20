@@ -26,6 +26,12 @@
     "common.decisions.player_repeat": "Nadie ha votado: votad otra vez",
     "common.decisions.summary_title_solo": "Tu camino",
     "common.decisions.how_player": "lo elegiste tú",
-    "common.decisions.solo_repeat": "No has votado: vota otra vez"
+    "common.decisions.solo_repeat": "No has votado: vota otra vez",
+    "common.decisions.how_percent": "{percent} % de los votos",
+    "common.decisions.final": "Final",
+    "common.decisions.mine_won": "Tu voto ganó",
+    "common.decisions.mine_other": "Tu voto: {option}",
+    "common.decisions.summary_end_note": "La partida ha terminado",
+    "common.decisions.summary_exit": "Salir"
   }
 }

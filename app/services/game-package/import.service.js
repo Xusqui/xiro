@@ -131,6 +131,7 @@ async function createGame(client, pkg, { owner, pin, questionIds }) {
         created_by_user_id: ownerUserId,
         // Formato 2: el árbol del juego con decisiones (undefined en los lineales: no se escribe)
         decision_tree: pkg.decisionTree || undefined,
+        decision_end_tone: pkg.decisionTree ? pkg.decisionEndTone || 'calm' : undefined,
         questions: gameRows(pkg.items, questionIds)
     });
     return { gameId: row.id, gameName: name };

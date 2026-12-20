@@ -14,10 +14,12 @@ const { DEFAULTS: RANDOM_POINTS_DEFAULTS } = require('./random-points-config.ser
 const { insertCustomGameQuestion, keepExistingQuestions } = require('./custom-game-slides');
 const {
     writeDecisionTree,
+    writeDecisionEndTone,
     writeNodeKeys,
     assertDecisionContent,
     assertEditorSendsTree,
-    getCustomGameDecisionTree
+    getCustomGameDecisionTree,
+    getCustomGameDecisionEnding
 } = require('./custom-game-decision-tree');
 
 /**
@@ -194,6 +196,7 @@ async function insertCustomGame(client, data) {
     const kept = await insertKeptQuestions(client, customGameId, questions);
     await writeSlideTheme(client, customGameId, data.slide_theme);
     await writeDecisionTree(client, customGameId, data.decision_tree);
+    await writeDecisionEndTone(client, customGameId, data.decision_end_tone);
     return { ...hideLaunchPasswordHash(result.rows[0]), removedQuestions: kept.removed };
 }
 
@@ -346,6 +349,7 @@ async function updateCustomGame(customGameId, data, actorUserId = null) {
         const kept = await insertKeptQuestions(client, customGameId, questions);
         await writeSlideTheme(client, customGameId, data.slide_theme);
         await writeDecisionTree(client, customGameId, data.decision_tree);
+        await writeDecisionEndTone(client, customGameId, data.decision_end_tone);
 
         await client.query('COMMIT');
 
@@ -491,5 +495,6 @@ module.exports = {
     updateCustomGame,
     deleteCustomGame,
     getCustomGameQuestionsForPlay,
-    getCustomGameDecisionTree
+    getCustomGameDecisionTree,
+    getCustomGameDecisionEnding
 };

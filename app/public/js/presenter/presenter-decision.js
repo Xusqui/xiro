@@ -55,7 +55,8 @@ export function renderPathSummary() {
     view()?.clear();
     lobbyMain.style.display = 'flex';
     lobbyMain.innerHTML = '';
-    const box = view()?.showSummary(pathSummary, lobbyMain);
+    // Panel oscuro propio para el proyector, sobre el fondo del presentador
+    const box = view()?.showSummary(pathSummary, lobbyMain, { stage: true });
     const button = document.createElement('button');
     button.type = 'button';
     button.dataset.presenterAction = 'conclude-and-home';

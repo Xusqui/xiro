@@ -26,6 +26,12 @@
     "common.decisions.player_repeat": "Ninguén votou: votade outra vez",
     "common.decisions.summary_title_solo": "O teu camiño",
     "common.decisions.how_player": "escolléchelo ti",
-    "common.decisions.solo_repeat": "Non votaches: vota outra vez"
+    "common.decisions.solo_repeat": "Non votaches: vota outra vez",
+    "common.decisions.how_percent": "{percent} % dos votos",
+    "common.decisions.final": "Final",
+    "common.decisions.mine_won": "O teu voto gañou",
+    "common.decisions.mine_other": "O teu voto: {option}",
+    "common.decisions.summary_end_note": "A partida rematou",
+    "common.decisions.summary_exit": "Saír"
   }
 }

@@ -1,8 +1,8 @@
 {
-  "xiro": "3.23.2",
-  "commit": "0100828b 2026-12-15",
+  "xiro": "3.24.1",
+  "commit": "c4d09b93 2026-12-20",
   "joi": "18.3.1",
-  "syncedAt": "2026-12-18T07:36:00.882Z",
+  "syncedAt": "2026-12-20T10:27:30.324Z",
   "files": [
     "public/js/core/slide-package.js",
     "public/js/core/slide-canvas-model.js",

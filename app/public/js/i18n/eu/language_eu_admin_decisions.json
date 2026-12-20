@@ -84,6 +84,10 @@
     "admin.decisions.ai_working": "Sortzen… minutu bat iraun dezake",
     "admin.decisions.ai_failed": "Ezin izan da sortu",
     "admin.decisions.ai_only_empty": "IAk joko osoa sortzen du: erabili joko hutsarekin",
-    "admin.decisions.ai_done": "Eginda: {n} urrats. Inkestak «{bank}» bankuan daude."
+    "admin.decisions.ai_done": "Eginda: {n} urrats. Inkestak «{bank}» bankuan daude.",
+    "admin.decisions.end_tone": "Amaierako tonua",
+    "admin.decisions.end_tone_help": "Nola ixten den egindako bidea amaitzean",
+    "admin.decisions.end_tone_calm": "Soila",
+    "admin.decisions.end_tone_celebrate": "Ospakizuna"
   }
 }

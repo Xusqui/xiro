@@ -152,6 +152,7 @@ function buildSyncedGameState(roomId, gameState, existing) {
         // Juegos con decisiones: catálogo de pasos y camino jugado (null en los lineales)
         decisionTree: firstDefined(gameState.decisionTree, existing?.decisionTree, null),
         decisionPath: firstDefined(gameState.decisionPath, existing?.decisionPath, null),
+        decisionEnding: firstDefined(gameState.decisionEnding, existing?.decisionEnding, null),
         _epoch: firstDefined(gameState._epoch, 1)
     };
 }
@@ -204,6 +205,7 @@ function buildLightGameState(roomId, gameState) {
         currentRandomPoints: firstDefined(gameState.currentRandomPoints, null),
         decisionTree: gameState.decisionTree ?? null,
         decisionPath: gameState.decisionPath ?? null,
+        decisionEnding: gameState.decisionEnding ?? null,
         gameStartTime,
         questionStartTime,
         _epoch: 1

@@ -22,7 +22,7 @@ const {
     mergeCanonicalScores
 } = require('../../sockets/utils/SessionSnapshot');
 const { calculateMaxPossibleScore } = require('../../domain/services/MaxScoreCalculator');
-const { buildPathSummary, snapshotPlayedPath } = require('../../domain/services/DecisionPathSummary');
+const { buildPathSummary, buildPathEnding, snapshotPlayedPath } = require('../../domain/services/DecisionPathSummary');
 const { reserveGameEnd, markGameEndDone } = require('../../sockets/utils/EndGameClaim');
 const { sendFinalPositions, cleanupGame } = require('../../sockets/utils/GameCleanupManager');
 const { clearGameTimer } = require('../../state/globalState');
@@ -170,7 +170,8 @@ class EndGameUseCase {
                 reason,
                 timestamp: Date.now(),
                 maxPossibleScore,
-                decisionSummary: buildPathSummary(playedPath) || undefined
+                decisionSummary: buildPathSummary(playedPath) || undefined,
+                decisionEnding: buildPathEnding(playedPath) || undefined
             })
         );
     }

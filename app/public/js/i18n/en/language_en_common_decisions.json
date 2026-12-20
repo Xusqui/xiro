@@ -26,6 +26,12 @@
     "common.decisions.player_repeat": "Nobody voted: vote again",
     "common.decisions.summary_title_solo": "Your path",
     "common.decisions.how_player": "chosen by you",
-    "common.decisions.solo_repeat": "You didn't vote: vote again"
+    "common.decisions.solo_repeat": "You didn't vote: vote again",
+    "common.decisions.how_percent": "{percent}% of the votes",
+    "common.decisions.final": "End",
+    "common.decisions.mine_won": "Your vote won",
+    "common.decisions.mine_other": "Your vote: {option}",
+    "common.decisions.summary_end_note": "The game is over",
+    "common.decisions.summary_exit": "Leave"
   }
 }

@@ -183,7 +183,7 @@ async function cargarEditorJuegoPersonalizado(id) {
             url_recurso: q.url_recurso
         }));
         window.XiroCanvasEditor.gameTheme.load(data.game.slide_theme);
-        XiroCustomDecisions.load(data.game.decision_tree);
+        XiroCustomDecisions.load(data.game.decision_tree, data.game.decision_end_tone);
         await renderEditorJuegoPersonalizado(data.game, banksRequest);
     } catch (err) {
         console.error('Error cargando juego personalizado:', err);
@@ -683,6 +683,7 @@ async function guardarJuegoPersonalizado() {
         image_url: form.imageUrl,
         slide_theme: window.XiroCanvasEditor.gameTheme.forSave(),
         decision_tree: decisionTree,
+        decision_end_tone: XiroCustomDecisions.endTone(),
         ...randomPoints,
         questions: currentCustomGameQuestions.map(_customSlideForSave)
     };

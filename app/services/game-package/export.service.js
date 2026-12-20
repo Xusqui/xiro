@@ -94,7 +94,8 @@ function draftPackage(data, { appVersion, now }) {
         game: gameSettings(data.game),
         ...(questions.length > 0 ? { bank: { questions } } : {}),
         items,
-        ...(tree ? { decisionTree: tree } : {})
+        // El tono va fuera de `game`: una instalación que lee el formato 2 sin este ajuste lo ignora
+        ...(tree ? { decisionTree: tree, decisionEndTone: data.game.decision_end_tone || 'calm' } : {})
     };
 }
 

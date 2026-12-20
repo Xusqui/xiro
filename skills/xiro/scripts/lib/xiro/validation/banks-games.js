@@ -21,6 +21,9 @@ const { themeSchema } = require('../application/validators/CanvasThemeValidator'
 const { slideHowToSchema } = require('../application/validators/HowToSlideValidator');
 const { decisionTreeSchema, nodeKeySchema } = require('./decision-tree-schema');
 
+// Tono del final de un juego con decisiones: sobrio o celebración
+const decisionEndToneSchema = Joi.string().valid('calm', 'celebrate');
+
 // Dos elementos no pueden ocupar el mismo nodo del árbol; los que no tienen nodo no cuentan
 const customGameItemsSchema = () =>
     Joi.array().items(customGameQuestionSchema).unique('node_key', { ignoreUndefined: true });
@@ -182,6 +185,8 @@ const createCustomGameSchema = Joi.object({
     slide_theme: themeSchema.allow(null).optional(),
     // Árbol del juego con decisiones; null = lineal, sin el campo = no se toca
     decision_tree: decisionTreeSchema.allow(null).optional(),
+    // Tono del final del camino (juegos con decisiones); sin el campo = no se toca
+    decision_end_tone: decisionEndToneSchema.optional(),
     questions: customGameItemsSchema().min(0).optional().messages({
         'array.min': 'Debe haber al menos una pregunta o comentario'
     })
@@ -203,6 +208,7 @@ const updateCustomGameSchema = Joi.object({
     ...randomPointsFields,
     slide_theme: themeSchema.allow(null).optional(),
     decision_tree: decisionTreeSchema.allow(null).optional(),
+    decision_end_tone: decisionEndToneSchema.optional(),
     questions: customGameItemsSchema().min(1).required().messages({
         'array.min': 'Debe haber al menos una pregunta o comentario'
     })

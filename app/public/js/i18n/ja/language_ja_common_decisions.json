@@ -26,6 +26,12 @@
     "common.decisions.player_repeat": "投票がありませんでした：もう一度投票してください",
     "common.decisions.summary_title_solo": "あなたの道のり",
     "common.decisions.how_player": "あなたが選択",
-    "common.decisions.solo_repeat": "投票がありませんでした：もう一度投票してください"
+    "common.decisions.solo_repeat": "投票がありませんでした：もう一度投票してください",
+    "common.decisions.how_percent": "投票の{percent}%",
+    "common.decisions.final": "ゴール",
+    "common.decisions.mine_won": "あなたの票が勝ちました",
+    "common.decisions.mine_other": "あなたの票：{option}",
+    "common.decisions.summary_end_note": "ゲームは終了しました",
+    "common.decisions.summary_exit": "退出する"
   }
 }

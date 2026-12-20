@@ -88,12 +88,14 @@ window.TVApp.Decisions = (function () {
         if (!summary || !main || !view()) return false;
         view().clear();
         main.innerHTML = '';
-        var box = view().showSummary(summary, main);
+        var box = view().showSummary(summary, main, { stage: true });
         var button = document.createElement('button');
         button.className = 'btn-next xds-summary__home';
         button.setAttribute('data-tv-action', 'concluir-y-volver');
-        button.textContent = 'Volver a Selección';
+        button.textContent = showGamesLabel();
         (box || main).appendChild(button);
+        // Fin del camino: no queda paso al que volver
+        if (window.TVApp.SlideNav) window.TVApp.SlideNav.syncPrevButton(false);
         return true;
     }
 
@@ -111,6 +113,12 @@ window.TVApp.Decisions = (function () {
         socket.on('decision-path-summary', function (data) {
             state().pathSummary = data;
         });
+    }
+
+    /** Mismo texto que el botón del presentador (en la TV, _t puede faltar). */
+    function showGamesLabel() {
+        if (typeof window._t === 'function') return window._t('presenter.podio.show_games', null, 'Mostrar juegos');
+        return 'Mostrar juegos';
     }
 
     return {

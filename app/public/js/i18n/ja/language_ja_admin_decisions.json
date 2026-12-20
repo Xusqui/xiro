@@ -84,6 +84,10 @@
     "admin.decisions.ai_working": "生成中… 1分ほどかかることがあります",
     "admin.decisions.ai_failed": "生成できませんでした",
     "admin.decisions.ai_only_empty": "AIはゲーム全体を作成します。空のゲームで使ってください",
-    "admin.decisions.ai_done": "完了：{n} ステップ。アンケートはバンク「{bank}」にあります。"
+    "admin.decisions.ai_done": "完了：{n} ステップ。アンケートはバンク「{bank}」にあります。",
+    "admin.decisions.end_tone": "エンディングの雰囲気",
+    "admin.decisions.end_tone_help": "最後にたどった道をどう締めくくるか",
+    "admin.decisions.end_tone_calm": "落ち着いた",
+    "admin.decisions.end_tone_celebrate": "お祝い"
   }
 }

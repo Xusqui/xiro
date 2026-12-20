@@ -84,6 +84,10 @@
     "admin.decisions.ai_working": "Generating… it can take a minute",
     "admin.decisions.ai_failed": "It could not be generated",
     "admin.decisions.ai_only_empty": "The AI creates the whole game: use it with an empty game",
-    "admin.decisions.ai_done": "Done: {n} steps. The surveys are in the bank “{bank}”."
+    "admin.decisions.ai_done": "Done: {n} steps. The surveys are in the bank “{bank}”.",
+    "admin.decisions.end_tone": "Ending tone",
+    "admin.decisions.end_tone_help": "How the path travelled closes at the end",
+    "admin.decisions.end_tone_calm": "Calm",
+    "admin.decisions.end_tone_celebrate": "Celebration"
   }
 }

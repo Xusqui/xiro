@@ -84,6 +84,10 @@
     "admin.decisions.ai_working": "Wird erstellt … das kann eine Minute dauern",
     "admin.decisions.ai_failed": "Konnte nicht erstellt werden",
     "admin.decisions.ai_only_empty": "Die KI erstellt das ganze Spiel: nutze sie bei einem leeren Spiel",
-    "admin.decisions.ai_done": "Fertig: {n} Schritte. Die Umfragen sind in der Sammlung „{bank}“."
+    "admin.decisions.ai_done": "Fertig: {n} Schritte. Die Umfragen sind in der Sammlung „{bank}“.",
+    "admin.decisions.end_tone": "Ton des Endes",
+    "admin.decisions.end_tone_help": "Wie der zurückgelegte Weg am Ende abschließt",
+    "admin.decisions.end_tone_calm": "Schlicht",
+    "admin.decisions.end_tone_celebrate": "Feier"
   }
 }

@@ -1,0 +1,88 @@
+/*
+ * Resumen del camino en presentador y TV (core/decision-summary-view.js con { stage: true }): panel oscuro
+ * propio sobre cualquier fondo, centrado y con letra para proyector. Va después de decision-summary.css.
+ * Lo carga tv.html: sin variables CSS, sin gap ni inset (webOS 3.5).
+ */
+
+.xds-summary--stage {
+    max-width: 1200px;
+    height: auto;
+    max-height: 100%;
+    margin: auto;
+    padding: 48px 56px;
+    border-radius: 20px;
+    background: rgba(20, 13, 34, 0.94);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.xds-summary--stage .xds-summary__heading {
+    font-size: 56px;
+}
+
+.xds-summary--stage .xds-summary__game {
+    font-size: 26px;
+}
+
+.xds-summary--stage .xds-summary__list {
+    max-width: none;
+}
+
+.xds-summary--stage .xds-summary__step {
+    font-size: 20px;
+}
+
+.xds-summary--stage .xds-summary__choice {
+    font-size: 34px;
+}
+
+.xds-summary--stage .xds-summary__context,
+.xds-summary--stage .xds-summary__how {
+    font-size: 22px;
+}
+
+.xds-summary--stage.xds-summary--compact .xds-summary__choice {
+    font-size: 26px;
+}
+
+.xds-summary--stage .xds-summary__home {
+    font-size: 22px;
+    padding: 14px 40px;
+}
+
+/* Proyector o TV de 720 px de alto: todo el camino y la salida caben sin desplazar */
+@media (max-height: 800px) {
+    .xds-summary--stage {
+        padding: 28px 40px;
+    }
+
+    .xds-summary--stage .xds-summary__heading {
+        margin-bottom: 16px;
+        font-size: 42px;
+    }
+
+    .xds-summary--stage .xds-summary__game {
+        margin: -10px 0 18px;
+        font-size: 22px;
+    }
+
+    .xds-summary--stage .xds-summary__item {
+        padding-bottom: 14px;
+    }
+
+    .xds-summary--stage .xds-summary__item--end {
+        padding-bottom: 4px;
+    }
+
+    .xds-summary--stage .xds-summary__choice {
+        font-size: 28px;
+    }
+
+    .xds-summary--stage .xds-summary__context,
+    .xds-summary--stage .xds-summary__how {
+        font-size: 20px;
+    }
+
+    .xds-summary--stage .xds-summary__home {
+        margin-top: 16px;
+    }
+}

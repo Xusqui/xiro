@@ -11,7 +11,8 @@
     const FORMAT = 'xiro-game';
     // Una instalación anterior responde GAME_PACKAGE_TOO_NEW en vez de perder datos. Los juegos lineales
     // se escriben en la 1 (la leen todas las instalaciones); solo los juegos con decisiones, en la 2,
-    // que añade `decisionTree` y la clave de nodo (`node_key`) de cada elemento.
+    // que añade `decisionTree`, `decisionEndTone` (tono del final, opcional) y la clave de nodo (`node_key`)
+    // de cada elemento.
     const LINEAR_FORMAT_VERSION = 1;
     const DECISION_FORMAT_VERSION = 2;
     const FORMAT_VERSION = DECISION_FORMAT_VERSION;

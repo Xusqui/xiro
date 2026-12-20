@@ -29,6 +29,18 @@ async function writeDecisionTree(client, customGameId, tree) {
 }
 
 /**
+ * Guarda el tono del final (calm o celebrate, ya validado). undefined no lo toca: un editor
+ * desactualizado no debe cambiarlo.
+ * @param {Object} client - Cliente pg de la transacción
+ * @param {number} customGameId - ID del juego
+ * @param {string|undefined} tone - Tono del final
+ */
+async function writeDecisionEndTone(client, customGameId, tone) {
+    if (tone === undefined) return;
+    await client.query('UPDATE custom_games SET decision_end_tone = $1 WHERE id = $2', [tone, customGameId]);
+}
+
+/**
  * Guarda la clave de nodo de cada elemento ya insertado, en una sola consulta. La posición de cada
  * fila es su índice en `questions` (las filas se acaban de insertar en ese orden).
  * @param {Object} client - Cliente pg de la transacción
@@ -115,10 +127,25 @@ async function getCustomGameDecisionTree(customGameId, queryable = pool) {
     return result.rows[0]?.decision_tree ?? null;
 }
 
+/**
+ * Final de un juego con decisiones: nombre del juego y tono del final (calm o celebrate; sin valor, calm).
+ * @param {number} customGameId - ID del juego
+ * @param {Object} [queryable=pool] - Pool o cliente pg
+ * @returns {Promise<{title: string, tone: string}|null>} null si el juego no existe
+ */
+async function getCustomGameDecisionEnding(customGameId, queryable = pool) {
+    const result = await queryable.query('SELECT name, decision_end_tone FROM custom_games WHERE id = $1', [customGameId]);
+    const row = result.rows[0];
+    if (!row) return null;
+    return { title: row.name || '', tone: row.decision_end_tone === 'celebrate' ? 'celebrate' : 'calm' };
+}
+
 module.exports = {
     writeDecisionTree,
+    writeDecisionEndTone,
     writeNodeKeys,
     assertDecisionContent,
     assertEditorSendsTree,
-    getCustomGameDecisionTree
+    getCustomGameDecisionTree,
+    getCustomGameDecisionEnding
 };

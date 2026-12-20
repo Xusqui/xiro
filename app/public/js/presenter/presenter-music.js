@@ -82,7 +82,19 @@ function bindSocket(socket, music) {
         if (!data?.review) music.reveal();
     });
     socket.on('trivial-game-started', () => music.board());
-    socket.on('game-ended', () => music.podium());
+    // Juego con decisiones: el resumen llega antes que game-ended y trae el tono del final del juego
+    let decisionEndTone = null;
+    socket.on('decision-path-summary', data => {
+        decisionEndTone = data?.tone || 'calm';
+    });
+    socket.on('game-started', () => {
+        decisionEndTone = null;
+    });
+    socket.on('game-ended', () => {
+        // «Sobrio»: se queda el fondo tranquilo; «Celebración» y los juegos lineales, cierre del podio
+        if (decisionEndTone === 'calm') music.slide();
+        else music.podium();
+    });
     socket.on('trivial-winner', () => music.podium());
     socket.on('game-abandoned', () => music.stop());
     socket.on('reconnected-success', snapshot => onReconnected(snapshot, music, onQuestion));

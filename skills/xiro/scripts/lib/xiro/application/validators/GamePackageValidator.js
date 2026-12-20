@@ -33,6 +33,7 @@ const envelopeSchema = Joi.object({
     items: Joi.array().items(Joi.object().unknown(true)).min(1).max(GP.MAX_ITEMS).required(),
     // Formato 2: juego con decisiones (la forma la comprueba game-package-decisions.js)
     decisionTree: Joi.object().unknown(true).allow(null),
+    decisionEndTone: Joi.string().valid('calm', 'celebrate'),
     media: Joi.object().default({})
 }).unknown(true);
 
@@ -165,10 +166,10 @@ function validateGamePackage(data) {
     checkMediaRefs(ctx, envelope, envelope.media);
     const decisionTree = checkDecisionTree(envelope, ctx.errors);
     if (ctx.errors.length > 0) return { value: null, errors: ctx.errors };
-    const { format, formatVersion, generator, exportedAt, media } = envelope;
+    const { format, formatVersion, generator, exportedAt, media, decisionEndTone } = envelope;
     const bank = { questions: bankQuestions };
     return {
-        value: { format, formatVersion, generator, exportedAt, game, bank, items, decisionTree, media },
+        value: { format, formatVersion, generator, exportedAt, game, bank, items, decisionTree, decisionEndTone, media },
         errors: []
     };
 }

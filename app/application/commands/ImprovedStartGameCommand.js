@@ -97,7 +97,7 @@ class ImprovedStartGameCommand extends Command {
         };
     }
 
-    async _prepareGameState({ pin, roomId, customGame, questions, playersInLobby, decisionTree }) {
+    async _prepareGameState({ pin, roomId, customGame, questions, playersInLobby, decisionTree, decisionEnding }) {
         const { type, id } = customGame;
         const [streakConfig, randomPointsConfig, shuffleQuestions] = await Promise.all([
             getStreakConfig(type, id),
@@ -121,6 +121,8 @@ class ImprovedStartGameCommand extends Command {
         if (decisionStart) {
             gameState.decisionTree = decisionStart.decisionTree;
             gameState.decisionPath = decisionStart.decisionPath;
+            // Nombre del juego y tono del final: acompañan al resumen del camino al terminar
+            gameState.decisionEnding = decisionEnding || null;
         }
         return { preparedQuestions, gameState };
     }
@@ -212,7 +214,8 @@ class ImprovedStartGameCommand extends Command {
             customGame,
             questions,
             playersInLobby,
-            decisionTree: decision.tree
+            decisionTree: decision.tree,
+            decisionEnding: decision.ending
         });
 
         const runtime = { activeGames, lobbyPlayers, metrics, syncBus };
@@ -225,16 +228,17 @@ class ImprovedStartGameCommand extends Command {
      * Juego con decisiones: se vuelve a comprobar al empezar, porque el banco puede cambiar después de
      * abrir la sala.
      * @private
-     * @returns {Promise<{blocked: ?Object, tree: ?Object}>} blocked: motivo si no se puede lanzar;
-     *   tree: el árbol del juego (null si es lineal)
+     * @returns {Promise<{blocked: ?Object, tree: ?Object, ending: ?Object}>} blocked: motivo si no se puede
+     *   lanzar; tree: el árbol del juego (null si es lineal); ending: nombre del juego y tono del final
      */
     async _decisionLaunch(customGame, questions, isTeamMode) {
-        if (customGame.type !== 'custom_game') return { blocked: null, tree: null };
+        if (customGame.type !== 'custom_game') return { blocked: null, tree: null, ending: null };
         const tree = await dbService.getCustomGameDecisionTree(customGame.id);
         const problem = decisionLaunchProblem({ tree, items: questions });
         // Sin puntos, el equipo no influye: estos juegos no se juegan por equipos (decisión 18)
         const teamsProblem = tree && isTeamMode ? DECISION_TEAMS_UNAVAILABLE : null;
-        return { blocked: problem || teamsProblem, tree: tree || null };
+        const ending = tree ? await dbService.getCustomGameDecisionEnding(customGame.id) : null;
+        return { blocked: problem || teamsProblem, tree: tree || null, ending };
     }
 
     /**

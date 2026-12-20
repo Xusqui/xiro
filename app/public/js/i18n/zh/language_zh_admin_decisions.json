@@ -84,6 +84,10 @@
     "admin.decisions.ai_working": "正在生成… 可能需要一分钟",
     "admin.decisions.ai_failed": "无法生成",
     "admin.decisions.ai_only_empty": "AI 会创建整个游戏：请在空游戏中使用",
-    "admin.decisions.ai_done": "完成：{n} 个步骤。问卷在题库“{bank}”中。"
+    "admin.decisions.ai_done": "完成：{n} 个步骤。问卷在题库“{bank}”中。",
+    "admin.decisions.end_tone": "结尾风格",
+    "admin.decisions.end_tone_help": "结束时走过的路径如何收尾",
+    "admin.decisions.end_tone_calm": "简洁",
+    "admin.decisions.end_tone_celebrate": "庆祝"
   }
 }

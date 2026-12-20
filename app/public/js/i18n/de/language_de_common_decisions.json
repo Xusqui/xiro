@@ -26,6 +26,12 @@
     "common.decisions.player_repeat": "Niemand hat abgestimmt: Stimmt noch einmal ab",
     "common.decisions.summary_title_solo": "Dein Weg",
     "common.decisions.how_player": "von dir gewählt",
-    "common.decisions.solo_repeat": "Du hast nicht abgestimmt: Stimm noch einmal ab"
+    "common.decisions.solo_repeat": "Du hast nicht abgestimmt: Stimm noch einmal ab",
+    "common.decisions.how_percent": "{percent} % der Stimmen",
+    "common.decisions.final": "Ende",
+    "common.decisions.mine_won": "Deine Stimme hat gewonnen",
+    "common.decisions.mine_other": "Deine Stimme: {option}",
+    "common.decisions.summary_end_note": "Das Spiel ist vorbei",
+    "common.decisions.summary_exit": "Verlassen"
   }
 }

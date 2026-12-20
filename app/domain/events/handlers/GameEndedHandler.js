@@ -35,7 +35,8 @@ class GameEndedHandler extends EventHandler {
             duration,
             playerCount,
             maxPossibleScore,
-            decisionSummary
+            decisionSummary,
+            decisionEnding
         } = event.payload || event;
         const actualRoomId = roomId || gameId;
         const actualRanking = finalRanking || ranking;
@@ -55,7 +56,7 @@ class GameEndedHandler extends EventHandler {
             }
 
             // 1. Emitir resultados finales a todos (el resumen del camino, antes que el ranking)
-            this.broadcastPathSummary(actualRoomId, decisionSummary);
+            this.broadcastPathSummary(actualRoomId, decisionSummary, decisionEnding);
             await this.broadcastFinalResults(actualRoomId, actualRanking, stats, duration, maxPossibleScore);
 
             // 2. Persistir estadísticas finales
@@ -85,10 +86,11 @@ class GameEndedHandler extends EventHandler {
      * 'game-ended', como 'game-max-score'. Los juegos lineales no lo reciben.
      * @param {string} roomId - ID de sesión
      * @param {?Array<Object>} decisionSummary - Pasos de buildPathSummary
+     * @param {?{title: string, tone: string}} [decisionEnding] - Nombre del juego y tono del final (buildPathEnding)
      */
-    broadcastPathSummary(roomId, decisionSummary) {
+    broadcastPathSummary(roomId, decisionSummary, decisionEnding) {
         if (!Array.isArray(decisionSummary)) return;
-        const payload = { steps: decisionSummary };
+        const payload = { steps: decisionSummary, ...(decisionEnding || {}) };
         this.io.to(`${roomId}:players`).emit('decision-path-summary', payload);
         this.io.to(`${roomId}:presenter`).emit('decision-path-summary', payload);
     }

@@ -84,6 +84,10 @@
     "admin.decisions.ai_working": "Generant… pot trigar un minut",
     "admin.decisions.ai_failed": "No s'ha pogut generar",
     "admin.decisions.ai_only_empty": "La IA crea el joc sencer: fes-la servir amb el joc buit",
-    "admin.decisions.ai_done": "Fet: {n} passos. Les enquestes són al banc «{bank}»."
+    "admin.decisions.ai_done": "Fet: {n} passos. Les enquestes són al banc «{bank}».",
+    "admin.decisions.end_tone": "To del final",
+    "admin.decisions.end_tone_help": "Com es tanca el camí recorregut en acabar",
+    "admin.decisions.end_tone_calm": "Sobri",
+    "admin.decisions.end_tone_celebrate": "Celebració"
   }
 }

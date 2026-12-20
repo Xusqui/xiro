@@ -16,6 +16,7 @@ import {
 import { getRememberedReveal, timeUpScreenHtml } from './player-reveal-correct.js?v=20261119180000';
 import { renderLastRankingSince } from './player-results.js?v=20260922172926';
 import { noteSurveyVote } from './player-survey-results.js?v=20261021120000';
+import { noteDecisionVote, discardDecisionVote } from './player-decision.js?v=20261217120000';
 import { reconnectScreenHtml } from './player-reconnect-view.js?v=20261207120000';
 import {
     getPin,
@@ -55,12 +56,14 @@ export function enviarRespuesta(i) {
 
     setHaRespondido(true);
     noteSurveyVote(i);
+    // Juego con decisiones: el voto se apunta ya y se descarta si el servidor no lo cuenta
+    const decisionVote = noteDecisionVote(i);
 
     const payload = getSessionId()
         ? { sessionId: getSessionId(), nickname: getNickname(), index: i, requestId: createRequestId() }
         : { pin: getPin(), nickname: getNickname(), index: i, requestId: createRequestId() };
 
-    setPendingAnswer({ payload, index: i });
+    setPendingAnswer({ payload, index: i, decisionVote });
 
     // Mostrar spinner
     setBodyHTML(`
@@ -391,12 +394,14 @@ function showTimeUpAfterLateAutoSend() {
     if (renderRanking) renderRanking();
 }
 
-function handleFinalRejection(resp, pendingAnswer) {
+// sentAnswer: la respuesta de este ack; puede no ser ya la pendiente si empezó otra pregunta
+function handleFinalRejection(resp, pendingAnswer, sentAnswer) {
     if (!(resp && resp.ok === false)) return false;
     const reason = resp.reason || 'unknown';
     console.warn('❌ Respuesta rechazada por el servidor:', reason);
     if (!FINAL_REJECTION_REASONS.has(reason)) return false;
 
+    discardDecisionVote(sentAnswer?.decisionVote);
     setPendingAnswer(null);
     setHaRespondido(false);
 
@@ -444,6 +449,7 @@ function handleSubmitAck(err, resp, sentAnswer) {
     // Respuesta a una pregunta que ya pasó: la pantalla ya muestra la nueva, no hay nada que enseñar.
     // Solo se descarta si sigue siendo la pendiente (puede haber otra en curso de la pregunta nueva).
     if (resp && resp.reason === 'stale-question') {
+        discardDecisionVote(sentAnswer?.decisionVote);
         if (getPendingAnswer() === sentAnswer) {
             setPendingAnswer(null);
             setSendingAnswer(false);
@@ -463,7 +469,7 @@ function handleSubmitAck(err, resp, sentAnswer) {
         return;
     }
 
-    if (handleFinalRejection(resp, pendingAnswer)) return;
+    if (handleFinalRejection(resp, pendingAnswer, sentAnswer)) return;
 
     // Timeout de ack: puede estar procesada en servidor, evitar bucle de reconexión
     if (err && err.message && err.message.includes('timed out')) {

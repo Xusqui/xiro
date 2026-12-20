@@ -69,7 +69,7 @@
     "manual_admin.games.custom.select": "使用侧边选择器从任意题库中选取题目。",
     "manual_admin.games.custom.comment": "插入<strong>评论幻灯片</strong>，添加带有手动评分的辩论或暂停环节。",
     "manual_admin.games.custom.pdf": "<strong>导出为 PDF</strong> — 生成包含所有题目和正确答案的可打印 PDF。可从游戏列表或编辑器中使用。",
-    "manual_admin.games.custom.decisions": "<strong>带分支的游戏</strong>（设置 → 题目）：每次投票中得票最多的选项决定下一步。只接受投票、词云和幻灯片，并隐藏连胜和随机积分。开启后，各项按直线相连；通过<strong>打开路线图</strong>决定每个选项通向哪里：从选项拖到某一步，或使用其下拉列表。会形成循环的连接会被拒绝。可以保存未完成的内容，但有提醒时无法开始；如果题库中的投票有变，路线图会显示之前和现在的选项以便重新分配。游戏为空时，地图中的<strong>用 AI 创建</strong>会根据描述写出整个游戏：幻灯片、问卷和路线；问卷保存到新的题库中，点击保存之前游戏中不会保存任何内容。在地图中，<strong>开始</strong>方框标出第一步，鼠标滚轮可放大和缩小；移动某一步时，线条会跟着移动，绝不会从其他步骤后面穿过。",
+    "manual_admin.games.custom.decisions": "<strong>带分支的游戏</strong>（设置 → 题目）：每次投票中得票最多的选项决定下一步。只接受投票、词云和幻灯片，并隐藏连胜和随机积分。开启后，各项按直线相连；通过<strong>打开路线图</strong>决定每个选项通向哪里：从选项拖到某一步，或使用其下拉列表。会形成循环的连接会被拒绝。可以保存未完成的内容，但有提醒时无法开始；如果题库中的投票有变，路线图会显示之前和现在的选项以便重新分配。游戏为空时，地图中的<strong>用 AI 创建</strong>会根据描述写出整个游戏：幻灯片、问卷和路线；问卷保存到新的题库中，点击保存之前游戏中不会保存任何内容。在地图中，<strong>开始</strong>方框标出第一步，鼠标滚轮可放大和缩小；移动某一步时，线条会跟着移动，绝不会从其他步骤后面穿过。<strong>结尾风格</strong>决定走过的路径如何收尾：<strong>简洁</strong>（各站平静出现，背景音乐继续）或<strong>庆祝</strong>（最后一站伴随重音出现，并播放领奖台终曲）。",
     "manual_admin.games.trivial.title": "知识竞赛模式",
     "manual_admin.games.trivial.intro": "知识竞赛游戏最多可分为 <strong>6 个类别</strong>，每个类别对应不同颜色（以扇形表示）。队伍通过正确回答积累扇形片。",
     "manual_admin.games.trivial.create_title": "创建",

@@ -84,6 +84,10 @@
     "admin.decisions.ai_working": "Xerando… pode tardar un minuto",
     "admin.decisions.ai_failed": "Non se puido xerar",
     "admin.decisions.ai_only_empty": "A IA crea o xogo enteiro: úsaa co xogo baleiro",
-    "admin.decisions.ai_done": "Feito: {n} pasos. As enquisas están no banco «{bank}»."
+    "admin.decisions.ai_done": "Feito: {n} pasos. As enquisas están no banco «{bank}».",
+    "admin.decisions.end_tone": "Ton do final",
+    "admin.decisions.end_tone_help": "Como se pecha o camiño percorrido ao rematar",
+    "admin.decisions.end_tone_calm": "Sobrio",
+    "admin.decisions.end_tone_celebrate": "Celebración"
   }
 }

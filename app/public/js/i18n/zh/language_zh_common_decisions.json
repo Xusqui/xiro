@@ -26,6 +26,12 @@
     "common.decisions.player_repeat": "没有人投票：请再投一次",
     "common.decisions.summary_title_solo": "你的路线",
     "common.decisions.how_player": "由你选择",
-    "common.decisions.solo_repeat": "你没有投票：请再投一次"
+    "common.decisions.solo_repeat": "你没有投票：请再投一次",
+    "common.decisions.how_percent": "{percent}% 的票数",
+    "common.decisions.final": "终点",
+    "common.decisions.mine_won": "你的选择胜出",
+    "common.decisions.mine_other": "你的选择：{option}",
+    "common.decisions.summary_end_note": "游戏已结束",
+    "common.decisions.summary_exit": "离开"
   }
 }

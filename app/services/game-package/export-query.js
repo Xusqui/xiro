@@ -12,7 +12,8 @@ const GAME_SQL = `
     SELECT name, language, image_url, visible_to_presenter,
            use_streaks, streak_threshold, streak_bonus_percentage,
            use_double_streaks, double_streak_threshold, double_streak_bonus_percentage,
-           use_random_points, random_points_min, random_points_max, slide_theme, decision_tree
+           use_random_points, random_points_min, random_points_max, slide_theme, decision_tree,
+           decision_end_tone
     FROM custom_games WHERE id = $1`;
 
 const ITEMS_SQL = `

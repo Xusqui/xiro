@@ -73,11 +73,34 @@ async function checkFork(report, baseDir, raster) {
     if (linear.pkg.formatVersion !== 1 || 'decisionTree' in linear.pkg || linear.paths) report.fail('un juego sin caminos debe seguir en el formato 1');
 }
 
+/** Tono del final: sobrio por defecto, celebración si se pide, y solo en juegos con caminos. */
+async function checkEndTone(report, baseDir, raster) {
+    const calm = await buildGame(gameOf(fork()), { baseDir, raster });
+    const party = await buildGame({ ...gameOf(fork()), game: { name: 'Caminos', language: 'es', decision_end_tone: 'celebrate' } }, { baseDir, raster });
+    const toneInGame = 'decision_end_tone' in party.pkg.game;
+    if (calm.pkg.decisionEndTone !== 'calm' || party.pkg.decisionEndTone !== 'celebrate' || toneInGame) {
+        report.fail(`tono del final: sobrio ${calm.pkg.decisionEndTone}, celebración ${party.pkg.decisionEndTone}, dentro de game ${toneInGame}`);
+    } else report.ok('tono del final: sobrio por defecto y celebración fuera de "game"');
+    for (const [name, spec, expected] of [
+        ['tono desconocido', { ...gameOf(fork()), game: { name: 'Caminos', decision_end_tone: 'fiesta' } }, 'decision_end_tone'],
+        ['tono en un juego lineal', { game: { name: 'Lineal', decision_end_tone: 'calm' }, items: [{ slide }] }, 'decisiones']
+    ]) {
+        try {
+            await buildGame(spec, { baseDir, raster });
+            report.fail(`«${name}»: el generador lo aceptó`);
+        } catch (err) {
+            if (String(err.message).includes(expected)) report.ok(`«${name}»: rechazado`);
+            else report.fail(`«${name}»: el mensaje no menciona «${expected}»: ${err.message}`);
+        }
+    }
+}
+
 /**
  * @param {{ok: Function, fail: Function}} report
  * @param {{baseDir: string, raster: Object}} options - raster: el sustituto de Chrome de selftest-game.mjs
  */
 export async function checkGamePaths(report, { baseDir, raster }) {
     await checkFork(report, baseDir, raster);
+    await checkEndTone(report, baseDir, raster);
     await checkPathErrors(report, baseDir, raster);
 }

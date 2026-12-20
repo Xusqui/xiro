@@ -44,6 +44,10 @@ function summaryEntry(game, step, index) {
         title: titleOf(game.questions?.[index]),
         how: howDecided(decision),
         choice: option === null ? null : (optionTexts[option]?.text ?? null),
+        // Índice original de la opción elegida: las pantallas pintan la parada con el color de su tecla
+        option,
+        // Id de esa opción: el móvil sabe si ganó su voto aunque dos opciones tengan el mismo texto
+        optionId: option === null ? null : (game.decisionTree.steps?.[step.nodeKey]?.options?.[option]?.id ?? null),
         percent: percentOf(decision, option)
     };
 }
@@ -51,12 +55,30 @@ function summaryEntry(game, step, index) {
 /**
  * @param {Object} game - Partida terminada
  * @returns {Array<{number: number, round: string, title: string, how: ?string, choice: ?string,
- *   percent: ?number}>|null}
+ *   option: ?number, optionId: ?number, percent: ?number}>|null}
  *   null en los juegos lineales
  */
 function buildPathSummary(game) {
     if (!game?.decisionTree || !Array.isArray(game.decisionPath)) return null;
     return game.decisionPath.map((step, index) => summaryEntry(game, step, index));
+}
+
+const ENDING_TONES = Object.freeze(['calm', 'celebrate']);
+
+/**
+ * Final del camino: nombre del juego y tono (sobrio o celebración, ajuste del juego) que acompañan al resumen.
+ * Una partida sin estos datos (empezada antes de existir el ajuste) termina sobria y sin nombre.
+ *
+ * @param {Object} game - Partida terminada
+ * @returns {{title: string, tone: string}|null} null en los juegos lineales
+ */
+function buildPathEnding(game) {
+    if (!game?.decisionTree || !Array.isArray(game.decisionPath)) return null;
+    const ending = game.decisionEnding || {};
+    return {
+        title: typeof ending.title === 'string' ? ending.title : '',
+        tone: ENDING_TONES.includes(ending.tone) ? ending.tone : 'calm'
+    };
 }
 
 /**
@@ -75,4 +97,4 @@ function snapshotPlayedPath(game) {
     };
 }
 
-module.exports = { buildPathSummary, snapshotPlayedPath };
+module.exports = { buildPathSummary, buildPathEnding, snapshotPlayedPath };
