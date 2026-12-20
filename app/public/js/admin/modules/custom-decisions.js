@@ -49,19 +49,27 @@
 
     /** Tono del final elegido en el panel (o el cargado, si el panel no está pintado). */
     function endTone() {
-        const select = document.getElementById('customGameDecisionEndTone');
-        return normalizeTone(select ? select.value : state.tone);
+        const checked = document.querySelector('input[name="customGameDecisionEndTone"]:checked');
+        return normalizeTone(checked ? checked.value : state.tone);
+    }
+
+    // Una opción del grupo de radio (estilos en css/admin-decision-tone.css)
+    function toneOptionHtml(value, label) {
+        return `<label class="xdt-option">
+                                    <input type="radio" class="xdt-option__input" name="customGameDecisionEndTone" value="${value}"${state.tone === value ? ' checked' : ''}>
+                                    <span class="xdt-option__check" aria-hidden="true"></span>
+                                    <span class="xdt-option__text">${escapeHtml(label)}</span>
+                                </label>`;
     }
 
     function toneHtml() {
-        const option = (value, label) => `<option value="${value}"${state.tone === value ? ' selected' : ''}>${escapeHtml(label)}</option>`;
         return `
-                        <div class="xeh-row" id="customGameDecisionEndToneRow" title="${escapeHtml(text('end_tone_help', 'Cómo se cierra el camino recorrido al terminar'))}"${isOn() ? '' : ' hidden'}>
-                            <label class="xeh-row__label" for="customGameDecisionEndTone"><i class="fas fa-flag-checkered" aria-hidden="true"></i>${escapeHtml(text('end_tone', 'Tono del final'))}</label>
-                            <select id="customGameDecisionEndTone" class="xeh-input xeh-row__select">
-                                ${option('calm', text('end_tone_calm', 'Sobrio'))}
-                                ${option('celebrate', text('end_tone_celebrate', 'Celebración'))}
-                            </select>
+                        <div class="xeh-row xdt-row" id="customGameDecisionEndToneRow" title="${escapeHtml(text('end_tone_help', 'Cómo se cierra el camino recorrido al terminar'))}"${isOn() ? '' : ' hidden'}>
+                            <span class="xeh-row__label" id="customGameDecisionEndToneName"><i class="fas fa-flag-checkered" aria-hidden="true"></i>${escapeHtml(text('end_tone', 'Tono del final'))}</span>
+                            <div class="xdt-group" role="radiogroup" aria-labelledby="customGameDecisionEndToneName">
+                                ${toneOptionHtml('calm', text('end_tone_calm', 'Sobrio'))}
+                                ${toneOptionHtml('celebrate', text('end_tone_celebrate', 'Celebración'))}
+                            </div>
                         </div>`;
     }
 

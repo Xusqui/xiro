@@ -1,0 +1,80 @@
+/*
+ * «Tono del final» de los juegos con decisiones (admin/modules/custom-decisions.js): grupo de radio
+ * en una fila dentro del panel «Ajustes». Anillo gris grueso; la opción elegida pinta anillo, punto y
+ * texto con el color del editor (--xeh-accent / --xeh-ink de admin-editor-header.css).
+ * El radio nativo queda debajo, invisible pero enfocable: flechas, espacio y lector de pantalla siguen funcionando.
+ */
+
+/* En un panel estrecho baja el grupo entero, sin partir la etiqueta ni apilar las opciones */
+.xdt-row { flex-wrap: wrap; row-gap: 2px; }
+.xdt-row .xeh-row__label { white-space: nowrap; }
+
+.xdt-group {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-left: auto;
+}
+
+.xdt-option {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 36px;
+    color: #475569;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.xdt-option__input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.xdt-option__check {
+    position: relative;
+    flex: none;
+    width: 22px;
+    height: 22px;
+    border: 4px solid #64748b;
+    border-radius: 50%;
+    background: #ffffff;
+    transition: border-color 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Punto interior: crece al elegir la opción */
+.xdt-option__check::before {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    border-radius: 50%;
+    background: var(--xeh-accent, #2563eb);
+    transform: scale(0);
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.xdt-option:hover { color: #1e293b; }
+.xdt-option:hover .xdt-option__check { border-color: #334155; }
+
+.xdt-option__input:checked ~ .xdt-option__check { border-color: var(--xeh-accent, #2563eb); }
+.xdt-option__input:checked ~ .xdt-option__check::before { transform: scale(1); }
+.xdt-option__input:checked ~ .xdt-option__text { color: var(--xeh-ink, #1e40af); }
+
+.xdt-option__input:focus-visible ~ .xdt-option__check {
+    outline: 3px solid var(--xeh-accent, #2563eb);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .xdt-option,
+    .xdt-option__check,
+    .xdt-option__check::before { transition: none; }
+}

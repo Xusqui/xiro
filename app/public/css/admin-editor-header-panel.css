@@ -78,8 +78,6 @@
 /* Filas y botones que se ocultan con el atributo hidden (display propio gana a la hoja del navegador) */
 .xeh-row[hidden],
 .xeh-link-button[hidden] { display: none; }
-/* «Tono del final» del juego con decisiones */
-.xeh-row__select { width: auto; min-width: 150px; }
 
 .xeh-field { margin: 10px 0; }
 .xeh-row + .xeh-field { margin-top: 18px; }
