@@ -2,6 +2,28 @@
 
 ## 3.24.x
 
+### 3.24.2 — 2026-12-20 · `v3.24.2`
+- **fix(trivial):** arreglos de las partidas de prueba y de la revisión del 19 de diciembre
+  - Los autoguardados ya no vacían el registro ni pisan una partida ya cerrada
+  - El ganador se declara una sola vez aunque lo detecten dos rutas a la vez
+  - El presentador olvida la sesión al terminar y recupera el tablero al recargar
+  - Sin apodos en los logs de fin de partida
+  - El dado lo sortea el servidor; el giro termina aunque el navegador no avise
+  - En equipos, quien tiró recupera sus casillas al reconectar
+- **fix(logs):** no volcar los apodos del lobby en los logs de entrada
+  - El logger quita los campos *nick*, pero tres logs de la entrada al lobby
+  - volcaban la lista entera de apodos con otros nombres:
+  - «Players in lobby after join» (playersInLobby, JoinGameCommand)
+  - «JoinGameUseCase result» (playersInLobby, JoinLobbyHandler)
+  - «Emitting player-joined event» (players, JoinLobbyHandler)
+  - Se quitan las listas y quedan solo los recuentos. Los mensajes join-success y player-joined que reciben los clientes no cambian.
+- **feat(decisiones):** rehacer el resumen del camino y añadir el tono del final por juego
+  - La decisión es el título de cada parada y la pregunta, el contexto; «Final» en la última, porcentaje de votos y solo las excepciones.
+  - Cada parada con el color de la tecla elegida; versión compacta desde 5 pasos; aparición escalonada (webOS y movimiento reducido).
+  - Panel oscuro propio en presentador y TV, con el nombre del juego; la TV traduce «Mostrar juegos» y quita «Anterior» al terminar.
+  - Móvil: «Tu voto» en cada paso (por id de opción, también tras reconectar; se descarta si el servidor lo rechaza, aunque el rechazo llegue ya en la pregunta siguiente), aviso de fin y botón «Salir». Sin columna de puntos en estos juegos.
+  - Ajuste «Tono del final» (sobrio o celebración): migración, validación, panel, música del presentador, .xirogame y skill /xiro.
+
 ### 3.24.1 — 2026-12-19 · `v3.24.1`
 - **fix(partidas):** arreglos de las partidas de prueba del 18 y 19 de diciembre
   - Pausa, puntuaciones y guardado:
