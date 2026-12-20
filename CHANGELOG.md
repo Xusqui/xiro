@@ -2,6 +2,12 @@
 
 ## 3.24.x
 
+### 3.24.3 — 2026-12-20 · `v3.24.3`
+- **feat(admin):** «Tono del final» como radio en fila en vez de lista desplegable
+  - Sobrio y Celebración en una fila de radios: anillo gris grueso; la opción elegida pinta anillo, punto y texto con el color del editor.
+  - Radios nativos invisibles pero enfocables (flechas, foco visible, grupo con nombre para lectores de pantalla); sin animación con movimiento reducido.
+  - En un panel estrecho el grupo baja entero sin apilar las opciones. Hoja nueva admin-decision-tone.css.
+
 ### 3.24.2 — 2026-12-20 · `v3.24.2`
 - **fix(trivial):** arreglos de las partidas de prueba y de la revisión del 19 de diciembre
   - Los autoguardados ya no vacían el registro ni pisan una partida ya cerrada
