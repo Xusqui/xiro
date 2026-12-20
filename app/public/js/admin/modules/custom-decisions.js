@@ -19,6 +19,7 @@
         loadModel: async () => {
             // Literales a propósito: assetVersioning les añade ?v=<hash del contenido> al servirlos
             await import('/js/core/decision-tree.js');
+            await import('/js/core/slide-canvas-title.js');
             return import('/js/admin/decision-map/decision-map-model.js');
         },
         loadEditor: () => import('/js/admin/decision-map/decision-map-editor.js')

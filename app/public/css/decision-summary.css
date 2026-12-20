@@ -98,15 +98,16 @@
 
 .xds-summary__step,
 .xds-summary__choice,
-.xds-summary__context,
 .xds-summary__how,
 .xds-summary__mine {
     display: block;
 }
 
+/* Nombre de la parada: la pregunta o la diapositiva que se lanzó; puede ocupar varias líneas */
 .xds-summary__step {
     font-size: 15px;
     font-weight: 800;
+    line-height: 1.3;
 }
 
 .xds-summary__choice {
@@ -115,13 +116,6 @@
     font-size: 22px;
     font-weight: 800;
     line-height: 1.25;
-}
-
-.xds-summary__context {
-    margin-top: 4px;
-    color: #b8aecb;
-    font-size: 16px;
-    line-height: 1.35;
 }
 
 .xds-summary__how {
@@ -162,11 +156,7 @@
     min-height: 52px;
 }
 
-/* Caminos largos: una línea por parada, sin la pregunta */
-.xds-summary--compact .xds-summary__context {
-    display: none;
-}
-
+/* Caminos largos: paradas más juntas */
 .xds-summary--compact .xds-summary__item {
     padding-bottom: 12px;
 }

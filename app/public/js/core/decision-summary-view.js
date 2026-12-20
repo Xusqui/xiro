@@ -1,8 +1,9 @@
 /* eslint-disable no-var -- ES5 a propósito: tv.html debe funcionar en WebOS 3.5 */
 /**
  * @fileoverview Resumen del camino al final de un juego con decisiones (sustituye al podio), compartido por
- * presentador, TV, móvil y solitario. La decisión tomada es el texto principal de cada parada y la pregunta
- * queda de contexto; la última parada es el final; el porcentaje de votos sustituye a «por votación» y solo se
+ * presentador, TV, móvil y solitario. Cada parada se nombra con la pregunta o la diapositiva que se lanzó («Paso N»
+ * si no tiene título) y la decisión tomada es su texto principal; la última parada es el final; el porcentaje de
+ * votos sustituye a «por votación» y solo se
  * nombran las excepciones; cada parada lleva el color de la tecla elegida. Todo el texto entra con textContent:
  * lo escribe quien crea el juego. ES5 puro porque también lo carga tv.html.
  */
@@ -48,7 +49,8 @@
     }
 
     function stepLabel(step, isLast) {
-        var label = tr('step', 'Paso {n}', { n: step.number });
+        var title = typeof step.title === 'string' ? step.title.replace(/^\s+|\s+$/g, '') : '';
+        var label = title || tr('step', 'Paso {n}', { n: step.number });
         var round = ROUND_TEXT[step.round];
         if (round) label += ' · ' + tr(round[0], round[1]);
         return isLast ? label + ' · ' + tr('final', 'Final') : label;
@@ -96,9 +98,7 @@
         item.style.webkitAnimationDelay = delay;
         item.style.animationDelay = delay;
         item.appendChild(element('span', 'xds-summary__step', stepLabel(step, isLast)));
-        var hasChoice = hasText(step.choice);
-        appendText(item, 'xds-summary__choice', hasChoice ? step.choice : step.title);
-        if (hasChoice) appendText(item, 'xds-summary__context', step.title);
+        appendText(item, 'xds-summary__choice', step.choice);
         appendText(item, 'xds-summary__how', howText(step, settings.solo));
         appendText(item, 'xds-summary__mine', mineText(step, settings.mine));
         return item;

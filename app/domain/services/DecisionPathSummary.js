@@ -6,6 +6,8 @@
 
 'use strict';
 
+const { canvasTextTitle } = require('../../public/js/core/slide-canvas-title');
+
 const HOW_BY_KIND = Object.freeze({ winner: 'votes', runoff: 'runoff', repeat: 'repeat', manual: 'presenter' });
 
 function howDecided(decision) {
@@ -29,8 +31,9 @@ function percentOf(decision, option) {
     return Math.round((100 * (Number(chosen?.votes) || 0)) / total);
 }
 
+// Una diapositiva libre no guarda slide_title: se nombra como en el mapa de caminos, por su lienzo
 function titleOf(question) {
-    return question?.question_text || question?.slide_title || '';
+    return question?.question_text || question?.slide_title || canvasTextTitle(question?.slide_canvas);
 }
 
 function summaryEntry(game, step, index) {
