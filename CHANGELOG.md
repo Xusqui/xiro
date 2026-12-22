@@ -2,6 +2,15 @@
 
 ## 3.24.x
 
+### 3.24.6 — 2026-12-22 · `v3.24.6`
+- **fix(lint):** el generador de globales reconoce también «root.X = …»
+- **feat(partidas):** aviso antes de cerrar por inactividad y botón de terminar siempre visible
+  - Aviso «¿Sigues ahí?» con cuenta atrás de 60 s en presentador, mando, TV y modo solitario: cerrar o seguir jugando
+  - Intervalo de inactividad por defecto: 15 minutos
+  - Botón fijo «Terminar» / «Cerrar sala», sin palabra de confirmación
+  - El panel comprueba el rango de los valores antes de guardar
+  - Textos en 10 idiomas, manuales y docs/INACTIVITY_CLOSE.md
+
 ### 3.24.5 — 2026-12-22 · `v3.24.5`
 - **fix(standalone):** Ajuste automático del tamaño del enunciado y de las respuestas
 
