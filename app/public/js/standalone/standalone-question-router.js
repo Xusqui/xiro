@@ -55,6 +55,8 @@ globalThis.StandaloneQuestionRouter = (() => {
             ? QUESTION_RENDERERS[question.question_type]
             : QUESTION_RENDERERS.quiz;
         renderQuestion(container, question, actions);
+        // Solo diseño: si el script de ajuste no cargó, la pregunta se juega igual
+        globalThis.StandaloneTextFit?.fitQuestionScreen(container);
     }
 
     return { render, isSlide, hasQuestionRenderer };

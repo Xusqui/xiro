@@ -536,6 +536,8 @@ body:has(#xiro-unlicensed-badge) .standalone-shell.is-fullscreen>.standalone-clo
 .pl-answers-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
+    /* Filas iguales que no crecen con el texto: standalone-text-fit.js mide cada botón */
+    grid-auto-rows: minmax(0, 1fr);
     gap: 6px;
     flex: 1;
     padding: 6px;
@@ -549,7 +551,8 @@ body:has(#xiro-unlicensed-badge) .standalone-shell.is-fullscreen>.standalone-clo
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 6px;
+    /* Arriba y abajo, el hueco del número de la esquina: el texto ajustado no lo pisa */
+    padding: 30px 8px;
     border: none;
     border-radius: 12px;
     cursor: pointer;
