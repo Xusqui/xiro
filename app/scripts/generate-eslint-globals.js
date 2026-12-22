@@ -10,6 +10,8 @@
  *  - Declaraciones de nivel superior en scripts clásicos (sin import/export)
  *    y en <script> inline no-módulo de los .html.
  *  - Asignaciones `window.X = …` / `globalThis.X = …` en cualquier fichero.
+ *  - Asignaciones `root.X = …` (envoltorio UMD) si X empieza por mayúscula: `root` también
+ *    nombra elementos del DOM, y `root.id = …` no crea ninguna global.
  *
  * Uso: npm run lint:globals   (regenerar tras añadir globales nuevos)
  */
@@ -60,9 +62,12 @@ function collectTopLevel(ast, names) {
 }
 
 const WINDOW_ASSIGN = /\b(?:window|globalThis|self)\.([A-Za-z_$][\w$]*)\s*=(?!=)/g;
+const UMD_ROOT_ASSIGN = /\broot\.([A-Z][\w$]*)\s*=(?!=)/g;
 
-function collectWindowAssignments(code, names) {
-    for (const m of code.matchAll(WINDOW_ASSIGN)) names.add(m[1]);
+function collectGlobalAssignments(code, names) {
+    for (const pattern of [WINDOW_ASSIGN, UMD_ROOT_ASSIGN]) {
+        for (const m of code.matchAll(pattern)) names.add(m[1]);
+    }
 }
 
 function scriptsFromHtml(html) {
@@ -95,7 +100,7 @@ function main() {
         }
         if (file.includes(`${path.sep}__tests__${path.sep}`)) continue;
         for (const { code, isModule } of chunks) {
-            collectWindowAssignments(code, names);
+            collectGlobalAssignments(code, names);
             if (isModule) continue;
             const ast = parse(code, 'script');
             if (ast) collectTopLevel(ast, names);
