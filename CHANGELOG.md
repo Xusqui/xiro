@@ -2,6 +2,9 @@
 
 ## 3.24.x
 
+### 3.24.5 — 2026-12-22 · `v3.24.5`
+- **fix(standalone):** Ajuste automático del tamaño del enunciado y de las respuestas
+
 ### 3.24.4 — 2026-12-20 · `v3.24.4`
 - **fix(decisiones):** títulos de diapositivas libres en el mapa, editor sin caché vieja y node_key al editar
   - El mapa nombra cada diapositiva libre por su texto con rol de título o el más grande.
