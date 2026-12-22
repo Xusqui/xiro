@@ -23,7 +23,7 @@ const logger = require('../config/logger');
 
 // 🧹 REFACTORING: Módulos extraídos
 const { RedisSyncBus } = require('./sync/RedisSyncBus');
-const { cleanupInactiveGames, cleanupEmptyLobbies, checkExpiredPlayers } = require('./utils/GameUtils');
+const { cleanupEmptyLobbies, checkExpiredPlayers } = require('./utils/GameUtils');
 const { createSocketRoleMiddleware } = require('./utils/SocketRoleMiddleware');
 const HeartbeatService = require('../domain/services/HeartbeatService');
 const ReconnectionManager = require('../domain/services/ReconnectionManager');
@@ -63,6 +63,7 @@ const { registerTimerSyncEvents } = require('./handlers/TimerSyncHandler');
 const { registerClientHealthEvents } = require('./handlers/ClientHealthHandler');
 const { createReactionsFeature } = require('./services/ReactionsFeature');
 const { createAvatarsFeature, registerAvatarEvents } = require('./services/AvatarsFeature');
+const { InactivityMonitor, TICK_MS: INACTIVITY_TICK_MS } = require('./services/InactivityMonitor');
 
 const syncBus = RedisSyncBus.getInstance();
 let io = null;
@@ -131,9 +132,9 @@ function initializeBroadcastServices() {
     presenterNotificationService = new PresenterNotificationService(io, answerBatchService);
 }
 
-function setupCleanupIntervals() {
+function setupCleanupIntervals(inactivityMonitor) {
     // Ojo: un intervalo undefined hace que Node lo ejecute cada 1 ms.
-    timerManager.setInterval(cleanupInactiveGames, TIMEOUTS.INACTIVE_CLEANUP_INTERVAL, 'cleanup-inactive-games');
+    timerManager.setInterval(() => void inactivityMonitor.tick(), INACTIVITY_TICK_MS, 'inactivity-check');
     timerManager.setInterval(cleanupEmptyLobbies, TIMEOUTS.EMPTY_LOBBY_CLEANUP_INTERVAL, 'cleanup-empty-lobbies');
     timerManager.setInterval(
         () => {
@@ -374,7 +375,7 @@ function registerDisconnectAndErrorEvents(socket, handlers, ackManager) {
     socket.on('error', error => runInSocketContext(socket, 'error', () => handlers.handleError(socket, error)));
 }
 
-function onSocketConnection(socket, handlers, ackManager) {
+function onSocketConnection(socket, { handlers, ackManager, inactivityMonitor }) {
     socket.join(GLOBAL_ROOM);
     runInSocketContext(socket, 'connection', () =>
         logger.info('Connection joined global room', {
@@ -398,6 +399,7 @@ function onSocketConnection(socket, handlers, ackManager) {
     registerAvatarEvents(socket, handlers.avatars);
     registerTimerSyncEvents(socket, { io, activeGames, assertIsPresenter });
     registerClientHealthEvents(socket);
+    inactivityMonitor.registerSocket(socket);
     registerDisconnectAndErrorEvents(socket, handlers, ackManager);
     observeSocket(socket);
 }
@@ -429,6 +431,7 @@ function logConfiguredSocketHandlers() {
             'set-reactions',
             'word-cloud-hide',
             'end-game',
+            'keep-session-alive',
             'leave-lobby',
             'disconnect',
             'error'
@@ -449,12 +452,12 @@ function setupSocketHandlers(ioInstance, ackManager = null) {
     initializeBroadcastServices();
     io.use(createSocketRoleMiddleware());
 
-    setupCleanupIntervals();
-
     const dependencies = createSocketDependencies(ackManager);
     const handlers = createHandlerSet(dependencies);
+    const inactivityMonitor = new InactivityMonitor(dependencies);
+    setupCleanupIntervals(inactivityMonitor);
 
-    io.on('connection', socket => onSocketConnection(socket, handlers, ackManager));
+    io.on('connection', socket => onSocketConnection(socket, { handlers, ackManager, inactivityMonitor }));
 
     logConfiguredSocketHandlers();
 }

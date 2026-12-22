@@ -10,13 +10,11 @@
     "presenter.lobby.join_pin": "e escreve o ID da sessão:",
     "presenter.lobby.players": "Jogadores:",
     "presenter.game.terminate": "Terminar",
-    "presenter.game.terminate.title": "Termine o jogo e mostre o pódio com a classificação atual",
-    "presenter.game.abandon": "Sair do jogo",
-    "presenter.game.abandon.title": "Sair da sessão",
     "presenter.fullscreen.title": "Tela inteira",
     "presenter.menu.title": "Menu",
     "presenter.music.pause": "Pausar música",
     "presenter.music.resume": "Retomar música",
-    "presenter.music.volume": "Volume da música"
+    "presenter.music.volume": "Volume da música",
+    "presenter.game.close_lobby": "Fechar sala"
   }
 }

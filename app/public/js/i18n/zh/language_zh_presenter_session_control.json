@@ -2,11 +2,7 @@
   "keys": {
     "presenter.session.understood": "知道了",
     "presenter.session.end_title": "结束游戏？",
-    "presenter.session.end_msg": "游戏将结束，并显示当前排名的领奖台。",
-    "presenter.session.end_yes": "是，结束游戏",
     "presenter.session.cancel": "取消",
-    "presenter.session.abandon_title": "放弃游戏？",
-    "presenter.session.abandon_msg_html": "输入 <span class=\"font-black text-red-300\">{confirmWord}</span> 以确认。这将踢出所有玩家。",
     "presenter.session.no_session_title": "无活跃会话",
     "presenter.session.no_session_msg": "XiRo! 没有活跃的游戏会话。",
     "presenter.session.abandoned_title": "会话已放弃",
@@ -26,6 +22,14 @@
     "presenter.session.start_error.NO_QUESTIONS_AVAILABLE": "此游戏没有题目",
     "presenter.session.start_error.GAME_START_FAILED": "无法开始游戏，请重试。",
     "presenter.session.start_error.DECISION_TREE_INVALID": "启动前请在编辑器中检查游戏的路径",
-    "presenter.session.start_error.DECISION_GAME_TEAMS_UNAVAILABLE": "决策游戏不能按团队进行"
+    "presenter.session.start_error.DECISION_GAME_TEAMS_UNAVAILABLE": "决策游戏不能按团队进行",
+    "presenter.end.lobby_title": "关闭房间？",
+    "presenter.end.lobby_message": "已加入的玩家将离开房间。",
+    "presenter.end.keep_lobby": "留在房间",
+    "presenter.end.game_message": "所有玩家的游戏都将结束。",
+    "presenter.end.finish_podium": "结束并查看领奖台",
+    "presenter.end.close_no_podium": "直接关闭，不显示领奖台",
+    "presenter.end.finish_path": "结束并查看路径",
+    "presenter.end.close_no_path": "直接关闭，不显示路径"
   }
 }

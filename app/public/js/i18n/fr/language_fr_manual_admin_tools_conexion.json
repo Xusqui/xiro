@@ -4,8 +4,6 @@
     "manual_admin.tools.conexion.desc": "Paramètres réseau, CORS et analytique.",
     "manual_admin.tools.conexion.reconnection": "Délai de reconnexion",
     "manual_admin.tools.conexion.reconnection_desc": "Minutes où le serveur garde l'état d'un joueur déconnecté.",
-    "manual_admin.tools.conexion.cleanup": "Intervalle de nettoyage",
-    "manual_admin.tools.conexion.cleanup_desc": "Fréquence de nettoyage des parties inactives.",
     "manual_admin.tools.conexion.cors": "Origines CORS",
     "manual_admin.tools.conexion.cors_desc": "Adresses depuis lesquelles XiRo! est ouvert, commençant par https://. Avec http://, seule http://localhost:3000 fonctionne, sur le serveur lui-même. Le panneau refuse d’enregistrer la liste s’il y manque l’adresse que vous utilisez.",
     "manual_admin.tools.conexion.ws": "Origines WebSocket",

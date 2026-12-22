@@ -3,6 +3,8 @@
  * Funciones auxiliares para manejo de UI, texto, fullscreen, QR, etc.
  */
 
+import { getSessionId } from './presenter-state.js?v=20260922172926';
+
 // Guardar el HTML original del lobby al cargar la página
 let originalLobbyHTML = null;
 
@@ -304,37 +306,39 @@ export function removeFloatingCards() {
 }
 
 /**
- * Muestra el botón de abandonar juego (elemento fixed en HTML)
+ * Muestra «Cerrar sala» / «Terminar» si hay una sesión abierta (en la lista de juegos no hay nada que cerrar).
  * Llamar después de cualquier actualización de lobby-main
  */
 export function showAbandonButton() {
-    const wrapper = document.getElementById('game-action-btns');
-    if (wrapper) wrapper.style.display = 'flex';
+    if (!getSessionId()) {
+        hideAbandonButton();
+        return;
+    }
+    const button = document.getElementById('stage-end-btn');
+    if (button) button.hidden = false;
 }
 
 /**
- * Oculta el contenedor de controles de partida. Resetea el botón Terminar para la siguiente sesión.
+ * Oculta el botón de terminar y lo deja como «Cerrar sala» para la siguiente sesión
  */
 export function hideAbandonButton() {
-    const wrapper = document.getElementById('game-action-btns');
-    if (wrapper) wrapper.style.display = 'none';
-    hideTerminateButton();
+    const button = document.getElementById('stage-end-btn');
+    if (!button) return;
+    button.hidden = true;
+    button.dataset.phase = 'lobby';
 }
 
 /**
- * Muestra el botón de terminar partida (solo durante juego activo)
+ * Partida empezada: el botón pasa a «Terminar»
  */
 export function showTerminateButton() {
-    const btn = document.getElementById('terminate-btn');
-    if (btn) btn.style.display = 'block';
+    const button = document.getElementById('stage-end-btn');
+    if (button) button.dataset.phase = 'game';
 }
 
-/**
- * Oculta el botón de terminar partida
- */
-function hideTerminateButton() {
-    const btn = document.getElementById('terminate-btn');
-    if (btn) btn.style.display = 'none';
+/** @returns {boolean} Si la partida ya empezó (el botón dice «Terminar») */
+export function isGameRunning() {
+    return document.getElementById('stage-end-btn')?.dataset.phase === 'game';
 }
 
 // Listener para cambios en fullscreen

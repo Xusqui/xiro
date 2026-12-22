@@ -44,7 +44,6 @@ const _PARAM_SECTIONS = [
         keys: [
             'RECONNECTION_TIMEOUT',
             'PRESENTER_RECONNECTION_TIMEOUT',
-            'INACTIVE_GAME_THRESHOLD',
             'EMPTY_LOBBY_TIMEOUT',
             'CORS_ORIGIN',
             'ALLOWED_ORIGINS'

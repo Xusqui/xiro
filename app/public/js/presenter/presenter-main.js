@@ -3,7 +3,7 @@
  * Coordina todos los módulos del presentador y expone funciones globales
  */
 
-import { initializePresenterSession } from './presenter-socket-config.js?v=20260922172926';
+import { initializePresenterSession, getSocket } from './presenter-socket-config.js?v=20260922172926';
 import { initRemoteControlMode } from './presenter-remote.js?v=20260922172926';
 import { createRemoteWakeLockController } from './presenter-remote-wake-lock.js?v=20260922172926';
 import {
@@ -34,7 +34,7 @@ import {
 import { registerPresenterReconnectionEvents } from './presenter-reconnection.js?v=20260922172926';
 import { startPresenterClock } from './presenter-timer-sync.js?v=20261121180000';
 import { toggleFullscreen, saveOriginalLobbyHTML } from './presenter-utils.js?v=20260922172926';
-import { abandonarJuego, concluirJuegoYVolver, terminarJuego } from './presenter-session-control.js?v=20261026120000';
+import { abandonarJuego, concluirJuegoYVolver } from './presenter-session-control.js?v=20261026120000';
 import { startWaitingPanelSync, stopWaitingPanelSync } from './presenter-waiting-panel.js?v=20260922172926';
 import { registerTrivialSocketHandlers } from './presenter-trivial-socket.js?v=20260922172926';
 import { setupPresenterActionDelegation } from './presenter-actions.js?v=20260922172926';
@@ -78,6 +78,7 @@ if (!_isRemoteMode) {
     registerPresenterReactions();
     registerPresenterAvatars();
     startWaitingPanelSync();
+    window.XiroInactivityNotice?.attach(getSocket(), { onClose: abandonarJuego });
 
     // Safari solo deja sonar WebAudio tras un gesto del usuario: se aprovecha
     // cualquier toque en el presentador, no solo el botón "Empezar" (también
@@ -109,9 +110,7 @@ window.nextQuestionClick = nextQuestionClick;
 window.togglePauseTimer = togglePauseTimer;
 window.revealAnswerClick = revealAnswerClick;
 window.assignManualPoints = assignManualPoints;
-window.abandonarJuego = abandonarJuego;
 window.concluirJuegoYVolver = concluirJuegoYVolver;
-window.terminarJuego = terminarJuego;
 
 setupPresenterActionDelegation();
 setupNextQuestionShortcut();

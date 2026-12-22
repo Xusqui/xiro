@@ -81,7 +81,7 @@ function _paintConfigForm(area) {
     else
         bindSaveBar({
             snapshot: _serverFieldsSnapshot,
-            save: initial => _postServerConfig(_serverUpdates(initial)),
+            save: _saveServerFields,
             discard
         });
 }
@@ -180,6 +180,28 @@ function _serverUpdates(initial) {
     return updates;
 }
 
+/**
+ * Avisa de los campos cambiados que se salen de su rango, en la unidad que se ve en pantalla:
+ * el servidor los rechazaría hablando de milisegundos aunque el campo esté en minutos.
+ */
+function _outOfRangeText(initial) {
+    return [...document.querySelectorAll(_SERVER_FIELD_SELECTOR)]
+        .filter(el => el.type === 'number' && el.min !== '' && el.max !== '' && el.value !== initial[el.dataset.key])
+        .filter(el => el.value === '' || Number(el.value) < Number(el.min) || Number(el.value) > Number(el.max))
+        .map(({ dataset, min, max }) => {
+            const { label = dataset.key, unit = '' } = CONFIG_META[dataset.key] || {};
+            const texts = { name: _t(label, null, label), min, max, unit: unit && _t(unit, null, unit) };
+            return _t('admin.config.server.out_of_range', texts);
+        })
+        .join(' | ');
+}
+
+async function _saveServerFields(initial) {
+    const rangeError = _outOfRangeText(initial);
+    if (rangeError) return { ok: false, message: escapeHtml(rangeError) };
+    return await _postServerConfig(_serverUpdates(initial));
+}
+
 function _serverSaveErrorText(data) {
     if (data.code === 'CORS_ORIGIN_LOCKOUT') return _t('admin.config.server.cors_lockout', data.params);
     if (!data.errors) return data.error || _t('admin.tools.error_unknown');
@@ -232,7 +254,7 @@ function _lambdaTabSnapshot() {
 }
 
 async function _saveLambdaTab(initial) {
-    const result = await _postServerConfig(_serverUpdates(initial));
+    const result = await _saveServerFields(initial);
     if (!result.ok) return result;
     if (JSON.stringify(teamNamesSnapshot()) === JSON.stringify(initial.teamNames)) return result;
     return postUiSettings({ teamNames: teamNamesSnapshot() });

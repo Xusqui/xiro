@@ -151,6 +151,23 @@ const StandaloneGame = (() => {
         window.location.href = '/standalone.html';
     }
 
+    /** El servidor cerró la partida: no hay nada que abandonar, solo volver a la lista. */
+    function _handleClosedByInactivity() {
+        const t = (key, fallback) => window.XiroI18n?.t(key) || fallback;
+        StandaloneState.get().ended = true;
+        StandaloneQuestionCommon.clearQuestionTimer();
+        const backToGames = () => {
+            window.location.href = '/standalone.html';
+        };
+        window.XiroClosingDialog.open({
+            title: t('inactivity.closed_title', 'Partida cerrada'),
+            message: t('inactivity.closed_message', 'La partida se ha cerrado por inactividad.'),
+            actions: [
+                { kind: 'keep', label: t('inactivity.back_to_games', 'Volver a los juegos'), onSelect: backToGames }
+            ]
+        });
+    }
+
     // Solo visible en partida (CSS: .standalone-shell.is-fullscreen); pide confirmación.
     function _confirmCloseGame() {
         const t = (key, fallback) => window.XiroI18n?.t(key) || fallback;
@@ -206,7 +223,9 @@ const StandaloneGame = (() => {
                         onPathSummary: StandaloneDecision.storePathSummary,
                         onGameEnded: _handleGameEnded,
                         onError: _handleError,
-                        onDisconnected: _handleDisconnected
+                        onDisconnected: _handleDisconnected,
+                        onCloseRequested: _closeGame,
+                        onClosedByInactivity: _handleClosedByInactivity
                     }
                 );
             } catch (err) {

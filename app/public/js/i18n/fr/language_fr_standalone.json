@@ -108,6 +108,7 @@
     "standalone.lobby.password_checking": "Vérification…",
     "standalone.lobby.password_close": "Fermer",
     "standalone.lobby.password_empty": "Saisissez le mot de passe.",
-    "standalone.lobby.password_too_many": "Trop de tentatives. Réessayez dans {time}."
+    "standalone.lobby.password_too_many": "Trop de tentatives. Réessayez dans {time}.",
+    "standalone.game.exit": "Quitter"
   }
 }

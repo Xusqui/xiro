@@ -425,6 +425,7 @@ Gestión con `./manage.sh start | stop | restart | status | logs | backup | rest
 - **Generador de preguntas con IA** (Groq, Gemini, OpenAI o un servidor Ollama local) a partir de un documento o un tema
 - **Exportación a PDF** de juegos personalizados e **importación/exportación JSON** de bancos
 - **Control remoto del presentador** desde el móvil
+- **Las partidas abandonadas se cierran solas**: tras un tiempo sin actividad, configurable, el presentador ve un aviso de 60 segundos para seguir jugando o cerrar
 - **Historial de partidas** con exportación CSV/JSON y visor gráfico de resultados
 - **Modo solitario** (`standalone.html`) para practicar sin presentador
 - Interfaz en **10 idiomas**

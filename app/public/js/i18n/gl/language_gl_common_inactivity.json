@@ -1,0 +1,11 @@
+{
+  "keys": {
+    "inactivity.title": "Segues aí?",
+    "inactivity.message": "Hai tempo que non hai actividade. A partida pecharase ao rematar a conta atrás.",
+    "inactivity.keep": "Seguir xogando",
+    "inactivity.close": "Pechar agora",
+    "inactivity.closed_title": "Partida pechada",
+    "inactivity.closed_message": "A partida pechouse por inactividade.",
+    "inactivity.back_to_games": "Volver aos xogos"
+  }
+}

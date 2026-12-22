@@ -4,8 +4,6 @@
     "manual_admin.tools.conexion.desc": "Network, CORS, and analytics settings.",
     "manual_admin.tools.conexion.reconnection": "Reconnection timeout",
     "manual_admin.tools.conexion.reconnection_desc": "Minutes the server saves the state of a disconnected player.",
-    "manual_admin.tools.conexion.cleanup": "Cleanup interval",
-    "manual_admin.tools.conexion.cleanup_desc": "Frequency of cleaning inactive games from memory.",
     "manual_admin.tools.conexion.cors": "CORS Origins",
     "manual_admin.tools.conexion.cors_desc": "Addresses XiRo! is opened from, starting with https://. With http://, only http://localhost:3000 works, on the server itself. The panel will not save the list if the address you are using is missing.",
     "manual_admin.tools.conexion.ws": "WebSocket Origins",

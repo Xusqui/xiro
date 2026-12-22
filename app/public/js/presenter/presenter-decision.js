@@ -43,6 +43,11 @@ export function decisionNextLabel() {
     return [label, NEXT_ICONS[view().nextAction(currentDecision)]];
 }
 
+/** @returns {boolean} Si la partida en curso es un juego con decisiones */
+export function isDecisionGame() {
+    return stepInfo !== null;
+}
+
 /** @returns {boolean} Si la partida terminó con resumen del camino (juego con decisiones) */
 export function hasPathSummary() {
     return pathSummary !== null;

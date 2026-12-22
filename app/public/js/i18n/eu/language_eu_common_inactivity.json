@@ -1,0 +1,11 @@
+{
+  "keys": {
+    "inactivity.title": "Hor zaude oraindik?",
+    "inactivity.message": "Aspalditik ez dago jarduerarik. Partida itxi egingo da atzerako kontaketa amaitzean.",
+    "inactivity.keep": "Jolasten jarraitu",
+    "inactivity.close": "Itxi orain",
+    "inactivity.closed_title": "Partida itxita",
+    "inactivity.closed_message": "Partida itxi egin da jarduerarik ezagatik.",
+    "inactivity.back_to_games": "Itzuli jokoetara"
+  }
+}

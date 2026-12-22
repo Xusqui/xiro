@@ -28,7 +28,7 @@ import { toggleFullscreen } from './presenter-utils.js?v=20260922172926';
 import { getSocket } from './presenter-socket-config.js?v=20260922172926';
 import { getSessionId } from './presenter-state.js?v=20260922172926';
 import { emitPreviousSlide } from './presenter-slide-nav.js?v=20261026120000';
-import { abandonarJuego, concluirJuegoYVolver, terminarJuego } from './presenter-session-control.js?v=20261026120000';
+import { abrirDialogoTerminar, concluirJuegoYVolver } from './presenter-session-control.js?v=20261026120000';
 import { selectPinCard, activateCardWithKeyboard } from './presenter-pin-card.js?v=20261206180000';
 
 function toNumberOrNull(value) {
@@ -115,7 +115,7 @@ function expandQr() {
     document.body.appendChild(overlay);
 }
 
-/** Menú del operador (⋯): abre/cierra el panel con Terminar, Abandonar, idioma, etc. */
+/** Menú del operador (⋯): abre/cierra el panel con pantalla completa, música, idioma, etc. */
 function setStageMenuOpen(open) {
     const button = document.getElementById('stage-menu-btn');
     const panel = document.getElementById('stage-menu-panel');
@@ -135,8 +135,7 @@ const PRESENTER_CLICK_ACTIONS = {
     'toggle-music': () => window.XiroPresenterMusic?.togglePause(),
     'toggle-reactions': () => window.XiroPresenterReactions?.toggle(),
     'start-game': () => empezar(),
-    'abandon-game': () => abandonarJuego(),
-    'terminate-game': () => terminarJuego(),
+    'open-end-dialog': () => abrirDialogoTerminar(),
     'reload-page': () => window.location.reload(),
     'reset-presenter-session': resetPresenterSession,
     'volver-juegos': () => volverAJuegos(),

@@ -10,13 +10,11 @@
     "presenter.lobby.join_pin": "i escriu l'ID de sessió:",
     "presenter.lobby.players": "Jugadors:",
     "presenter.game.terminate": "Acabar",
-    "presenter.game.terminate.title": "Finalitzar la partida i mostrar el podi amb la classificació actual",
-    "presenter.game.abandon": "Abandonar joc",
-    "presenter.game.abandon.title": "Abandonar sessió",
     "presenter.fullscreen.title": "Pantalla completa",
     "presenter.menu.title": "Menú",
     "presenter.music.pause": "Pausa la música",
     "presenter.music.resume": "Reprèn la música",
-    "presenter.music.volume": "Volum de la música"
+    "presenter.music.volume": "Volum de la música",
+    "presenter.game.close_lobby": "Tancar sala"
   }
 }

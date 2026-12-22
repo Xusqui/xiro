@@ -425,6 +425,7 @@ Manage it with `./manage.sh start | stop | restart | status | logs | backup | re
 - **AI question generator** (Groq, Gemini, OpenAI or a local Ollama server) from a document or a topic
 - **PDF export** of custom games and **JSON import/export** of question banks
 - **Presenter remote control** from a mobile phone
+- **Abandoned games close themselves**: after a configurable idle time the presenter gets a 60-second warning to keep playing or close
 - **Game history** with CSV/JSON export and a graphical results viewer
 - **Solo mode** (`standalone.html`) to practice without a presenter
 - **10 languages** in the interface

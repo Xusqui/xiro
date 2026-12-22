@@ -154,30 +154,6 @@ function transitionPlayersToConnected(roomId) {
 }
 
 /**
- * Limpiar juegos inactivos (>4 horas)
- */
-function cleanupInactiveGames() {
-    const inactiveThreshold = runtimeConfig.get('INACTIVE_GAME_THRESHOLD') || 4 * 60 * 60 * 1000;
-    const now = Date.now();
-
-    for (const [pin, game] of activeGames.entries()) {
-        // Accept both canonical name and legacy alias during migration
-        const startTs = game.gameStartTime;
-        if (!startTs) continue;
-
-        const gameAge = now - startTs;
-        if (gameAge > inactiveThreshold) {
-            logger.debug(`Limpiando juego inactivo (> umbral): ${pin}`);
-            activeGames.delete(pin);
-            removeAdapter(pin);
-            clearGameTimer(pin);
-            lobbyPlayers.delete(pin);
-            teamConfigs.delete(pin);
-        }
-    }
-}
-
-/**
  * Limpiar lobbies vacíos
  */
 function cleanupEmptyLobbies() {
@@ -228,7 +204,6 @@ module.exports = {
     expirePlayer,
     terminateExpiredPresenterSession,
     transitionPlayersToConnected,
-    cleanupInactiveGames,
     cleanupEmptyLobbies,
     checkExpiredPlayers
 };

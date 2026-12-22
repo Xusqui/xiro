@@ -133,14 +133,8 @@ module.exports = {
         // Intervalo de limpieza de jugadores expirados (milisegundos)
         CLEANUP_INTERVAL: 10000, // 10 segundos
 
-        // Tiempo de inactividad antes de limpiar un juego (milisegundos)
-        INACTIVE_GAME_THRESHOLD: parseInt(process.env.INACTIVE_GAME_THRESHOLD) || 4 * 3600000, // 4 horas
-
         // Tiempo de inactividad antes de limpiar un lobby vacío (milisegundos)
         EMPTY_LOBBY_TIMEOUT: parseInt(process.env.EMPTY_LOBBY_TIMEOUT) || 5 * 60 * 1000, // 5 minutos
-
-        // Intervalo de limpieza de juegos inactivos (milisegundos)
-        INACTIVE_CLEANUP_INTERVAL: 3600000, // 1 hora
 
         // Intervalo de limpieza de lobbies vacíos (milisegundos)
         EMPTY_LOBBY_CLEANUP_INTERVAL: 120000, // 2 minutos

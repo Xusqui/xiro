@@ -9,14 +9,12 @@
     "presenter.lobby.join_at": "Impossible de scanner le QR ? Va sur",
     "presenter.lobby.join_pin": "et saisis l'ID de session :",
     "presenter.lobby.players": "Joueurs :",
-    "presenter.game.terminate": "Finition",
-    "presenter.game.terminate.title": "Terminez le jeu et affichez le podium avec le classement actuel",
-    "presenter.game.abandon": "Quitter le jeu",
-    "presenter.game.abandon.title": "Quitter la session",
+    "presenter.game.terminate": "Terminer",
     "presenter.fullscreen.title": "Plein écran",
     "presenter.menu.title": "Menu",
     "presenter.music.pause": "Mettre la musique en pause",
     "presenter.music.resume": "Reprendre la musique",
-    "presenter.music.volume": "Volume de la musique"
+    "presenter.music.volume": "Volume de la musique",
+    "presenter.game.close_lobby": "Fermer la salle"
   }
 }

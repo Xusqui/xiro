@@ -2,11 +2,7 @@
   "keys": {
     "presenter.session.understood": "Entès",
     "presenter.session.end_title": "Finalitzar el joc?",
-    "presenter.session.end_msg": "El joc finalitzarà i es mostrarà el podi amb la classificació actual.",
-    "presenter.session.end_yes": "Sí, finalitzar el joc",
     "presenter.session.cancel": "Cancel·la",
-    "presenter.session.abandon_title": "Abandonar partida?",
-    "presenter.session.abandon_msg_html": "Escriu <span class=\"font-black text-red-300\">{confirmWord}</span> per confirmar. Això expulsarà tots els jugadors.",
     "presenter.session.no_session_title": "Sense sessió activa",
     "presenter.session.no_session_msg": "No hi ha cap sessió activa per a XiRo!.",
     "presenter.session.abandoned_title": "Sessió abandonada",
@@ -26,6 +22,14 @@
     "presenter.session.start_error.NO_QUESTIONS_AVAILABLE": "Aquest joc no té preguntes",
     "presenter.session.start_error.GAME_START_FAILED": "No s'ha pogut iniciar la partida. Torna-ho a provar.",
     "presenter.session.start_error.DECISION_TREE_INVALID": "Revisa els camins del joc a l'editor abans de llançar-lo",
-    "presenter.session.start_error.DECISION_GAME_TEAMS_UNAVAILABLE": "Els jocs amb decisions no es juguen per equips"
+    "presenter.session.start_error.DECISION_GAME_TEAMS_UNAVAILABLE": "Els jocs amb decisions no es juguen per equips",
+    "presenter.end.lobby_title": "Tancar la sala?",
+    "presenter.end.lobby_message": "Els jugadors que ja han entrat sortiran de la sala.",
+    "presenter.end.keep_lobby": "Seguir a la sala",
+    "presenter.end.game_message": "La partida acabarà per a tots els jugadors.",
+    "presenter.end.finish_podium": "Acabar i veure el podi",
+    "presenter.end.close_no_podium": "Tancar sense podi",
+    "presenter.end.finish_path": "Acabar i veure el camí",
+    "presenter.end.close_no_path": "Tancar sense veure el camí"
   }
 }

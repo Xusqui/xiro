@@ -108,6 +108,7 @@
     "standalone.lobby.password_checking": "验证中…",
     "standalone.lobby.password_close": "关闭",
     "standalone.lobby.password_empty": "请输入密码。",
-    "standalone.lobby.password_too_many": "尝试次数过多。{time}后重试。"
+    "standalone.lobby.password_too_many": "尝试次数过多。{time}后重试。",
+    "standalone.game.exit": "退出"
   }
 }

@@ -2,11 +2,7 @@
   "keys": {
     "presenter.session.understood": "Got it",
     "presenter.session.end_title": "End game?",
-    "presenter.session.end_msg": "The game will end and the podium will be shown with the current standings.",
-    "presenter.session.end_yes": "Yes, end game",
     "presenter.session.cancel": "Cancel",
-    "presenter.session.abandon_title": "Abandon game?",
-    "presenter.session.abandon_msg_html": "Type <span class=\"font-black text-red-300\">{confirmWord}</span> to confirm. This will kick all players.",
     "presenter.session.no_session_title": "No active session",
     "presenter.session.no_session_msg": "There is no active session for XiRo!.",
     "presenter.session.abandoned_title": "Session abandoned",
@@ -26,6 +22,14 @@
     "presenter.session.start_error.NO_QUESTIONS_AVAILABLE": "This game has no questions",
     "presenter.session.start_error.GAME_START_FAILED": "The game could not be started. Try again.",
     "presenter.session.start_error.DECISION_TREE_INVALID": "Check the game's paths in the editor before launching it",
-    "presenter.session.start_error.DECISION_GAME_TEAMS_UNAVAILABLE": "Decision games can't be played in teams"
+    "presenter.session.start_error.DECISION_GAME_TEAMS_UNAVAILABLE": "Decision games can't be played in teams",
+    "presenter.end.lobby_title": "Close the lobby?",
+    "presenter.end.lobby_message": "Players who have already joined will leave the lobby.",
+    "presenter.end.keep_lobby": "Stay in the lobby",
+    "presenter.end.game_message": "The game will end for all players.",
+    "presenter.end.finish_podium": "End and show the podium",
+    "presenter.end.close_no_podium": "Close without podium",
+    "presenter.end.finish_path": "End and show the path",
+    "presenter.end.close_no_path": "Close without the path"
   }
 }

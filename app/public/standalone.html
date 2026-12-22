@@ -9,7 +9,7 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/css/common.css?v=20260922172926">
     <link rel="stylesheet" href="/css/index-style.css?v=20260922172926">
-    <link rel="stylesheet" href="/css/output-standalone.css?v=20261104130000">
+    <link rel="stylesheet" href="/css/output-standalone.css?v=20261222120000">
     <link rel="stylesheet" href="/css/launch-card.css?v=20261206180000">
     <link rel="stylesheet" href="/css/word-search.css?v=20261018120000">
     <link rel="stylesheet" href="/css/word-search-player.css?v=20260922172926">
@@ -25,6 +25,7 @@
     <link rel="stylesheet" href="/css/game-intro.css?v=20260922172926">
     <link rel="stylesheet" href="/css/decision-step.css?v=20261217120000">
     <link rel="stylesheet" href="/css/decision-summary.css?v=20261220120000">
+    <link rel="stylesheet" href="/css/closing-dialog.css?v=20261222120000">
     <link rel="stylesheet" href="/vendor/fontawesome/css/all.min.css">
     <script src="/socket.io/socket.io.js?v=20260922172926"></script>
     <script defer src="/js/i18n/i18n-core.js?v=20260922172926"></script>
@@ -47,6 +48,7 @@
             data-i18n-title="standalone.game.close" data-i18n-aria-label="standalone.game.close" title="Cerrar partida"
             aria-label="Cerrar partida">
             <i class="fas fa-xmark" aria-hidden="true"></i>
+            <span class="standalone-close-label" data-i18n="standalone.game.exit">Salir</span>
         </button>
 
         <main id="main-container">
@@ -116,6 +118,8 @@
     <script src="/js/core/launch-card-motion.js?v=20261206180000"></script>
     <script src="/js/core/launch-card-form.js?v=20261206180000"></script>
     <script src="/js/standalone/standalone-launch-password.js?v=20261206120000"></script>
+    <script src="/js/core/closing-dialog.js?v=20261222120000"></script>
+    <script src="/js/core/inactivity-notice.js?v=20261222120000"></script>
     <script src="/js/standalone/standalone-socket.js?v=20261121170000"></script>
     <script src="/js/standalone/standalone-question-common.js?v=20260922172926"></script>
     <script src="/js/standalone/standalone-question-choice.js?v=20260922172926"></script>

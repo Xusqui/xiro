@@ -2,11 +2,7 @@
   "keys": {
     "presenter.session.understood": "Entendido",
     "presenter.session.end_title": "Terminar o jogo?",
-    "presenter.session.end_msg": "O jogo terminará e o pódio será mostrado com a classificação atual.",
-    "presenter.session.end_yes": "Sim, terminar o jogo",
     "presenter.session.cancel": "Cancelar",
-    "presenter.session.abandon_title": "Abandonar jogo?",
-    "presenter.session.abandon_msg_html": "Escreva <span class=\"font-black text-red-300\">{confirmWord}</span> para confirmar. Isto expulsará todos os jogadores.",
     "presenter.session.no_session_title": "Sem sessão ativa",
     "presenter.session.no_session_msg": "Não há sessão ativa para o XiRo!.",
     "presenter.session.abandoned_title": "Sessão abandonada",
@@ -26,6 +22,14 @@
     "presenter.session.start_error.NO_QUESTIONS_AVAILABLE": "Este jogo não tem perguntas",
     "presenter.session.start_error.GAME_START_FAILED": "Não foi possível iniciar o jogo. Tenta de novo.",
     "presenter.session.start_error.DECISION_TREE_INVALID": "Revise os caminhos do jogo no editor antes de iniciá-lo",
-    "presenter.session.start_error.DECISION_GAME_TEAMS_UNAVAILABLE": "Jogos com decisões não podem ser jogados em equipes"
+    "presenter.session.start_error.DECISION_GAME_TEAMS_UNAVAILABLE": "Jogos com decisões não podem ser jogados em equipes",
+    "presenter.end.lobby_title": "Fechar a sala?",
+    "presenter.end.lobby_message": "Os jogadores que já entraram sairão da sala.",
+    "presenter.end.keep_lobby": "Continuar na sala",
+    "presenter.end.game_message": "A partida terminará para todos os jogadores.",
+    "presenter.end.finish_podium": "Terminar e ver o pódio",
+    "presenter.end.close_no_podium": "Fechar sem pódio",
+    "presenter.end.finish_path": "Terminar e ver o caminho",
+    "presenter.end.close_no_path": "Fechar sem ver o caminho"
   }
 }

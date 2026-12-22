@@ -13,7 +13,9 @@
     <link rel="stylesheet" href="/css/presenter.css?v=20261026120000">
     <link rel="stylesheet" href="/css/presenter-stage-veil.css?v=20261101120000">
     <link rel="stylesheet" href="/css/presenter-players-fit.css?v=20261101120000">
-    <link rel="stylesheet" href="/css/presenter-slide-nav.css?v=20261026120000">
+    <link rel="stylesheet" href="/css/presenter-slide-nav.css?v=20261222120000">
+    <link rel="stylesheet" href="/css/presenter-end.css?v=20261222120000">
+    <link rel="stylesheet" href="/css/closing-dialog.css?v=20261222120000">
     <link rel="stylesheet" href="/css/presenter-matching.css?v=20260922172926">
     <link rel="stylesheet" href="/css/word-search.css?v=20261018120000">
     <link rel="stylesheet" href="/css/fill-blanks.css?v=20261012120000">
@@ -106,6 +108,15 @@
             if (loader) loader.classList.remove('hidden');
         }, 220);
     </script>
+
+    <!-- Terminar partida / cerrar sala: siempre a la vista (presenter-end.css) -->
+    <button type="button" id="stage-end-btn" class="stage-end-btn" data-presenter-action="open-end-dialog"
+        data-phase="lobby" hidden>
+        <i class="fas fa-flag-checkered stage-end-game" aria-hidden="true"></i>
+        <span class="stage-end-game" data-i18n="presenter.game.terminate">...</span>
+        <i class="fas fa-door-open stage-end-lobby" aria-hidden="true"></i>
+        <span class="stage-end-lobby" data-i18n="presenter.game.close_lobby">...</span>
+    </button>
 
     <!-- Columna lateral fija de usuarios conectados -->
     <div id="players-sidebar" class="fixed top-0 right-0 w-[200px] h-screen bg-slate-800 z-40 flex flex-col"
@@ -200,19 +211,6 @@
                 <input id="music-volume" type="range" min="0" max="1" step="0.05" value="0.8"
                     aria-label="Volumen de la música" data-i18n-aria-label="presenter.music.volume">
             </label>
-        </div>
-        <div id="game-action-btns" class="flex flex-col gap-2" style="display: none;">
-            <button id="terminate-btn" data-presenter-action="terminate-game" style="display: none;"
-                class="bg-amber-700/80 hover:bg-amber-600 text-amber-100 px-5 py-1.5 rounded-lg transition duration-200 shadow-lg backdrop-blur-sm border border-amber-500/50"
-                title="Finalizar la partida y mostrar el podio con la clasificación actual"
-                data-i18n-title="presenter.game.terminate.title">
-                <i class="fas fa-flag-checkered mr-2"></i><span data-i18n="presenter.game.terminate">...</span>
-            </button>
-            <button id="abandon-btn" data-presenter-action="abandon-game"
-                class="bg-red-900/60 hover:bg-red-800 text-red-100 px-6 py-1.5 rounded-lg transition duration-200 shadow-lg backdrop-blur-sm border border-red-700/50"
-                title="Abandonar sesión" data-i18n-title="presenter.game.abandon.title">
-                <i class="fas fa-door-open mr-2"></i><span data-i18n="presenter.game.abandon">...</span>
-            </button>
         </div>
         <!-- Créditos: dentro del menú, fuera de la vista del público -->
         <footer class="stage-menu-footer">
@@ -347,6 +345,8 @@
     <script src="/js/core/avatar-chips.js?v=20261031120000"></script>
     <script src="/js/core/reactions-stream-plan.js?v=20261030120000"></script>
     <script src="/js/core/reactions-stream.js?v=20261030120000"></script>
+    <script src="/js/core/closing-dialog.js?v=20261222120000"></script>
+    <script src="/js/core/inactivity-notice.js?v=20261222120000"></script>
     <script type="module" src="/js/presenter/presenter-main.js?v=20260922172926"></script>
     <script src="/js/core/random-points-overlay.js?v=20260922172926"></script>
     <script src="/js/core/decision-summary-view.js?v=20261220120000"></script>

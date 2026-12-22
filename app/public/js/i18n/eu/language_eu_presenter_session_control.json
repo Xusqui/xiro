@@ -2,11 +2,7 @@
   "keys": {
     "presenter.session.understood": "Ulertu",
     "presenter.session.end_title": "Jokoa amaitu?",
-    "presenter.session.end_msg": "Jokoa amaituko da eta podioa erakutsiko da uneko sailkapenarekin.",
-    "presenter.session.end_yes": "Bai, jokoa amaitu",
     "presenter.session.cancel": "Utzi",
-    "presenter.session.abandon_title": "Jokoa utzi?",
-    "presenter.session.abandon_msg_html": "Idatzi <span class=\"font-black text-red-300\">{confirmWord}</span> baieztatzeko. Honek jokalari guztiak kanporatuko ditu.",
     "presenter.session.no_session_title": "Saio aktiborik ez",
     "presenter.session.no_session_msg": "Ez dago XiRo!-rako saio aktiborik.",
     "presenter.session.abandoned_title": "Saioa utzi da",
@@ -26,6 +22,14 @@
     "presenter.session.start_error.NO_QUESTIONS_AVAILABLE": "Joko honek ez du galderarik",
     "presenter.session.start_error.GAME_START_FAILED": "Ezin izan da partida hasi. Saiatu berriro.",
     "presenter.session.start_error.DECISION_TREE_INVALID": "Berrikusi jokoaren bideak editorean abiarazi aurretik",
-    "presenter.session.start_error.DECISION_GAME_TEAMS_UNAVAILABLE": "Erabakiak dituzten jokoak ez dira taldeka jokatzen"
+    "presenter.session.start_error.DECISION_GAME_TEAMS_UNAVAILABLE": "Erabakiak dituzten jokoak ez dira taldeka jokatzen",
+    "presenter.end.lobby_title": "Gela itxi?",
+    "presenter.end.lobby_message": "Dagoeneko sartu diren jokalariak gelatik aterako dira.",
+    "presenter.end.keep_lobby": "Gelan jarraitu",
+    "presenter.end.game_message": "Partida jokalari guztientzat amaituko da.",
+    "presenter.end.finish_podium": "Amaitu eta podiuma ikusi",
+    "presenter.end.close_no_podium": "Itxi podiumik gabe",
+    "presenter.end.finish_path": "Amaitu eta bidea ikusi",
+    "presenter.end.close_no_path": "Itxi bidea ikusi gabe"
   }
 }

@@ -1,0 +1,11 @@
+{
+  "keys": {
+    "inactivity.title": "¿Sigues ahí?",
+    "inactivity.message": "Hace rato que no hay actividad. La partida se cerrará al terminar la cuenta atrás.",
+    "inactivity.keep": "Seguir jugando",
+    "inactivity.close": "Cerrar ahora",
+    "inactivity.closed_title": "Partida cerrada",
+    "inactivity.closed_message": "La partida se ha cerrado por inactividad.",
+    "inactivity.back_to_games": "Volver a los juegos"
+  }
+}

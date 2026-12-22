@@ -9,14 +9,12 @@
     "presenter.lobby.join_at": "QRコードを読み取れない場合:",
     "presenter.lobby.join_pin": "にアクセスしてセッションIDを入力:",
     "presenter.lobby.players": "選手:",
-    "presenter.game.terminate": "仕上げる",
-    "presenter.game.terminate.title": "ゲームを終了し、現在のランキングで表彰台に上がります",
-    "presenter.game.abandon": "ゲームを離れる",
-    "presenter.game.abandon.title": "セッションを離れる",
+    "presenter.game.terminate": "終了する",
     "presenter.fullscreen.title": "全画面表示",
     "presenter.menu.title": "メニュー",
     "presenter.music.pause": "音楽を一時停止",
     "presenter.music.resume": "音楽を再開",
-    "presenter.music.volume": "音楽の音量"
+    "presenter.music.volume": "音楽の音量",
+    "presenter.game.close_lobby": "ロビーを閉じる"
   }
 }

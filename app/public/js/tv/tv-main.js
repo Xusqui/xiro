@@ -25,6 +25,11 @@ window.TVApp.Main = (function () {
         );
     }
 
+    /** Cierra la partida sin podio; 'game-abandoned' devuelve la TV al selector de PIN. */
+    function cerrarPartida() {
+        window.TVApp.socket.emit('abandon-game', { roomIdOrPin: state.sessionId, reason: 'abandoned' });
+    }
+
     function abortarJuego() {
         if (!state.sessionId || !window.TVApp.socket) return;
         window.TVApp.ConfirmModal.show(
@@ -34,9 +39,7 @@ window.TVApp.Main = (function () {
                 null,
                 'Se desconectara a todos los jugadores y volveras al selector de PIN. ¿Continuar?'
             ),
-            function () {
-                window.TVApp.socket.emit('abandon-game', { roomIdOrPin: state.sessionId, reason: 'abandoned' });
-            }
+            cerrarPartida
         );
     }
 
@@ -136,6 +139,7 @@ window.TVApp.Main = (function () {
         try {
             // 1. Inicializar Socket y Eventos
             window.TVApp.SocketConnection.initSocket();
+            window.XiroInactivityNotice.attach(window.TVApp.socket, { onClose: cerrarPartida });
             window.TVApp.SocketGame.initGameSocket();
             window.TVApp.SocketAnswers.initAnswersSocket();
 

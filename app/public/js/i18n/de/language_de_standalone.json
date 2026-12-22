@@ -108,6 +108,7 @@
     "standalone.lobby.password_checking": "Wird geprüft…",
     "standalone.lobby.password_close": "Schließen",
     "standalone.lobby.password_empty": "Passwort eingeben.",
-    "standalone.lobby.password_too_many": "Zu viele Versuche. Versuch es in {time} erneut."
+    "standalone.lobby.password_too_many": "Zu viele Versuche. Versuch es in {time} erneut.",
+    "standalone.game.exit": "Verlassen"
   }
 }

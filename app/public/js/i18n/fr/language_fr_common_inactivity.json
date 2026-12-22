@@ -1,0 +1,11 @@
+{
+  "keys": {
+    "inactivity.title": "Toujours là ?",
+    "inactivity.message": "Il n’y a plus d’activité depuis un moment. La partie se fermera à la fin du compte à rebours.",
+    "inactivity.keep": "Continuer à jouer",
+    "inactivity.close": "Fermer maintenant",
+    "inactivity.closed_title": "Partie fermée",
+    "inactivity.closed_message": "La partie a été fermée pour inactivité.",
+    "inactivity.back_to_games": "Retour aux jeux"
+  }
+}

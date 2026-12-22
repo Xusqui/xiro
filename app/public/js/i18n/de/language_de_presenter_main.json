@@ -10,13 +10,11 @@
     "presenter.lobby.join_pin": "und gib die Sitzungs-ID ein:",
     "presenter.lobby.players": "Spieler:",
     "presenter.game.terminate": "Beenden",
-    "presenter.game.terminate.title": "Beenden Sie das Spiel und zeigen Sie das Podium mit der aktuellen Rangliste an",
-    "presenter.game.abandon": "Spiel verlassen",
-    "presenter.game.abandon.title": "Sitzung verlassen",
     "presenter.fullscreen.title": "Vollbild",
     "presenter.menu.title": "Menü",
     "presenter.music.pause": "Musik pausieren",
     "presenter.music.resume": "Musik fortsetzen",
-    "presenter.music.volume": "Musiklautstärke"
+    "presenter.music.volume": "Musiklautstärke",
+    "presenter.game.close_lobby": "Raum schließen"
   }
 }

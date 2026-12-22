@@ -52,6 +52,11 @@ console.log('Caché limpiado');
 - **TTL por entrada**: 5 minutos
 - **Limpieza proactiva**: Al finalizar juegos (`game-over`)
 
+### Partidas abandonadas
+- **Cuándo**: tras el tiempo de Configuración → Partidas → «Intervalo de limpieza de juegos inactivos» (15 min por defecto) sale un aviso de 60 s; si nadie responde, la partida se cierra y se guarda como abandonada
+- **En los logs**: `Session closed by inactivity`
+- **Más detalle**: `docs/INACTIVITY_CLOSE.md`
+
 ---
 
 ## 1.5. LIMPIEZA DE CACHÉ DE ASSETS FRONTEND

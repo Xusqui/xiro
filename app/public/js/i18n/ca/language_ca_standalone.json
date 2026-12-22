@@ -108,6 +108,7 @@
     "standalone.lobby.password_checking": "Comprovant…",
     "standalone.lobby.password_close": "Tanca",
     "standalone.lobby.password_empty": "Escriu la contrasenya.",
-    "standalone.lobby.password_too_many": "Massa intents. Torna a provar en {time}."
+    "standalone.lobby.password_too_many": "Massa intents. Torna a provar en {time}.",
+    "standalone.game.exit": "Sortir"
   }
 }

@@ -492,7 +492,7 @@ body.stage-split #matching-reveal-card > div:last-child > div {
     }
 }
 
-/* Menú del operador (⋯): Terminar, Abandonar, idioma, pantalla completa y
+/* Menú del operador (⋯): idioma, pantalla completa, música, reacciones y
    créditos, fuera de la vista del público hasta que el presentador lo abre.
    Medidas de la fila de controles (--stage-nav-*, presenter-slide-nav.css):
    misma base y mismo alto que «Anterior», que se coloca a su derecha.
@@ -509,9 +509,7 @@ body.stage-split #matching-reveal-card > div:last-child > div {
     font-size: calc(var(--stage-nav-height) * 0.4);
 }
 
-/* Se abre por encima de la fila de controles, sin solaparse con «Anterior».
-   z-index bajo a propósito: los diálogos de Terminar/Abandonar (9999) se abren
-   con el menú todavía abierto y deben quedar encima */
+/* Se abre por encima de la fila de controles, sin solaparse con «Anterior». */
 #stage-menu-panel {
     position: fixed;
     left: var(--stage-nav-gap);
@@ -531,7 +529,6 @@ body.stage-split #matching-reveal-card > div:last-child > div {
     display: none;
 }
 
-#stage-menu-panel #game-action-btns > button,
 .stage-menu-item {
     width: 100%;
     text-align: left;

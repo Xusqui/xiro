@@ -108,6 +108,7 @@
     "standalone.lobby.password_checking": "Comprobando…",
     "standalone.lobby.password_close": "Pechar",
     "standalone.lobby.password_empty": "Escribe o contrasinal.",
-    "standalone.lobby.password_too_many": "Demasiados intentos. Téntao de novo en {time}."
+    "standalone.lobby.password_too_many": "Demasiados intentos. Téntao de novo en {time}.",
+    "standalone.game.exit": "Saír"
   }
 }

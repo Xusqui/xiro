@@ -1,0 +1,126 @@
+/* Diálogo de cierre de partida (js/core/closing-dialog.js): «¿Sigues ahí?» y «Terminar».
+   Lo carga tv.html: solo CSS de Chromium 38 (sin variables, gap, inset ni clamp). */
+.closing-dialog-veil {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    /* Por encima de la confirmación de la TV y del QR ampliado (10000) */
+    z-index: 10050;
+    display: -webkit-flex;
+    display: flex;
+    padding: 16px;
+    overflow-y: auto;
+    background: rgba(15, 23, 42, 0.8);
+}
+
+.closing-dialog {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 560px;
+    margin: auto;
+    padding: 32px;
+    border-radius: 24px;
+    border-bottom: 8px solid #f9b518;
+    background: #ffffff;
+    color: #1e293b;
+    text-align: center;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35);
+}
+
+.closing-dialog-title {
+    margin: 0;
+    font-size: 32px;
+    font-weight: 900;
+    line-height: 1.1;
+}
+
+.closing-dialog-message {
+    margin: 12px 0 0;
+    font-size: 18px;
+    line-height: 1.45;
+    color: #334155;
+}
+
+.closing-dialog-counter {
+    margin: 16px 0 0;
+    font-size: 88px;
+    font-weight: 900;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: #b45309;
+}
+
+.closing-dialog-actions {
+    margin-top: 16px;
+}
+
+.closing-dialog-btn {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    min-height: 56px;
+    margin-top: 12px;
+    padding: 12px 20px;
+    border: 2px solid transparent;
+    border-radius: 16px;
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.2;
+    cursor: pointer;
+}
+
+.closing-dialog-btn-keep {
+    background: #557400;
+    color: #ffffff;
+}
+
+.closing-dialog-btn-keep:hover {
+    background: #445e02;
+}
+
+.closing-dialog-btn-end {
+    border-color: #cbd5e1;
+    background: #ffffff;
+    color: #1e293b;
+}
+
+.closing-dialog-btn-end:hover {
+    background: #f1f5f9;
+}
+
+.closing-dialog-btn-close {
+    border-color: #b42d2c;
+    background: #ffffff;
+    color: #b42d2c;
+}
+
+.closing-dialog-btn-close:hover {
+    background: #b42d2c;
+    color: #ffffff;
+}
+
+.closing-dialog-btn:focus {
+    outline: 4px solid #f9b518;
+    outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+    .closing-dialog {
+        padding: 24px 20px;
+    }
+
+    .closing-dialog-title {
+        font-size: 26px;
+    }
+
+    .closing-dialog-message {
+        font-size: 16px;
+    }
+
+    .closing-dialog-counter {
+        font-size: 64px;
+    }
+}

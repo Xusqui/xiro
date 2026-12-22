@@ -1,0 +1,11 @@
+{
+  "keys": {
+    "inactivity.title": "まだプレイしていますか？",
+    "inactivity.message": "しばらく操作がありません。カウントダウンが終わるとゲームは終了します。",
+    "inactivity.keep": "プレイを続ける",
+    "inactivity.close": "今すぐ終了",
+    "inactivity.closed_title": "ゲーム終了",
+    "inactivity.closed_message": "操作がなかったため、ゲームを終了しました。",
+    "inactivity.back_to_games": "ゲーム一覧に戻る"
+  }
+}

@@ -10,13 +10,11 @@
     "presenter.lobby.join_pin": "eta idatzi saioaren IDa:",
     "presenter.lobby.players": "Jokalariak:",
     "presenter.game.terminate": "Amaitu",
-    "presenter.game.terminate.title": "Amaitu jokoa eta erakutsi podiuma egungo sailkapenarekin",
-    "presenter.game.abandon": "Utzi jokoa",
-    "presenter.game.abandon.title": "Utzi saioa",
     "presenter.fullscreen.title": "Pantaila osoa",
     "presenter.menu.title": "Menua",
     "presenter.music.pause": "Pausatu musika",
     "presenter.music.resume": "Berrekin musikari",
-    "presenter.music.volume": "Musikaren bolumena"
+    "presenter.music.volume": "Musikaren bolumena",
+    "presenter.game.close_lobby": "Itxi gela"
   }
 }

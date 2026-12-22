@@ -1,0 +1,11 @@
+{
+  "keys": {
+    "inactivity.title": "Are you still there?",
+    "inactivity.message": "There has been no activity for a while. The game will close when the countdown ends.",
+    "inactivity.keep": "Keep playing",
+    "inactivity.close": "Close now",
+    "inactivity.closed_title": "Game closed",
+    "inactivity.closed_message": "The game was closed due to inactivity.",
+    "inactivity.back_to_games": "Back to games"
+  }
+}

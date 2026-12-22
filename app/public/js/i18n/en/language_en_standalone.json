@@ -108,6 +108,7 @@
     "standalone.lobby.password_checking": "Checking…",
     "standalone.lobby.password_close": "Close",
     "standalone.lobby.password_empty": "Type the password.",
-    "standalone.lobby.password_too_many": "Too many attempts. Try again in {time}."
+    "standalone.lobby.password_too_many": "Too many attempts. Try again in {time}.",
+    "standalone.game.exit": "Exit"
   }
 }

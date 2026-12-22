@@ -65,6 +65,11 @@ const StandaloneSocket = (() => {
         // Payload completo (correctIndex/correctIndices/correctWord/correctMatches/
         // correctOrder/stats/...), ver nota en _wirePlayerEvents.
         socket.on('reveal-answer', data => handlers.onRevealAnswer && handlers.onRevealAnswer(data));
+        const inactivityNotice = typeof window === 'undefined' ? null : window.XiroInactivityNotice;
+        inactivityNotice?.attach(socket, { onClose: () => handlers.onCloseRequested?.() });
+        socket.on('game-abandoned', data => {
+            if (data?.reason === 'inactivity') handlers.onClosedByInactivity?.();
+        });
         socket.on('disconnect', reason => handlers.onDisconnected && handlers.onDisconnected('presenter', reason));
     }
 
@@ -102,7 +107,7 @@ const StandaloneSocket = (() => {
      * @param {{pin:string, nickname:string}} params
      * @param {Object} eventHandlers - callbacks: onGameStarted, onNewQuestion, onAnswerResult,
      *   onGameIntro, onRevealAnswer, onRankingUpdate, onMaxScore, onPathSummary, onGameEnded, onBlockedAnswer, onJoinError,
-     *   onError, onDisconnected
+     *   onError, onDisconnected, onCloseRequested, onClosedByInactivity
      * @returns {Promise<{sessionId:string}>}
      */
     async function startSession({ pin, nickname }, eventHandlers) {

@@ -9,14 +9,12 @@
     "presenter.lobby.join_at": "Non podes escanear o QR? Entra en",
     "presenter.lobby.join_pin": "e escribe o ID de sesión:",
     "presenter.lobby.players": "Xogadores:",
-    "presenter.game.terminate": "Remate",
-    "presenter.game.terminate.title": "Remata o xogo e mostra o podio coa clasificación actual",
-    "presenter.game.abandon": "Deixa o xogo",
-    "presenter.game.abandon.title": "Saír da sesión",
+    "presenter.game.terminate": "Rematar",
     "presenter.fullscreen.title": "Pantalla completa",
     "presenter.menu.title": "Menú",
     "presenter.music.pause": "Pausar a música",
     "presenter.music.resume": "Retomar a música",
-    "presenter.music.volume": "Volume da música"
+    "presenter.music.volume": "Volume da música",
+    "presenter.game.close_lobby": "Pechar sala"
   }
 }

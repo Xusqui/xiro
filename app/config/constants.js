@@ -22,7 +22,7 @@ module.exports = {
 
     // ===== JUEGO =====
     QUESTION_TIME_LIMIT: parseInt(process.env.QUESTION_TIME_LIMIT) || 30,
-    GAME_CLEANUP_INTERVAL: parseInt(process.env.GAME_CLEANUP_INTERVAL) || 3600000, // 1 hora
+    GAME_CLEANUP_INTERVAL: parseInt(process.env.GAME_CLEANUP_INTERVAL) || 900000, // 15 minutos sin actividad
 
     // ===== RECONEXIÓN =====
     // NOTA: RECONNECTION_TIMEOUT y CLEANUP_INTERVAL se definen en game-constants.js (TIMEOUTS)

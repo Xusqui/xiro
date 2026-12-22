@@ -108,6 +108,7 @@
     "standalone.lobby.password_checking": "Egiaztatzen…",
     "standalone.lobby.password_close": "Itxi",
     "standalone.lobby.password_empty": "Idatzi pasahitza.",
-    "standalone.lobby.password_too_many": "Saiakera gehiegi. Saiatu berriro {time} barru."
+    "standalone.lobby.password_too_many": "Saiakera gehiegi. Saiatu berriro {time} barru.",
+    "standalone.game.exit": "Irten"
   }
 }

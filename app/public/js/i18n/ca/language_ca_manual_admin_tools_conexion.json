@@ -4,8 +4,6 @@
     "manual_admin.tools.conexion.desc": "Ajustos de xarxa, CORS i analítiques.",
     "manual_admin.tools.conexion.reconnection": "Temps d'espera en reconnectar",
     "manual_admin.tools.conexion.reconnection_desc": "Minuts que el servidor desa l'estat d'un jugador desconnectat.",
-    "manual_admin.tools.conexion.cleanup": "Interval de neteja",
-    "manual_admin.tools.conexion.cleanup_desc": "Freqüència de neteja de partides inactives.",
     "manual_admin.tools.conexion.cors": "Orígens CORS",
     "manual_admin.tools.conexion.cors_desc": "Adreces des de les quals s’obre XiRo!, amb https:// al davant. Amb http:// només funciona http://localhost:3000, al mateix servidor. El panell no deixa desar la llista si hi falta l’adreça que fas servir.",
     "manual_admin.tools.conexion.ws": "Orígens WebSocket",

@@ -4,8 +4,6 @@
     "manual_admin.tools.conexion.desc": "Axustes de rede, CORS e analíticas.",
     "manual_admin.tools.conexion.reconnection": "Tempo de espera ao reconectar",
     "manual_admin.tools.conexion.reconnection_desc": "Minutos que o servidor garda o estado dun xogador desconectado.",
-    "manual_admin.tools.conexion.cleanup": "Intervalo de limpeza",
-    "manual_admin.tools.conexion.cleanup_desc": "Frecuencia de limpeza de partidas inactivas da memoria.",
     "manual_admin.tools.conexion.cors": "Orixes CORS",
     "manual_admin.tools.conexion.cors_desc": "Enderezos desde os que se abre XiRo!, con https:// diante. Con http:// só funciona http://localhost:3000, no propio servidor. O panel non deixa gardar a lista se falta o enderezo que estás a usar.",
     "manual_admin.tools.conexion.ws": "Orixes WebSocket",

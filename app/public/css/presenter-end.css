@@ -1,0 +1,71 @@
+/* «Terminar» / «Cerrar sala»: siempre a la vista arriba a la derecha, sobre la columna de jugadores y lejos de
+   «Siguiente». Pizarra en reposo para no competir con la pregunta; coral solo al señalarlo. */
+:root {
+    --stage-end-height: clamp(2.75rem, 5.5vh, 4rem);
+    --stage-end-margin: 0.75rem;
+}
+
+.stage-end-btn {
+    position: fixed;
+    top: var(--stage-end-margin);
+    right: var(--stage-end-margin);
+    /* Igual que ⋯: por encima de la columna y por debajo de los diálogos */
+    z-index: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    width: calc(var(--stage-side) - 2 * var(--stage-end-margin));
+    height: var(--stage-end-height);
+    padding: 0 0.9em;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 0.75rem;
+    background: #0f172a;
+    color: #fff;
+    font-size: clamp(0.95rem, 1.15vw, 1.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.12s ease;
+}
+
+.stage-end-btn[hidden],
+.stage-end-btn[data-phase="lobby"] .stage-end-game,
+.stage-end-btn[data-phase="game"] .stage-end-lobby {
+    display: none;
+}
+
+/* La cabecera de la columna baja para dejarle sitio */
+.stage-end-btn:not([hidden]) ~ #players-sidebar {
+    padding-top: calc(var(--stage-end-height) + var(--stage-end-margin));
+}
+
+/* Solo con ratón: en táctil el :hover se queda pegado tras tocar */
+@media (hover: hover) {
+    .stage-end-btn:hover {
+        background: var(--admin-coral-ink, #b42d2c);
+        border-color: var(--admin-coral-ink, #b42d2c);
+    }
+}
+
+.stage-end-btn:focus-visible {
+    outline: 3px solid #f9b518;
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .stage-end-btn:active {
+        transform: scale(0.97);
+    }
+}
+
+/* Presentador en el móvil: no hay columna; el botón se ajusta a su texto */
+@media (max-width: 768px) {
+    .stage-end-btn {
+        top: calc(0.5rem + env(safe-area-inset-top, 0px));
+        right: calc(0.5rem + env(safe-area-inset-right, 0px));
+        width: auto;
+        height: 2.75rem;
+        border-radius: 9999px;
+        font-size: 1rem;
+    }
+}

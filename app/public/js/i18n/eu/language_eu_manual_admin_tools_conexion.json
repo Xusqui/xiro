@@ -4,8 +4,6 @@
     "manual_admin.tools.conexion.desc": "Sare, CORS eta analitiken ezarpenak.",
     "manual_admin.tools.conexion.reconnection": "Birkonexio itxaronaldia",
     "manual_admin.tools.conexion.reconnection_desc": "Deskonektatutako jokalari baten egoera gordetzen den minutuak.",
-    "manual_admin.tools.conexion.cleanup": "Garbiketa tartea",
-    "manual_admin.tools.conexion.cleanup_desc": "Partida inaktiboak memoriatik garbitzeko maiztasuna.",
     "manual_admin.tools.conexion.cors": "CORS jatorriak",
     "manual_admin.tools.conexion.cors_desc": "XiRo! irekitzeko erabiltzen diren helbideak, hasieran https:// dutela. http:// bidez http://localhost:3000 bakarrik dabil, zerbitzarian bertan. Panelak ez du zerrenda gordetzen erabiltzen ari zaren helbidea falta bada.",
     "manual_admin.tools.conexion.ws": "WebSocket jatorriak",

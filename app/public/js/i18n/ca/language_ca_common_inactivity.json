@@ -1,0 +1,11 @@
+{
+  "keys": {
+    "inactivity.title": "Encara hi ets?",
+    "inactivity.message": "Fa estona que no hi ha activitat. La partida es tancarà quan acabi el compte enrere.",
+    "inactivity.keep": "Continuar jugant",
+    "inactivity.close": "Tancar ara",
+    "inactivity.closed_title": "Partida tancada",
+    "inactivity.closed_message": "La partida s’ha tancat per inactivitat.",
+    "inactivity.back_to_games": "Tornar als jocs"
+  }
+}

@@ -189,7 +189,9 @@ function onGameAbandoned(data) {
 
     mostrarModalMensaje(
         _t('player.game_flow.session_ended', null, 'Sesión finalizada'),
-        _t('player.game_flow.presenter_left', null, 'El presentador ha abandonado la sesión.'),
+        data?.reason === 'inactivity'
+            ? _t('inactivity.closed_message', null, 'La partida se ha cerrado por inactividad.')
+            : _t('player.game_flow.presenter_left', null, 'El presentador ha abandonado la sesión.'),
         'info',
         _t('player.game_flow.btn_back', null, 'Volver'),
         _doRedirect

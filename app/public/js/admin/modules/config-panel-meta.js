@@ -40,9 +40,10 @@ const CONFIG_META = {
         label: 'admin.config.meta.GAME_CLEANUP_INTERVAL.label',
         description: 'admin.config.meta.GAME_CLEANUP_INTERVAL.desc',
         badge: 'próximo ciclo',
-        unit: 'ms',
+        unit: 'min',
         icon: 'fa-recycle',
-        iconColor: 'bg-teal-500'
+        iconColor: 'bg-teal-500',
+        msMultiplier: 60000
     },
     BASE_POINTS: {
         label: 'admin.config.meta.BASE_POINTS.label',
@@ -117,15 +118,6 @@ const CONFIG_META = {
         icon: 'fa-desktop',
         iconColor: 'bg-sky-600',
         msMultiplier: 60000
-    },
-    INACTIVE_GAME_THRESHOLD: {
-        label: 'admin.config.meta.INACTIVE_GAME_THRESHOLD.label',
-        description: 'admin.config.meta.INACTIVE_GAME_THRESHOLD.desc',
-        badge: 'próximo ciclo',
-        unit: 'h',
-        icon: 'fa-hourglass-end',
-        iconColor: 'bg-slate-400',
-        msMultiplier: 3600000
     },
     EMPTY_LOBBY_TIMEOUT: {
         label: 'admin.config.meta.EMPTY_LOBBY_TIMEOUT.label',

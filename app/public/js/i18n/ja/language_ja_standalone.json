@@ -108,6 +108,7 @@
     "standalone.lobby.password_checking": "確認中…",
     "standalone.lobby.password_close": "閉じる",
     "standalone.lobby.password_empty": "パスワードを入力してください。",
-    "standalone.lobby.password_too_many": "試行回数が多すぎます。{time} 後に再試行してください。"
+    "standalone.lobby.password_too_many": "試行回数が多すぎます。{time} 後に再試行してください。",
+    "standalone.game.exit": "終了"
   }
 }

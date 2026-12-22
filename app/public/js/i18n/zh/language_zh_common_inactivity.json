@@ -1,0 +1,11 @@
+{
+  "keys": {
+    "inactivity.title": "您还在吗？",
+    "inactivity.message": "已有一段时间没有任何操作。倒计时结束后游戏将关闭。",
+    "inactivity.keep": "继续游戏",
+    "inactivity.close": "立即关闭",
+    "inactivity.closed_title": "游戏已关闭",
+    "inactivity.closed_message": "由于长时间无操作，游戏已关闭。",
+    "inactivity.back_to_games": "返回游戏列表"
+  }
+}

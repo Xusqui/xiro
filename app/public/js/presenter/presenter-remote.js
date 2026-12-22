@@ -172,6 +172,8 @@ function bindSocketEvents() {
     socket.on('trivial-game-started', handleRemoteTrivialStarted);
     socket.on('next-question-error', handleRemoteNextError);
     socket.on('choose-path-error', handleRemoteNextError);
+    window.XiroInactivityNotice?.attach(socket, { onClose: remoteAbandon });
+    socket.on('game-abandoned', handleRemoteClosed);
     socket.on('disconnect', () => setStatusBadge(false));
     socket.on('connect', () => {
         setStatusBadge(true);
@@ -331,6 +333,19 @@ function remoteConclude() {
     if (!state.sessionId) return;
     socket.emit('abandon-game', { roomIdOrPin: state.sessionId, reason: 'concluded' });
     location.href = '/admin.html';
+}
+
+/** «Cerrar ahora» del aviso por inactividad: guarda lo jugado, a diferencia de remoteConclude(). */
+function remoteAbandon() {
+    if (!state.sessionId) return;
+    socket.emit('abandon-game', { roomIdOrPin: state.sessionId, reason: 'abandoned' });
+    renderError(_t('inactivity.closed_title', null, 'Partida cerrada'));
+}
+
+/** El servidor cerró la partida por inactividad: el mando ya no controla nada. */
+function handleRemoteClosed(data) {
+    if (data?.reason !== 'inactivity') return;
+    renderError(_t('inactivity.closed_message', null, 'La partida se ha cerrado por inactividad.'));
 }
 
 // ── Timer handlers ─────────────────────────────────────────────────────────

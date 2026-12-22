@@ -1,0 +1,11 @@
+{
+  "keys": {
+    "inactivity.title": "Ainda está aí?",
+    "inactivity.message": "Há algum tempo que não há atividade. A partida será fechada no fim da contagem regressiva.",
+    "inactivity.keep": "Continuar jogando",
+    "inactivity.close": "Fechar agora",
+    "inactivity.closed_title": "Partida encerrada",
+    "inactivity.closed_message": "A partida foi encerrada por inatividade.",
+    "inactivity.back_to_games": "Voltar aos jogos"
+  }
+}

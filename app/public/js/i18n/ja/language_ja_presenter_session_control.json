@@ -2,11 +2,7 @@
   "keys": {
     "presenter.session.understood": "了解",
     "presenter.session.end_title": "ゲームを終了しますか？",
-    "presenter.session.end_msg": "ゲームが終了し、現在の順位でポディウムが表示されます。",
-    "presenter.session.end_yes": "はい、ゲームを終了",
     "presenter.session.cancel": "キャンセル",
-    "presenter.session.abandon_title": "ゲームを終了しますか？",
-    "presenter.session.abandon_msg_html": "<span class=\"font-black text-red-300\">{confirmWord}</span> と入力して確認してください。すべてのプレイヤーが退出されます。",
     "presenter.session.no_session_title": "アクティブなセッションなし",
     "presenter.session.no_session_msg": "XiRo! のアクティブなセッションがありません。",
     "presenter.session.abandoned_title": "セッション終了",
@@ -26,6 +22,14 @@
     "presenter.session.start_error.NO_QUESTIONS_AVAILABLE": "このゲームには問題がありません",
     "presenter.session.start_error.GAME_START_FAILED": "ゲームを開始できませんでした。もう一度お試しください。",
     "presenter.session.start_error.DECISION_TREE_INVALID": "起動する前に、エディターでゲームの分岐を確認してください",
-    "presenter.session.start_error.DECISION_GAME_TEAMS_UNAVAILABLE": "分岐ゲームはチーム戦では遊べません"
+    "presenter.session.start_error.DECISION_GAME_TEAMS_UNAVAILABLE": "分岐ゲームはチーム戦では遊べません",
+    "presenter.end.lobby_title": "ロビーを閉じますか？",
+    "presenter.end.lobby_message": "参加済みのプレイヤーはロビーから退出します。",
+    "presenter.end.keep_lobby": "ロビーに残る",
+    "presenter.end.game_message": "すべてのプレイヤーのゲームが終了します。",
+    "presenter.end.finish_podium": "終了して表彰台を見る",
+    "presenter.end.close_no_podium": "表彰台なしで閉じる",
+    "presenter.end.finish_path": "終了して道のりを見る",
+    "presenter.end.close_no_path": "道のりを見ずに閉じる"
   }
 }

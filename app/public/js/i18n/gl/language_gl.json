@@ -129,6 +129,7 @@
     "/js/i18n/gl/language_gl_manual_admin_tools_actualizaciones.json",
     "/js/i18n/gl/language_gl_standalone.json",
     "/js/i18n/gl/language_gl_common_random_points.json",
+    "/js/i18n/gl/language_gl_common_inactivity.json",
     "/js/i18n/gl/language_gl_common_decisions.json",
     "/js/i18n/gl/language_gl_common_reactions.json",
     "/js/i18n/gl/language_gl_common_avatars.json"

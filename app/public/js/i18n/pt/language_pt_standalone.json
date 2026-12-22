@@ -108,6 +108,7 @@
     "standalone.lobby.password_checking": "Verificando…",
     "standalone.lobby.password_close": "Fechar",
     "standalone.lobby.password_empty": "Digite a senha.",
-    "standalone.lobby.password_too_many": "Muitas tentativas. Tente novamente em {time}."
+    "standalone.lobby.password_too_many": "Muitas tentativas. Tente novamente em {time}.",
+    "standalone.game.exit": "Sair"
   }
 }
