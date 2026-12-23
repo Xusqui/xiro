@@ -9,6 +9,7 @@ const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
 const logger = require('./logger');
+const { uploadExtensionFor } = require('../middlewares/uploadedFileType');
 
 // Crear directorio de uploads si no existe
 const uploadDir = path.join(__dirname, '../public/uploads');
@@ -22,13 +23,12 @@ const storage = multer.diskStorage({
         cb(null, uploadDir);
     },
     filename: function (req, file, cb) {
-        // Generar nombre único: timestamp-random-originalname
+        // Nombre único: originalname-timestamp-random. La extensión nunca es la del cliente (uploadedFileType.js)
         const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1e9);
-        const ext = path.extname(file.originalname);
-        const basename = path.basename(file.originalname, ext);
+        const basename = path.basename(file.originalname, path.extname(file.originalname));
         // Sanitizar el nombre del archivo
         const sanitizedBasename = basename.replace(/[^a-zA-Z0-9_-]/g, '_');
-        cb(null, `${sanitizedBasename}-${uniqueSuffix}${ext}`);
+        cb(null, `${sanitizedBasename}-${uniqueSuffix}${uploadExtensionFor(file.mimetype)}`);
     }
 });
 

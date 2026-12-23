@@ -6,6 +6,7 @@
  *                                        body: { baseUrl?, apiKey? }; sin baseUrl usa la URL guardada
  * POST /api/ai-generator/ollama/config → guarda URL, modelo y API key opcional  body: { baseUrl, model, apiKey? }
  *                                        comprueba que el servidor responde y que el modelo está instalado
+ * Solo para administradores: el servidor consulta la URL que se le dé, también de la red interna.
  * El borrado usa DELETE /api/ai-generator/config?provider=ollama (config-routes).
  * Las peticiones a Ollama salen del servidor, no del navegador: la URL debe ser
  * accesible desde el contenedor (p. ej. http://192.168.1.10:11434).
@@ -16,7 +17,7 @@
  */
 
 const express = require('express');
-const { authenticateAdmin } = require('../middlewares/auth');
+const { authenticateAdmin, authorizeAdmin } = require('../middlewares/auth');
 const { handleRouteError } = require('../routes/helpers/RouteErrorHandler');
 const { getApiKey, getBaseUrl, setOllamaConfig } = require('./ai-config');
 const { validateModel } = require('./ai-validator');
@@ -55,7 +56,7 @@ function _resolveApiKey(baseUrl, rawKey) {
     return { apiKey: baseUrl === getBaseUrl('ollama') ? getApiKey('ollama') : null };
 }
 
-router.post('/api/ai-generator/ollama/models', authenticateAdmin, async (req, res) => {
+router.post('/api/ai-generator/ollama/models', authenticateAdmin, authorizeAdmin, async (req, res) => {
     try {
         const { baseUrl: rawUrl, apiKey: rawKey } = req.body || {};
         const baseUrl = rawUrl ? normalizeBaseUrl(String(rawUrl)) : getBaseUrl('ollama');
@@ -77,7 +78,7 @@ router.post('/api/ai-generator/ollama/models', authenticateAdmin, async (req, re
     }
 });
 
-router.post('/api/ai-generator/ollama/config', authenticateAdmin, async (req, res) => {
+router.post('/api/ai-generator/ollama/config', authenticateAdmin, authorizeAdmin, async (req, res) => {
     try {
         const { baseUrl: rawUrl, model: rawModel, apiKey: rawKey } = req.body || {};
         const baseUrl = normalizeBaseUrl(rawUrl);

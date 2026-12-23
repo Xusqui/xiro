@@ -153,7 +153,7 @@
     "manual_admin.remote.security.tip_text": "Öffne die Fernsteuerung auf deinem Smartphone, bevor du das Spiel startest. So trittst du der Sitzung aus der Lobby bei und empfängst alle Ereignisse von Anfang an, einschließlich des Timers für die erste Frage.",
     "manual_admin.access.account.title": "Mein Konto",
     "manual_admin.access.account.p1": "Im Tab <strong>User</strong> des Seitenmenüs sehen Sie Ihre Kontodaten (Benutzer, E-Mail und Rolle) und verwalten Ihre Sicherheit.",
-    "manual_admin.access.account.password": "<strong>Passwort ändern</strong> — geben Sie das aktuelle Passwort, das neue und dessen Bestätigung ein.",
+    "manual_admin.access.account.password": "<strong>Passwort ändern</strong> — geben Sie das aktuelle Passwort, das neue und dessen Bestätigung ein. Beim Speichern werden alle anderen offenen Sitzungen dieses Kontos beendet.",
     "manual_admin.access.account.email": "<strong>E-Mail ändern</strong> — die aktuelle E-Mail ändert sich erst, wenn Sie den an die neue Adresse gesendeten Link bestätigen.",
     "manual_admin.access.users.title": "Benutzer verwalten",
     "manual_admin.access.users.p1": "Nur für die Admin-Rolle: Überblick über die Konten des Panels — Benutzer, E-Mail, Rolle, Status und Registrierungsdatum.",

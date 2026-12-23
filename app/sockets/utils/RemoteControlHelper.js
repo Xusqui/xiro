@@ -10,6 +10,7 @@
 const jwt = require('jsonwebtoken');
 const { JWT_SECRET } = require('../../config/constants');
 const logger = require('../../config/logger');
+const { authenticatePanelToken } = require('../../services/auth/panel-session');
 const { validatePinCached } = require('../validators/GameValidators');
 const { canGoBack } = require('../../domain/services/SlideNavigationPolicy');
 const { answerAvailability } = require('../../domain/services/AnswerAvailabilityPolicy');
@@ -65,6 +66,32 @@ function validatePanelToken(token, allowedRoles = ['admin', 'editor']) {
         return allowedRoles.includes(decoded.role) ? decoded : null;
     } catch {
         return null;
+    }
+}
+
+const REMOTE_TOKEN_REJECTION = Object.freeze({
+    reason: 'invalid-token',
+    message: 'Token de admin inválido o expirado. Inicia sesión en el panel.',
+    code: 'REMOTE_JOIN_TOKEN_INVALID'
+});
+const REMOTE_AUTH_UNAVAILABLE = Object.freeze({
+    reason: 'auth-unavailable',
+    message: 'No se pudo validar la sesión en este momento. Inténtalo de nuevo.',
+    code: 'REMOTE_JOIN_AUTH_UNAVAILABLE'
+});
+
+/**
+ * Comprueba en la base de datos que el token sea de un admin en activo. El rol del token no basta: dura horas y al
+ * usuario se le puede haber quitado el permiso.
+ * @param {string} token
+ * @returns {Promise<{user: Object}|{rejection: Object}>} El admin, o el aviso para el cliente
+ */
+async function authenticateRemoteAdmin(token) {
+    try {
+        const user = await authenticatePanelToken(token);
+        return user.role === 'admin' ? { user } : { rejection: REMOTE_TOKEN_REJECTION };
+    } catch (sessionError) {
+        return { rejection: sessionError.status === 503 ? REMOTE_AUTH_UNAVAILABLE : REMOTE_TOKEN_REJECTION };
     }
 }
 
@@ -242,13 +269,9 @@ function createJoinRemotePresenterHandler({ activeGames, lobbyPlayers, teamConfi
             return;
         }
 
-        const user = validateAdminToken(token);
-        if (!user) {
-            socket.emit('remote-join-failed', {
-                reason: 'invalid-token',
-                message: 'Token de admin inválido o expirado. Inicia sesión en el panel.',
-                code: 'REMOTE_JOIN_TOKEN_INVALID'
-            });
+        const { user, rejection } = await authenticateRemoteAdmin(token);
+        if (rejection) {
+            socket.emit('remote-join-failed', rejection);
             logger.warn('Remote presenter join denied – invalid token', {
                 socketId: socket.id,
                 pin,

@@ -449,6 +449,9 @@ async function _handleUserPasswordChange(event) {
             throw new Error(data.error || _t('admin.user.error.password', null, 'No se pudo cambiar la contraseña'));
         }
 
+        // El token anterior ya no vale: el cambio cierra las demás sesiones de la cuenta
+        if (data.token) startAdminSession(data.token, getUserRole());
+
         const form = document.getElementById('user-password-form');
         if (form) form.reset();
 

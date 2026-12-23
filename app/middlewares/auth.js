@@ -2,19 +2,7 @@
  * @fileoverview Middlewares de autenticación y autorización JWT
  */
 
-const jwt = require('jsonwebtoken');
-const { JWT_SECRET } = require('../config/constants');
-const adminUserService = require('../services/db/admin-user.service');
-
-function shouldEnforceDbSessionValidation() {
-    const explicit = String(process.env.AUTH_STRICT_DB_REVALIDATION || '')
-        .trim()
-        .toLowerCase();
-    if (explicit === 'true') return true;
-    if (explicit === 'false') return false;
-
-    return process.env.NODE_ENV !== 'test';
-}
+const { authenticatePanelToken } = require('../services/auth/panel-session');
 
 /**
  * Extrae el JWT del encabezado de la cookie (sin cookie-parser).
@@ -24,19 +12,6 @@ function shouldEnforceDbSessionValidation() {
 function parseCookieToken(cookieHeader) {
     const match = (cookieHeader || '').match(/(?:^|;\s*)adminToken=([^;]*)/);
     return match ? decodeURIComponent(match[1]) : null;
-}
-
-function authError(message, code, status = 401) {
-    const err = new Error(message);
-    err.status = status;
-    err.code = code;
-    return err;
-}
-
-function jwtFailure(jwtErr) {
-    return jwtErr.name === 'TokenExpiredError'
-        ? authError('Tu sesión ha expirado. Por favor, inicia sesión nuevamente.', 'TOKEN_EXPIRED')
-        : authError('Token de autenticación inválido', 'TOKEN_INVALID');
 }
 
 /**
@@ -53,50 +28,18 @@ async function authenticateAdmin(req, res, next) {
     const token = cookieToken || bearerToken;
 
     if (!token) {
-        return next(authError('Token de autenticación requerido', 'NO_TOKEN'));
-    }
-
-    let decoded;
-
-    try {
-        decoded = jwt.verify(token, JWT_SECRET);
-    } catch (jwtErr) {
-        return next(jwtFailure(jwtErr));
-    }
-
-    if (!shouldEnforceDbSessionValidation()) {
-        req.user = decoded;
-        return next();
-    }
-
-    const userId = Number(decoded?.userId);
-    if (!Number.isInteger(userId) || userId <= 0) {
-        return next(authError('Token de autenticación inválido', 'TOKEN_INVALID'));
+        const err = new Error('Token de autenticación requerido');
+        err.status = 401;
+        err.code = 'NO_TOKEN';
+        return next(err);
     }
 
     try {
-        const activeUser = await adminUserService.getActiveUserById(userId);
-
-        if (!activeUser) {
-            return next(
-                authError(
-                    'Tu sesión ya no es válida. Por favor, inicia sesión nuevamente.',
-                    'USER_INACTIVE_OR_NOT_FOUND'
-                )
-            );
-        }
-
-        req.user = {
-            ...decoded,
-            userId: activeUser.id,
-            username: activeUser.username,
-            role: activeUser.role
-        };
-
-        return next();
-    } catch (_dbError) {
-        return next(authError('No se pudo validar la sesión en este momento', 'AUTH_BACKEND_UNAVAILABLE', 503));
+        req.user = await authenticatePanelToken(token);
+    } catch (sessionError) {
+        return next(sessionError);
     }
+    return next();
 }
 
 /**

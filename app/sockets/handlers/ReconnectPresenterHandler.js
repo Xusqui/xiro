@@ -9,6 +9,7 @@ const { buildReviewRevealPayload } = require('../utils/ReviewRevealPayload');
 const { isStillReviewing } = require('../utils/SlideReviewState');
 const { flushActiveWordCloud } = require('../utils/WordCloudLiveBroadcast');
 const { restorePresenterBoard } = require('../services/TrivialReconnectService');
+const { matchesSessionSecret } = require('../../services/auth/session-secret');
 const logger = require('../../config/logger');
 
 function emitReconnectFailed(socket, payload) {
@@ -240,7 +241,28 @@ async function publishPresenterReset(playerId, player, roomId) {
     }
 }
 
-async function runPresenterReconnectFlow({ socket, playerId, sessionId, dependencies }) {
+// true si el secreto no es el de la sesión (ya se ha avisado al cliente). Va antes de tocar nada: reconectar echa al
+// socket anterior, y el playerId solo no demuestra que la sesión sea de quien la pide.
+function rejectWrongSecret({ player, playerId, socket, sessionId, sessionSecret }) {
+    if (matchesSessionSecret(sessionSecret, player.sessionSecret)) return false;
+
+    logger.warn('Presenter reconnection failed - invalid sessionSecret', {
+        playerId,
+        hasProvidedSecret: !!sessionSecret,
+        hasExpectedSecret: !!player.sessionSecret,
+        socketId: socket.id
+    });
+    emitReconnectFailed(
+        socket,
+        buildReconnectFailed('invalid-secret', 'Sesión no válida. Vuelve a abrir la sala.', {
+            sessionId,
+            code: 'RECONNECT_INVALID_SESSION'
+        })
+    );
+    return true;
+}
+
+async function runPresenterReconnectFlow({ socket, playerId, sessionId, sessionSecret, dependencies }) {
     const { players, socketToPlayer, activeGames, teamConfigs, lobbyPlayers, reconnectionManager, io } = dependencies;
     const player = players.get(playerId);
 
@@ -254,6 +276,10 @@ async function runPresenterReconnectFlow({ socket, playerId, sessionId, dependen
     }
 
     logPlayerFound(playerId, player, socket.id);
+
+    if (rejectWrongSecret({ player, playerId, socket, sessionId, sessionSecret })) {
+        return;
+    }
 
     if (!canPresenterReconnect(reconnectionManager, playerId, socket, sessionId)) {
         return;
@@ -320,7 +346,7 @@ function createReconnectPresenterHandler(dependencies) {
                 return;
             }
 
-            const { playerId, sessionId } = value;
+            const { playerId, sessionId, sessionSecret } = value;
             let token = value.token;
 
             if (!token) {
@@ -339,6 +365,7 @@ function createReconnectPresenterHandler(dependencies) {
                 socket,
                 playerId,
                 sessionId,
+                sessionSecret,
                 dependencies
             });
         } catch (error) {

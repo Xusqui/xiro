@@ -3,27 +3,9 @@
  * token de sesión, opciones de la cookie de sesión y URL pública para los enlaces de email.
  */
 
-const jwt = require('jsonwebtoken');
-const { JWT_SECRET, JWT_EXPIRES_IN, SERVER_HOST } = require('../../config/constants');
+const { SERVER_HOST } = require('../../config/constants');
 const logger = require('../../config/logger');
-
-/**
- * Firma el JWT de sesión del panel.
- * @param {{id: number, username: string, role: string}} user - Usuario
- * @returns {string} Token
- */
-function buildAuthToken(user) {
-    return jwt.sign(
-        {
-            userId: user.id,
-            username: user.username,
-            role: user.role,
-            timestamp: Date.now()
-        },
-        JWT_SECRET,
-        { expiresIn: JWT_EXPIRES_IN }
-    );
-}
+const { buildPanelToken } = require('../../services/auth/panel-session');
 
 /**
  * Opciones estándar para la cookie de sesión admin (HttpOnly, Secure en prod).
@@ -35,6 +17,18 @@ function buildCookieOptions() {
         sameSite: 'lax',
         maxAge: 12 * 60 * 60 * 1000 // 12 h
     };
+}
+
+/**
+ * Abre la sesión del panel: firma el token y lo deja en la cookie.
+ * @param {import("express").Response} res - Respuesta
+ * @param {{id: number, username: string, role: string, password_hash: string}} user - Usuario
+ * @returns {string} Token, para los clientes que lo mandan en la cabecera Authorization o por socket
+ */
+function openPanelSession(res, user) {
+    const token = buildPanelToken(user);
+    res.cookie('adminToken', token, buildCookieOptions());
+    return token;
 }
 
 /**
@@ -76,4 +70,4 @@ function sendFailure(res, status, error, code) {
     return res.status(status).json({ success: false, error, code });
 }
 
-module.exports = { buildAuthToken, buildCookieOptions, resolvePublicBaseUrl, sendFailure };
+module.exports = { openPanelSession, buildCookieOptions, resolvePublicBaseUrl, sendFailure };

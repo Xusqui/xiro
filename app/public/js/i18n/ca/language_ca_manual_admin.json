@@ -153,7 +153,7 @@
     "manual_admin.remote.security.tip_text": "Obre el control remot al teu mòbil abans d'iniciar la partida. Així entres a la sessió des del lobby i reps tots els esdeveniments des del principi, incloent el temporitzador de la primera pregunta.",
     "manual_admin.access.account.title": "El meu compte",
     "manual_admin.access.account.p1": "A la pestanya <strong>User</strong> del menú lateral pots veure les dades del teu compte (usuari, correu i rol) i gestionar la teva seguretat.",
-    "manual_admin.access.account.password": "<strong>Canviar contrasenya</strong> — introdueix la contrasenya actual, la nova i la seva confirmació.",
+    "manual_admin.access.account.password": "<strong>Canviar contrasenya</strong> — introdueix la contrasenya actual, la nova i la seva confirmació. En desar-la es tanquen les altres sessions obertes amb aquest compte.",
     "manual_admin.access.account.email": "<strong>Canviar correu</strong> — el correu actual no canvia fins que confirmis l'enllaç enviat al correu nou.",
     "manual_admin.access.users.title": "Gestionar usuaris",
     "manual_admin.access.users.p1": "Panell exclusiu del rol Admin per revisar els comptes del panell: usuari, correu, rol, estat i data d'alta.",

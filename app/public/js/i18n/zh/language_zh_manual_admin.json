@@ -153,7 +153,7 @@
     "manual_admin.remote.security.tip_text": "在游戏开始前在手机上打开远程控制，这样您就能从大厅加入会话，从一开始就接收所有事件，包括第一道题目的计时器。",
     "manual_admin.access.account.title": "我的账户",
     "manual_admin.access.account.p1": "在侧边菜单的<strong>User</strong>标签中，可以查看账户信息（用户名、邮箱和角色）并管理安全设置。",
-    "manual_admin.access.account.password": "<strong>修改密码</strong> — 输入当前密码、新密码及其确认。",
+    "manual_admin.access.account.password": "<strong>修改密码</strong> — 输入当前密码、新密码及其确认。保存后，该账户的其他已打开会话都会关闭。",
     "manual_admin.access.account.email": "<strong>修改邮箱</strong> — 在确认发送到新邮箱的链接之前，当前邮箱不会更改。",
     "manual_admin.access.users.title": "管理用户",
     "manual_admin.access.users.p1": "管理员角色专属面板，用于查看面板账户：用户名、邮箱、角色、状态和注册日期。",

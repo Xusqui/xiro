@@ -21,7 +21,7 @@ const adminAccountRoutes = require('./admin-account.routes');
 const adminAccountEmailRoutes = require('./admin-account-email.routes');
 const adminAccountDeleteRoutes = require('./admin-account-delete.routes');
 const adminRegisterRoutes = require('./admin-register.routes');
-const { buildAuthToken, buildCookieOptions } = require('./helpers/admin-auth-helpers');
+const { openPanelSession, buildCookieOptions } = require('./helpers/admin-auth-helpers');
 
 const router = express.Router();
 
@@ -112,11 +112,10 @@ router.post('/api/admin-login', loginAttemptLimiters, validateBody(schemas.login
 
         if (!(await ensureTermsAccepted(req, res, user))) return undefined;
 
-        const token = buildAuthToken(user);
+        const token = openPanelSession(res, user);
 
         logger.auth('Login successful', { userId: user.id, role: user.role, ip: req.ip });
 
-        res.cookie('adminToken', token, buildCookieOptions());
         return res.json({
             success: true,
             token,

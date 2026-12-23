@@ -80,12 +80,12 @@ async function connectRedisAdapter(io, pubClient, subClient) {
     }
 }
 
+// Solo es fiable la última IP de X-Forwarded-For, la que añade el proxy (igual que «trust proxy» 1 en Express): las
+// anteriores las puede escribir el cliente para saltarse el límite.
 function getClientIp(socket) {
     const { address, headers } = socket.handshake;
-    const forwardedIps = (headers['x-forwarded-for'] || address || '').split(',').map(ip => ip.trim());
-    const proxyPeerIp = forwardedIps[forwardedIps.length - 1];
-    const clientIp = resolveClientIp(proxyPeerIp, headers);
-    return toRateLimitKey(clientIp === proxyPeerIp ? forwardedIps[0] : clientIp);
+    const proxyPeerIp = (headers['x-forwarded-for'] || address || '').split(',').pop().trim();
+    return toRateLimitKey(resolveClientIp(proxyPeerIp, headers));
 }
 
 async function isRedisIpRateLimited(pubClient, ip, ipConnWindow, ipConnLimit) {

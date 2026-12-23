@@ -26,27 +26,10 @@ const { validateJoinGameInput } = require('../validators/JoinGameValidator');
 const { addPlayerToLobby } = require('../../sockets/utils/LobbyPlayerSync');
 const SessionStore = require('../../services/SessionStore');
 const ReconnectionService = require('../../sockets/services/ReconnectionService');
+const { matchesSessionSecret } = require('../../services/auth/session-secret');
 const logger = require('../../config/logger');
 
 const PRESENTER_NICKNAME = 'HOST';
-
-function normalizeSessionSecret(secret) {
-    return typeof secret === 'string' ? secret.trim() : '';
-}
-
-function compareSessionSecrets(providedSecret, expectedSecret) {
-    const provided = normalizeSessionSecret(providedSecret);
-    const expected = normalizeSessionSecret(expectedSecret);
-    if (!provided || !expected) return false;
-
-    try {
-        const a = Buffer.from(provided);
-        const b = Buffer.from(expected);
-        return a.length === b.length && crypto.timingSafeEqual(a, b);
-    } catch (_) {
-        return false;
-    }
-}
 
 function isReclaimableDisconnectedStatus(status) {
     return status === 'disconnected' || status === 'presenter_disconnected';
@@ -283,7 +266,7 @@ class JoinGameCommand extends Command {
             };
         }
 
-        if (compareSessionSecrets(sessionSecret, existingPresenter.sessionSecret)) {
+        if (matchesSessionSecret(sessionSecret, existingPresenter.sessionSecret)) {
             return null;
         }
 
@@ -529,8 +512,6 @@ class JoinGameCommand extends Command {
                 return presenterSessionError;
             }
 
-            await this._saveTeamConfigIfNeeded(context);
-
             const pinError = await this._validatePin(context);
             if (pinError) {
                 return pinError;
@@ -564,6 +545,9 @@ class JoinGameCommand extends Command {
             if (existingPlayer && activeGame) {
                 return await this._reconnectExistingPlayer(context, existingPlayer, activeGame);
             }
+
+            // Después de todas las comprobaciones: un presentador rechazado no puede vaciar los equipos de la sala
+            await this._saveTeamConfigIfNeeded(context);
 
             const playerData = this._buildPlayerData(context, playerId, existingPlayer);
 

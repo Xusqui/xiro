@@ -10,6 +10,7 @@ const { schemas, validateBody } = require('../validation');
 const logger = require('../config/logger');
 const adminUserService = require('../services/db/admin-user.service');
 const { hashPassword, verifyPassword } = require('../services/auth/password-hasher');
+const { openPanelSession } = require('./helpers/admin-auth-helpers');
 
 const router = express.Router();
 
@@ -97,6 +98,8 @@ router.post(
 
             const newPasswordHash = await hashPassword(newPassword);
             await adminUserService.updateUserPassword(user.id, newPasswordHash);
+            // El cambio invalida todas las sesiones de la cuenta: esta se renueva para no echar a quien lo hace
+            const token = openPanelSession(res, { ...user, password_hash: newPasswordHash });
 
             logger.auth('Admin panel password changed', {
                 userId: user.id,
@@ -106,6 +109,7 @@ router.post(
 
             return res.json({
                 success: true,
+                token,
                 message: 'Contraseña actualizada correctamente',
                 code: 'PASSWORD_UPDATED'
             });

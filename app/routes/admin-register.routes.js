@@ -15,16 +15,15 @@ const registrationTokenService = require('../services/db/admin-registration-toke
 const { sendAdminRegistrationConfirmationEmail } = require('../services/auth/admin-registration-email.service');
 const { hashPassword } = require('../services/auth/password-hasher');
 const {
-    buildAuthToken,
-    buildCookieOptions,
+    openPanelSession,
     resolvePublicBaseUrl,
     sendFailure
 } = require('./helpers/admin-auth-helpers');
 
 const router = express.Router();
 
-function respondFirstAdminCreated(req, res, firstAdminUser) {
-    const token = buildAuthToken(firstAdminUser);
+function respondFirstAdminCreated(req, res, firstAdminUser, passwordHash) {
+    const token = openPanelSession(res, { ...firstAdminUser, password_hash: passwordHash });
 
     logger.auth('First admin user registered', {
         userId: firstAdminUser.id,
@@ -32,7 +31,6 @@ function respondFirstAdminCreated(req, res, firstAdminUser) {
         ip: req.ip
     });
 
-    res.cookie('adminToken', token, buildCookieOptions());
     return res.status(201).json({
         success: true,
         token,
@@ -81,7 +79,7 @@ router.post('/api/admin-register', loginLimiter, validateBody(schemas.register),
         );
 
         if (firstAdminUser) {
-            return respondFirstAdminCreated(req, res, firstAdminUser);
+            return respondFirstAdminCreated(req, res, firstAdminUser, passwordHash);
         }
 
         // Race guard: if another request just created this username/email, stop here.

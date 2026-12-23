@@ -153,7 +153,7 @@
     "manual_admin.remote.security.tip_text": "ゲームを開始する前にスマートフォンでリモートコントロールを開いてください。そうすることで、ロビーからセッションに参加し、最初の問題のタイマーを含む、最初からすべてのイベントを受信できます。",
     "manual_admin.access.account.title": "マイアカウント",
     "manual_admin.access.account.p1": "サイドメニューの<strong>User</strong>タブでは、アカウント情報（ユーザー名、メール、ロール）を確認し、セキュリティを管理できます。",
-    "manual_admin.access.account.password": "<strong>パスワード変更</strong> — 現在のパスワード、新しいパスワード、その確認を入力します。",
+    "manual_admin.access.account.password": "<strong>パスワード変更</strong> — 現在のパスワード、新しいパスワード、その確認を入力します。保存すると、このアカウントで開いている他のセッションはすべて終了します。",
     "manual_admin.access.account.email": "<strong>メール変更</strong> — 新しいアドレスに送られたリンクを確認するまで、現在のメールは変わりません。",
     "manual_admin.access.users.title": "ユーザー管理",
     "manual_admin.access.users.p1": "管理者ロール専用のパネルで、パネルのアカウント（ユーザー名、メール、ロール、状態、登録日）を確認できます。",

@@ -36,6 +36,8 @@ Desde mayo de 2026 Google AI Studio emite «auth keys» que empiezan por `AQ.`. 
 
 ## Configurar en Xiro
 
+Solo un administrador puede ver y cambiar esta configuración, también por la API (`authorizeAdmin`); los editores solo generan con ella.
+
 1. Entra al panel de administración
 2. Ve a **Configuración del Servidor** (icono engranaje)
 3. Haz clic en la pestaña **IA**

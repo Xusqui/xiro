@@ -8,11 +8,12 @@
  * POST   /api/ai-generator/config           → guarda clave/modelo  body: { provider, apiKey, model }
  * DELETE /api/ai-generator/config?provider= → elimina la clave (o la URL de Ollama) de ese proveedor
  * PUT    /api/ai-generator/config/settings  → proveedor activo y respaldo  body: { provider, fallback }
+ * Solo para administradores: un editor genera con IA, pero no ve ni cambia esta configuración.
  * Si no se indica provider en POST/DELETE se asume 'groq' (compatibilidad con el panel antiguo).
  */
 
 const express = require('express');
-const { authenticateAdmin } = require('../middlewares/auth');
+const { authenticateAdmin, authorizeAdmin } = require('../middlewares/auth');
 const { handleRouteError } = require('../routes/helpers/RouteErrorHandler');
 const {
     PROVIDERS,
@@ -50,7 +51,7 @@ function _readProvider(value, res) {
  * Devuelve el proveedor activo, el respaldo y el estado de cada proveedor
  * (nunca la clave misma, solo enmascarada).
  */
-router.get('/api/ai-generator/config', authenticateAdmin, (req, res) => {
+router.get('/api/ai-generator/config', authenticateAdmin, authorizeAdmin, (req, res) => {
     try {
         const providers = {};
         for (const provider of PROVIDERS) {
@@ -72,7 +73,7 @@ router.get('/api/ai-generator/config', authenticateAdmin, (req, res) => {
  * Body: { provider: 'groq'|'gemini'|'openai', apiKey?: string, model?: string }
  * Valida y persiste la clave. Sin apiKey, actualiza solo el modelo de una clave ya guardada.
  */
-router.post('/api/ai-generator/config', authenticateAdmin, (req, res) => {
+router.post('/api/ai-generator/config', authenticateAdmin, authorizeAdmin, (req, res) => {
     try {
         const { apiKey, model } = req.body || {};
         const provider = _readProvider(req.body?.provider, res);
@@ -110,7 +111,7 @@ router.post('/api/ai-generator/config', authenticateAdmin, (req, res) => {
  * DELETE /api/ai-generator/config?provider=groq|gemini|openai|ollama
  * Elimina la API key persistida de ese proveedor (en Ollama, la URL).
  */
-router.delete('/api/ai-generator/config', authenticateAdmin, (req, res) => {
+router.delete('/api/ai-generator/config', authenticateAdmin, authorizeAdmin, (req, res) => {
     try {
         const provider = _readProvider(req.query.provider, res);
         if (!provider) return;
@@ -127,7 +128,7 @@ router.delete('/api/ai-generator/config', authenticateAdmin, (req, res) => {
  * PUT /api/ai-generator/config/settings
  * Body: { provider: 'groq'|'gemini'|'openai'|'ollama', fallback: boolean }
  */
-router.put('/api/ai-generator/config/settings', authenticateAdmin, (req, res) => {
+router.put('/api/ai-generator/config/settings', authenticateAdmin, authorizeAdmin, (req, res) => {
     try {
         const { provider, fallback } = req.body || {};
         if (!isValidProvider(provider)) {

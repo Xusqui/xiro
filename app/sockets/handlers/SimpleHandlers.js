@@ -8,7 +8,7 @@ const { applyTeamMembership, emitLocalTeamUpdate } = require('../utils/TeamMembe
 const { createPauseTimerHandler, createResumeTimerHandler } = require('./TimerHandlers');
 
 /**
- * Select Team Handler
+ * Select Team Handler. La identidad sale del socket: el nickname del payload se ignora, así nadie mueve a otro.
  */
 function createSelectTeamHandler(dependencies) {
     const { teamConfigs, players, syncBus, io } = dependencies;
@@ -21,8 +21,13 @@ function createSelectTeamHandler(dependencies) {
             return;
         }
 
-        const { pin, sessionId, nickname, teamIndex } = validation.value;
+        const { pin, sessionId, teamIndex } = validation.value;
         const roomId = sessionId || pin;
+        const nickname = socket.data.nickname;
+        if (!nickname || !socket.rooms.has(`${roomId}:players`)) {
+            logger.warn('select-team rejected: socket is not a player of the room', { socketId: socket.id, roomId });
+            return;
+        }
 
         const currentTeamConfig = teamConfigs.get(roomId);
         if (!currentTeamConfig || !currentTeamConfig.isTeamMode) {

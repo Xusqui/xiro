@@ -47,7 +47,9 @@ const getCurrentStateSchema = Joi.object({
 const reconnectPresenterSchema = Joi.object({
     playerId: uuidSchema.required(),
     token: Joi.string().allow('').optional(),
-    sessionId: sessionIdSchema.optional()
+    sessionId: sessionIdSchema.optional(),
+    // Sin secreto el handler responde invalid-secret, después de comprobar que la sesión existe
+    sessionSecret: Joi.string().max(128).allow('').optional()
 });
 
 // End game (manual)

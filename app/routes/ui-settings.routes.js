@@ -11,6 +11,7 @@ const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
 const { authenticateAdmin, authorizeAdmin } = require('../middlewares/auth');
+const { verifyUploadedFileType, uploadExtensionFor, availableFilename } = require('../middlewares/uploadedFileType');
 const { logoEditionCache } = require('../middlewares/logoEdition');
 const uiSettings = require('../config/ui-settings');
 const runtimeConfig = require('../config/runtime-config');
@@ -27,30 +28,27 @@ if (!fs.existsSync(PERSONALIZATIONS_DIR)) {
 }
 const MAX_PERSONALIZATION_IMAGE_BYTES = 2 * 1024 * 1024; // 2 MB
 
+const PERSONALIZATION_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/svg+xml'];
+const PERSONALIZATION_TYPE_ERROR = 'Solo se permiten imágenes JPG, PNG, WebP o SVG';
+
 const personalizationStorage = multer.diskStorage({
     destination: (req, file, cb) => cb(null, PERSONALIZATIONS_DIR),
     filename: (req, file, cb) => {
-        const ext = path.extname(file.originalname).toLowerCase();
-        const base =
+        const baseName =
             path
-                .basename(file.originalname, path.extname(file.originalname))
-                .replace(/[^a-zA-Z0-9_-]/g, '_')
+                .parse(file.originalname)
+                .name.replace(/[^a-zA-Z0-9_-]/g, '_')
                 .slice(0, 60) || 'logo';
-        let name = `${base}${ext}`;
-        let i = 1;
-        while (fs.existsSync(path.join(PERSONALIZATIONS_DIR, name))) {
-            name = `${base}-${i++}${ext}`;
-        }
-        cb(null, name);
+        // La extensión sale del tipo, nunca del nombre; verifyUploadedFileType la corrige después según los bytes
+        cb(null, availableFilename(PERSONALIZATIONS_DIR, baseName, uploadExtensionFor(file.mimetype)));
     }
 });
 
 const uploadPersonalizationImage = multer({
     storage: personalizationStorage,
     fileFilter: (req, file, cb) => {
-        const allowed = ['image/jpeg', 'image/png', 'image/webp', 'image/svg+xml'];
-        if (allowed.includes(file.mimetype)) return cb(null, true);
-        const err = new Error('Solo se permiten imágenes JPG, PNG, WebP o SVG');
+        if (PERSONALIZATION_IMAGE_TYPES.includes(file.mimetype)) return cb(null, true);
+        const err = new Error(PERSONALIZATION_TYPE_ERROR);
         err.code = 'PERSONALIZATION_INVALID_TYPE';
         cb(err, false);
     },
@@ -112,6 +110,11 @@ router.post(
             next();
         });
     },
+    verifyUploadedFileType(PERSONALIZATION_IMAGE_TYPES, {
+        success: false,
+        error: PERSONALIZATION_TYPE_ERROR,
+        code: 'PERSONALIZATION_INVALID_TYPE'
+    }),
     (req, res) => {
         if (!req.file) {
             return res

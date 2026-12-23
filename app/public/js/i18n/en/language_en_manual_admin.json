@@ -153,7 +153,7 @@
     "manual_admin.remote.security.tip_text": "Open the remote control on your phone before starting the game. This way you join the session from the lobby and receive all events from the beginning, including the timer for the first question.",
     "manual_admin.access.account.title": "My account",
     "manual_admin.access.account.p1": "In the <strong>User</strong> tab of the sidebar you can see your account details (username, email and role) and manage your security.",
-    "manual_admin.access.account.password": "<strong>Change password</strong> — enter the current password, the new one and its confirmation.",
+    "manual_admin.access.account.password": "<strong>Change password</strong> — enter the current password, the new one and its confirmation. Saving it closes every other open session of this account.",
     "manual_admin.access.account.email": "<strong>Change email</strong> — the current email does not change until you confirm the link sent to the new address.",
     "manual_admin.access.users.title": "Manage users",
     "manual_admin.access.users.p1": "Admin-only panel to review the panel accounts: username, email, role, status and registration date.",

@@ -32,7 +32,7 @@ const assetVersioningMiddleware = require('./middlewares/assetVersioning');
 const { createCompressedAssetCache } = require('./middlewares/compressedAssetCache');
 const { staticCacheControl } = require('./middlewares/staticCacheControl');
 const { createLogoEditionMiddleware } = require('./middlewares/logoEdition');
-const { uploadsSvgPolicy } = require('./middlewares/uploadsSvgPolicy');
+const { uploadsExtensionGuard, uploadsSvgPolicy } = require('./middlewares/uploadsSvgPolicy');
 const metricsMiddleware = require('./middlewares/metrics.middleware');
 const { traceMiddleware } = require('./infrastructure/observability/trace-context');
 const metricsCollectors = require('./infrastructure/observability/metrics-collectors');
@@ -121,6 +121,9 @@ app.use((_req, res, next) => {
 
 // ===== MIDDLEWARES DE EXPRESS =====
 app.use(metricsMiddleware); // Registrar métricas de requests
+
+// /uploads/ solo sirve multimedia (va delante de todo lo que sirve ficheros)
+app.use(uploadsExtensionGuard);
 
 // Los .js y .css versionados ya comprimidos salen de memoria (va delante de compression)
 app.use(createCompressedAssetCache().middleware);

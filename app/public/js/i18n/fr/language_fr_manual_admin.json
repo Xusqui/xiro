@@ -153,7 +153,7 @@
     "manual_admin.remote.security.tip_text": "Ouvrez la télécommande sur votre téléphone avant de démarrer la partie. Ainsi vous rejoignez la session depuis le lobby et recevez tous les événements depuis le début, y compris le chronomètre de la première question.",
     "manual_admin.access.account.title": "Mon compte",
     "manual_admin.access.account.p1": "Dans l'onglet <strong>User</strong> du menu latéral, vous pouvez voir les données de votre compte (utilisateur, e-mail et rôle) et gérer votre sécurité.",
-    "manual_admin.access.account.password": "<strong>Changer le mot de passe</strong> — saisissez le mot de passe actuel, le nouveau et sa confirmation.",
+    "manual_admin.access.account.password": "<strong>Changer le mot de passe</strong> — saisissez le mot de passe actuel, le nouveau et sa confirmation. L’enregistrement ferme les autres sessions ouvertes avec ce compte.",
     "manual_admin.access.account.email": "<strong>Changer l'e-mail</strong> — l'e-mail actuel ne change pas tant que vous n'avez pas confirmé le lien envoyé à la nouvelle adresse.",
     "manual_admin.access.users.title": "Gérer les utilisateurs",
     "manual_admin.access.users.p1": "Panneau réservé au rôle Admin pour examiner les comptes du panneau : utilisateur, e-mail, rôle, statut et date d'inscription.",

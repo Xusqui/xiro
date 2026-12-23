@@ -153,7 +153,7 @@
     "manual_admin.remote.security.tip_text": "Abre el control remoto en tu móvil antes de iniciar la partida. Así entras en la sesión desde el lobby y recibes todos los eventos desde el principio, incluyendo el temporizador de la primera pregunta.",
     "manual_admin.access.account.title": "Mi cuenta",
     "manual_admin.access.account.p1": "En la pestaña <strong>User</strong> del menú lateral puedes ver los datos de tu cuenta (usuario, correo y rol) y gestionar tu seguridad.",
-    "manual_admin.access.account.password": "<strong>Cambiar contraseña</strong> — introduce la contraseña actual, la nueva y su confirmación.",
+    "manual_admin.access.account.password": "<strong>Cambiar contraseña</strong> — introduce la contraseña actual, la nueva y su confirmación. Al guardarla se cierran las demás sesiones abiertas con esta cuenta.",
     "manual_admin.access.account.email": "<strong>Cambiar correo</strong> — el correo actual no cambia hasta que confirmes el enlace enviado al nuevo correo.",
     "manual_admin.access.users.title": "Gestionar usuarios",
     "manual_admin.access.users.p1": "Panel exclusivo del rol Admin para revisar las cuentas del panel: usuario, correo, rol, estado y fecha de alta.",

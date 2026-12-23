@@ -14,15 +14,21 @@ const {
     MAX_QUESTION_IMAGE_BYTES,
     MAX_GAME_COVER_IMAGE_BYTES
 } = require('../config/multer');
+const {
+    verifyUploadedFileType,
+    MEDIA_TYPES,
+    RASTER_IMAGE_TYPES
+} = require('../middlewares/uploadedFileType');
 const logger = require('../config/logger');
 
 const router = express.Router();
+const receiveMedia = [upload.single('file'), verifyUploadedFileType(MEDIA_TYPES), validateFileSize];
 
 /**
  * Endpoint para subir archivos multimedia (imágenes y audio)
  * POST /api/upload
  */
-router.post('/api/upload', authenticateAdmin, upload.single('file'), validateFileSize, (req, res) => {
+router.post('/api/upload', authenticateAdmin, receiveMedia, (req, res) => {
     try {
         if (!req.file) {
             return res.status(400).json({ error: 'No se proporcionó ningún archivo', code: 'NO_FILE_PROVIDED' });
@@ -72,6 +78,7 @@ router.post(
             next();
         });
     },
+    verifyUploadedFileType(RASTER_IMAGE_TYPES),
     (req, res) => {
         try {
             if (!req.file) {
@@ -121,6 +128,7 @@ router.post(
             next();
         });
     },
+    verifyUploadedFileType(RASTER_IMAGE_TYPES),
     (req, res) => {
         try {
             if (!req.file) {

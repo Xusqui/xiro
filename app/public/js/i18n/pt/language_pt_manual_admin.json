@@ -153,7 +153,7 @@
     "manual_admin.remote.security.tip_text": "Abre o controlo remoto no teu telemóvel antes de iniciar a partida. Assim entras na sessão a partir do lobby e recebes todos os eventos desde o início, incluindo o temporizador da primeira questão.",
     "manual_admin.access.account.title": "A minha conta",
     "manual_admin.access.account.p1": "No separador <strong>User</strong> do menu lateral pode ver os dados da sua conta (utilizador, e-mail e função) e gerir a sua segurança.",
-    "manual_admin.access.account.password": "<strong>Alterar palavra-passe</strong> — introduza a palavra-passe atual, a nova e a sua confirmação.",
+    "manual_admin.access.account.password": "<strong>Alterar palavra-passe</strong> — introduza a palavra-passe atual, a nova e a sua confirmação. Ao guardá-la, fecham-se as outras sessões abertas com esta conta.",
     "manual_admin.access.account.email": "<strong>Alterar e-mail</strong> — o e-mail atual não muda até confirmar a ligação enviada para o novo endereço.",
     "manual_admin.access.users.title": "Gerir utilizadores",
     "manual_admin.access.users.p1": "Painel exclusivo da função Admin para rever as contas do painel: utilizador, e-mail, função, estado e data de registo.",

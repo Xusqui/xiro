@@ -44,6 +44,14 @@ function getStoredSessionId() {
     return sessionStorage.getItem('xiro_presenter_sessionId') || localStorage.getItem('xiro_presenter_sessionId') || '';
 }
 
+function getStoredSessionSecret() {
+    return (
+        sessionStorage.getItem('xiro_presenter_sessionSecret') ||
+        localStorage.getItem('xiro_presenter_sessionSecret') ||
+        ''
+    );
+}
+
 function getSessionIdFromUrl() {
     return new URLSearchParams(window.location.search).get('session')?.toUpperCase() || '';
 }
@@ -67,8 +75,7 @@ function buildFallbackJoinLobbyPayload() {
         payload.token = token;
     }
 
-    const sessionSecret =
-        sessionStorage.getItem('xiro_presenter_sessionSecret') || localStorage.getItem('xiro_presenter_sessionSecret');
+    const sessionSecret = getStoredSessionSecret();
     if (sessionSecret) {
         payload.sessionSecret = sessionSecret;
     }
@@ -408,10 +415,12 @@ export function registerPresenterReconnectionEvents() {
             if (!token) {
                 console.warn('⚠️ adminToken is EMPTY — server will reject with invalid-token');
             }
+            const sessionSecret = getStoredSessionSecret();
             socket.emit('reconnect-presenter', {
                 playerId: presenterPlayerId,
                 token,
-                sessionId: hasSession
+                sessionId: hasSession,
+                ...(sessionSecret && { sessionSecret })
             });
         } else {
             console.log('ℹ️  handleConnect: no reconnect attempt', {

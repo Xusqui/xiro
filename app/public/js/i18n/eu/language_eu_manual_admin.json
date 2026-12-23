@@ -153,7 +153,7 @@
     "manual_admin.remote.security.tip_text": "Ireki urrutiko kontrola zure mugikorrean partida hasi aurretik. Horrela lobbytiik saioan sartzen zara eta hasieratik gertaera guztiak jasotzen dituzu, lehen galderaren tenporizadorea barne.",
     "manual_admin.access.account.title": "Nire kontua",
     "manual_admin.access.account.p1": "Alboko menuko <strong>User</strong> fitxan zure kontuaren datuak ikus ditzakezu (erabiltzailea, posta eta rola) eta zure segurtasuna kudeatu.",
-    "manual_admin.access.account.password": "<strong>Pasahitza aldatu</strong> — sartu uneko pasahitza, berria eta haren berrespena.",
+    "manual_admin.access.account.password": "<strong>Pasahitza aldatu</strong> — sartu uneko pasahitza, berria eta haren berrespena. Gordetzean, kontu honekin irekitako gainerako saioak ixten dira.",
     "manual_admin.access.account.email": "<strong>Posta aldatu</strong> — uneko posta ez da aldatzen posta berrira bidalitako esteka berretsi arte.",
     "manual_admin.access.users.title": "Erabiltzaileak kudeatu",
     "manual_admin.access.users.p1": "Admin rolaren panel esklusiboa, paneleko kontuak berrikusteko: erabiltzailea, posta, rola, egoera eta alta-data.",

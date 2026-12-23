@@ -6,7 +6,7 @@ const ReconnectPlayerUseCase = require('../../application/use-cases/ReconnectPla
 const { validateSocket, schemas } = require('../../validation');
 const logger = require('../../config/logger');
 const { recordReconnectFailedMetric } = require('./reconnectMetrics');
-const crypto = require('crypto');
+const { matchesSessionSecret } = require('../../services/auth/session-secret');
 
 function createEmitReconnectFailed(socket) {
     return ({ reason, message, code, params, extra = {} }) => {
@@ -63,23 +63,6 @@ function logPlayerState(playerId, player) {
     });
 }
 
-function isValidSessionSecret(player, sessionSecret) {
-    const provided = sessionSecret || '';
-    const expected = player.sessionSecret || '';
-
-    try {
-        const providedBuffer = Buffer.from(provided);
-        const expectedBuffer = Buffer.from(expected);
-        return (
-            providedBuffer.length > 0 &&
-            providedBuffer.length === expectedBuffer.length &&
-            crypto.timingSafeEqual(providedBuffer, expectedBuffer)
-        );
-    } catch (_) {
-        return false;
-    }
-}
-
 function isReconnectStateAllowed(player, socketId) {
     const isDisconnected = player.status === 'disconnected';
     const isDifferentSocket = player.socketId && player.socketId !== socketId;
@@ -110,7 +93,7 @@ function rejectUnknownSession({ player, playerId, socket, emitReconnectFailed },
         return true;
     }
 
-    if (isValidSessionSecret(player, sessionSecret)) return false;
+    if (matchesSessionSecret(sessionSecret, player.sessionSecret)) return false;
 
     emitReconnectFailed({
         reason: 'invalid-secret',
