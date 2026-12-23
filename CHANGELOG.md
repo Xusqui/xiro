@@ -2,6 +2,16 @@
 
 ## 3.24.x
 
+### 3.24.8 — 2026-12-23 · `v3.24.8`
+- **fix(pdf):** descarga automática de la imagen de Chrome en instalaciones nuevas
+  - La imagen está en el perfil «pdf» y Compose no la baja con el resto. Se
+  - intentaba descargar al exportar, con un límite de 35 s, y el PDF fallaba.
+  - El updater la descarga en segundo plano al arrancar, o al exportar si falta
+  - Mientras se descarga, el panel avisa de que se está preparando (10 idiomas)
+  - Una descarga fallida se reintenta en la siguiente exportación
+  - Las instalaciones existentes con imágenes tienen que renovar el updater:
+  - docker compose pull updater && docker compose up -d updater
+
 ### 3.24.7 — 2026-12-23 · `v3.24.7`
 - **fix(seguridad):** sesiones, subidas, sockets y permisos de la IA
   - Cambiar o restablecer la contraseña cierra las demás sesiones de la cuenta
