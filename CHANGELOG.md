@@ -2,6 +2,19 @@
 
 ## 3.24.x
 
+### 3.24.7 — 2026-12-23 · `v3.24.7`
+- **fix(seguridad):** sesiones, subidas, sockets y permisos de la IA
+  - Cambiar o restablecer la contraseña cierra las demás sesiones de la cuenta
+  - El mando remoto comprueba en la base de datos que la cuenta siga siendo admin
+  - Reconectar como presentador exige el sessionSecret
+  - El límite de conexiones usa la IP que añade el proxy, no la que escribe el cliente
+  - Las subidas y las imágenes de personalización se validan por sus bytes
+  - /uploads/ solo sirve ficheros multimedia
+  - Solo un admin puede cambiar la configuración de la IA
+  - Un intento de entrar rechazado ya no modifica los equipos de la sala
+  - Elegir equipo solo vale para el propio jugador
+  - Al desplegar, todos los usuarios del panel tienen que iniciar sesión de nuevo.
+
 ### 3.24.6 — 2026-12-22 · `v3.24.6`
 - **fix(lint):** el generador de globales reconoce también «root.X = …»
 - **feat(partidas):** aviso antes de cerrar por inactividad y botón de terminar siempre visible
