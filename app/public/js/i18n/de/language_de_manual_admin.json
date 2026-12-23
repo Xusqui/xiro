@@ -92,7 +92,7 @@
     "manual_admin.export.pdf.p2": "So wird es generiert:",
     "manual_admin.export.pdf.from_list": "Aus der <strong>Liste der benutzerdefinierten Spiele</strong> klicke auf das PDF-Symbol auf der Spielkarte.",
     "manual_admin.export.pdf.from_editor": "Aus dem <strong>Spiel-Editor</strong> klicke auf den Button <strong>«Als PDF exportieren»</strong>.",
-    "manual_admin.export.pdf.note": "Das PDF wird auf dem Server generiert und automatisch heruntergeladen. Nur für <strong>bereits gespeicherte</strong> Spiele verfügbar.",
+    "manual_admin.export.pdf.note": "Das PDF wird auf dem Server generiert und automatisch heruntergeladen. Nur für <strong>bereits gespeicherte</strong> Spiele verfügbar. Bei einer Neuinstallation lädt der Server zuerst die dafür nötige Komponente herunter: Ist das noch nicht abgeschlossen, bittet Sie das Panel, es in einigen Minuten erneut zu versuchen.",
     "manual_admin.export.format.title": "JSON-Dateiformat",
     "manual_admin.export.format.text": "Die JSON-Datei einer Fragenbank folgt dieser Struktur. Du kannst sie mit einem beliebigen Texteditor erstellen oder bearbeiten:",
     "manual_admin.export.format.note": "Du kannst das vollständige Schema unter <code>/data/schema.json</code> einsehen.",

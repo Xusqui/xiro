@@ -92,7 +92,7 @@
     "manual_admin.export.pdf.p2": "Per generar-lo:",
     "manual_admin.export.pdf.from_list": "Des de la <strong>llista de personalitzats</strong> prem la icona de PDF a la targeta del joc.",
     "manual_admin.export.pdf.from_editor": "Des de l'<strong>editor del joc</strong> prem el botó <strong>«Exportar a PDF»</strong>.",
-    "manual_admin.export.pdf.note": "El PDF es genera al servidor i es descarrega automàticament. Només disponible per a jocs <strong>ja desats</strong>.",
+    "manual_admin.export.pdf.note": "El PDF es genera al servidor i es descarrega automàticament. Només disponible per a jocs <strong>ja desats</strong>. En una instal·lació nova, el servidor baixa abans el component que els genera: si encara no ha acabat, el tauler t'avisa perquè ho tornis a provar d'aquí a uns minuts.",
     "manual_admin.export.format.title": "Format del fitxer JSON",
     "manual_admin.export.format.text": "El fitxer JSON d'un banc segueix aquesta estructura. Pots crear-lo o editar-lo amb qualsevol editor de text:",
     "manual_admin.export.format.note": "Pots veure l'esquema complet a <code>/data/schema.json</code>.",

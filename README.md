@@ -315,7 +315,7 @@ Data lives in the folder's subdirectories (`postgres_data/`, `redis_data/`, `pub
 
 **Installed XiRo! with the previous templates** (`docker-compose.deploy.yml` with the domain inside, or `docker-compose.deploy.nas.yml`)? Run the installer with `--dir` pointing to your folder. It keeps `.env` and adds `XIRO_DOMAIN` (taken from `SERVER_HOST`) and `COMPOSE_PROFILES` (`caddy` if your template had Caddy), replaces the template and removes the `xiro_secrets` container, now called `xiro_init`. Your passwords, keys and data don't change.
 
-> **PDF export fails with “Error al generar el PDF”:** check `docker compose logs backend updater`. Chrome starts during the export and stops when it finishes. If you deploy from prebuilt images, apply the current Compose template and update the `backend` and `updater` images together. To download the Chrome image before the first export, run `docker compose pull chrome`.
+> **PDF export fails with “Error al generar el PDF”:** check `docker compose logs backend updater`. Chrome starts during the export and stops when it finishes. If you deploy from prebuilt images, apply the current Compose template and update the `backend` and `updater` images together. The Chrome image (over 1 GB) downloads by itself in the background when `updater` starts; until then, the panel says that PDF export is being prepared. If it never finishes, check `docker compose logs updater` and the free disk space, or download it by hand with `docker compose --profile pdf pull chrome`.
 
 > **Troubleshooting:** check `docker compose ps -a` and `docker compose logs <service>`. If the problem is in the folders or the JSON files under `config/`, the `init` container explains in its log what it could not prepare (`docker compose logs init`).
 

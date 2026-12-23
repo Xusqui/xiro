@@ -3,6 +3,15 @@
 const { randomUUID } = require('crypto');
 const logger = require('../config/logger');
 
+async function readErrorCode(response) {
+    try {
+        return (await response.json()).code;
+    } catch {
+        // Un proxy o un controlador antiguo pueden responder sin JSON: basta con el estado HTTP
+        return undefined;
+    }
+}
+
 async function requestLease(url, method, timeout) {
     const response = await fetch(url, {
         method,
@@ -11,8 +20,8 @@ async function requestLease(url, method, timeout) {
         signal: AbortSignal.timeout(timeout)
     });
     if (response.status !== 204) {
-        await response.body?.cancel();
-        throw new Error(`El controlador de Chrome devolvió HTTP ${response.status} (${method})`);
+        const code = await readErrorCode(response);
+        throw Object.assign(new Error(`El controlador de Chrome devolvió HTTP ${response.status} (${method})`), { code });
     }
 }
 
@@ -20,6 +29,7 @@ async function requestLease(url, method, timeout) {
  * Mantiene Chrome disponible mientras se renderiza el PDF.
  * @param {Function} render - Operación asíncrona que usa el navegador.
  * @returns {Promise<Uint8Array>} PDF renderizado.
+ * @throws {Error} Con code PDF_ENGINE_PREPARING mientras el controlador descarga la imagen de Chrome.
  */
 async function withPdfChrome(render) {
     const controller = process.env.CHROME_CONTROL_URL;

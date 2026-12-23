@@ -77,6 +77,8 @@
     "admin.tools.cache_error_prefix": "Error clearing cache:",
     "admin.tools.error_prefix": "Mistake:",
     "admin.tools.pdf_generate_error": "Error generating the PDF",
+    "admin.tools.pdf_preparing_title": "Preparing PDF export",
+    "admin.tools.pdf_preparing": "The server is downloading the component that generates PDFs (over 1 GB). Try again in a few minutes. If nothing changes, check the server’s connection and free disk space.",
     "admin.tools.pdf_export_error_prefix": "Error exporting to PDF:",
     "admin.tools.logs_deleted_prefix": "Deleted logs:",
     "admin.tools.logs_none": "none",

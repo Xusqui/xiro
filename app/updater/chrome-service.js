@@ -4,6 +4,7 @@ const { setTimeout: delay } = require('timers/promises');
 const { runDocker } = require('./docker');
 const { composeArgs } = require('./deployment');
 const { createChromeLifecycle } = require('./chrome-lifecycle');
+const { createChromeImage } = require('./chrome-image');
 
 const READY_URL = 'http://chrome:3000/';
 const READY_TIMEOUT_MS = 12000;
@@ -35,15 +36,15 @@ async function waitForChrome(fetchImpl) {
     throw new Error('Chrome no aceptó conexiones dentro del tiempo previsto');
 }
 
-async function startChrome(compose) {
-    const deadline = Date.now() + START_TIMEOUT_MS;
-    const up = ['up', '-d', '--no-deps'];
+async function startChrome(compose, image) {
+    image.assertNotDownloading();
     try {
-        await compose([...up, '--pull', 'never', 'chrome'], START_TIMEOUT_MS);
+        await compose(['up', '-d', '--no-deps', '--pull', 'never', 'chrome'], START_TIMEOUT_MS);
     } catch (error) {
-        const remaining = deadline - Date.now();
-        if (remaining <= 0) throw error;
-        await compose([...up, 'chrome'], remaining);
+        // Solo se mira la imagen si falla el arranque: así una exportación normal no espera a más comandos
+        await image.downloadIfMissing();
+        image.assertNotDownloading();
+        throw error;
     }
 }
 
@@ -51,17 +52,20 @@ async function startChrome(compose) {
  * Vincula el ciclo de vida de Chrome con el proyecto Compose del actualizador.
  * @param {Object} deployment - Proyecto y archivos Compose detectados.
  * @param {Object} [options] - Límites externos sustituibles para pruebas.
- * @returns {Object} Controlador de Chrome para este despliegue.
+ * @returns {Object} Controlador de Chrome para este despliegue: el ciclo de vida y prepareImage, que descarga la
+ * imagen en segundo plano si falta.
  */
 function createChromeService(deployment, { run = runDocker, fetchImpl = globalThis.fetch } = {}) {
     const compose = (args, timeoutMs) => run(composeArgs(deployment, ['--profile', 'pdf', ...args]), { timeoutMs });
-    return createChromeLifecycle({
+    const image = createChromeImage({ run, compose });
+    const lifecycle = createChromeLifecycle({
         start: async () => {
-            await startChrome(compose);
+            await startChrome(compose, image);
             await waitForChrome(fetchImpl);
         },
         stop: () => compose(['stop', '-t', '2', 'chrome'], STOP_TIMEOUT_MS)
     });
+    return { ...lifecycle, prepareImage: image.downloadIfMissing };
 }
 
 module.exports = { createChromeService };

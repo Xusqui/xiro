@@ -77,6 +77,8 @@
     "admin.tools.cache_error_prefix": "Errore bat gertatu da cachea garbitzean:",
     "admin.tools.error_prefix": "Akatsa:",
     "admin.tools.pdf_generate_error": "Errore bat gertatu da PDFa sortzean",
+    "admin.tools.pdf_preparing_title": "PDF esportazioa prestatzen",
+    "admin.tools.pdf_preparing": "Zerbitzaria PDFak sortzen dituen osagaia deskargatzen ari da (1 GB baino gehiago). Saiatu berriro minutu batzuk barru. Berdin jarraitzen badu, egiaztatu zerbitzariaren konexioa eta leku librea.",
     "admin.tools.pdf_export_error_prefix": "Errore bat gertatu da PDFra esportatzean:",
     "admin.tools.logs_deleted_prefix": "Ezabatutako erregistroak:",
     "admin.tools.logs_none": "bat ere ez",

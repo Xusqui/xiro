@@ -92,7 +92,7 @@
     "manual_admin.export.pdf.p2": "生成方式：",
     "manual_admin.export.pdf.from_list": "在<strong>自定义游戏列表</strong>中，点击游戏卡片上的 PDF 图标。",
     "manual_admin.export.pdf.from_editor": "在<strong>游戏编辑器</strong>中，点击<strong>«导出为 PDF»</strong>按钮。",
-    "manual_admin.export.pdf.note": "PDF 在服务器端生成并自动下载。仅适用于<strong>已保存</strong>的游戏。",
+    "manual_admin.export.pdf.note": "PDF 在服务器端生成并自动下载。仅适用于<strong>已保存</strong>的游戏。新安装时，服务器会先下载生成 PDF 所需的组件；如果尚未完成，面板会提示您过几分钟再试。",
     "manual_admin.export.format.title": "JSON 文件格式",
     "manual_admin.export.format.text": "题库的 JSON 文件遵循以下结构。您可以使用任意文本编辑器创建或编辑它：",
     "manual_admin.export.format.note": "您可以在 <code>/data/schema.json</code> 查看完整的 JSON Schema。",

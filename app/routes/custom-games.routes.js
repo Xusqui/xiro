@@ -117,6 +117,13 @@ router.get('/api/custom-games/:id/export-pdf', authenticateAdmin, async (req, re
 
         await pdfService.generateQuizPDF(gameData, res);
     } catch (err) {
+        if (err.code === 'PDF_ENGINE_PREPARING') {
+            logger.warn('Exportación a PDF rechazada: Chrome se está descargando', { gameId: req.params.id });
+            return res.status(503).json({
+                error: 'El servidor está descargando el componente que genera los PDF. Inténtalo en unos minutos.',
+                code: err.code
+            });
+        }
         logger.error('Error generando PDF:', err);
         if (!res.headersSent) {
             res.status(500).json({ error: 'Error al generar el PDF', code: 'PDF_GENERATION_FAILED' });

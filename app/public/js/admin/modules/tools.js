@@ -668,6 +668,18 @@ async function exportarJuegoAPDF(gameId, gameName) {
 
         if (!response.ok) {
             const error = await response.json();
+            if (error.code === 'PDF_ENGINE_PREPARING') {
+                mostrarModalError(
+                    _t('admin.tools.pdf_preparing_title', null, 'Preparando la exportación a PDF'),
+                    _t(
+                        'admin.tools.pdf_preparing',
+                        null,
+                        'El servidor está descargando el componente que genera los PDF (más de 1 GB). Vuelve a intentarlo en unos minutos. Si sigue igual, comprueba la conexión y el espacio libre del servidor.'
+                    ),
+                    'info'
+                );
+                return;
+            }
             throw new Error(error.error || _t('admin.tools.pdf_generate_error', null, 'Error al generar el PDF'));
         }
 

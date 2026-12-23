@@ -92,7 +92,7 @@
     "manual_admin.export.pdf.p2": "生成するには：",
     "manual_admin.export.pdf.from_list": "<strong>カスタムゲームリスト</strong>からゲームカードのPDFアイコンをクリックします。",
     "manual_admin.export.pdf.from_editor": "<strong>ゲームエディター</strong>から<strong>「PDFにエクスポート」</strong>ボタンをクリックします。",
-    "manual_admin.export.pdf.note": "PDFはサーバーで生成され、自動的にダウンロードされます。<strong>保存済み</strong>のゲームのみ対応しています。",
+    "manual_admin.export.pdf.note": "PDFはサーバーで生成され、自動的にダウンロードされます。<strong>保存済み</strong>のゲームのみ対応しています。新規インストールでは、サーバーが最初に PDF 生成用コンポーネントをダウンロードします。完了していない場合は、数分後に再試行するようパネルに表示されます。",
     "manual_admin.export.format.title": "JSONファイルの形式",
     "manual_admin.export.format.text": "バンクのJSONファイルはこの構造に従います。任意のテキストエディターで作成または編集できます：",
     "manual_admin.export.format.note": "完全なスキーマは <code>/data/schema.json</code> で確認できます。",

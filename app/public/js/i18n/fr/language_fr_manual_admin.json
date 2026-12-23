@@ -92,7 +92,7 @@
     "manual_admin.export.pdf.p2": "Pour le générer :",
     "manual_admin.export.pdf.from_list": "Depuis la <strong>liste des personnalisés</strong>, cliquez sur l'icône PDF sur la carte du jeu.",
     "manual_admin.export.pdf.from_editor": "Depuis l'<strong>éditeur du jeu</strong>, cliquez sur le bouton <strong>«Exporter en PDF»</strong>.",
-    "manual_admin.export.pdf.note": "Le PDF est généré sur le serveur et téléchargé automatiquement. Disponible uniquement pour les jeux <strong>déjà enregistrés</strong>.",
+    "manual_admin.export.pdf.note": "Le PDF est généré sur le serveur et téléchargé automatiquement. Disponible uniquement pour les jeux <strong>déjà enregistrés</strong>. Sur une nouvelle installation, le serveur télécharge d'abord le composant qui les génère : s'il n'a pas terminé, le panneau vous invite à réessayer dans quelques minutes.",
     "manual_admin.export.format.title": "Format du fichier JSON",
     "manual_admin.export.format.text": "Le fichier JSON d'une banque suit cette structure. Vous pouvez le créer ou le modifier avec n'importe quel éditeur de texte :",
     "manual_admin.export.format.note": "Vous pouvez consulter le schéma complet sur <code>/data/schema.json</code>.",

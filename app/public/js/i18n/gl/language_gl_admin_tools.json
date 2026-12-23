@@ -77,6 +77,8 @@
     "admin.tools.cache_error_prefix": "Erro ao borrar a caché:",
     "admin.tools.error_prefix": "Erro:",
     "admin.tools.pdf_generate_error": "Erro ao xerar PDF",
+    "admin.tools.pdf_preparing_title": "Preparando a exportación a PDF",
+    "admin.tools.pdf_preparing": "O servidor está a descargar o compoñente que xera os PDF (máis de 1 GB). Téntao de novo nuns minutos. Se segue igual, comproba a conexión e o espazo libre do servidor.",
     "admin.tools.pdf_export_error_prefix": "Erro ao exportar a PDF:",
     "admin.tools.logs_deleted_prefix": "Rexistros eliminados:",
     "admin.tools.logs_none": "ningún",

@@ -77,6 +77,8 @@
     "admin.tools.cache_error_prefix": "キャッシュのクリア中にエラーが発生しました:",
     "admin.tools.error_prefix": "間違い：",
     "admin.tools.pdf_generate_error": "PDF 生成中にエラーが発生しました",
+    "admin.tools.pdf_preparing_title": "PDF エクスポートを準備しています",
+    "admin.tools.pdf_preparing": "サーバーが PDF 生成用コンポーネント（1 GB 以上）をダウンロードしています。数分後にもう一度お試しください。状況が変わらない場合は、サーバーの接続と空き容量を確認してください。",
     "admin.tools.pdf_export_error_prefix": "PDF にエクスポートする際のエラー:",
     "admin.tools.logs_deleted_prefix": "削除されたログ:",
     "admin.tools.logs_none": "なし",

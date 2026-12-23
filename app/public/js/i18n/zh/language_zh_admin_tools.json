@@ -77,6 +77,8 @@
     "admin.tools.cache_error_prefix": "清除缓存时出错：",
     "admin.tools.error_prefix": "错误：",
     "admin.tools.pdf_generate_error": "生成 PDF 时出错",
+    "admin.tools.pdf_preparing_title": "正在准备 PDF 导出",
+    "admin.tools.pdf_preparing": "服务器正在下载生成 PDF 所需的组件（超过 1 GB）。请过几分钟再试。如果情况没有变化，请检查服务器的网络连接和可用空间。",
     "admin.tools.pdf_export_error_prefix": "导出为 PDF 时出错：",
     "admin.tools.logs_deleted_prefix": "已删除的日志：",
     "admin.tools.logs_none": "没有任何",

@@ -77,6 +77,8 @@
     "admin.tools.cache_error_prefix": "Error en netejar memòria cau:",
     "admin.tools.error_prefix": "Error:",
     "admin.tools.pdf_generate_error": "Error en generar el PDF",
+    "admin.tools.pdf_preparing_title": "S'està preparant l'exportació a PDF",
+    "admin.tools.pdf_preparing": "El servidor està baixant el component que genera els PDF (més d'1 GB). Torna-ho a provar d'aquí a uns minuts. Si continua igual, comprova la connexió i l'espai lliure del servidor.",
     "admin.tools.pdf_export_error_prefix": "Error en exportar a PDF:",
     "admin.tools.logs_deleted_prefix": "Logs esborrats:",
     "admin.tools.logs_none": "cap",

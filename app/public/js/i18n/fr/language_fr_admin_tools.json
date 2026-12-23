@@ -77,6 +77,8 @@
     "admin.tools.cache_error_prefix": "Erreur lors de la suppression du cache :",
     "admin.tools.error_prefix": "Erreur:",
     "admin.tools.pdf_generate_error": "Erreur lors de la génération du PDF",
+    "admin.tools.pdf_preparing_title": "Préparation de l'exportation PDF",
+    "admin.tools.pdf_preparing": "Le serveur télécharge le composant qui génère les PDF (plus de 1 Go). Réessayez dans quelques minutes. Si rien ne change, vérifiez la connexion et l'espace libre du serveur.",
     "admin.tools.pdf_export_error_prefix": "Erreur lors de l'exportation au format PDF :",
     "admin.tools.logs_deleted_prefix": "Journaux supprimés :",
     "admin.tools.logs_none": "aucun",

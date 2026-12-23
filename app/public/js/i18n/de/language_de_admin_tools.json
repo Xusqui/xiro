@@ -77,6 +77,8 @@
     "admin.tools.cache_error_prefix": "Fehler beim Leeren des Caches:",
     "admin.tools.error_prefix": "Fehler:",
     "admin.tools.pdf_generate_error": "Fehler beim Generieren der PDF-Datei",
+    "admin.tools.pdf_preparing_title": "PDF-Export wird vorbereitet",
+    "admin.tools.pdf_preparing": "Der Server lädt gerade die Komponente herunter, die PDF-Dateien erzeugt (über 1 GB). Versuchen Sie es in einigen Minuten erneut. Wenn sich nichts ändert, prüfen Sie die Verbindung und den freien Speicherplatz des Servers.",
     "admin.tools.pdf_export_error_prefix": "Fehler beim Exportieren in PDF:",
     "admin.tools.logs_deleted_prefix": "Gelöschte Protokolle:",
     "admin.tools.logs_none": "keiner",

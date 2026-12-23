@@ -6,6 +6,7 @@ const crypto = require('crypto');
 const { discoverDeployment, linkWorkingDir } = require('./deployment');
 const { createJob } = require('./update-job');
 const { createChromeService } = require('./chrome-service');
+const { PREPARING_CODE } = require('./chrome-image');
 
 const MIN_TOKEN_LENGTH = 32;
 const MAX_BODY_BYTES = 1024;
@@ -203,7 +204,12 @@ async function handleRequest(req, res, ctx) {
 async function handleChromeLease(req, res, chrome, id) {
     if (!chrome) return sendJson(res, 503, { error: 'El controlador de Chrome no está disponible' });
     if (req.method === 'PUT') {
-        await chrome.acquire(id);
+        try {
+            await chrome.acquire(id);
+        } catch (error) {
+            if (error.code !== PREPARING_CODE) throw error;
+            return sendJson(res, 503, { error: error.message, code: PREPARING_CODE });
+        }
     } else if (req.method === 'DELETE') {
         await chrome.release(id);
     } else {
@@ -247,6 +253,7 @@ function main() {
                 chrome = createChromeService(d);
                 // Recoge Chrome tras una caída del controlador o al migrar un despliegue anterior.
                 chrome.reconcile().catch(error => console.error('Error al reconciliar Chrome:', error.message));
+                chrome.prepareImage();
             }
             console.log('Despliegue detectado: proyecto ' + d.project + ' en ' + d.workingDir);
         })

@@ -77,6 +77,8 @@
     "admin.tools.cache_error_prefix": "Erro ao limpar o cache:",
     "admin.tools.error_prefix": "Erro:",
     "admin.tools.pdf_generate_error": "Erro ao gerar PDF",
+    "admin.tools.pdf_preparing_title": "A preparar a exportação para PDF",
+    "admin.tools.pdf_preparing": "O servidor está a transferir o componente que gera os PDF (mais de 1 GB). Tente novamente dentro de alguns minutos. Se continuar igual, verifique a ligação e o espaço livre do servidor.",
     "admin.tools.pdf_export_error_prefix": "Erro ao exportar para PDF:",
     "admin.tools.logs_deleted_prefix": "Registros excluídos:",
     "admin.tools.logs_none": "nenhum",

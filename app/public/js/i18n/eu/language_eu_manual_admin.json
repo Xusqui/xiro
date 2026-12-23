@@ -92,7 +92,7 @@
     "manual_admin.export.pdf.p2": "Sortzeko:",
     "manual_admin.export.pdf.from_list": "<strong>Pertsonalizatuen zerrendan</strong> sakatu jokoaren txarteleko PDF ikonoa.",
     "manual_admin.export.pdf.from_editor": "<strong>Jokoaren editoretik</strong> sakatu <strong>«PDFra esportatu»</strong> botoia.",
-    "manual_admin.export.pdf.note": "PDFa zerbitzarian sortzen da eta automatikoki deskargatzen da. <strong>Jadanik gordeta dauden</strong> jokoentzat bakarrik dago eskuragarri.",
+    "manual_admin.export.pdf.note": "PDFa zerbitzarian sortzen da eta automatikoki deskargatzen da. <strong>Jadanik gordeta dauden</strong> jokoentzat bakarrik dago eskuragarri. Instalazio berri batean, zerbitzariak lehenik haiek sortzen dituen osagaia deskargatzen du: oraindik amaitu ez badu, panelak minutu batzuk barru berriro saiatzeko eskatzen dizu.",
     "manual_admin.export.format.title": "JSON fitxategiaren formatua",
     "manual_admin.export.format.text": "Bankuaren JSON fitxategiak egitura hau jarraitzen du. Edozein testu-editorerekin sor edo edita dezakezu:",
     "manual_admin.export.format.note": "Eskema osoa <code>/data/schema.json</code> helbidean ikusi dezakezu.",

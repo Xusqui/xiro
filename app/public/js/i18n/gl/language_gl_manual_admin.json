@@ -92,7 +92,7 @@
     "manual_admin.export.pdf.p2": "Para xeralo:",
     "manual_admin.export.pdf.from_list": "Desde a <strong>lista de personalizados</strong> preme o icono de PDF na tarxeta do xogo.",
     "manual_admin.export.pdf.from_editor": "Desde o <strong>editor do xogo</strong> preme o botón <strong>«Exportar a PDF»</strong>.",
-    "manual_admin.export.pdf.note": "O PDF xérase no servidor e descárgase automaticamente. Só está dispoñible para xogos <strong>xa gardados</strong>.",
+    "manual_admin.export.pdf.note": "O PDF xérase no servidor e descárgase automaticamente. Só está dispoñible para xogos <strong>xa gardados</strong>. Nunha instalación nova, o servidor descarga antes o compoñente que os xera: se aínda non rematou, o panel avísate para que o tentes nuns minutos.",
     "manual_admin.export.format.title": "Formato do ficheiro JSON",
     "manual_admin.export.format.text": "O ficheiro JSON dun banco segue esta estrutura. Podes crealo ou editalo con calquera editor de texto:",
     "manual_admin.export.format.note": "Podes ver o esquema completo en <code>/data/schema.json</code>.",
