@@ -4,9 +4,11 @@
 
     var UI_SETTINGS_POLL_MS = 30000;
 
-    // Chrome 38 / WebOS 3.5 (TVs antiguas objetivo, ver README) no soportan CSS
-    // Grid ni backdrop-filter; los usamos como proxy de "dispositivo antiguo".
+    // Antiguo = no puede con el presentador. Chrome 38 / webOS 3.5 no tienen CSS Grid ni
+    // backdrop-filter; los Chromium intermedios (76-92) sí, pero les falta Object.hasOwn (93),
+    // que el presentador usa. No se mira crypto.randomUUID: también falta en los actuales por HTTP.
     function _isOldDevice() {
+        if (typeof Object.hasOwn !== 'function') return true;
         if (!window.CSS || typeof CSS.supports !== 'function') return true;
         var hasGrid = CSS.supports('display', 'grid');
         var hasBackdropFilter =

@@ -85,6 +85,9 @@ docs/DOCKERHUB_README.md
 build-image.sh
 /scripts/build-image-docker.sh
 /scripts/normalize-docker-manifests.js
+/scripts/hide-all-from-presenter.js
+/scripts/update-assets-version.js
+/scripts/update-changelog.js
 *.tar.gz
 
 .codex
