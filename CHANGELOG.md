@@ -2,6 +2,20 @@
 
 ## 3.24.x
 
+### 3.24.10 — 2026-12-24 · `v3.24.10`
+- **fix(portada):** mostrar la tarjeta TV en navegadores anteriores a Chromium 93
+  - El modo «Solo en dispositivos antiguos» solo miraba CSS Grid y backdrop-filter, que Chromium 76-92 ya tiene: la tarjeta quedaba oculta aunque el presentador no funciona en esas versiones. Ahora también cuenta como antiguo el navegador sin Object.hasOwn.
+- **fix(trivial):** iluminar las casillas después de que se pare el dado
+  - Desde que el servidor sortea el número, el tablero mostraba las casillas antes de que el dado del jugador llegara a su cara
+  - Quien tira recibe el número al momento; el presentador, la TV y los demás jugadores, 1,5 s después, con el dado ya parado
+  - El aviso se descarta si mientras tanto la ficha se movió o la partida se cerró
+  - El número lo sigue sorteando el servidor
+- **fix(trivial):** iluminar las casillas después de que se pare el dado
+  - Desde que el servidor sortea el número, el tablero mostraba las casillas antes de que el dado del jugador llegara a su cara
+  - Quien tira recibe el número al momento; el presentador, la TV y los demás jugadores, 1,5 s después, con el dado ya parado
+  - El aviso se descarta si mientras tanto la ficha se movió o la partida se cerró
+  - El número lo sigue sorteando el servidor
+
 ### 3.24.9 — 2026-12-24 · `v3.24.9`
 - **fix(portada):** mostrar la tarjeta TV en navegadores anteriores a Chromium 93
   - El modo «Solo en dispositivos antiguos» solo miraba CSS Grid y backdrop-filter, que Chromium 76-92 ya tiene: la tarjeta quedaba oculta aunque el presentador no funciona en esas versiones. Ahora también cuenta como antiguo el navegador sin Object.hasOwn.
