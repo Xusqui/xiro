@@ -2,6 +2,10 @@
 
 ## 3.24.x
 
+### 3.24.9 — 2026-12-24 · `v3.24.9`
+- **fix(portada):** mostrar la tarjeta TV en navegadores anteriores a Chromium 93
+  - El modo «Solo en dispositivos antiguos» solo miraba CSS Grid y backdrop-filter, que Chromium 76-92 ya tiene: la tarjeta quedaba oculta aunque el presentador no funciona en esas versiones. Ahora también cuenta como antiguo el navegador sin Object.hasOwn.
+
 ### 3.24.8 — 2026-12-23 · `v3.24.8`
 - **fix(pdf):** descarga automática de la imagen de Chrome en instalaciones nuevas
   - La imagen está en el perfil «pdf» y Compose no la baja con el resto. Se
