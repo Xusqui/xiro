@@ -10,6 +10,7 @@
  *   TrivialMoveHandler.js   – movimiento y disparo de pregunta
  *   TrivialRevealHandler.js – post-reveal, cuñas y siguiente turno
  *   TrivialRollMechanic.js  – contador de tiradas consecutivas
+ *   TrivialRollBroadcast.js – quién recibe el número de la tirada y cuándo
  *
  * Public API: { handleStart, handleRollDice, handleMove, handleNextTurn, handlePostReveal, handleEndGame }
  */
@@ -28,6 +29,7 @@ const createRevealHandlers = require('./trivial/TrivialRevealHandler');
 const createCenterHandler = require('./trivial/TrivialCenterHandler');
 const { withTurnMutex } = require('./trivial/TrivialTurnMutex');
 const { rollDie } = require('./trivial/TrivialDice');
+const { broadcastRoll } = require('./trivial/TrivialRollBroadcast');
 
 function getRoomIdFromPayload(data) {
     return String(data?.roomId || '').trim();
@@ -350,11 +352,6 @@ function mapFreshCategories(state) {
     }));
 }
 
-function emitDiceRoll(io, roomId, payload) {
-    /* Both roles join roomId (shared) — single emit reaches all */
-    io.to(roomId).emit('trivial-dice-rolled', payload);
-}
-
 function createRollDiceHandler({ io }) {
     return async function handleRollDice(socket, data) {
         const roomId = getRoomIdFromPayload(data);
@@ -384,14 +381,20 @@ function createRollDiceHandler({ io }) {
         const positionColors = buildPositionColors(state, roomId);
         await refreshBankNames(roomId, state);
 
-        emitDiceRoll(io, roomId, {
-            nickname,
-            diceValue: state.diceValue,
-            availablePositions: state.availablePositions,
-            positionLabels,
-            positionColors,
-            rollerPosition,
-            categories: mapFreshCategories(state)
+        broadcastRoll({
+            io,
+            socket,
+            roomId,
+            isDiceAnimated: !isPresenterSocket(socket, roomId),
+            payload: {
+                nickname,
+                diceValue: state.diceValue,
+                availablePositions: state.availablePositions,
+                positionLabels,
+                positionColors,
+                rollerPosition,
+                categories: mapFreshCategories(state)
+            }
         });
     };
 }
