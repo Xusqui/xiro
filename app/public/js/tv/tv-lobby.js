@@ -135,37 +135,6 @@ window.TVApp.Lobby = (function () {
     }
 
     function renderizarPINs() {
-        var state = window.TVApp.State;
-
-        var tabsHTML =
-            '<div class="pin-tabs">' +
-            '<button data-tv-action="change-filter" data-filter="Juego Personalizado" class="pin-tab ' +
-            (state.filtroActivo === 'Juego Personalizado' ? 'pin-tab-active' : '') +
-            '">' +
-            _t('tv.lobby.filter.custom', null, 'Personalizados') +
-            '</button>' +
-            '<button data-tv-action="change-filter" data-filter="Juego" class="pin-tab ' +
-            (state.filtroActivo === 'Juego' ? 'pin-tab-active' : '') +
-            '">' +
-            _t('tv.lobby.filter.games', null, 'Juegos') +
-            '</button>' +
-            '<button data-tv-action="change-filter" data-filter="Banco" class="pin-tab ' +
-            (state.filtroActivo === 'Banco' ? 'pin-tab-active' : '') +
-            '">' +
-            _t('tv.lobby.filter.banks', null, 'Bancos') +
-            '</button>' +
-            '<button data-tv-action="change-filter" data-filter="Trivial" class="pin-tab ' +
-            (state.filtroActivo === 'Trivial' ? 'pin-tab-active' : '') +
-            '">' +
-            _t('tv.lobby.filter.trivial', null, 'Trivial') +
-            '</button>' +
-            '<button data-tv-action="change-filter" data-filter="todos" class="pin-tab ' +
-            (state.filtroActivo === 'todos' ? 'pin-tab-active' : '') +
-            '">' +
-            _t('tv.lobby.filter.all', null, 'Todos') +
-            '</button>' +
-            '</div>';
-
         var searchHTML =
             '<div class="pin-search">' +
             '<input type="text" class="pin-search-input" data-tv-input="search-pins" maxlength="100" autocomplete="off"' +
@@ -185,7 +154,6 @@ window.TVApp.Lobby = (function () {
             _t('tv.lobby.title', null, 'Selecciona un Juego') +
             '</h1>' +
             searchHTML +
-            tabsHTML +
             '<div id="tv-pin-grid">' +
             htmlRejillaPINs() +
             '</div></div>';
@@ -215,44 +183,35 @@ window.TVApp.Lobby = (function () {
             return htmlMensajeRejilla(_t('tv.lobby.search.loading', null, 'Buscando...'));
         }
 
+        // Destacados y Más jugados arriba, siempre; el filtro solo actúa en el Catálogo (tv-game-sections.js)
+        var Sections = window.TVApp.GameSections;
         var origen = resultadosBusqueda || state.todosLosPins || [];
-        var pinsFiltrados =
-            state.filtroActivo === 'todos'
-                ? origen
-                : origen.filter(function (p) {
-                      return p.type === state.filtroActivo;
-                  });
+        var catalogo = Sections.catalogGames(origen, state.filtroActivo);
+        var cuerpoCatalogo = catalogo.length
+            ? Sections.cardsHtml(catalogo, pinsTextos)
+            : htmlMensajeRejilla(textoCatalogoVacio(origen, pinsTextos));
+        return Sections.rankedHtml(origen, pinsTextos) + Sections.catalogHtml(state.filtroActivo, cuerpoCatalogo);
+    }
 
-        var cardsHTML = '';
-        if (pinsFiltrados.length === 0) {
-            var emptyMsg;
-            if (resultadosBusqueda) {
-                var termino = escapeHtml(terminoBusqueda.replace(/^\s+|\s+$/g, ''));
-                emptyMsg = _t(
-                    'tv.lobby.search.no_results',
-                    { term: termino },
-                    'No se han encontrado juegos para "{term}".'
-                ).replace('{term}', termino);
-            } else {
-                emptyMsg =
-                    state.filtroActivo === 'todos'
-                        ? _t('tv.lobby.empty.all', null, 'No hay PINs disponibles. Crea un juego o banco primero.')
-                        : _t(
-                              'tv.lobby.empty.by_type',
-                              { type: pinsTextos[state.filtroActivo] || state.filtroActivo },
-                              'No hay {type} disponibles.'
-                          ).replace('{type}', pinsTextos[state.filtroActivo] || state.filtroActivo);
-            }
-            cardsHTML = htmlMensajeRejilla(emptyMsg);
-        } else {
-            cardsHTML = '<div class="pins-grid">';
-            for (var i = 0; i < pinsFiltrados.length; i++) {
-                var p = pinsFiltrados[i];
-                cardsHTML += window.TVApp.PinCard.html(p, pinsTextos[p.type] || p.type);
-            }
-            cardsHTML += '</div>';
+    /** Por qué el Catálogo sale vacío: todo está arriba, la búsqueda no encontró nada o no hay de ese tipo. */
+    function textoCatalogoVacio(origen, pinsTextos) {
+        var filtro = window.TVApp.State.filtroActivo;
+        var todoArriba = window.TVApp.GameSections.allAboveText(origen, filtro, pinsTextos);
+        if (todoArriba) return todoArriba;
+        if (resultadosBusqueda) {
+            var termino = escapeHtml(terminoBusqueda.replace(/^\s+|\s+$/g, ''));
+            var plantilla = _t(
+                'tv.lobby.search.no_results',
+                { term: termino },
+                'No se han encontrado juegos para "{term}".'
+            );
+            return plantilla.replace('{term}', termino);
         }
-        return cardsHTML;
+        if (filtro === 'todos') {
+            return _t('tv.lobby.empty.all', null, 'No hay PINs disponibles. Crea un juego o banco primero.');
+        }
+        var tipo = pinsTextos[filtro] || filtro;
+        return _t('tv.lobby.empty.by_type', { type: tipo }, 'No hay {type} disponibles.').replace('{type}', tipo);
     }
 
     function cambiarFiltro(tipo) {

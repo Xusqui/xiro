@@ -492,7 +492,7 @@ Dos roles: **admin** (acceso total) y **editor** (solo edita lo que ha creado).
 Desde `/admin.html` puedes:
 
 - Crear y editar **bancos de preguntas**, **mezclas**, **juegos personalizados** y tableros de **Trivial**
-- **Destacar** hasta 4 juegos (solo el administrador) arriba del selector del presentador y del modo solitario, encima del ránking **Más jugados** y del **Catálogo** con filtros (ver [docs/FEATURED_GAMES.md](docs/FEATURED_GAMES.md)); los editores ven el correo al que pedirlo, que se define en **Configuración → Correo / Contacto** y es también el destino del formulario de contacto
+- **Destacar** hasta 4 juegos (solo el administrador) arriba del selector del presentador, del modo solitario y de la TV, encima del ránking **Más jugados** y del **Catálogo** con filtros (ver [docs/FEATURED_GAMES.md](docs/FEATURED_GAMES.md)); los editores ven el correo al que pedirlo, que se define en **Configuración → Correo / Contacto** y es también el destino del formulario de contacto
 - Generar preguntas con **IA** (introduce la API key de Groq, Gemini u OpenAI, o la URL y el modelo de Ollama, y elige el proveedor activo, en la sección Config; ver [docs/AI_SETUP.md](docs/AI_SETUP.md))
 - Ajustar parámetros de juego, puntuación, fuegos artificiales, interfaz y backups sin reiniciar
 - Consultar el **historial de partidas** y descargar resultados

@@ -492,7 +492,7 @@ Two roles: **admin** (full access) and **editor** (edits only what they created)
 From `/admin.html` you can:
 
 - Create and edit **question banks**, **mixes**, **custom games** and **Trivial** boards
-- **Feature** up to 4 games (admin only) at the top of the presenter and solo selectors, above the **Most played** ranking and the filtered **Catalog** (see [docs/FEATURED_GAMES.md](docs/FEATURED_GAMES.md)); editors see the contact email to ask for it, set in **Config → Email / Contact**, which also receives the contact form
+- **Feature** up to 4 games (admin only) at the top of the presenter, solo and TV selectors, above the **Most played** ranking and the filtered **Catalog** (see [docs/FEATURED_GAMES.md](docs/FEATURED_GAMES.md)); editors see the contact email to ask for it, set in **Config → Email / Contact**, which also receives the contact form
 - Generate questions with **AI** (enter the Groq, Gemini or OpenAI API key, or the Ollama URL and model, and pick the active provider, in the Config section; see [docs/AI_SETUP.md](docs/AI_SETUP.md))
 - Adjust game parameters, scoring, fireworks, UI and backups without restarting
 - See the **game history** and download results

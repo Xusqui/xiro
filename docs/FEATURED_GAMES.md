@@ -1,6 +1,6 @@
 # Featured games, most played and catalog
 
-The game selector of the presenter (`presentador.html`) and of solo mode (`standalone.html`) has three sections, always in this order:
+The game selector of the presenter (`presentador.html`), of solo mode (`standalone.html`) and of the TV (`tv.html`) has three sections, always in this order:
 
 1. **Destacados**: up to 4 games chosen by the admin, in the admin's order.
 2. **Más jugados**: the top 8 games by finished sessions, with the badge «n.º N · X partidas».
@@ -30,6 +30,7 @@ Solo mode never lists Trivial. A featured Trivial leaves its slot empty there, a
 
 - Presenter: `js/presenter/presenter-game-sections.js` renders the sections (filters inside Catálogo). `presenter-pin-card.js` adds the badge.
 - Solo mode: `js/standalone/standalone-game-sections.js` (`#games-ranked` above the Catálogo heading), the badge in `standalone-game-card.js`, and card clicks listened to on both containers.
+- TV: `js/tv/tv-game-sections.js` builds the three sections inside `#tv-pin-grid` (filters inside the Catálogo section), the badge in `tv-pin-card.js`, styles at the end of the selector block of `css/tv.css`, texts `tv.lobby.section.*`, `tv.lobby.badge.*` and `tv.lobby.catalog.*`. Pure ES5 and old CSS (webOS 3.5): no `gap`, variables or `fit-content`; run `__tests__/tv-webos-compat.contract.test.js` after touching it.
 - Styles: `css/game-sections.css`, linked by both pages.
 
 ## Admin panel

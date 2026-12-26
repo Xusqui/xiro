@@ -32,8 +32,38 @@ window.TVApp.PinCard = (function () {
         );
     }
 
+    /** Texto de la insignia de «Más jugados»: «n.º 1 · 37 partidas» (o «1 partida»). */
+    function popularBadgeText(pin) {
+        var plays = Number(pin.playCount) || 0;
+        var rankNumber = String(Number(pin.popularRank) || 0);
+        var rank = _t('tv.lobby.badge.rank', null, 'n.º {rank}').replace('{rank}', rankNumber);
+        var playsText =
+            plays === 1
+                ? _t('tv.lobby.badge.play_one', null, '1 partida')
+                : _t('tv.lobby.badge.plays', null, '{count} partidas').replace('{count}', String(plays));
+        return rank + ' · ' + playsText;
+    }
+
+    /** Insignia de las secciones «Destacados» y «Más jugados»; las del Catálogo no llevan. */
+    function sectionBadgeHtml(pin) {
+        if (pin.section === 'featured') {
+            return (
+                '<span class="tv-card-badge tv-card-badge-featured" data-card-badge="featured">★ ' +
+                escapeHtml(_t('tv.lobby.badge.featured', null, 'Destacado')) +
+                '</span>'
+            );
+        }
+        if (pin.section !== 'popular') return '';
+        return (
+            '<span class="tv-card-badge tv-card-badge-popular" data-card-badge="popular">' +
+            escapeHtml(popularBadgeText(pin)) +
+            '</span>'
+        );
+    }
+
     /**
-     * @param {{pin: string, name: string, isLaunchProtected?: boolean}} pin - Entrada de /api/presenter-pins
+     * @param {{pin: string, name: string, isLaunchProtected?: boolean, section?: string,
+     *   popularRank?: number, playCount?: number}} pin - Entrada de /api/presenter-pins
      * @param {string} typeLabel - Tipo traducido
      * @returns {string} HTML de la tarjeta; el pie está siempre, vacío si no hay contraseña (mismo alto)
      */
@@ -45,7 +75,9 @@ window.TVApp.PinCard = (function () {
             escapeHtml(pin.pin) +
             '" data-launch-protected="' +
             isProtected +
-            '"><div class="pin-card-type launch-card-type">' +
+            '">' +
+            sectionBadgeHtml(pin) +
+            '<div class="pin-card-type launch-card-type">' +
             escapeHtml(typeLabel) +
             '</div><div class="pin-card-name launch-card-title" title="' +
             escapeHtml(pin.name) +

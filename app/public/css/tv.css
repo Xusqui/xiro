@@ -619,6 +619,71 @@ body {
     justify-content: center
 }
 
+/*
+ * Secciones del selector (tv-game-sections.js): «Destacados», «Más jugados» y «Catálogo», como en el
+ * presentador (css/game-sections.css), con valores fijos para webOS 3.5: sin gap, variables ni fit-content.
+ */
+.tv-game-section {
+    margin-bottom: 30px
+}
+
+.tv-game-section-title {
+    display: inline-block;
+    margin: 10px 0 14px;
+    padding: 8px 22px;
+    border-radius: 12px;
+    background-color: rgba(15, 23, 42, .72);
+    color: #fff;
+    font-size: 26px;
+    font-weight: 900;
+    font-style: italic;
+    text-transform: uppercase
+}
+
+.tv-game-section-icon {
+    margin-right: 10px;
+    font-style: normal
+}
+
+.tv-game-section-icon-featured {
+    color: #f9b518
+}
+
+.tv-game-section-icon-popular {
+    color: #fb923c
+}
+
+/* La insignia cuelga sobre el borde superior de la tarjeta, dentro de su margen */
+.pin-card {
+    position: relative
+}
+
+.tv-card-badge {
+    position: absolute;
+    top: -12px;
+    right: 14px;
+    z-index: 1;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.2;
+    white-space: nowrap;
+    -webkit-box-shadow: 0 4px 10px rgba(0, 0, 0, .35);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, .35);
+    pointer-events: none
+}
+
+.tv-card-badge-featured {
+    background-color: #f9b518;
+    color: #1a1a1a
+}
+
+.tv-card-badge-popular {
+    background-color: #0f172a;
+    color: #fff
+}
+
 /* Abierta, el formulario sustituye al pie */
 .pin-card.launch-card-open .pin-card-footer {
     display: none
