@@ -1,5 +1,19 @@
 # Historial de versiones de XiRo!
 
+## 3.25.x
+
+### 3.25.0 — 2026-12-26 · `v3.25.0`
+- **feat(presentador):** juegos destacados, ránking «Más jugados» y correo de contacto editable
+  - Hasta 4 juegos destacados (solo el admin), «Más jugados» (top 8) y Catálogo con filtros (Trivial, Personalizados, Juegos, Bancos, Todos) en el presentador y el modo solitario
+  - Casilla «Destacar» en los ajustes de cada juego, diálogo del quinto y bloque en Configuración → Interfaz; el editor ve el correo al que pedirlo (mailto)
+  - CONTACT_EMAIL editable en Correo / Contacto; vacío desactiva el formulario de contacto
+  - Migraciones 20261226000001 (featured_games, triggers, game_kind/game_id) y 20261226000002 (session_game_ref: el ránking busca el juego por el ID de sesión)
+  - Textos en 10 idiomas, manuales del admin y del presentador, docs/FEATURED_GAMES.md
+  - EOF
+- **Music:** separa los datos de los villancicos en music-carols-data.js
+
+---
+
 ## 3.24.x
 
 ### 3.24.11 — 2026-12-26 · `v3.24.11`

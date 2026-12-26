@@ -1,6 +1,6 @@
 {
   "name": "xiro",
-  "version": "3.24.11",
+  "version": "3.25.0",
   "description": "Servidor para juego tipo Kahoot",
   "main": "index.js",
   "scripts": {
