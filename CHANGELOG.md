@@ -2,6 +2,10 @@
 
 ## 3.25.x
 
+### 3.25.1 — 2026-12-26 · `v3.25.1`
+- **feat(tv):** selector de juegos en tres secciones (Destacados, Más jugados, Catálogo)
+  - Igual que el presentador: destacados y ránking arriba con su insignia, y los filtros (Trivial, Personalizados, Juegos, Bancos, Todos) solo en el Catálogo. ES5 y CSS de época para webOS 3.5. Textos en 10 idiomas, manual del admin y docs/FEATURED_GAMES.md.
+
 ### 3.25.0 — 2026-12-26 · `v3.25.0`
 - **feat(presentador):** juegos destacados, ránking «Más jugados» y correo de contacto editable
   - Hasta 4 juegos destacados (solo el admin), «Más jugados» (top 8) y Catálogo con filtros (Trivial, Personalizados, Juegos, Bancos, Todos) en el presentador y el modo solitario
