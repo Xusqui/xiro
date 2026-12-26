@@ -8,6 +8,8 @@
     "manual_admin.tools.correo.secret_desc": "Antibot tokenak sinatzeko HMAC gakoa.",
     "manual_admin.tools.correo.from": "Bidaltzailea",
     "manual_admin.tools.correo.from_desc": "Mezuen bidaltzaile gisa agertzen diren izena eta helbidea. Formatua: \"Izena\" &lt;posta@domeinua.com&gt;.",
+    "manual_admin.tools.correo.contact_email": "Kontaktuko posta",
+    "manual_admin.tools.correo.contact_email_desc": "Harremanetarako formulario publikoko mezuak jasotzen dituen helbidea, eta editoreek joko bat nabarmentzeko eskatzeko ikusten dutena. Hutsik uzten baduzu, kontaktu-formularioa desaktibatzen da (orriak «Harremanetarako formularioa ez dago erabilgarri» erakusten du) eta editoreek «jarri harremanetan administratzailearekin» ikusten dute. Berehala aplikatzen da.",
     "manual_admin.tools.correo.uses": "Zertarako erabiltzen da?",
     "manual_admin.tools.correo.uses_desc": "Posta kontuak egiaztatzeko, pasahitza berreskuratzeko eta kontaktu-formulario publikorako erabiltzen da."
   }

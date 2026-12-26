@@ -62,6 +62,21 @@ function questionCountHtml(game, textStyle) {
     return `<p class="text-xs mt-1" style="${textStyle}">${escapeHtml(String(game.question_count))} ${label}</p>`;
 }
 
+/** Insignia de «Destacados» (estrella) o de «Más jugados» (posición y partidas); el catálogo no lleva. */
+function sectionBadgeHtml(game) {
+    if (game.section === 'featured') {
+        const label = escapeHtml(t('presenter.selector.badge.featured', 'Destacado'));
+        return `<span class="game-card-badge game-card-badge--featured" data-card-badge="featured"><i class="fas fa-star" aria-hidden="true"></i> ${label}</span>`;
+    }
+    if (game.section !== 'popular') return '';
+    const playsText =
+        game.playCount === 1
+            ? t('presenter.selector.badge.play_one', '1 partida')
+            : t('presenter.selector.badge.plays', '{count} partidas', { count: game.playCount });
+    const rankText = t('presenter.selector.badge.rank', 'n.º {rank}', { rank: game.popularRank });
+    return `<span class="game-card-badge game-card-badge--popular" data-card-badge="popular">${escapeHtml(rankText)} · ${escapeHtml(playsText)}</span>`;
+}
+
 function flagHtml(language) {
     if (!language) return '';
     return `<img src="/images/flags/${escapeHtml(language)}.svg" alt="" style="${FLAG_STYLE}">`;
@@ -69,7 +84,8 @@ function flagHtml(language) {
 
 /**
  * @param {{pin: string, name: string, type: string, image_url?: string, language?: string,
- *   question_count?: number, isLaunchProtected?: boolean}} game - Entrada de la lista de PINs
+ *   question_count?: number, isLaunchProtected?: boolean, section?: string, popularRank?: number,
+ *   playCount?: number}} game - Entrada de la lista de PINs
  * @param {string} typeLabel - Tipo traducido
  * @returns {string} HTML de la tarjeta
  */
@@ -84,6 +100,7 @@ export function pinCardHtml(game, typeLabel) {
              data-has-decisions="${game.hasDecisions === true}"
              role="button" tabindex="0" class="${CARD_CLASSES}"
              style="background:${cardBackground(colors, imageUrl)};border-bottom:4px solid ${colors.border};position:relative;">
+            ${sectionBadgeHtml(game)}
             <div class="mb-4">
                 <div class="launch-card-type bg-white/30 backdrop-blur-sm px-4 py-2 rounded-full mb-3">
                     <span class="text-white font-bold text-xs uppercase" style="${shadow}">${escapeHtml(typeLabel)}</span>

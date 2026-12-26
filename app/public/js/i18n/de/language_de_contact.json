@@ -12,6 +12,7 @@
     "contact.form.name.placeholder": "Ihr Name",
     "contact.form.message.placeholder": "Wie können wir Ihnen helfen?",
     "contact.form.submit": "Nachricht senden",
-    "contact.form.captcha.load_error": "Die Aufgabe konnte nicht geladen werden. Laden Sie die Seite neu."
+    "contact.form.captcha.load_error": "Die Aufgabe konnte nicht geladen werden. Laden Sie die Seite neu.",
+    "contact.form.disabled": "Das Kontaktformular ist nicht verfügbar."
   }
 }

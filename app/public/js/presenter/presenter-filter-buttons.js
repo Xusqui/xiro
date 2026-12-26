@@ -17,8 +17,21 @@ const DISMISSED_CLASS = 'is-tip-dismissed';
 const TIP_EDGE_MARGIN_PX = 12;
 const INACTIVE_BUTTON_STYLE = 'background:rgb(15 23 42 / 0.6);color:#fff;';
 
-/** Orden y colores de los filtros: el color es el del botón activo y el del borde de su explicación. */
+/**
+ * Orden y colores de los filtros: el orden es el de los tipos del Catálogo (Trivial, personalizados,
+ * mezclas, bancos); el color es el del botón activo y el del borde de su explicación.
+ */
 const PRESENTER_FILTERS = [
+    {
+        filter: 'Trivial',
+        key: 'trivial',
+        icon: 'fa-dice',
+        label: 'Trivial',
+        color: '#b42d2c',
+        activeText: '#fff',
+        tipTitle: 'Trivial XiRo!',
+        tipText: 'Tablero por equipos con hasta 6 categorías; cada acierto suma porciones.'
+    },
     {
         filter: 'Juego Personalizado',
         key: 'custom',
@@ -48,16 +61,6 @@ const PRESENTER_FILTERS = [
         activeText: '#1a1a1a',
         tipTitle: 'Bancos de preguntas',
         tipText: 'Las preguntas de un solo banco, en orden o barajadas según sus ajustes.'
-    },
-    {
-        filter: 'Trivial',
-        key: 'trivial',
-        icon: 'fa-dice',
-        label: 'Trivial',
-        color: '#b42d2c',
-        activeText: '#fff',
-        tipTitle: 'Trivial XiRo!',
-        tipText: 'Tablero por equipos con hasta 6 categorías; cada acierto suma porciones.'
     },
     {
         filter: 'todos',

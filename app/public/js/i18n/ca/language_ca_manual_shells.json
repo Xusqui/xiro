@@ -41,7 +41,7 @@
     "manual_presenter.qs.s1.title": "Accedeix a presentador.html",
     "manual_presenter.qs.s1.text": "Vés a <strong>xiro.pro</strong> i prem <strong>«Presentador»</strong>. La pantalla de selecció de joc es carrega automàticament. Activa la pantalla completa (<kbd>F11</kbd>) abans de començar si projectes.",
     "manual_presenter.qs.s2.title": "Selecciona el joc",
-    "manual_presenter.qs.s2.text": "Navega entre les pestanyes: <strong>Personalitzats</strong>, <strong>Jocs</strong> (mescles), <strong>Bancs</strong> o <strong>Trivial</strong>. Prem la targeta del joc que vulguis presentar.",
+    "manual_presenter.qs.s2.text": "A dalt hi ha els <strong>Destacats</strong> (fins a 4, els tria l'administrador) i els <strong>Més jugats</strong> (els 8 amb més partides, amb la posició i el nombre de partides). A sota, el <strong>Catàleg</strong> amb els filtres <strong>Trivial</strong>, <strong>Personalitzats</strong>, <strong>Jocs</strong> (barreges), <strong>Bancs</strong> i <strong>Tots</strong>: els filtres només canvien el Catàleg, la cerca manté les mateixes seccions i cap joc no surt dues vegades. Prem la targeta del joc que vulguis presentar.",
     "manual_presenter.qs.s3.title": "Tria el mode de joc",
     "manual_presenter.qs.s3.text": "Tria entre <strong>Individual</strong> (cada jugador competeix pel seu compte) o <strong>Per equips</strong> (els punts se sumen per equip). Els equips s'assignen des de la configuració del lobby.",
     "manual_presenter.qs.s4.title": "Lobby — Espera jugadors",

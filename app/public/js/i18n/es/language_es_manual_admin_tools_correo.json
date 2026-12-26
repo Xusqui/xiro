@@ -8,6 +8,8 @@
     "manual_admin.tools.correo.secret_desc": "Clave HMAC para firmar tokens antibot.",
     "manual_admin.tools.correo.from": "Remitente",
     "manual_admin.tools.correo.from_desc": "Nombre y dirección que aparecen como remitente de los correos. Formato: \"Nombre\" &lt;correo@dominio.com&gt;.",
+    "manual_admin.tools.correo.contact_email": "Correo de contacto",
+    "manual_admin.tools.correo.contact_email_desc": "Dirección a la que llegan los mensajes del formulario público de contacto y la que ven los editores para pedir que se destaque un juego. Si la dejas vacía, el formulario de contacto se desactiva (la página muestra «El formulario de contacto no está disponible») y los editores ven «contacta con el administrador». Se aplica al momento.",
     "manual_admin.tools.correo.uses": "¿Para qué se usa?",
     "manual_admin.tools.correo.uses_desc": "El correo se usa para la verificación de cuentas, la recuperación de contraseña y el formulario público de contacto."
   }

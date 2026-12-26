@@ -41,7 +41,7 @@
     "manual_presenter.qs.s1.title": "Accede a presentador.html",
     "manual_presenter.qs.s1.text": "Vai a <strong>xiro.pro</strong> e preme <strong>«Presentador»</strong>. A pantalla de selección de xogo cárgase automaticamente. Activa a pantalla completa (<kbd>F11</kbd>) antes de comezar se vas proxectar.",
     "manual_presenter.qs.s2.title": "Selecciona o xogo",
-    "manual_presenter.qs.s2.text": "Navega entre as pestanas: <strong>Personalizados</strong>, <strong>Xogos</strong> (mesturas), <strong>Bancos</strong> ou <strong>Trivial</strong>. Preme a tarxeta do xogo que queiras presentar.",
+    "manual_presenter.qs.s2.text": "Arriba están os <strong>Destacados</strong> (ata 4, escóllenos o administrador) e os <strong>Máis xogados</strong> (os 8 con máis partidas, coa súa posición e número de partidas). Debaixo, o <strong>Catálogo</strong> cos filtros <strong>Trivial</strong>, <strong>Personalizados</strong>, <strong>Xogos</strong> (mesturas), <strong>Bancos</strong> e <strong>Todos</strong>: os filtros só cambian o Catálogo, a busca mantén as mesmas seccións e ningún xogo sae dúas veces. Preme a tarxeta do xogo que queiras presentar.",
     "manual_presenter.qs.s3.title": "Escolle o modo de xogo",
     "manual_presenter.qs.s3.text": "Escolle entre <strong>Individual</strong> (cada xogador compite pola súa conta) ou <strong>Por equipos</strong> (os puntos súmanse por equipo). Os equipos asígnanse desde a configuración do lobby.",
     "manual_presenter.qs.s4.title": "Lobby — Agarda xogadores",

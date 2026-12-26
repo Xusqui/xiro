@@ -69,7 +69,7 @@ const _PARAM_SECTIONS = [
         titleKey: 'admin.config.tab.smtp',
         icon: 'fa-envelope',
         color: 'bg-plum-600',
-        keys: ['SMTP_HOST', 'SMTP_PORT', 'SMTP_SECURE', 'SMTP_USER', 'SMTP_PASS', 'SMTP_FROM', 'CONTACT_TOKEN_SECRET']
+        keys: ['CONTACT_EMAIL', 'SMTP_HOST', 'SMTP_PORT', 'SMTP_SECURE', 'SMTP_USER', 'SMTP_PASS', 'SMTP_FROM', 'CONTACT_TOKEN_SECRET']
     },
     {
         id: 'lambda',

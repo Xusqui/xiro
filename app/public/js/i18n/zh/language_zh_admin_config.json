@@ -100,6 +100,8 @@
     "admin.config.meta.SMTP_PASS.desc": "SMTP 用户的密码或应用令牌。会加密存储，绝不会以明文显示。",
     "admin.config.meta.SMTP_FROM.label": "发件人地址",
     "admin.config.meta.SMTP_FROM.desc": "显示为发件人的名称和地址。格式：“名称” <email@domain.com>。",
+    "admin.config.meta.CONTACT_EMAIL.label": "联系邮箱",
+    "admin.config.meta.CONTACT_EMAIL.desc": "接收联系表单的消息，也是编辑者请求推荐游戏时看到的邮箱。留空则关闭联系表单。",
     "admin.config.meta.CONTACT_TOKEN_SECRET.label": "联系表格秘密",
     "admin.config.meta.CONTACT_TOKEN_SECRET.desc": "用于加密联系表单防机器人验证的密钥。留空时由 JWT_SECRET 派生。修改后将使所有有效的验证立即失效。",
     "admin.config.fw.fireworksShellSize.label": "烟花尺寸",

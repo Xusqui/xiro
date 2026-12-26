@@ -12,6 +12,7 @@
     "contact.form.name.placeholder": "El teu nom",
     "contact.form.message.placeholder": "En què et podem ajudar?",
     "contact.form.submit": "Enviar missatge",
-    "contact.form.captcha.load_error": "No s'ha pogut carregar el repte. Torna a carregar la pàgina."
+    "contact.form.captcha.load_error": "No s'ha pogut carregar el repte. Torna a carregar la pàgina.",
+    "contact.form.disabled": "El formulari de contacte no està disponible."
   }
 }

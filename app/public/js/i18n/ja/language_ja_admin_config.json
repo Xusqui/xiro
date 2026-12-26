@@ -100,6 +100,8 @@
     "admin.config.meta.SMTP_PASS.desc": "SMTP ユーザーのパスワードまたはアプリ用トークンです。暗号化して保存され、平文では表示されません。",
     "admin.config.meta.SMTP_FROM.label": "送信者のアドレス",
     "admin.config.meta.SMTP_FROM.desc": "送信者として表示する名前とアドレスです。形式: 「名前」 <email@domain.com>。",
+    "admin.config.meta.CONTACT_EMAIL.label": "連絡先メール",
+    "admin.config.meta.CONTACT_EMAIL.desc": "お問い合わせフォームのメッセージを受け取り、編集者がゲームのおすすめ掲載を依頼するときに表示されるアドレスです。空欄にするとお問い合わせフォームは無効になります。",
     "admin.config.meta.CONTACT_TOKEN_SECRET.label": "お問い合わせフォームの秘密",
     "admin.config.meta.CONTACT_TOKEN_SECRET.desc": "お問い合わせフォームのボット対策チャレンジを暗号化するキーです。空の場合は JWT_SECRET から生成されます。変更すると有効なチャレンジはすべて無効になります。",
     "admin.config.fw.fireworksShellSize.label": "花火のサイズ",

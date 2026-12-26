@@ -223,6 +223,14 @@ const CONFIG_META = {
         iconColor: 'bg-aubergine-600'
     },
     // ── Contacto / SMTP ──────────────────────────────────────────────────────
+    CONTACT_EMAIL: {
+        label: 'admin.config.meta.CONTACT_EMAIL.label',
+        description: 'admin.config.meta.CONTACT_EMAIL.desc',
+        badge: 'inmediato',
+        unit: '',
+        icon: 'fa-inbox',
+        iconColor: 'bg-plum-600'
+    },
     SMTP_HOST: {
         label: 'admin.config.meta.SMTP_HOST.label',
         description: 'admin.config.meta.SMTP_HOST.desc',

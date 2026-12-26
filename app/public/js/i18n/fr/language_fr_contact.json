@@ -12,6 +12,7 @@
     "contact.form.name.placeholder": "ton nom",
     "contact.form.message.placeholder": "Comment pouvons-nous vous aider ?",
     "contact.form.submit": "Envoyer un message",
-    "contact.form.captcha.load_error": "Impossible de charger le défi. Rechargez la page."
+    "contact.form.captcha.load_error": "Impossible de charger le défi. Rechargez la page.",
+    "contact.form.disabled": "Le formulaire de contact n'est pas disponible."
   }
 }

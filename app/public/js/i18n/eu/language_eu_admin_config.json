@@ -100,6 +100,8 @@
     "admin.config.meta.SMTP_PASS.desc": "SMTP erabiltzailearen pasahitza edo aplikazio-tokena. Zifratuta gordetzen da, inoiz ez testu lauan erakusten.",
     "admin.config.meta.SMTP_FROM.label": "Bidaltzailearen helbidea",
     "admin.config.meta.SMTP_FROM.desc": "Bidaltzaile gisa erakusten den izena eta helbidea. Formatua: \"Izena\" <email@domain.com>.",
+    "admin.config.meta.CONTACT_EMAIL.label": "Harremanetarako posta",
+    "admin.config.meta.CONTACT_EMAIL.desc": "Harremanetarako formularioaren mezuak jasotzen ditu, eta editoreek joko bat nabarmentzeko eskatzeko ikusten duten helbidea da. Hutsik, harremanetarako formularioa desaktibatuta geratzen da.",
     "admin.config.meta.CONTACT_TOKEN_SECRET.label": "Harremanetarako formulario sekretua",
     "admin.config.meta.CONTACT_TOKEN_SECRET.desc": "Harremanetarako formularioaren boten aurkako erronkak zifratzeko gakoa. Hutsik badago, JWT_SECRET-etik ateratzen da. Aldatu ezazu aktibo dauden erronka guztiak baliogabetzeko.",
     "admin.config.fw.fireworksShellSize.label": "Su artifizialaren tamaina",

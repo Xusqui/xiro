@@ -12,6 +12,7 @@
     "contact.form.name.placeholder": "你的名字",
     "contact.form.message.placeholder": "我们能为您提供什么帮助？",
     "contact.form.submit": "发送消息",
-    "contact.form.captcha.load_error": "无法加载验证。请刷新页面。"
+    "contact.form.captcha.load_error": "无法加载验证。请刷新页面。",
+    "contact.form.disabled": "联系表单暂不可用。"
   }
 }

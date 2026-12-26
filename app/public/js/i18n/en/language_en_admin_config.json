@@ -124,6 +124,8 @@
     "admin.config.meta.SMTP_PASS.desc": "Password or app token for the SMTP user. Stored encrypted, never shown in plain text.",
     "admin.config.meta.SMTP_FROM.label": "Sender address",
     "admin.config.meta.SMTP_FROM.desc": "Name and address shown as the sender. Format: \"Name\" <email@domain.com>.",
+    "admin.config.meta.CONTACT_EMAIL.label": "Contact email",
+    "admin.config.meta.CONTACT_EMAIL.desc": "Receives the contact form messages and is the address editors see to ask you to feature a game. Empty, the contact form is turned off.",
     "admin.config.meta.CONTACT_TOKEN_SECRET.label": "Contact form secret",
     "admin.config.meta.CONTACT_TOKEN_SECRET.desc": "Key used to encrypt the contact form anti-bot challenges. If empty, it is derived from JWT_SECRET. Change it to invalidate all active challenges.",
     "admin.config.fw.fireworksShellSize.label": "Firework size",

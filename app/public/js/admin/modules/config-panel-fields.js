@@ -59,7 +59,7 @@ function _configPlainInput(key, entry, meta) {
     const inputType = type === 'int' || type === 'float' ? 'number' : 'text';
     const minAttr = displayMin !== undefined ? ` min="${displayMin}"` : '';
     const maxAttr = displayMax !== undefined ? ` max="${displayMax}"` : '';
-    const widthCls = type === 'string' || type === 'origin_list' ? 'w-full' : 'w-36';
+    const widthCls = ['string', 'origin_list', 'email'].includes(type) ? 'w-full' : 'w-36';
     const disabledAttr = meta.disabled ? ' disabled' : '';
     const disabledCls = meta.disabled ? ' bg-slate-100 text-slate-400 cursor-not-allowed' : '';
     return `<input type="${inputType}" id="cfg-${key}" data-key="${key}" data-mul="${mul}"

@@ -46,22 +46,52 @@ function keepIdWhenAutoSaveSkipped(result, insertParams, dbId) {
     );
 }
 
+/** Id del tablero de un Trivial (su ID de sesión, TRIVIA-NNNN, no lo lleva); null si no es válido. */
+function toTrivialGameId(value) {
+    const trivialGameId = Number(value);
+    return Number.isInteger(trivialGameId) && trivialGameId > 0 ? trivialGameId : null;
+}
+
+/**
+ * Fila nueva con el juego jugado (game_kind/game_id), para el ránking «Más jugados»: sobrevive a un
+ * cambio de PIN. El PIN guardado es el ID de sesión (KYOTO-8017): session_game_ref le quita el sufijo y
+ * busca el juego. Un Trivial llega con el id de su tablero ($13).
+ * @param {Array} insertParams - Los 12 valores de la fila, el PIN primero
+ * @param {number|null} trivialGameId
+ * @returns {Promise<Object>} resultado de pool.query
+ */
+function insertGameSessionRow(insertParams, trivialGameId) {
+    return pool.query(
+        `INSERT INTO game_sessions
+            (pin, game_type, duration_ms, started_at, player_count, question_count, reason, final_ranking, questions_snapshot, player_answers, session_logs, is_test, game_kind, game_id)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12,
+            CASE WHEN $13::int IS NULL THEN (SELECT game_kind FROM session_game_ref($1::varchar)) ELSE 'trivial' END,
+            COALESCE($13::int, (SELECT game_id FROM session_game_ref($1::varchar))))
+         RETURNING id`,
+        [...insertParams, trivialGameId]
+    );
+}
+
 /**
  * Inserta o actualiza la fila de game_sessions, con fallback si la columna session_logs
  * no existe todavía (migración pendiente).
  * @param {Array} insertParams
  * @param {string} pin
  * @param {number} [dbId] - Si se proporciona, realiza un UPDATE en lugar de INSERT
+ * @param {number|null} [trivialGameId] - Tablero de un Trivial (ver insertGameSessionRow)
  * @returns {Promise<Object>} resultado de pool.query
  */
-async function persistGameSessionRow(insertParams, pin, dbId = null) {
+async function persistGameSessionRow(insertParams, pin, dbId = null, trivialGameId = null) {
     try {
         if (dbId) {
             // Es un update. insertParams tiene 12 elementos.
             // (pin, game_type, duration_ms, started_at, player_count, question_count, reason, final_ranking, questions_snapshot, player_answers, session_logs, is_test)
             const result = await pool.query(
                 `UPDATE game_sessions
-                 SET pin = $1, game_type = $2, duration_ms = $3, started_at = $4, player_count = $5, question_count = $6, reason = $7, final_ranking = $8, questions_snapshot = $9, player_answers = $10, session_logs = $11, is_test = $12, played_at = NOW()
+                 SET pin = $1, game_type = $2, duration_ms = $3, started_at = $4, player_count = $5, question_count = $6, reason = $7, final_ranking = $8, questions_snapshot = $9, player_answers = $10, session_logs = $11, is_test = $12, played_at = NOW(),
+                     -- Filas autoguardadas antes de la migración 20261226000002: el juego, si aún falta
+                     game_kind = COALESCE(game_kind, (SELECT game_kind FROM session_game_ref($1::varchar))),
+                     game_id = COALESCE(game_id, (SELECT game_id FROM session_game_ref($1::varchar)))
                  WHERE id = $13
                    -- Un autoguardado tardío ($7 = reason) no pisa una fila ya cerrada
                    AND ($7 <> 'auto-saved' OR reason = 'auto-saved')
@@ -71,13 +101,7 @@ async function persistGameSessionRow(insertParams, pin, dbId = null) {
             return keepIdWhenAutoSaveSkipped(result, insertParams, dbId);
         }
 
-        return await pool.query(
-            `INSERT INTO game_sessions
-                (pin, game_type, duration_ms, started_at, player_count, question_count, reason, final_ranking, questions_snapshot, player_answers, session_logs, is_test)
-             VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)
-             RETURNING id`,
-            insertParams
-        );
+        return await insertGameSessionRow(insertParams, trivialGameId);
     } catch (insertError) {
         if (!isMissingSessionLogsColumnError(insertError)) {
             throw insertError;
@@ -146,6 +170,7 @@ function buildSessionInsertParams(session) {
  * @param {string}  [params.reason='completed']
  * @param {Array}   params.finalRanking     - [{name, pts, ...}]
  * @param {Array}   params.questionsSnapshot - [{question_text, correct_answer, question_type}]
+ * @param {number}  [params.trivialGameId]  - Id del tablero en una partida de Trivial (ránking)
  * @returns {Promise<number|null>} ID insertado/actualizado, o null si falló
  */
 async function saveGameSession(params) {
@@ -156,7 +181,8 @@ async function saveGameSession(params) {
         const persistedSessionLogs = await resolveSessionLogsForSave({ sessionId: logSessionId, sessionLogs });
         const insertParams = buildSessionInsertParams({ ...params, reason, persistedSessionLogs, isTest });
 
-        const result = await persistOnce(params, id => persistGameSessionRow(insertParams, pin, id));
+        const trivialGameId = toTrivialGameId(params.trivialGameId);
+        const result = await persistOnce(params, id => persistGameSessionRow(insertParams, pin, id, trivialGameId));
 
         const id = result.rows[0].id;
         if (reason === 'auto-saved') return id;

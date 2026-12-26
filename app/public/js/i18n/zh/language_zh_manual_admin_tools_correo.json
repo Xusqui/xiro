@@ -8,6 +8,8 @@
     "manual_admin.tools.correo.secret_desc": "用于签署反机器人令牌的 HMAC 密钥。",
     "manual_admin.tools.correo.from": "发件人",
     "manual_admin.tools.correo.from_desc": "显示为邮件发件人的名称和地址。格式：\"名称\" &lt;mail@domain.com&gt;。",
+    "manual_admin.tools.correo.contact_email": "联系邮箱",
+    "manual_admin.tools.correo.contact_email_desc": "接收公开联系表单消息的地址，也是编辑者申请将游戏设为精选时看到的地址。留空则关闭联系表单（页面显示「联系表单暂不可用」），编辑者会看到「请联系管理员」。立即生效。",
     "manual_admin.tools.correo.uses": "用途是什么？",
     "manual_admin.tools.correo.uses_desc": "邮件用于账户验证、密码找回和公开联系表单。"
   }

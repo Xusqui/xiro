@@ -44,14 +44,35 @@
         showCaptchaStatus('');
     }
 
+    /** Sin correo de contacto en el panel el formulario no sirve: se cambia por un aviso. */
+    function showContactDisabled() {
+        let notice = document.createElement('p');
+        notice.setAttribute('data-contact-disabled', '');
+        notice.className = 'text-center text-lg font-bold text-slate-700 py-8';
+        notice.textContent = translate('contact.form.disabled', 'El formulario de contacto no está disponible.');
+        form.classList.add('hidden');
+        form.parentNode.insertBefore(notice, form);
+    }
+
+    function handleChallengeResponse(response) {
+        if (response.status === 503) {
+            return response.json().then(function (data) {
+                if (data && data.code === 'CONTACT_DISABLED') return null;
+                throw new Error('HTTP 503');
+            });
+        }
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        return response.json();
+    }
+
     function loadChallenge() {
         rotationSlider.disabled = true;
         fetch('/api/contact/token', { cache: 'no-store' })
-            .then(function (response) {
-                if (!response.ok) throw new Error('HTTP ' + response.status);
-                return response.json();
+            .then(handleChallengeResponse)
+            .then(function (challenge) {
+                if (challenge) showChallenge(challenge);
+                else showContactDisabled();
             })
-            .then(showChallenge)
             .catch(function () {
                 showCaptchaStatus(translate('contact.form.captcha.load_error', 'Error al cargar. Recarga la página.'));
             });

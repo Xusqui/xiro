@@ -100,6 +100,8 @@
     "admin.config.meta.SMTP_PASS.desc": "Contrasenya o token d'aplicació. Es desa xifrada i no es mostra mai en clar.",
     "admin.config.meta.SMTP_FROM.label": "Remitent del correu",
     "admin.config.meta.SMTP_FROM.desc": "Nom i adreça del remitent. Format: \"Nom\" <correu@domini.com>.",
+    "admin.config.meta.CONTACT_EMAIL.label": "Correu de contacte",
+    "admin.config.meta.CONTACT_EMAIL.desc": "Rep els missatges del formulari de contacte i és el correu que veuen els editors per demanar que destaquis un joc. Buit, el formulari de contacte queda desactivat.",
     "admin.config.meta.CONTACT_TOKEN_SECRET.label": "Secret del formulari de contacte",
     "admin.config.meta.CONTACT_TOKEN_SECRET.desc": "Clau per xifrar els reptes antibot del formulari de contacte. Si és buida, es deriva de JWT_SECRET. Canvia-la per invalidar tots els reptes actius.",
     "admin.config.fw.fireworksShellSize.label": "Mida dels focs",

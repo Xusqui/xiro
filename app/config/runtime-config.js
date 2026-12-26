@@ -62,6 +62,8 @@ const PARAM_SCHEMA = {
     SMTP_PASS: { type: 'string', envKey: 'SMTP_PASS', sensitive: true },
     SMTP_FROM: { type: 'string', envKey: 'SMTP_FROM' },
     CONTACT_TOKEN_SECRET: { type: 'string', envKey: 'CONTACT_TOKEN_SECRET', sensitive: true },
+    // Destino del formulario de contacto y correo para pedir que se destaque un juego. Vacío = contacto desactivado
+    CONTACT_EMAIL: { type: 'email', envKey: 'CONTACT_EMAIL' },
     // Generación IA: tamaño de cada trozo de documento por lote (0 = documento entero en cada lote)
     AI_CHUNK_CHARS: { type: 'int', min: 0, max: 11000, envKey: 'AI_CHUNK_CHARS' }
 };
@@ -78,6 +80,9 @@ function _init() {
             _store[key] = raw ? parseFloat(raw) : _getDefault(key);
         } else if (schema.type === 'origin_list') {
             _store[key] = formatOriginList(raw || _getDefault(key), []);
+        } else if (schema.type === 'email') {
+            // Vacío es un valor propio (desactivado): solo «sin definir» toma el valor por defecto
+            _store[key] = raw === undefined ? _getDefault(key) : raw.trim();
         } else {
             _store[key] = raw || _getDefault(key);
         }
@@ -123,6 +128,7 @@ function _getDefault(key) {
         SMTP_FROM: '"XiRo! Contacto" <noreply@xiro.pro>',
         // Vacío a propósito: sin valor propio, contact.routes.js deriva la clave de JWT_SECRET (secreta por instalación)
         CONTACT_TOKEN_SECRET: '',
+        CONTACT_EMAIL: 'info@xiro.pro',
         AI_CHUNK_CHARS: 3500
     };
     return defaults[key];
@@ -158,6 +164,18 @@ function _validateUrl(key, value) {
     return null;
 }
 
+const MAX_EMAIL_LENGTH = 254;
+const SINGLE_EMAIL_PATTERN = /^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/;
+
+function _validateEmail(key, value) {
+    const trimmed = String(value ?? '').trim();
+    if (trimmed === '') return null; // vacío = desactivado
+    if (trimmed.length > MAX_EMAIL_LENGTH || !SINGLE_EMAIL_PATTERN.test(trimmed)) {
+        return `${key} debe ser UNA dirección de correo válida (ej: info@xiro.pro) o quedar vacío`;
+    }
+    return null;
+}
+
 const _VALIDATORS_BY_TYPE = {
     int: (key, value, schema) =>
         _validateNumber(key, value, schema, {
@@ -173,7 +191,8 @@ const _VALIDATORS_BY_TYPE = {
         }),
     enum: _validateEnum,
     origin_list: (key, value) => validateOriginList(value, key),
-    url: _validateUrl
+    url: _validateUrl,
+    email: _validateEmail
 };
 
 /**
@@ -272,6 +291,7 @@ function set(key, value) {
         parsed = String(value ?? '')
             .trim()
             .replace(/\/+$/, '');
+    else if (schema.type === 'email') parsed = String(value ?? '').trim();
     else parsed = String(value);
 
     _store[key] = parsed;

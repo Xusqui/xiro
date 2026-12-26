@@ -41,7 +41,7 @@
     "manual_presenter.qs.s1.title": "presenter.html を開く",
     "manual_presenter.qs.s1.text": "<strong>xiro.pro</strong> に移動して <strong>「プレゼンター」</strong>をタップします。ゲーム選択画面が自動的に読み込まれます。投影する場合は開始前にフルスクリーン (<kbd>F11</kbd>) を有効にします。",
     "manual_presenter.qs.s2.title": "ゲームを選択",
-    "manual_presenter.qs.s2.text": "タブを参照します：<strong>カスタム</strong>、<strong>ゲーム</strong>（ミックス）、<strong>バンク</strong>、または <strong>トリビア</strong>。進行したいゲームのカードをタップします。",
+    "manual_presenter.qs.s2.text": "上には<strong>おすすめ</strong>（管理者が選ぶ最大4件）と<strong>人気のゲーム</strong>（プレイ数の多い8件。順位とプレイ数付き）が並びます。その下が<strong>カタログ</strong>で、<strong>トリビア</strong>、<strong>カスタム</strong>、<strong>ゲーム</strong>（ミックス）、<strong>バンク</strong>、<strong>すべて</strong>のフィルターがあります。フィルターはカタログだけに効き、検索しても同じ区分のままで、同じゲームが2回表示されることはありません。進行したいゲームのカードをタップします。",
     "manual_presenter.qs.s3.title": "ゲームモードを選ぶ",
     "manual_presenter.qs.s3.text": "<strong>個人</strong>（各プレイヤーが単独で競う）または<strong>チーム</strong>（チームごとに得点を合計）を選択します。チームはロビー設定で割り当てられます。",
     "manual_presenter.qs.s4.title": "ロビー — プレイヤーを待つ",

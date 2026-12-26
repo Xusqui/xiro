@@ -100,6 +100,8 @@
     "admin.config.meta.SMTP_PASS.desc": "Contrasinal ou token de aplicación do usuario SMTP. Gárdase cifrado e nunca se mostra en texto plano.",
     "admin.config.meta.SMTP_FROM.label": "Enderezo do remitente",
     "admin.config.meta.SMTP_FROM.desc": "Nome e enderezo que se amosan como remitente. Formato: «Nome» <email@domain.com>.",
+    "admin.config.meta.CONTACT_EMAIL.label": "Correo de contacto",
+    "admin.config.meta.CONTACT_EMAIL.desc": "Recibe as mensaxes do formulario de contacto e é o correo que ven os editores para pedir que destaques un xogo. Baleiro, o formulario de contacto queda desactivado.",
     "admin.config.meta.CONTACT_TOKEN_SECRET.label": "Formulario de contacto secreto",
     "admin.config.meta.CONTACT_TOKEN_SECRET.desc": "Clave para cifrar os desafíos antibot do formulario de contacto. Se está baleira, derívase de JWT_SECRET. Cámbiaa para invalidar todos os desafíos activos.",
     "admin.config.fw.fireworksShellSize.label": "Tamaño de fogos artificiais",

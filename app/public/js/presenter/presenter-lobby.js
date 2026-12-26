@@ -17,8 +17,8 @@ import {
 } from './presenter-state.js?v=20260922172926';
 import { iniciarLobby } from './presenter-lobby-init.js?v=20260922172926';
 import { t } from '../core/translate.js?v=20261105120000';
-import { pinCardHtml } from './presenter-pin-card.js?v=20261206180000';
-import { filterButtonsHtml, installFilterTips } from './presenter-filter-buttons.js?v=20261215120000';
+import { installFilterTips } from './presenter-filter-buttons.js?v=20261215120000';
+import { gameSectionsHtml } from './presenter-game-sections.js?v=20261226120000';
 
 if (window.XiroI18n && typeof window.XiroI18n.addSections === 'function') {
     void window.XiroI18n.addSections(['presenter_lobby'], { reload: false });
@@ -211,9 +211,7 @@ function renderizarPINs() {
                        style="--u-ring-color:rgba(249,181,24,0.6);">
             </div>
 
-            ${filterButtonsHtml(filtroActivo)}
-
-            <div id="presenter-pin-grid" class="w-full max-w-7xl flex flex-wrap gap-6 mb-8 justify-center">
+            <div id="presenter-pin-grid" class="w-full max-w-7xl mb-8">
                 ${htmlRejillaPINs()}
             </div>
             <a href="/index.html" class="px-6 py-3 rounded-full font-bold uppercase transition shadow-lg" style="background:#f9b518;color:#1a1a1a;">
@@ -234,6 +232,7 @@ function htmlMensajeRejilla(texto) {
     return `<div class="w-full text-center"><p class="text-slate-500 text-xl">${texto}</p></div>`;
 }
 
+/** Destacados, Más jugados y Catálogo (con sus filtros); con búsqueda, solo los que coinciden. */
 function htmlRejillaPINs() {
     const pinsTextos = {
         'Juego Personalizado': t('presenter.selector.filter.custom.long', 'Juegos Personalizados'),
@@ -248,27 +247,12 @@ function htmlRejillaPINs() {
         );
     }
 
-    const origen = resultadosBusqueda ?? todosLosPins;
-    const pinsFiltrados = filtroActivo === 'todos' ? origen : origen.filter(p => p.type === filtroActivo);
-
-    if (pinsFiltrados.length === 0) {
-        if (resultadosBusqueda) {
-            return htmlMensajeRejilla(
-                t('presenter.selector.search.no_results', 'No se han encontrado juegos para "{term}".', {
-                    term: escapeHtml(terminoBusqueda.trim())
-                })
-            );
-        }
-        return htmlMensajeRejilla(
-            filtroActivo === 'Juego Personalizado'
-                ? t('presenter.selector.empty.custom', 'No hay PINs disponibles. Crea un juego o banco primero.')
-                : t('presenter.selector.empty.by_type', 'No hay {type} disponibles.', {
-                      type: pinsTextos[filtroActivo] || filtroActivo
-                  })
-        );
-    }
-
-    return pinsFiltrados.map(p => pinCardHtml(p, pinsTextos[p.type] || p.type)).join('');
+    return gameSectionsHtml({
+        games: resultadosBusqueda ?? todosLosPins,
+        activeFilter: filtroActivo,
+        typeLabels: pinsTextos,
+        searchTerm: resultadosBusqueda ? terminoBusqueda : ''
+    });
 }
 
 /**

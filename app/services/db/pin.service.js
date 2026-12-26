@@ -241,7 +241,7 @@ async function getAllPins() {
 
 const PRESENTER_PIN_QUERIES = {
     games: `
-            SELECT g.pin, g.name, g.language, g.image_url,
+            SELECT g.id, g.pin, g.name, g.language, g.image_url,
                 (g.launch_password_hash IS NOT NULL AND (g.launch_released_at IS NULL OR g.launch_released_at > NOW()))
                     AS is_launch_protected,
                 COALESCE(SUM(gb.question_count), 0)
@@ -255,7 +255,7 @@ const PRESENTER_PIN_QUERIES = {
             ORDER BY g.created_at DESC
         `,
     custom_games: `
-            SELECT cg.pin, cg.name, cg.language, cg.image_url, COALESCE(q.question_count, 0) AS question_count,
+            SELECT cg.id, cg.pin, cg.name, cg.language, cg.image_url, COALESCE(q.question_count, 0) AS question_count,
                 (cg.launch_password_hash IS NOT NULL AND (cg.launch_released_at IS NULL OR cg.launch_released_at > NOW()))
                     AS is_launch_protected,
                 (cg.decision_tree IS NOT NULL) AS has_decisions
@@ -269,7 +269,7 @@ const PRESENTER_PIN_QUERIES = {
             ORDER BY cg.created_at DESC
         `,
     banks: `
-            SELECT qb.pin, qb.name, qb.language, qb.image_url, COALESCE(q.question_count, 0) AS question_count,
+            SELECT qb.id, qb.pin, qb.name, qb.language, qb.image_url, COALESCE(q.question_count, 0) AS question_count,
                 (qb.launch_password_hash IS NOT NULL AND (qb.launch_released_at IS NULL OR qb.launch_released_at > NOW()))
                     AS is_launch_protected
             FROM question_banks qb
@@ -293,7 +293,7 @@ const PRESENTER_PIN_QUERIES = {
             ORDER BY qz.created_at DESC
         `,
     trivials: `
-            SELECT pin, name, language, image_url,
+            SELECT id, pin, name, language, image_url,
                 (launch_password_hash IS NOT NULL AND (launch_released_at IS NULL OR launch_released_at > NOW()))
                     AS is_launch_protected
             FROM trivial_games
@@ -301,6 +301,9 @@ const PRESENTER_PIN_QUERIES = {
             ORDER BY created_at DESC
         `
 };
+
+// Tipo de juego de cada etiqueta, como en featured_games y game_sessions.game_kind
+const GAME_KIND_BY_TYPE = { Juego: 'game', 'Juego Personalizado': 'custom', Banco: 'bank', Trivial: 'trivial' };
 
 function presenterPinEntry(row, type) {
     return {
@@ -311,7 +314,10 @@ function presenterPinEntry(row, type) {
         image_url: row.image_url,
         question_count: Number(row.question_count) || 0,
         // Candado en la lista: contraseña de lanzamiento sin liberar
-        isLaunchProtected: row.is_launch_protected === true
+        isLaunchProtected: row.is_launch_protected === true,
+        // Internos (destacados y ránking): PresenterGameSections los quita antes de responder
+        gameKind: GAME_KIND_BY_TYPE[type],
+        gameId: row.id
     };
 }
 
@@ -345,7 +351,9 @@ async function getPinsForPresenter() {
             type: 'Trivial',
             language: row.language,
             image_url: row.image_url,
-            isLaunchProtected: row.is_launch_protected === true
+            isLaunchProtected: row.is_launch_protected === true,
+            gameKind: 'trivial',
+            gameId: row.id
         }))
     ];
 }

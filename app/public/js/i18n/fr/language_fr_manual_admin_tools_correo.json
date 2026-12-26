@@ -8,6 +8,8 @@
     "manual_admin.tools.correo.secret_desc": "Clé HMAC pour signer les jetons antibots.",
     "manual_admin.tools.correo.from": "Expéditeur",
     "manual_admin.tools.correo.from_desc": "Nom et adresse affichés comme expéditeur des e-mails. Format : \"Nom\" &lt;mail@domaine.com&gt;.",
+    "manual_admin.tools.correo.contact_email": "E-mail de contact",
+    "manual_admin.tools.correo.contact_email_desc": "Adresse qui reçoit les messages du formulaire de contact public, et celle que voient les éditeurs pour demander la mise en vedette d'un jeu. Laissez-la vide pour désactiver le formulaire de contact (la page affiche « Le formulaire de contact n'est pas disponible ») ; les éditeurs voient alors « contactez l'administrateur ». S'applique immédiatement.",
     "manual_admin.tools.correo.uses": "À quoi ça sert ?",
     "manual_admin.tools.correo.uses_desc": "L'e-mail sert à la vérification des comptes, à la récupération du mot de passe et au formulaire public de contact."
   }

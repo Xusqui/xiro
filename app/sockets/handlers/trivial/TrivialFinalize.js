@@ -147,7 +147,9 @@ async function persistTrivialSession({ io, roomId, pin, ranking, mergedAnswers, 
         reason: 'completed',
         finalRanking: ranking,
         questionsSnapshot: buildQuestionsSnapshot(state),
-        playerAnswers: mergedAnswers
+        playerAnswers: mergedAnswers,
+        // El ID de sesión (TRIVIA-NNNN) no dice qué tablero era: el ránking «Más jugados» lo necesita
+        trivialGameId: state?.trivialId
     });
 
     if (sessionId) {

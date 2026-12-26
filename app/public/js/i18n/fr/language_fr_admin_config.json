@@ -100,6 +100,8 @@
     "admin.config.meta.SMTP_PASS.desc": "Mot de passe ou jeton d'application de l'utilisateur SMTP. Stocké chiffré, jamais affiché en clair.",
     "admin.config.meta.SMTP_FROM.label": "Adresse de l'expéditeur",
     "admin.config.meta.SMTP_FROM.desc": "Nom et adresse affichés comme expéditeur. Format : « Nom » <email@domain.com>.",
+    "admin.config.meta.CONTACT_EMAIL.label": "E-mail de contact",
+    "admin.config.meta.CONTACT_EMAIL.desc": "Reçoit les messages du formulaire de contact ; c'est aussi l'adresse que voient les éditeurs pour vous demander de mettre un jeu en avant. Vide, le formulaire de contact est désactivé.",
     "admin.config.meta.CONTACT_TOKEN_SECRET.label": "Secret du formulaire de contact",
     "admin.config.meta.CONTACT_TOKEN_SECRET.desc": "Clé servant à chiffrer les défis anti-bot du formulaire de contact. Si elle est vide, elle est dérivée de JWT_SECRET. Modifiez-la pour invalider tous les défis actifs.",
     "admin.config.fw.fireworksShellSize.label": "Taille du feu d'artifice",

@@ -15,6 +15,7 @@ function _ehSectionsHtml(cfg, entity) {
     const questions = `${cfg.questionsHtml || ''}
                         ${_ehLanguageHtml(cfg, entity)}`;
     const presenter = `${_ehVisibleHtml(cfg.visible, entity)}
+                        ${_ehFeaturedHtml(cfg, entity)}
                         ${renderGameCoverField(cfg.coverKind, entity.image_url)}`;
     return `<div class="xeh-panel__column">
                     ${_ehSectionHtml(_t('admin.editor.section_questions', null, 'Preguntas'), questions)}
@@ -32,6 +33,11 @@ function _ehScoringSectionHtml(cfg, entity) {
                         ${_ehStreakHtml(cfg.doubleStreaks, entity, true)}
                         ${renderRandomPointsHtml(cfg.randomPrefix, entity)}`;
     return _ehSectionHtml(_t('admin.editor.section_scoring', null, 'Puntuación'), scoring);
+}
+
+/** «Destacar» (admin) o a quién pedirlo (editor): featured-games-editor-row.js. */
+function _ehFeaturedHtml(cfg, entity) {
+    return typeof renderFeaturedGameRow === 'function' ? renderFeaturedGameRow(cfg, entity) : '';
 }
 
 function _ehLaunchSectionHtml(cfg, entity) {

@@ -41,7 +41,7 @@
     "manual_presenter.qs.s1.title": "Open presenter.html",
     "manual_presenter.qs.s1.text": "Go to <strong>xiro.pro</strong> and tap <strong>«Presenter»</strong>. The game selection screen loads automatically. Activate full screen (<kbd>F11</kbd>) before starting if you are projecting.",
     "manual_presenter.qs.s2.title": "Select the game",
-    "manual_presenter.qs.s2.text": "Browse the tabs: <strong>Custom Games</strong>, <strong>Mixes</strong>, <strong>Banks</strong> or <strong>Trivial</strong>. Tap the card of the game you want to present.",
+    "manual_presenter.qs.s2.text": "At the top are the <strong>Featured</strong> games (up to 4, chosen by the administrator) and the <strong>Most played</strong> ones (the 8 with the most sessions, with their rank and number of sessions). Below is the <strong>Catalog</strong> with the filters <strong>Trivial</strong>, <strong>Custom</strong>, <strong>Games</strong> (mixes), <strong>Banks</strong> and <strong>All</strong>: filters only change the Catalog, search keeps the same sections, and no game appears twice. Tap the card of the game you want to present.",
     "manual_presenter.qs.s3.title": "Choose the game mode",
     "manual_presenter.qs.s3.text": "Choose between <strong>Individual</strong> (each player competes alone) or <strong>Teams</strong> (points are pooled per team). Teams are assigned from the lobby settings.",
     "manual_presenter.qs.s4.title": "Lobby — Wait for players",

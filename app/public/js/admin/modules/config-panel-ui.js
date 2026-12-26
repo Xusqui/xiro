@@ -1,6 +1,6 @@
 /**
  * @fileoverview Pestaña "Interfaz" del panel de configuración: tarjeta de TV, tarjeta
- * standalone, fondo animado, edición del logo (config-logo-edition.js), reacciones con emoji
+ * standalone, fondo animado, juegos destacados (featured-games-config.js, se guardan al momento), edición del logo (config-logo-edition.js), reacciones con emoji
  * (config-reactions.js) y personalización (config-personalization.js).
  * Los cambios se guardan con la barra común (admin-savebar.js) vía POST /api/admin/ui-settings.
  * Aquí vive también postUiSettings, que usan Fuegos artificiales y Equipos.
@@ -102,6 +102,7 @@ function _renderUiTab(settings) {
         ${_renderUiSwitchCard({ key: 'animarFondo', checked: settings.animarFondo !== false, icon: 'fa-leaf', iconBg: 'bg-green-100', iconColor: 'text-green-600', textKey: 'animar_fondo' })}
         ${_renderUiSwitchCard({ key: 'animacionInicio', checked: settings.animacionInicio !== false, icon: 'fa-film', iconBg: 'bg-green-100', iconColor: 'text-green-600', textKey: 'animacion_inicio' })}
         ${_renderUiSwitchCard({ key: 'podio3d', checked: settings.podio3d !== false, icon: 'fa-trophy', iconBg: 'bg-green-100', iconColor: 'text-green-600', textKey: 'podio_3d' })}
+        ${renderFeaturedGamesConfigSection()}
         ${renderLogoEditionSection(settings)}
         ${renderReactionsSection(settings)}
         ${renderAvatarsSection(settings)}

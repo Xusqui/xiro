@@ -41,7 +41,7 @@
     "manual_presenter.qs.s1.title": "Ireki presenter.html",
     "manual_presenter.qs.s1.text": "Joan <strong>xiro.pro</strong>-ra eta sakatu <strong>«Aurkezlea»</strong>. Joko hautaketa pantaila automatikoki kargatzen da. Aktibatu pantaila osoa (<kbd>F11</kbd>) proiektatu aurretik.",
     "manual_presenter.qs.s2.title": "Hautatu jokoa",
-    "manual_presenter.qs.s2.text": "Nabigatu fitxen artean: <strong>Pertsonalizatuak</strong>, <strong>Jokoak</strong> (nahasketak), <strong>Bankuak</strong> edo <strong>Trivial</strong>. Aurkeztu nahi duzun jokoaren txartela sakatu.",
+    "manual_presenter.qs.s2.text": "Goian <strong>Nabarmenduak</strong> daude (gehienez 4, administratzaileak aukeratuak) eta <strong>Gehien jokatuak</strong> (partida gehien dituzten 8ak, beren postuarekin eta partida kopuruarekin). Azpian, <strong>Katalogoa</strong> iragazkiekin: <strong>Trivial</strong>, <strong>Pertsonalizatuak</strong>, <strong>Jokoak</strong> (nahasketak), <strong>Bankuak</strong> eta <strong>Guztiak</strong>. Iragazkiek Katalogoa bakarrik aldatzen dute, bilaketak atal berberak gordetzen ditu eta joko bat ere ez da bi aldiz agertzen. Sakatu aurkeztu nahi duzun jokoaren txartela.",
     "manual_presenter.qs.s3.title": "Aukeratu joko modua",
     "manual_presenter.qs.s3.text": "Aukeratu <strong>Banakako</strong> (jokalari bakoitza bere kontura lehiatzen da) edo <strong>Taldeka</strong> (puntuak taldeka batzen dira) artean. Taldeak lobby ezarpenetan esleitzen dira.",
     "manual_presenter.qs.s4.title": "Lobby — Itxaron jokalariengana",

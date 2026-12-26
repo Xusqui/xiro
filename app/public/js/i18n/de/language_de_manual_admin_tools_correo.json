@@ -8,6 +8,8 @@
     "manual_admin.tools.correo.secret_desc": "HMAC-Schlüssel zum Signieren von Antibot-Token.",
     "manual_admin.tools.correo.from": "Absender",
     "manual_admin.tools.correo.from_desc": "Name und Adresse, die als Absender der E-Mails erscheinen. Format: \"Name\" &lt;mail@domain.com&gt;.",
+    "manual_admin.tools.correo.contact_email": "Kontakt-E-Mail",
+    "manual_admin.tools.correo.contact_email_desc": "Adresse, an die die Nachrichten des öffentlichen Kontaktformulars gehen, und die Adresse, die Editoren sehen, um das Hervorheben eines Spiels anzufragen. Bleibt sie leer, wird das Kontaktformular abgeschaltet (die Seite zeigt «Das Kontaktformular ist nicht verfügbar») und Editoren sehen «wende dich an den Administrator». Gilt sofort.",
     "manual_admin.tools.correo.uses": "Wofür wird es verwendet?",
     "manual_admin.tools.correo.uses_desc": "E-Mail wird für die Kontoverifizierung, die Passwort-Wiederherstellung und das öffentliche Kontaktformular verwendet."
   }

@@ -1,0 +1,81 @@
+/*
+ * Secciones del selector de juegos (presentador y standalone): «Destacados», «Más jugados» y
+ * «Catálogo», y la insignia de las tarjetas de las dos primeras. JS en
+ * js/presenter/presenter-game-sections.js y js/standalone/standalone-lobby.js.
+ * Sobre la jungla: títulos con velo oscuro para leerse en blanco.
+ */
+
+.game-section {
+    width: 100%;
+    margin-bottom: 2.5rem;
+}
+
+.game-section-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    width: fit-content;
+    margin: 0 auto 1.5rem;
+    padding: 0.45rem 1.25rem;
+    border-radius: 0.75rem;
+    background: rgba(15, 23, 42, 0.72);
+    color: #fff;
+    font-size: 1.6rem;
+    font-weight: 900;
+    font-style: italic;
+    text-transform: uppercase;
+}
+
+.game-section[data-game-section="featured"] .game-section-title i {
+    color: #f9b518;
+}
+
+.game-section[data-game-section="popular"] .game-section-title i {
+    color: #fb923c;
+}
+
+/* Hueco arriba: la insignia cuelga sobre el borde superior de la tarjeta */
+.game-section-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+    padding-top: 0.75rem;
+}
+
+.game-section-message {
+    text-align: center;
+    color: #fff;
+    font-size: 1.15rem;
+    padding: 0.75rem 1rem;
+    border-radius: 0.75rem;
+    background: rgba(15, 23, 42, 0.6);
+    width: fit-content;
+    margin: 0 auto;
+}
+
+.game-card-badge {
+    position: absolute;
+    top: -0.7rem;
+    right: 1rem;
+    z-index: 1;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    line-height: 1.2;
+    white-space: nowrap;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+    pointer-events: none;
+}
+
+.game-card-badge--featured {
+    background: #f9b518;
+    color: #1a1a1a;
+}
+
+.game-card-badge--popular {
+    background: #0f172a;
+    color: #fff;
+}

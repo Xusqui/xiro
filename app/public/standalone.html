@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="/css/index-style.css?v=20260922172926">
     <link rel="stylesheet" href="/css/output-standalone.css?v=20261222120000">
     <link rel="stylesheet" href="/css/launch-card.css?v=20261206180000">
+    <link rel="stylesheet" href="/css/game-sections.css?v=20261226120000">
     <link rel="stylesheet" href="/css/word-search.css?v=20261018120000">
     <link rel="stylesheet" href="/css/word-search-player.css?v=20260922172926">
     <link rel="stylesheet" href="/css/fill-blanks.css?v=20261012120000">
@@ -78,17 +79,24 @@
                         data-i18n-placeholder="standalone.lobby.nickname_placeholder" placeholder="Tu apodo">
                 </div>
 
+                <!-- Destacados y Más jugados (standalone-game-sections.js): no dependen del filtro -->
+                <div id="games-ranked"></div>
+
+                <h2 class="game-section-title"><i class="fas fa-th" aria-hidden="true"></i><span
+                        data-i18n="standalone.lobby.section.catalog">Catálogo</span></h2>
+
                 <div class="filter-buttons">
-                    <button class="filter-btn active" data-standalone-filter="all"
-                        data-i18n="standalone.lobby.filter.all">
-                        Todos
-                    </button>
                     <button class="filter-btn" data-standalone-filter="custom"
                         data-i18n="standalone.lobby.filter.custom">
                         Personalizados
                     </button>
                     <button class="filter-btn" data-standalone-filter="bank" data-i18n="standalone.lobby.filter.banks">
                         Bancos
+                    </button>
+                    <!-- Mismo orden que el presentador: «Todos» al final -->
+                    <button class="filter-btn active" data-standalone-filter="all"
+                        data-i18n="standalone.lobby.filter.all">
+                        Todos
                     </button>
                 </div>
 
@@ -166,6 +174,7 @@
     <script src="/js/standalone/standalone-reveal.js?v=20260922172926"></script>
     <script src="/js/standalone/standalone-results.js?v=20260922172926"></script>
     <script src="/js/standalone/standalone-game-card.js?v=20261206180000"></script>
+    <script src="/js/standalone/standalone-game-sections.js?v=20261226120000"></script>
     <script src="/js/standalone/standalone-lobby.js?v=20260922172926"></script>
     <script src="/js/standalone/standalone-game.js?v=20261121170000"></script>
     <script src="/js/standalone/standalone-main.js?v=20260922172926"></script>

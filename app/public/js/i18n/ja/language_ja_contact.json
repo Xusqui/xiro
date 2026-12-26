@@ -12,6 +12,7 @@
     "contact.form.name.placeholder": "あなたの名前",
     "contact.form.message.placeholder": "どのようにお手伝いできるでしょうか?",
     "contact.form.submit": "メッセージを送信する",
-    "contact.form.captcha.load_error": "チャレンジを読み込めませんでした。ページを再読み込みしてください。"
+    "contact.form.captcha.load_error": "チャレンジを読み込めませんでした。ページを再読み込みしてください。",
+    "contact.form.disabled": "お問い合わせフォームは現在ご利用いただけません。"
   }
 }

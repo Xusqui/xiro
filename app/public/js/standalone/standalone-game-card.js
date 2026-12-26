@@ -65,6 +65,22 @@ globalThis.StandaloneGameCard = (() => {
         return `<span><i class="fas fa-play-circle mr-1"></i> ${label}</span>`;
     }
 
+    /** Insignia de «Destacados» (estrella) o de «Más jugados» (posición y partidas); el catálogo no lleva. */
+    function _sectionBadge(game) {
+        if (game.section === 'featured') {
+            const label = escapeHtml(_t('standalone.lobby.badge.featured', 'Destacado'));
+            return `<span class="game-card-badge game-card-badge--featured" data-card-badge="featured"><i class="fas fa-star" aria-hidden="true"></i> ${label}</span>`;
+        }
+        if (game.section !== 'popular') return '';
+        const plays = Number(game.playCount) || 0;
+        const playsText =
+            plays === 1
+                ? _t('standalone.lobby.badge.play_one', '1 partida')
+                : _t('standalone.lobby.badge.plays', '{count} partidas').replace('{count}', String(plays));
+        const rankText = _t('standalone.lobby.badge.rank', 'n.º {rank}').replace('{rank}', String(Number(game.popularRank) || 0));
+        return `<span class="game-card-badge game-card-badge--popular" data-card-badge="popular">${escapeHtml(rankText)} · ${escapeHtml(playsText)}</span>`;
+    }
+
     function _flag(language) {
         if (!language) return '';
         return `<img src="/images/flags/${escapeHtml(language)}.svg" alt="" style="${FLAG_STYLE}">`;
@@ -72,7 +88,8 @@ globalThis.StandaloneGameCard = (() => {
 
     /**
      * @param {{pin: string, name: string, type: string, questionCount?: number, language?: string,
-     *   imageUrl?: string, isLaunchProtected?: boolean}} game - Juego ya normalizado (type custom o bank)
+     *   imageUrl?: string, isLaunchProtected?: boolean, section?: string, popularRank?: number,
+     *   playCount?: number}} game - Juego ya normalizado (type custom o bank)
      * @returns {string} HTML de la tarjeta
      */
     function html(game) {
@@ -84,6 +101,7 @@ globalThis.StandaloneGameCard = (() => {
             <div data-standalone-action="select-game" data-pin="${escapeHtml(String(game.pin || ''))}"
                  data-launch-protected="${isProtected}" role="button" tabindex="0" class="${CARD_CLASSES}"
                  style="background:${_background(colors, imageUrl)};border-bottom:4px solid ${colors.border};position:relative;">
+                ${_sectionBadge(game)}
                 <div class="mb-4">
                     <div class="launch-card-pin-row mb-1">
                         <div class="launch-card-type bg-white/20 backdrop-blur-sm px-4 py-2 rounded-full mb-2">

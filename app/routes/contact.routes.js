@@ -2,7 +2,9 @@
  * @fileoverview Ruta del formulario de contacto
  *
  * GET  /api/contact/token  → emite un desafío «Encaja la pieza en su sombra» y su token cifrado
- * POST /api/contact        → valida y envía el email a info@xiro.pro
+ * POST /api/contact        → valida y envía el email al correo de contacto (CONTACT_EMAIL, panel admin)
+ *
+ * Sin correo de contacto (CONTACT_EMAIL vacío) las dos rutas responden 503 CONTACT_DISABLED.
  *
  * Protección antibot:
  *  1. Honeypot (campo oculto que los bots rellenan)
@@ -31,7 +33,6 @@ const { claimChallengeOnce } = require('../services/contact-captcha/challenge-re
 
 const router = express.Router();
 
-const DEST_EMAIL = 'info@xiro.pro';
 const MIN_SOLVE_MILLISECONDS = 4000;
 const CHALLENGE_LIFETIME_MILLISECONDS = 2 * 60 * 60 * 1000;
 const CHALLENGE_ID_BYTES = 16;
@@ -42,6 +43,17 @@ function getTokenSecret() {
         runtimeConfig.get('CONTACT_TOKEN_SECRET') ||
         crypto.createHmac('sha256', process.env.JWT_SECRET).update('contact-token').digest('hex')
     );
+}
+
+/** @returns {string} correo que recibe los mensajes; vacío = contacto desactivado */
+function getContactDestination() {
+    return String(runtimeConfig.get('CONTACT_EMAIL') || '').trim();
+}
+
+/** Corta la petición con 503 si no hay correo de contacto configurado. */
+function requireContactEnabled(req, res, next) {
+    if (getContactDestination()) return next();
+    return res.status(503).json({ error: 'El formulario de contacto no está disponible.', code: 'CONTACT_DISABLED' });
 }
 
 // ── Rate limiters ────────────────────────────────────────────────────────────
@@ -103,7 +115,7 @@ function escapeHtml(str) {
 }
 
 // ── GET /api/contact/token ───────────────────────────────────────────────────
-router.get('/api/contact/token', challengeLimiter, (req, res) => {
+router.get('/api/contact/token', requireContactEnabled, challengeLimiter, (req, res) => {
     res.set('Cache-Control', 'no-store');
     res.json(issueChallenge());
 });
@@ -166,7 +178,7 @@ function sendContactEmail({ nameStr, emailStr, messageStr }) {
 
     return transporter.sendMail({
         from: runtimeConfig.get('SMTP_FROM') || `"XiRo! Contacto" <${runtimeConfig.get('SMTP_USER')}>`,
-        to: DEST_EMAIL,
+        to: getContactDestination(),
         replyTo: emailStr,
         subject: `Contacto XiRo! de ${nameStr}`,
         text: `Nombre: ${nameStr}\nEmail: ${emailStr}\n\n${messageStr}`,
@@ -177,7 +189,7 @@ function sendContactEmail({ nameStr, emailStr, messageStr }) {
     });
 }
 
-router.post('/api/contact', contactLimiter, async (req, res) => {
+router.post('/api/contact', requireContactEnabled, contactLimiter, async (req, res) => {
     const form = validateContactForm(req.body || {});
     if (form.error) {
         return res.status(400).json({ error: form.error, code: form.code });
@@ -207,7 +219,7 @@ router.post('/api/contact', contactLimiter, async (req, res) => {
 
         // Traza del envío para cruzarla con el registro del proveedor SMTP si el
         // correo no llega: identificador y lo que respondió el servidor. Sin datos
-        // del remitente ni el mensaje (solo el destino propio, DEST_EMAIL).
+        // del remitente ni el mensaje (solo el destino propio, CONTACT_EMAIL).
         const logger = require('../config/logger');
         logger.info('Email de contacto enviado', {
             messageId: info?.messageId,

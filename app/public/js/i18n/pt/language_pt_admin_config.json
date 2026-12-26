@@ -100,6 +100,8 @@
     "admin.config.meta.SMTP_PASS.desc": "Senha ou token de aplicativo do usuário SMTP. Armazenado de forma criptografada, nunca exibido em texto simples.",
     "admin.config.meta.SMTP_FROM.label": "Endereço do remetente",
     "admin.config.meta.SMTP_FROM.desc": "Nome e endereço exibidos como remetente. Formato: \"Nome\" <email@domain.com>.",
+    "admin.config.meta.CONTACT_EMAIL.label": "E-mail de contato",
+    "admin.config.meta.CONTACT_EMAIL.desc": "Recebe as mensagens do formulário de contato e é o e-mail que os editores veem para pedir que você destaque um jogo. Vazio, o formulário de contato fica desativado.",
     "admin.config.meta.CONTACT_TOKEN_SECRET.label": "Segredo do formulário de contato",
     "admin.config.meta.CONTACT_TOKEN_SECRET.desc": "Chave para cifrar os desafios anti-bot do formulário de contato. Se estiver vazia, é derivada de JWT_SECRET. Altere-a para invalidar todos os desafios ativos.",
     "admin.config.fw.fireworksShellSize.label": "Tamanho do fogo de artifício",

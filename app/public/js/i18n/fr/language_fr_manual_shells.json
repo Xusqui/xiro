@@ -41,7 +41,7 @@
     "manual_presenter.qs.s1.title": "Ouvrez presenter.html",
     "manual_presenter.qs.s1.text": "Allez sur <strong>xiro.pro</strong> et appuyez sur <strong>«Présentateur»</strong>. L'écran de sélection du jeu se charge automatiquement. Activez le plein écran (<kbd>F11</kbd>) avant de commencer si vous projetez.",
     "manual_presenter.qs.s2.title": "Sélectionnez le jeu",
-    "manual_presenter.qs.s2.text": "Parcourez les onglets : <strong>Personnalisés</strong>, <strong>Mélanges</strong>, <strong>Banques</strong> ou <strong>Trivial</strong>. Appuyez sur la carte du jeu que vous souhaitez présenter.",
+    "manual_presenter.qs.s2.text": "En haut se trouvent les jeux <strong>En vedette</strong> (jusqu'à 4, choisis par l'administrateur) et <strong>Les plus joués</strong> (les 8 avec le plus de parties, avec leur rang et leur nombre de parties). En dessous, le <strong>Catalogue</strong> avec les filtres <strong>Trivial</strong>, <strong>Personnalisés</strong>, <strong>Jeux</strong> (mélanges), <strong>Banques</strong> et <strong>Tous</strong> : les filtres ne changent que le Catalogue, la recherche garde les mêmes sections et aucun jeu n'apparaît deux fois. Touchez la carte du jeu à présenter.",
     "manual_presenter.qs.s3.title": "Choisissez le mode de jeu",
     "manual_presenter.qs.s3.text": "Choisissez entre <strong>Individuel</strong> (chaque joueur concourt seul) ou <strong>Équipes</strong> (les points sont cumulés par équipe). Les équipes sont configurées dans les paramètres du lobby.",
     "manual_presenter.qs.s4.title": "Lobby — Attendez les joueurs",

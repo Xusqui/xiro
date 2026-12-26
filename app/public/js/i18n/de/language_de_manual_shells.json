@@ -41,7 +41,7 @@
     "manual_presenter.qs.s1.title": "Öffne presenter.html",
     "manual_presenter.qs.s1.text": "Gehe zu <strong>xiro.pro</strong> und tippe auf <strong>«Moderator»</strong>. Der Spielauswahlbildschirm lädt automatisch. Aktiviere den Vollbildmodus (<kbd>F11</kbd>) vor dem Start, wenn du projizierst.",
     "manual_presenter.qs.s2.title": "Wähle das Spiel",
-    "manual_presenter.qs.s2.text": "Durchsuche die Registerkarten: <strong>Benutzerdefiniert</strong>, <strong>Spiele</strong> (Mischungen), <strong>Fragenbanken</strong> oder <strong>Trivia</strong>. Tippe auf die Karte des Spiels, das du moderieren möchtest.",
+    "manual_presenter.qs.s2.text": "Oben stehen die <strong>Empfohlen</strong>-Spiele (bis zu 4, vom Administrator gewählt) und die <strong>Meistgespielt</strong>-Spiele (die 8 mit den meisten Partien, mit Platz und Anzahl der Partien). Darunter folgt der <strong>Katalog</strong> mit den Filtern <strong>Trivial</strong>, <strong>Individuell</strong>, <strong>Spiele</strong> (Mischungen), <strong>Banken</strong> und <strong>Alle</strong>: Die Filter ändern nur den Katalog, die Suche behält dieselben Bereiche, und kein Spiel erscheint doppelt. Tippe auf die Karte des Spiels, das du präsentieren willst.",
     "manual_presenter.qs.s3.title": "Wähle den Spielmodus",
     "manual_presenter.qs.s3.text": "Wähle zwischen <strong>Einzeln</strong> (jeder Spieler tritt allein an) oder <strong>Teams</strong> (Punkte werden pro Team zusammengezählt). Teams werden in den Lobby-Einstellungen zugewiesen.",
     "manual_presenter.qs.s4.title": "Lobby — Warte auf Spieler",

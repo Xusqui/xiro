@@ -8,6 +8,8 @@
     "manual_admin.tools.correo.secret_desc": "HMAC key for signing antibot tokens.",
     "manual_admin.tools.correo.from": "Sender",
     "manual_admin.tools.correo.from_desc": "Name and address shown as the email sender. Format: \"Name\" &lt;mail@domain.com&gt;.",
+    "manual_admin.tools.correo.contact_email": "Contact email",
+    "manual_admin.tools.correo.contact_email_desc": "Address that receives the public contact form messages, and the one editors see to ask for a game to be featured. Leave it empty to turn the contact form off (the page shows «The contact form is not available») and editors see «contact the administrator». Applies immediately.",
     "manual_admin.tools.correo.uses": "What is it used for?",
     "manual_admin.tools.correo.uses_desc": "Email is used for account verification, password recovery and the public contact form."
   }

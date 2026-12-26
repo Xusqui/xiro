@@ -41,7 +41,7 @@
     "manual_presenter.qs.s1.title": "Abra presenter.html",
     "manual_presenter.qs.s1.text": "Vá para <strong>xiro.pro</strong> e toque em <strong>«Apresentador»</strong>. A tela de seleção do jogo carrega automaticamente. Ative a tela cheia (<kbd>F11</kbd>) antes de começar se for projetar.",
     "manual_presenter.qs.s2.title": "Selecione o jogo",
-    "manual_presenter.qs.s2.text": "Navegue pelas abas: <strong>Personalizados</strong>, <strong>Jogos</strong> (misturas), <strong>Bancos</strong> ou <strong>Trivial</strong>. Toque no cartão do jogo que deseja apresentar.",
+    "manual_presenter.qs.s2.text": "No topo ficam os <strong>Destaques</strong> (até 4, escolhidos pelo administrador) e os <strong>Mais jogados</strong> (os 8 com mais partidas, com a posição e o número de partidas). Abaixo, o <strong>Catálogo</strong> com os filtros <strong>Trivial</strong>, <strong>Personalizados</strong>, <strong>Jogos</strong> (misturas), <strong>Bancos</strong> e <strong>Todos</strong>: os filtros só mudam o Catálogo, a busca mantém as mesmas seções e nenhum jogo aparece duas vezes. Toque no cartão do jogo que você quer apresentar.",
     "manual_presenter.qs.s3.title": "Escolha o modo de jogo",
     "manual_presenter.qs.s3.text": "Escolha entre <strong>Individual</strong> (cada jogador compete sozinho) ou <strong>Equipes</strong> (os pontos são somados por equipe). As equipes são configuradas nas configurações do lobby.",
     "manual_presenter.qs.s4.title": "Lobby — Aguarde os jogadores",

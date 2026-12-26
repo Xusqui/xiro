@@ -124,6 +124,8 @@
     "admin.config.meta.SMTP_PASS.desc": "Contraseña o token de aplicación. Se almacena cifrada y nunca se muestra en claro.",
     "admin.config.meta.SMTP_FROM.label": "Remitente del correo",
     "admin.config.meta.SMTP_FROM.desc": "Nombre y dirección del remitente. Formato: \"Nombre\" <correo@dominio.com>.",
+    "admin.config.meta.CONTACT_EMAIL.label": "Correo de contacto",
+    "admin.config.meta.CONTACT_EMAIL.desc": "Recibe los mensajes del formulario de contacto y es el correo que ven los editores para pedir que destaques un juego. Vacío, el formulario de contacto queda desactivado.",
     "admin.config.meta.CONTACT_TOKEN_SECRET.label": "Secreto del formulario de contacto",
     "admin.config.meta.CONTACT_TOKEN_SECRET.desc": "Clave para cifrar los desafíos antibot del formulario de contacto. Vacía, se deriva de JWT_SECRET. Cámbiala para invalidar todos los desafíos activos.",
     "admin.config.fw.fireworksShellSize.label": "Tamaño de los fuegos",

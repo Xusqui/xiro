@@ -178,6 +178,7 @@
     "manual_admin.banks.visibility.show_title": "全部显示",
     "manual_admin.banks.visibility.show_text": "一次性重新向主持人显示所有项目。",
     "manual_admin.banks.visibility.scope_note": "编辑只影响自己创建的资源；管理员影响列表中的所有资源。",
+    "manual_admin.banks.visibility.featured": "<strong>设为精选</strong>：在「设置」的同一「主持人」部分，管理员勾选<strong>「在主持人界面设为精选」</strong>，游戏会立即进入选择界面顶部的「精选」（最多 4 个；已满 4 个时，选择移除哪一个）。游戏必须已保存、设有 PIN 且可见。编辑者不能设为精选：他们会看到应写信的地址（<em>邮件 / 联系</em>中的地址），如果已是精选，则看到「此游戏已被管理员设为精选」。隐藏或删除游戏会将其移出精选。",
     "manual_admin.banks.types.word_cloud": "<strong>词云</strong> — 没有正确答案的开放式问题：每位玩家发送 1 到 5 个词语（在编辑器中设置），汇总成实时词云。禁用词会被拒绝，其他词可以手动隐藏。不计分，也不会出现在 Trivial 中。",
     "manual_admin.banks.types.word_search": "<strong>找字游戏</strong> — 输入 2 到 6 个单词（3 到 10 个字母，仅限字母），它们会以任意方向藏在 10×10 的格子中。每找到一个单词得分；如果玩家请求显示开头的提示，该单词只得一半分。",
     "manual_admin.banks.types.fill_blanks": "<strong>填空</strong> — 写出句子，把要猜的单词放在方括号中（1 到 3 个，每个是 4 到 14 个字母的单词）。每答对一个单词得分并有时间奖励；字母提示会降低其分值。",

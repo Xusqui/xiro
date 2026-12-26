@@ -38,12 +38,8 @@ globalThis.StandaloneLobby = (() => {
 
     function _applyFilter(filter) {
         state.currentFilter = filter;
-        const source = state.searchResults ?? state.games;
-        if (filter === 'all') {
-            state.filteredGames = [...source];
-        } else {
-            state.filteredGames = source.filter(g => g.type === filter);
-        }
+        // El filtro solo actúa en el Catálogo: Destacados y Más jugados se ven siempre
+        state.filteredGames = StandaloneGameSections.catalogGames(state.searchResults ?? state.games, filter);
         _renderGames();
     }
 
@@ -52,9 +48,26 @@ globalThis.StandaloneLobby = (() => {
         container.innerHTML = `<div class="${withSpinner ? 'loading-state' : 'empty-state'}">${spinner}<p>${escapeHtml(text)}</p></div>`;
     }
 
+    function _renderRanked() {
+        const ranked = document.getElementById('games-ranked');
+        if (ranked) ranked.innerHTML = state.searching ? '' : StandaloneGameSections.rankedHtml(state.searchResults ?? state.games);
+    }
+
+    function _emptyCatalogText() {
+        const source = state.searchResults ?? state.games;
+        const allAbove = StandaloneGameSections.allAboveText(source, state.currentFilter);
+        if (allAbove) return allAbove;
+        if (!state.searchResults) return window.XiroI18n?.t('standalone.lobby.empty') || 'No hay juegos disponibles.';
+        const term = state.searchTerm.trim();
+        return (
+            window.XiroI18n?.t('standalone.lobby.search.no_results', { term }) || 'No se han encontrado juegos para "{term}".'
+        ).replace('{term}', term);
+    }
+
     function _renderGames() {
         const container = document.getElementById('games-container');
         if (!container) return;
+        _renderRanked();
 
         if (state.searching) {
             _renderMessage(container, window.XiroI18n?.t('standalone.lobby.search.loading') || 'Buscando...', true);
@@ -62,14 +75,7 @@ globalThis.StandaloneLobby = (() => {
         }
 
         if (state.filteredGames.length === 0) {
-            const term = state.searchTerm.trim();
-            const emptyMsg = state.searchResults
-                ? (
-                      window.XiroI18n?.t('standalone.lobby.search.no_results', { term }) ||
-                      'No se han encontrado juegos para "{term}".'
-                  ).replace('{term}', term)
-                : window.XiroI18n?.t('standalone.lobby.empty') || 'No hay juegos disponibles.';
-            _renderMessage(container, emptyMsg, false);
+            _renderMessage(container, _emptyCatalogText(), false);
             return;
         }
 
@@ -233,16 +239,21 @@ globalThis.StandaloneLobby = (() => {
         openOrStart();
     }
 
-    function _setupGameActions() {
-        const container = document.getElementById('games-container');
-        if (!container) return;
-
+    function _listenToCards(container) {
         container.addEventListener('click', function (event) {
             const card = event.target.closest('[data-standalone-action="select-game"]');
             if (card) _selectCard(card);
         });
         // Tarjetas de juego: Enter o espacio las eligen como un clic
         container.addEventListener('keydown', event => StandaloneGameCard.activateWithKeyboard(event));
+    }
+
+    // Catálogo y, encima, Destacados y Más jugados
+    function _setupGameActions() {
+        ['games-container', 'games-ranked'].forEach(id => {
+            const container = document.getElementById(id);
+            if (container) _listenToCards(container);
+        });
     }
 
     function _setupFilterButtons() {

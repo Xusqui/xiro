@@ -41,7 +41,7 @@
     "manual_presenter.qs.s1.title": "打开 presenter.html",
     "manual_presenter.qs.s1.text": "前往 <strong>xiro.pro</strong>，点击 <strong>「主持人」</strong>。游戏选择界面自动加载。如果要投影，请在开始前激活全屏 (<kbd>F11</kbd>)。",
     "manual_presenter.qs.s2.title": "选择游戏",
-    "manual_presenter.qs.s2.text": "浏览标签页：<strong>自定义</strong>、<strong>混合</strong>、<strong>题库</strong>或<strong>知识竞赛</strong>。点击您要主持的游戏卡片。",
+    "manual_presenter.qs.s2.text": "顶部是<strong>精选</strong>（最多 4 个，由管理员选择）和<strong>最常玩</strong>（局数最多的 8 个，显示名次和局数）。下方是<strong>游戏目录</strong>，带有 <strong>Trivial</strong>、<strong>自定义</strong>、<strong>游戏</strong>（混合）、<strong>题库</strong>和<strong>全部</strong>筛选按钮：筛选只影响游戏目录，搜索时保留相同分区，同一个游戏不会出现两次。点击要主持的游戏卡片。",
     "manual_presenter.qs.s3.title": "选择游戏模式",
     "manual_presenter.qs.s3.text": "在<strong>个人</strong>（每位玩家独自竞争）和<strong>团队</strong>（按团队累计积分）之间选择。团队在大厅设置中分配。",
     "manual_presenter.qs.s4.title": "大厅 — 等待玩家",

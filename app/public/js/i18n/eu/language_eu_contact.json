@@ -12,6 +12,7 @@
     "contact.form.name.placeholder": "zure izena",
     "contact.form.message.placeholder": "Nola lagundu dezakegu?",
     "contact.form.submit": "Bidali mezua",
-    "contact.form.captcha.load_error": "Ezin izan da erronka kargatu. Kargatu berriro orria."
+    "contact.form.captcha.load_error": "Ezin izan da erronka kargatu. Kargatu berriro orria.",
+    "contact.form.disabled": "Harremanetarako formularioa ez dago erabilgarri."
   }
 }

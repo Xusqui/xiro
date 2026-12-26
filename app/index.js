@@ -60,6 +60,7 @@ const userLicenseCheckoutRoutes = require('./routes/user-license-checkout.routes
 const licenseExemptionsRoutes = require('./routes/license-exemptions.routes');
 const gameRoutes = require('./routes/game.routes');
 const pinsRoutes = require('./routes/pins.routes');
+const featuredGamesRoutes = require('./routes/featured-games.routes');
 const metricsRoutes = require('./routes/metrics.routes');
 const qrRoutes = require('./routes/qr.routes');
 const searchRoutes = require('./routes/search.routes');
@@ -191,6 +192,7 @@ app.use(userLicenseCheckoutRoutes);
 app.use(licenseExemptionsRoutes);
 app.use(gameRoutes);
 app.use(pinsRoutes);
+app.use(featuredGamesRoutes);
 app.use(searchRoutes);
 app.use(metricsRoutes);
 app.use('/api/qr', qrRoutes);

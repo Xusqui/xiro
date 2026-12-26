@@ -8,6 +8,8 @@
     "manual_admin.tools.correo.secret_desc": "アンチボットトークンに署名するためのHMACキー。",
     "manual_admin.tools.correo.from": "送信者",
     "manual_admin.tools.correo.from_desc": "メールの送信者として表示される名前とアドレス。形式：\"名前\" &lt;mail@domain.com&gt;。",
+    "manual_admin.tools.correo.contact_email": "連絡先メール",
+    "manual_admin.tools.correo.contact_email_desc": "公開お問い合わせフォームのメッセージが届くアドレスで、編集者がゲームのおすすめを依頼するときにも表示されます。空にするとお問い合わせフォームは無効になり（ページに「お問い合わせフォームは現在ご利用いただけません」と表示）、編集者には「管理者に連絡してください」と表示されます。すぐに反映されます。",
     "manual_admin.tools.correo.uses": "何に使われますか？",
     "manual_admin.tools.correo.uses_desc": "メールはアカウント認証、パスワード再設定、公開お問い合わせフォームに使用されます。"
   }
