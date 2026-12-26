@@ -6,6 +6,8 @@
     "manual_admin.tools.musica.enable_desc": "Etengailu nagusia. Aktibatuta, aurkezlean musika entzuten da lobbyan, galderetan (tentsioa handituz), erantzuna agertzean, markagailuan eta podioan; aurkezleak ⋯ menutik pausatu dezake. Desaktibatuta, partidak musikarik gabe jokatzen dira.",
     "manual_admin.tools.musica.listen": "Aurretiko entzunaldia",
     "manual_admin.tools.musica.listen_desc": "«Entzun» botoiak aurkezlean nola entzungo den erreproduzitzen du, aukeratzen duzun eszenan: itxaron-gela, galdera (20 s) edo markagailua. Aldaketak berehala entzuten dira, gorde gabe egon arren.",
+    "manual_admin.tools.musica.christmas": "Gabonetako musika",
+    "manual_admin.tools.musica.christmas_desc": "Laukia markatuta, itxaron-gelak, galderen arteko sailkapenak, Trivialeko taulak eta podiumaren amaierak domeinu publikoko Gabon-kantak jotzen dituzte (Jingle Bells, Campana sobre campana, Los peces en el río, Arre borriquito), bakoitzean desberdin bat: glockenspielak bikoizten ditu eta kaskabilek erritmoa markatzen dute. Galderetan soinuak bakarrik aldatzen dira. <strong>Abestia</strong> gordeta badago, haren akordeak eta motiboa mantentzen dira eta soinuak bakarrik aldatzen dira. Lagin horiek aktibatzen duzunean bakarrik deskargatzen dira.",
     "manual_admin.tools.musica.instruments": "Instrumentuak",
     "manual_admin.tools.musica.instruments_desc": "Benetako laginak metaletarako, pianorako, melodiarako, baxurako, bateriarako eta aretorako (erreberberazioa). Izarrak talde bakoitzeko aukera gomendatua markatzen du.",
     "manual_admin.tools.musica.tempo": "Tempoa eta bolumena",

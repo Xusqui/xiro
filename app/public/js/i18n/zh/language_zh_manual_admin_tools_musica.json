@@ -6,6 +6,8 @@
     "manual_admin.tools.musica.enable_desc": "总开关。开启后，主持人屏幕会在大厅、答题（紧张感逐渐增强）、揭晓答案、排行榜和领奖台环节播放音乐；主持人可以在 ⋯ 菜单中暂停。关闭后，游戏没有音乐。",
     "manual_admin.tools.musica.listen": "试听",
     "manual_admin.tools.musica.listen_desc": "“试听”会在所选场景中播放主持人屏幕上的效果：等候室、答题（20 秒）或排行榜。修改即时可听，即使尚未保存。",
+    "manual_admin.tools.musica.christmas": "圣诞音乐",
+    "manual_admin.tools.musica.christmas_desc": "勾选后，等候室、题目之间的排行榜、Trivial 棋盘和领奖台终曲会演奏公有领域的圣诞颂歌（Jingle Bells, Campana sobre campana, Los peces en el río, Arre borriquito），每次一首不同的：钟琴叠奏旋律，雪橇铃打出节奏。答题期间只改变音色。如果已保存<strong>歌曲</strong>，其和弦与动机保持不变，只改变音色。这些采样只有在启用时才会下载。",
     "manual_admin.tools.musica.instruments": "乐器",
     "manual_admin.tools.musica.instruments_desc": "铜管、钢琴、旋律、贝斯、鼓和空间混响均使用真实采样。星标表示每组的推荐选项。",
     "manual_admin.tools.musica.tempo": "速度与音量",

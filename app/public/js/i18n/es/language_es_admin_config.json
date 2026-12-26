@@ -376,6 +376,8 @@
     "admin.config.music.song.abc_warn_MOTIF_OMITTED": "No hay un motivo válido en los dos primeros compases.",
     "admin.config.music.instruments.title": "Instrumentos",
     "admin.config.music.instruments.desc": "Muestras reales para cada sección. La estrella marca la opción recomendada.",
+    "admin.config.music.christmas.title": "Música navideña",
+    "admin.config.music.christmas.desc": "Villancicos en la sala de espera, el marcador, el tablero y el final del podio, con glockenspiel y cascabeles. Si hay una canción propia, se mantiene y solo cambian los sonidos.",
     "admin.config.music.group.brass": "Metales",
     "admin.config.music.group.piano": "Piano",
     "admin.config.music.group.melody": "Melodía",

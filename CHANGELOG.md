@@ -3,13 +3,6 @@
 ## 3.24.x
 
 ### 3.24.10 — 2026-12-24 · `v3.24.10`
-- **fix(portada):** mostrar la tarjeta TV en navegadores anteriores a Chromium 93
-  - El modo «Solo en dispositivos antiguos» solo miraba CSS Grid y backdrop-filter, que Chromium 76-92 ya tiene: la tarjeta quedaba oculta aunque el presentador no funciona en esas versiones. Ahora también cuenta como antiguo el navegador sin Object.hasOwn.
-- **fix(trivial):** iluminar las casillas después de que se pare el dado
-  - Desde que el servidor sortea el número, el tablero mostraba las casillas antes de que el dado del jugador llegara a su cara
-  - Quien tira recibe el número al momento; el presentador, la TV y los demás jugadores, 1,5 s después, con el dado ya parado
-  - El aviso se descarta si mientras tanto la ficha se movió o la partida se cerró
-  - El número lo sigue sorteando el servidor
 - **fix(trivial):** iluminar las casillas después de que se pare el dado
   - Desde que el servidor sortea el número, el tablero mostraba las casillas antes de que el dado del jugador llegara a su cara
   - Quien tira recibe el número al momento; el presentador, la TV y los demás jugadores, 1,5 s después, con el dado ya parado
@@ -22,13 +15,10 @@
 
 ### 3.24.8 — 2026-12-23 · `v3.24.8`
 - **fix(pdf):** descarga automática de la imagen de Chrome en instalaciones nuevas
-  - La imagen está en el perfil «pdf» y Compose no la baja con el resto. Se
-  - intentaba descargar al exportar, con un límite de 35 s, y el PDF fallaba.
-  - El updater la descarga en segundo plano al arrancar, o al exportar si falta
-  - Mientras se descarga, el panel avisa de que se está preparando (10 idiomas)
+  - La imagen está en el perfil «pdf» y Compose no la baja con el resto. Se intentaba descargar al exportar, con un límite de 35 s, y el PDF fallaba.
+  - El updater la descarga en segundo plano al arrancar, o al exportar si falta mientras se descarga, el panel avisa de que se está preparando (10 idiomas)
   - Una descarga fallida se reintenta en la siguiente exportación
-  - Las instalaciones existentes con imágenes tienen que renovar el updater:
-  - docker compose pull updater && docker compose up -d updater
+  - Las instalaciones existentes con imágenes tienen que renovar el updater: docker compose pull updater && docker compose up -d updater
 
 ### 3.24.7 — 2026-12-23 · `v3.24.7`
 - **fix(seguridad):** sesiones, subidas, sockets y permisos de la IA
@@ -56,8 +46,7 @@
 - **fix(standalone):** Ajuste automático del tamaño del enunciado y de las respuestas
 
 ### 3.24.4 — 2026-12-20 · `v3.24.4`
-- **fix(decisiones):** títulos de diapositivas libres en el mapa, editor sin caché vieja y node_key al editar
-  - El mapa nombra cada diapositiva libre por su texto con rol de título o el más grande.
+- **fix(decisiones):** títulos de diapositivas libres en el mapa, editor sin caché vieja y node_key al editar el mapa nombra cada diapositiva libre por su texto con rol de título o el más grande.
   - custom-decisions.js importa el mapa con rutas literales para que assetVersioning les ponga la versión del contenido.
   - Aplicar una diapositiva libre editada o convertida conserva su node_key.
 - **feat(decisiones):** paradas nombradas por su pregunta o diapositiva en el mapa y en el resumen del camino

@@ -6,6 +6,8 @@
     "manual_admin.tools.musica.enable_desc": "Interruptor xeral. Activada, a partida soa no presentador no lobby, nas preguntas (con tensión crecente), na revelación, no marcador e no podio; o presentador pode poñela en pausa desde o menú ⋯. Desactivada, as partidas soan sen música.",
     "manual_admin.tools.musica.listen": "Escoita previa",
     "manual_admin.tools.musica.listen_desc": "«Escoitar» reproduce como soará no presentador, na escena que escollas: sala de espera, pregunta (20 s) ou marcador. Os cambios óense ao momento, aínda que non estean gardados.",
+    "manual_admin.tools.musica.christmas": "Música de Nadal",
+    "manual_admin.tools.musica.christmas_desc": "Coa caixa marcada, a sala de espera, o marcador entre preguntas, o taboleiro do Trivial e o final do podio tocan panxoliñas de dominio público (Jingle Bells, Campana sobre campana, Los peces en el río, Arre borriquito), unha distinta cada vez: o glockenspiel dóbraas e os cascabeis levan o ritmo. Durante as preguntas só cambian os sons. Se hai unha <strong>Canción</strong> gardada, mantéñense os seus acordes e o seu motivo e só cambian os sons. Esas mostras só se descargan se a activas.",
     "manual_admin.tools.musica.instruments": "Instrumentos",
     "manual_admin.tools.musica.instruments_desc": "Mostras reais para metais, piano, melodía, baixo, batería e sala (reverb). A estrela marca a opción recomendada de cada grupo.",
     "manual_admin.tools.musica.tempo": "Tempo e volume",

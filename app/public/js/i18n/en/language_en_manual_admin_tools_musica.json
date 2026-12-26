@@ -6,6 +6,8 @@
     "manual_admin.tools.musica.enable_desc": "Main switch. When on, the presenter plays music in the lobby, during questions (with rising tension), the reveal, the scoreboard and the podium; the presenter can pause it from the ⋯ menu. When off, games run without music.",
     "manual_admin.tools.musica.listen": "Preview",
     "manual_admin.tools.musica.listen_desc": "«Listen» plays how it will sound on the presenter, in the scene you choose: lobby, question (20 s) or scoreboard. Changes are heard at once, even before saving.",
+    "manual_admin.tools.musica.christmas": "Christmas music",
+    "manual_admin.tools.musica.christmas_desc": "When ticked, the lobby, the leaderboard between questions, the Trivial board and the podium finale play public-domain carols (Jingle Bells, Campana sobre campana, Los peces en el río, Arre borriquito), a different one each time: the glockenspiel doubles them and sleigh bells keep the beat. During questions only the sounds change. If a <strong>Song</strong> is saved, its chords and motif stay and only the sounds change. Those samples are only downloaded when you turn it on.",
     "manual_admin.tools.musica.instruments": "Instruments",
     "manual_admin.tools.musica.instruments_desc": "Real samples for brass, piano, melody, bass, drums and room (reverb). The star marks the recommended option in each group.",
     "manual_admin.tools.musica.tempo": "Tempo and volume",

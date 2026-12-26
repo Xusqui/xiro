@@ -376,6 +376,8 @@
     "admin.config.music.song.abc_warn_MOTIF_OMITTED": "Non hai un motivo válido nos dous primeiros compases.",
     "admin.config.music.instruments.title": "Instrumentos",
     "admin.config.music.instruments.desc": "Mostras reais para cada sección. A estrela marca a opción recomendada.",
+    "admin.config.music.christmas.title": "Música de Nadal",
+    "admin.config.music.christmas.desc": "Panxoliñas na sala de espera, no marcador, no taboleiro e no final do podio, con glockenspiel e cascabeis. Se hai unha canción propia, mantense e só cambian os sons.",
     "admin.config.music.group.brass": "Metais",
     "admin.config.music.group.piano": "Piano",
     "admin.config.music.group.melody": "Melodía",

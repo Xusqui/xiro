@@ -376,6 +376,8 @@
     "admin.config.music.song.abc_warn_MOTIF_OMITTED": "There is no valid motif in the first two bars.",
     "admin.config.music.instruments.title": "Instruments",
     "admin.config.music.instruments.desc": "Real samples for each section. The star marks the recommended option.",
+    "admin.config.music.christmas.title": "Christmas music",
+    "admin.config.music.christmas.desc": "Carols in the lobby, the leaderboard, the board and the podium finale, with glockenspiel and sleigh bells. If a custom song is saved, it stays and only the sounds change.",
     "admin.config.music.group.brass": "Brass",
     "admin.config.music.group.piano": "Piano",
     "admin.config.music.group.melody": "Melody",

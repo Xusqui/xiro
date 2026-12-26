@@ -5,14 +5,15 @@
  * antes de sonar; los callbacks de audio no crean objetos ni hacen cálculos.
  *
  * Export dual (Jest con require; navegador en self.XiroMusic.scores). En el
- * navegador depende de prng, theory, melody, groove, parts y piano (en ese orden).
+ * navegador depende de prng, theory, melody, groove, parts, piano y carols (en ese orden).
  */
 (function (root, factory) {
     if (typeof module !== 'undefined' && module.exports) {
         const req = module.require.bind(module);
         module.exports = factory({
             prng: req('./music-prng.js'), theory: req('./music-theory.js'), melody: req('./music-melody.js'),
-            groove: req('./music-groove.js'), parts: req('./music-parts.js'), piano: req('./music-piano.js')
+            groove: req('./music-groove.js'), parts: req('./music-parts.js'), piano: req('./music-piano.js'),
+            carols: req('./music-carols.js')
         });
     } else {
         root.XiroMusic.scores = factory(root.XiroMusic);
@@ -20,7 +21,7 @@
 })(typeof self !== 'undefined' ? self : this, function (deps) {
     'use strict';
 
-    const { prng, theory, melody, groove, parts, piano } = deps;
+    const { prng, theory, melody, groove, parts, piano, carols } = deps;
 
     const STEP = theory.STEP_TICKS;
 
@@ -47,10 +48,10 @@
         return groove.humanize(rng, events, { velJitter: FEEL[track][0], maxTicks: FEEL[track][1], baseVel: baseVel });
     }
 
-    /** Notas por pasos (grados o MIDI) a eventos de Tone, plegando al registro de la pista. */
+    /** Notas por pasos (grados, con alteración opcional, o MIDI) a eventos de Tone, plegando al registro de la pista. */
     function noteEvents(key, notes, range, vel, gap) {
         return notes.map(function (n) {
-            const raw = n.midi !== undefined ? n.midi : theory.degreeToMidi(key, n.degree);
+            const raw = n.midi !== undefined ? n.midi : theory.degreeToMidi(key, n.degree) + (n.alt || 0);
             const midi = theory.fitToRange([raw], range[0], range[1])[0];
             return {
                 time: tick(n.step * STEP + (n.offset || 0)),
@@ -88,6 +89,7 @@
     function themeMelody(seed, plan, range, options) {
         const style = plan.styles.melody;
         if (style === 'none') return [];
+        if (plan.carol) return carols.carolPhrase(plan.carol, range);
         const chords = plan.chords;
         const variantRng = prng.createRng(seed, 'melody:' + plan.variant);
         const base = prng.createRng(seed, 'melody:base').pick([2, 4]) + (style === 'themeB' ? 2 : 0);
@@ -98,9 +100,17 @@
         return melody.buildThemePhrase(motif, chords, range, base, variantRng);
     }
 
-    /** Campanas: arpegio de la sección + respuesta a las notas largas de la melodía. */
+    /**
+     * Campanas: arpegio de la sección + respuesta a las notas largas de la melodía.
+     * Con villancico, el glockenspiel lo dobla por encima de la melodía (o lo toca solo, si no hay melodía).
+     */
     function bellEvents(seed, plan, melodyNotes, options) {
         const key = plan.key;
+        if (plan.carol) {
+            const doubled = carols.carolPhrase(plan.carol, theory.degreeRange(key, RANGES.bells[0], RANGES.bells[1]))
+                .map(function (n) { return Object.assign({ vel: n.step % 4 === 0 ? 0.55 : 0.45 }, n); });
+            return feel(prng.createRng(seed, 'feel:bells:' + plan.variant), doubled, 'bells', options);
+        }
         const tones = plan.chords.map(function (c) {
             return theory.fitToRange(theory.chordNotes(key, c), RANGES.bells[0], RANGES.bells[0] + 14);
         });
@@ -124,6 +134,15 @@
         const section = style && style.crash && plan.index > 0 && plan.type !== 'question';
         const entry = theme || section || plan.finalEntry ? [{ time: tick(0), vel: theme ? 0.8 : 0.75 }] : [];
         return entry.concat(fromDrums.filter((e) => !entry.length || e.time !== tick(0)));
+    }
+
+    /** Cascabeles con villancico: corchea constante, más fuerte en cada tiempo. */
+    function sleighEvents(bars) {
+        const hits = [];
+        for (let step = 0; step < bars * theory.STEPS_PER_BAR; step += 2) {
+            hits.push({ time: tick(step * STEP), vel: step % 4 === 0 ? 0.85 : 0.55 });
+        }
+        return hits;
     }
 
     /**
@@ -150,7 +169,7 @@
         const drumFeel = prng.createRng(seed, 'feel:drums:' + plan.variant);
         const drumTrack = (piece) => hitEvents(feel(drumFeel, drums[piece], 'drums', options));
 
-        return {
+        const score = {
             plan: plan,
             key: key,
             chords: plan.chords,
@@ -173,6 +192,9 @@
                 return { time: tick(h.step * STEP), note: theory.midiToName(midi), midi: midi, vel: h.vel };
             })
         };
+        // Navidad: con villancico, cascabeles propios; sin él (preguntas), con cada charles cerrado
+        score.sleigh = plan.carol ? sleighEvents(plan.bars) : score.hatC.slice();
+        return score;
     }
 
     return { RANGES, LOBBY, buildSection };

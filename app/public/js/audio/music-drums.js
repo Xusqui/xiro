@@ -3,8 +3,11 @@
  * (micro cercano + sala, de un kit de los 80), charles cerrado y abierto, crash y
  * timbales, con capas de intensidad y alternancia de golpes. Las palmas siguen
  * sintetizadas (como en las cajas de ritmos de los 80). Sin banco, todo sintetizado.
+ * Con la música navideña, cascabeles de trineo en su propia pista de la partitura.
  * Todo pasa por una compresión de bus que lo pega.
  */
+
+import { createSleigh } from './music-festive.js?v=20260922172926';
 
 const KICK_NOTE = 'C1';
 const SNARE_BODY_NOTE = 'E3';
@@ -147,6 +150,9 @@ export function createDrumKit(Tone, output, onKick, bank) {
     const busComp = own(new Tone.Compressor({ threshold: -16, ratio: 3, attack: 0.01, release: 0.15 })).connect(output);
     const kit = bank ? createSampledKit(Tone, busComp, own, bank) : createSynthKit(Tone, busComp, own);
     const clap = createClap(Tone, busComp, own);
+    // Navidad: cascabeles en su propia pista de la partitura (mismo bus, misma mezcla de batería)
+    const sleigh = bank && bank.festive ? createSleigh(Tone, bank.festive, busComp) : null;
+    if (sleigh) sleigh.nodes.forEach(own);
     return {
         kick(time, vel) {
             kit.kick(time, vel);
@@ -155,6 +161,9 @@ export function createDrumKit(Tone, output, onKick, bank) {
         snare: kit.snare,
         clap,
         hatC: kit.hatC,
+        sleigh(time, vel) {
+            if (sleigh) sleigh.play(time, vel);
+        },
         hatO: kit.hatO,
         crash: kit.crash,
         timp: kit.timp,

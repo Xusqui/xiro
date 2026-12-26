@@ -6,6 +6,8 @@
     "manual_admin.tools.musica.enable_desc": "Hauptschalter. Eingeschaltet spielt der Moderator Musik in der Lobby, bei den Fragen (mit steigender Spannung), bei der Auflösung, der Rangliste und dem Podium; der Moderator kann sie über das Menü ⋯ pausieren. Ausgeschaltet laufen die Spiele ohne Musik.",
     "manual_admin.tools.musica.listen": "Vorhören",
     "manual_admin.tools.musica.listen_desc": "„Anhören“ spielt ab, wie es beim Moderator klingt, in der gewählten Szene: Wartesaal, Frage (20 s) oder Rangliste. Änderungen hörst du sofort, auch bevor du speicherst.",
+    "manual_admin.tools.musica.christmas": "Weihnachtsmusik",
+    "manual_admin.tools.musica.christmas_desc": "Ist das Kästchen angehakt, spielen Warteraum, Rangliste zwischen den Fragen, Trivial-Spielbrett und Finale des Siegerpodests gemeinfreie Weihnachtslieder (Jingle Bells, Campana sobre campana, Los peces en el río, Arre borriquito), jedes Mal ein anderes: Das Glockenspiel verdoppelt sie und die Schlittenglocken geben den Takt vor. Während der Fragen ändern sich nur die Klänge. Ist ein <strong>Lied</strong> gespeichert, bleiben seine Akkorde und sein Motiv erhalten und nur die Klänge ändern sich. Diese Samples werden nur geladen, wenn du die Option aktivierst.",
     "manual_admin.tools.musica.instruments": "Instrumente",
     "manual_admin.tools.musica.instruments_desc": "Echte Samples für Blechbläser, Klavier, Melodie, Bass, Schlagzeug und Raum (Hall). Der Stern markiert die empfohlene Option jeder Gruppe.",
     "manual_admin.tools.musica.tempo": "Tempo und Lautstärke",

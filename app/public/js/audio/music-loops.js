@@ -3,17 +3,17 @@
  * final del podio: planes de sección en la tonalidad del lobby, sin subidas.
  *
  * Export dual (Jest con require; navegador en self.XiroMusic.loops). En el navegador
- * depende de prng, theory y arrangement (en ese orden).
+ * depende de prng, theory, carols y arrangement (en ese orden).
  */
 (function (root, factory) {
     if (typeof module !== 'undefined' && module.exports) {
         const req = module.require.bind(module);
-        module.exports = factory(req('./music-prng.js'), req('./music-theory.js'), req('./music-arrangement.js'));
+        module.exports = factory(req('./music-prng.js'), req('./music-theory.js'), req('./music-carols.js'), req('./music-arrangement.js'));
     } else {
         const m = root.XiroMusic;
-        m.loops = factory(m.prng, m.theory, m.arrangement);
+        m.loops = factory(m.prng, m.theory, m.carols, m.arrangement);
     }
-})(typeof self !== 'undefined' ? self : this, function (prng, theory, arrangement) {
+})(typeof self !== 'undefined' ? self : this, function (prng, theory, carols, arrangement) {
     'use strict';
 
     /*
@@ -91,6 +91,16 @@
         podiumEnd: ['podEnd']
     };
 
+    // Navidad: escenas en bucle con villancico (la espera del podio conserva su solemnidad)
+    const CAROL_SCENES = ['leaderboard', 'board'];
+    const FINALE_CAROL = 'jingleBells';
+
+    /** Plan con el villancico y su armonía (sin villancico, el plan tal cual). */
+    function withCarol(plan, carol) {
+        if (!carol) return plan;
+        return Object.assign(plan, { chords: carols.carolChords(plan.key, carol), carol: carol });
+    }
+
     /**
      * Plan de la sección `index` de una escena en bucle ('leaderboard' | 'board' |
      * 'podium' | 'podiumEnd'), en la tonalidad de la partida.
@@ -98,13 +108,15 @@
      * @param {number} seed - Semilla para la generación aleatoria.
      * @param {number} index - Índice de la sección.
      * @param {Object} song - Objeto de canción con tonalidad y progresiones.
+     * @param {boolean} [christmas] - Música navideña: el marcador y el tablero tocan villancicos (solo sin canción).
      */
-    function planLoopSection(scene, seed, index, song) {
+    function planLoopSection(scene, seed, index, song, christmas) {
         const form = LOOP_FORMS[scene];
         const typeName = form[index % form.length];
         const type = LOOP_TYPES[typeName];
         const round = Math.floor(index / form.length);
-        return {
+        const carol = christmas && !song && CAROL_SCENES.includes(scene) ? carols.carolFor(seed, index) : null;
+        return withCarol({
             index: index,
             type: typeName,
             cycle: round,
@@ -124,7 +136,7 @@
             },
             variant: scene + ':' + index,
             climax: false
-        };
+        }, carol);
     }
 
     /**
@@ -133,11 +145,13 @@
      * @param {number} seed - Semilla para la generación aleatoria.
      * @param {number} index - Índice de la sección.
      * @param {Object} song - Objeto de canción con tonalidad y progresiones.
+     * @param {boolean} [christmas] - Música navideña: el tema A es Jingle Bells (solo sin canción).
      */
-    function planPodiumFinale(seed, index, song) {
+    function planPodiumFinale(seed, index, song, christmas) {
         if (index > 0) return planLoopSection('podiumEnd', seed, index, song);
         const type = arrangement.SECTION_TYPES.A;
-        return {
+        const carol = christmas && !song ? carols.CAROLS.find(c => c.id === FINALE_CAROL) : null;
+        return withCarol({
             index: 0,
             type: 'A',
             cycle: 0,
@@ -157,7 +171,7 @@
             },
             variant: 'podium:finale',
             climax: true
-        };
+        }, carol);
     }
 
     return { LOOP_TYPES, LOOP_FORMS, planLoopSection, planPodiumFinale };

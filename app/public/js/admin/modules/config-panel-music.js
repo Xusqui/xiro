@@ -1,10 +1,11 @@
 /**
  * @fileoverview Pestaña «Música» del panel de configuración: «Música de la partida»
- * (sí/no), escucha previa, instrumentos, tempo, semilla, volumen, tic-tac y mezcla.
+ * (sí/no), escucha previa, música navideña, instrumentos, tempo, semilla, volumen, tic-tac y mezcla.
  * Lo guardado aquí es lo que suena en el presentador (ajustes de UI musicaPartida y
  * musicSettings, validados en el servidor con js/audio/music-settings.js).
  * Se guarda con la barra común (admin-savebar.js) vía postUiSettings (config-panel-ui.js).
- * Depende de: config-panel-ui.js, config-panel-music-controls.js, -mix.js, -song.js, -song-ai.js, -song-abc.js y -preview.js.
+ * Depende de: config-panel-ui.js, config-panel-music-controls.js, -christmas.js, -mix.js, -song.js, -song-ai.js, -song-abc.js
+ * y -preview.js.
  */
 
 const _MUSIC_SCENES = ['lobby', 'question', 'leaderboard'];
@@ -41,6 +42,7 @@ function _renderMusicTab(ui) {
         <p class="xm-off-note"><i class="fas fa-volume-xmark" aria-hidden="true"></i> ${_musicT('off_note')}</p>
         <div class="xm-body"${enabled ? '' : ' inert'}>
             ${_renderMusicPlayer()}
+            ${renderMusicChristmas(s.christmas)}
             ${renderMusicSongAi(s.song)}
             ${renderMusicSong(s.song)}
             ${renderMusicSongAbc()}
@@ -73,7 +75,8 @@ function _musicFormSettings(root) {
         volume: Number(root.querySelector('#xm-volume').value) / 100,
         tick: _musicRadio(root, 'xm-tick'),
         mix: musicMixSnapshot(root),
-        song: musicSongSnapshot(root)
+        song: musicSongSnapshot(root),
+        christmas: musicChristmasSnapshot(root)
     };
 }
 

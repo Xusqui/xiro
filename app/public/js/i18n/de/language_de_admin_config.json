@@ -376,6 +376,8 @@
     "admin.config.music.song.abc_warn_MOTIF_OMITTED": "In den ersten beiden Takten gibt es kein gültiges Motiv.",
     "admin.config.music.instruments.title": "Instrumente",
     "admin.config.music.instruments.desc": "Echte Samples für jede Gruppe. Der Stern markiert die empfohlene Option.",
+    "admin.config.music.christmas.title": "Weihnachtsmusik",
+    "admin.config.music.christmas.desc": "Weihnachtslieder im Warteraum, in der Rangliste, auf dem Spielbrett und im Finale des Siegerpodests, dazu Glockenspiel und Schlittenglocken. Ist ein eigenes Lied gespeichert, bleibt es erhalten und nur die Klänge ändern sich.",
     "admin.config.music.group.brass": "Blech",
     "admin.config.music.group.piano": "Klavier",
     "admin.config.music.group.melody": "Melodie",

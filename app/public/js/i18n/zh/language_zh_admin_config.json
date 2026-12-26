@@ -376,6 +376,8 @@
     "admin.config.music.song.abc_warn_MOTIF_OMITTED": "前两个小节中没有有效的动机。",
     "admin.config.music.instruments.title": "乐器",
     "admin.config.music.instruments.desc": "每个声部都使用真实采样。星标为推荐选项。",
+    "admin.config.music.christmas.title": "圣诞音乐",
+    "admin.config.music.christmas.desc": "等候室、排行榜、棋盘和领奖台终曲演奏圣诞颂歌，并加入钟琴和雪橇铃。如果已保存自定义歌曲，则保留歌曲，只改变音色。",
     "admin.config.music.group.brass": "铜管",
     "admin.config.music.group.piano": "钢琴",
     "admin.config.music.group.melody": "旋律",

@@ -16,6 +16,9 @@
 .xm-head__title { margin: 0; font-size: 0.875rem; font-weight: 700; color: var(--console-slate); }
 .xm-head__desc { margin: 0.125rem 0 0; font-size: 0.75rem; color: #64748b; }
 .xm-head--sub { margin-top: 1.75rem; padding-top: 1.25rem; border-top: 2px solid #f1f5f9; }
+/* Música navideña: título a la izquierda, casilla a la derecha (como las tarjetas de interruptor) */
+.xm-christmas { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.xm-christmas .xm-head { margin-bottom: 0; }
 
 /* ===== Píldoras (radio) ===== */
 .xm-groups { display: grid; grid-template-columns: 6.5rem 1fr; gap: 0.75rem 1rem; align-items: start; }

@@ -376,6 +376,8 @@
     "admin.config.music.song.abc_warn_MOTIF_OMITTED": "最初の2小節に有効なモチーフがありません。",
     "admin.config.music.instruments.title": "楽器",
     "admin.config.music.instruments.desc": "各パートに実際の音源を使います。星印はおすすめの設定です。",
+    "admin.config.music.christmas.title": "クリスマス音楽",
+    "admin.config.music.christmas.desc": "ロビー、ランキング、ボード、表彰台のフィナーレでクリスマスキャロルを演奏し、グロッケンシュピールとそりの鈴が鳴ります。独自の曲が保存されている場合は曲はそのままで、音色だけが変わります。",
     "admin.config.music.group.brass": "金管",
     "admin.config.music.group.piano": "ピアノ",
     "admin.config.music.group.melody": "メロディー",

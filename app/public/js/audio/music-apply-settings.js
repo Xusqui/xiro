@@ -19,7 +19,13 @@ export function normalizeMusicSettings(raw) {
 
 /** Opciones de loadMusicEngine para una partida: la semilla fija o la de la sesión. */
 export function engineOptions(settings, sessionSeed) {
-    return { seed: S().seedFor(settings, sessionSeed), sounds: settings.sounds, tempo: settings.tempo, song: settings.song };
+    return {
+        seed: S().seedFor(settings, sessionSeed),
+        sounds: settings.sounds,
+        tempo: settings.tempo,
+        song: settings.song,
+        christmas: settings.christmas
+    };
 }
 
 /** Mezcla por capa y tic-tac (al momento). */
@@ -33,7 +39,7 @@ export function applyMix(engine, settings) {
 }
 
 /**
- * Todo lo aplicable con el motor en marcha. El tempo, la semilla y la canción regeneran la escena
+ * Todo lo aplicable con el motor en marcha. El tempo, la semilla, la canción y la Navidad regeneran la escena
  * (entra en el siguiente compás), así que solo se tocan si cambian.
  * @returns {Promise<object>} cuando los sonidos nuevos están cargados
  */
@@ -42,5 +48,6 @@ export function applyMusicSettings(engine, settings, seed) {
     if (S().tempoScale(settings) !== engine.tempoScale) engine.setTempo(settings.tempo);
     if (seed && String(seed) !== engine.seed) engine.setSeed(seed);
     if (JSON.stringify(settings.song) !== JSON.stringify(engine.options.song)) engine.setSong(settings.song);
+    if (settings.christmas !== engine.options.christmas) engine.setChristmas(settings.christmas);
     return engine.setSounds(settings.sounds);
 }

@@ -125,7 +125,7 @@ Read the feature's doc before touching it. Rules that apply outside the feature 
 - `docs/PODIUM_3D.md` — three.js 3D podium, presenter only, loaded with `import()`; classic rows on any failure.
 - `docs/PLAYER_TIMER.md` — informative timer pill on player phones; presenter countdown is the source of truth (`presenter-timer-sync` anchors in server time, `clock-sync` offset). Never decides question closing.
 - `docs/INACTIVITY_CLOSE.md` — idle games («¿Sigues ahí?», 60 s server-side countdown after `GAME_CLEANUP_INTERVAL` without human activity) on presenter, remote, TV and standalone, never on players; every new socket event triggered by a person goes in `ACTIVITY_EVENTS` (`InactivityMonitor.js`); all closings go through `SessionCloser.js`. Also the fixed «Terminar» / «Cerrar sala» button (`#stage-end-btn`) and its dialog; `core/closing-dialog.js` and `core/inactivity-notice.js` are ES5 (`tv.html`).
-- `docs/GAME_MUSIC.md` — Tone.js music, presenter only (plus admin «Música» preview); never on player, TV or standalone. Admin «Música» settings are binding. Never pause on `visibilitychange`/blur. CSP needs `worker-src 'self' blob:`. Tests: `npm test -- --testPathPattern=public/js/audio`.
+- `docs/GAME_MUSIC.md` — Tone.js music, presenter only (plus admin «Música» preview); never on player, TV or standalone. Admin «Música» settings are binding. «Música navideña» (`christmas`): public-domain carols in the lobby, leaderboard, Trivial board and podium finale (`music-carols.js`, a saved song wins; questions keep their music), glockenspiel and sleigh-bell samples loaded on demand (`music-festive.js`). Never pause on `visibilitychange`/blur. CSP needs `worker-src 'self' blob:`. Tests: `npm test -- --testPathPattern=public/js/audio`.
 
 ### Key data flow
 

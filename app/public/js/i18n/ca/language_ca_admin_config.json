@@ -376,6 +376,8 @@
     "admin.config.music.song.abc_warn_MOTIF_OMITTED": "No hi ha cap motiu vàlid en els dos primers compassos.",
     "admin.config.music.instruments.title": "Instruments",
     "admin.config.music.instruments.desc": "Mostres reals per a cada secció. L'estrella marca l'opció recomanada.",
+    "admin.config.music.christmas.title": "Música nadalenca",
+    "admin.config.music.christmas.desc": "Nadales a la sala d'espera, el marcador, el tauler i el final del podi, amb glockenspiel i picarols. Si hi ha una cançó pròpia, es manté i només canvien els sons.",
     "admin.config.music.group.brass": "Metalls",
     "admin.config.music.group.piano": "Piano",
     "admin.config.music.group.melody": "Melodia",

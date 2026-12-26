@@ -6,6 +6,8 @@
     "manual_admin.tools.musica.enable_desc": "メインスイッチです。オンにすると、司会者の画面でロビー、問題中（緊張感が高まります）、正解発表、ランキング、表彰台で音楽が流れます。司会者は ⋯ メニューから一時停止できます。オフにすると音楽なしで進行します。",
     "manual_admin.tools.musica.listen": "試聴",
     "manual_admin.tools.musica.listen_desc": "「試聴」で、選んだ場面（待合室、問題（20秒）、ランキング）が司会者の画面でどう聞こえるかを再生します。変更は保存前でもすぐに反映されます。",
+    "manual_admin.tools.musica.christmas": "クリスマス音楽",
+    "manual_admin.tools.musica.christmas_desc": "チェックを入れると、ロビー、問題の合間のランキング、Trivial のボード、表彰台のフィナーレでパブリックドメインのクリスマスキャロル（Jingle Bells, Campana sobre campana, Los peces en el río, Arre borriquito）を毎回違う曲で演奏し、グロッケンシュピールがメロディーを重ね、そりの鈴がリズムを刻みます。問題中は音色だけが変わります。<strong>曲</strong>が保存されている場合は、そのコードとモチーフはそのままで、音色だけが変わります。これらのサンプルは有効にしたときだけダウンロードされます。",
     "manual_admin.tools.musica.instruments": "楽器",
     "manual_admin.tools.musica.instruments_desc": "金管、ピアノ、メロディー、ベース、ドラム、ルーム（リバーブ）の実際のサンプルです。星印は各グループのおすすめです。",
     "manual_admin.tools.musica.tempo": "テンポと音量",

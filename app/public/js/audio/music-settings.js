@@ -81,7 +81,8 @@
             volume: 0.8,
             tick: 'wood',
             mix: defaultMix(),
-            song: null
+            song: null,
+            christmas: false // música navideña: villancicos en el tema A, cascabeles y glockenspiel
         };
     }
 
@@ -168,6 +169,7 @@
         if (raw.tick !== undefined && !TICK_SOUNDS.includes(raw.tick)) return 'Sonido del tic-tac no válido';
         if (raw.mix !== undefined && mixError(raw.mix)) return mixError(raw.mix);
         if (raw.song !== undefined && songError(raw.song)) return songError(raw.song);
+        if (raw.christmas !== undefined && typeof raw.christmas !== 'boolean') return 'christmas debe ser true o false';
         return seedError(raw);
     }
 
@@ -236,6 +238,7 @@
         if (TICK_SOUNDS.includes(raw.tick)) out.tick = raw.tick;
         if (isObject(raw.mix)) normalizeMix(out, raw.mix);
         if (raw.song && songError(raw.song) === null) out.song = copySong(raw.song);
+        if (typeof raw.christmas === 'boolean') out.christmas = raw.christmas;
         return out;
     }
 

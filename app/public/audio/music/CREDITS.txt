@@ -28,6 +28,15 @@ kick/, snare/, hatc/, hato/, crash/, cues/xstick_*
   Bombo y caja mezclados con el micro de ambiente; charles, crash y baqueta en
   el aro de la caja.
 
+xmas/glock/, xmas/sleigh_rr*.flac
+  VSCO 2 Community Edition — Versilian Studios
+  https://github.com/sgossner/VSCO-2-CE  (CC0 1.0)
+  Glockenspiel (glock_medium_*, afinado a 0 cents; cada fichero se llama con la
+  nota escrita, suena una octava más agudo) y cascabeles de trineo
+  (Sleighbells_Hit_v1_rr1/rr2). Solo se descargan con la música navideña.
+  Las melodías de los villancicos (js/audio/music-carols.js) son de dominio
+  público; se transcribieron de los MIDI de flutetunes.com.
+
 cues/bip.flac
   El bip de cuenta atrás del propio juego (public/audio/bip.wav), generado con IA.
 

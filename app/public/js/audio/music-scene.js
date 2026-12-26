@@ -88,6 +88,7 @@ export function createScene(Tone, mixer, source, bank) {
         clap: (t, e) => kit.clap(t, e.vel),
         hatC: (t, e) => kit.hatC(t, e.vel),
         hatO: (t, e) => kit.hatO(t, e.vel),
+        sleigh: (t, e) => kit.sleigh(t, e.vel),
         timp: (t, e) => kit.timp(e.note, t, e.vel),
         crash: (t, e) => kit.crash(t, e.vel)
     };

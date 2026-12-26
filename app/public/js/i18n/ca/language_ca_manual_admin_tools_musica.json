@@ -6,6 +6,8 @@
     "manual_admin.tools.musica.enable_desc": "Interruptor general. Activada, la partida sona al presentador al lobby, a les preguntes (amb tensió creixent), a la revelació, al marcador i al podi; el presentador la pot posar en pausa des del menú ⋯. Desactivada, les partides sonen sense música.",
     "manual_admin.tools.musica.listen": "Escolta prèvia",
     "manual_admin.tools.musica.listen_desc": "«Escoltar» reprodueix com sonarà al presentador, a l'escena que triïs: sala d'espera, pregunta (20 s) o marcador. Els canvis se senten de seguida, encara que no estiguin desats.",
+    "manual_admin.tools.musica.christmas": "Música nadalenca",
+    "manual_admin.tools.musica.christmas_desc": "Amb la casella marcada, la sala d'espera, el marcador entre preguntes, el tauler del Trivial i el final del podi toquen nadales de domini públic (Jingle Bells, Campana sobre campana, Los peces en el río, Arre borriquito), una de diferent cada vegada: el glockenspiel les dobla i els picarols marquen el ritme. Durant les preguntes només canvien els sons. Si hi ha una <strong>Cançó</strong> desada, se'n mantenen els acords i el motiu i només canvien els sons. Aquestes mostres només es descarreguen si l'actives.",
     "manual_admin.tools.musica.instruments": "Instruments",
     "manual_admin.tools.musica.instruments_desc": "Mostres reals per a metalls, piano, melodia, baix, bateria i sala (reverb). L'estrella marca l'opció recomanada de cada grup.",
     "manual_admin.tools.musica.tempo": "Tempo i volum",

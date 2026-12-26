@@ -7,7 +7,10 @@
  * admin valen también aquí.
  *
  * Los grados vienen de music-reactions.js (pentatónica de la tonalidad de la partida).
+ * Con la música navideña suenan en el glockenspiel.
  */
+
+import { createGlock } from './music-festive.js?v=20260922172926';
 
 const EIGHTH_DIV = 2; // corcheas
 const MAX_QUEUE = 4; // como mucho 4 corcheas por delante
@@ -20,9 +23,10 @@ const SCENE_OF = { answer: 'question', join: 'lobby', dice: 'board' };
 /**
  * @param {object} Tone
  * @param {object} output  Canal de la capa de campanas
- * @param {{ key: () => object, scene: () => string, active: () => boolean }} ctx
+ * @param {{ key: () => object, scene: () => string, active: () => boolean, festive?: () => object|null }} ctx
  *        key: tonalidad mayor de la partida; scene: escena que suena; active: si las
- *        reacciones están activadas y no hay una revelación en curso
+ *        reacciones están activadas y no hay una revelación en curso; festive: sonidos
+ *        navideños cargados (o null)
  */
 export function createAccents(Tone, output, ctx) {
     const { theory, reactions } = self.XiroMusic;
@@ -37,7 +41,21 @@ export function createAccents(Tone, output, ctx) {
         volume: -6
     }).connect(output);
     bell.maxPolyphony = 8;
+    let glock = null;
+    let glockFrom = null;
     let lastSlot = -Infinity;
+
+    /** Campana FM o, con la Navidad activa, el glockenspiel (uno por juego de sonidos navideños). */
+    function voice() {
+        const festive = ctx.festive ? ctx.festive() : null;
+        if (!festive) return bell;
+        if (glockFrom !== festive) {
+            if (glock) glock.dispose();
+            glock = createGlock(Tone, festive, output);
+            glockFrom = festive;
+        }
+        return glock;
+    }
     let ids = [];
 
     /** Grados → notas, moviendo la figura entera por octavas para que quepa en el registro. */
@@ -64,9 +82,10 @@ export function createAccents(Tone, output, ctx) {
         if (transport.state !== 'started') return;
         const slot = nextSlot();
         if (slot === null) return;
+        const player = voice();
         notes.forEach((note, i) => {
             const at = slot + i * stepTicks;
-            ids.push(transport.scheduleOnce(time => bell.triggerAttackRelease(note, '8n', time, vel), `${at}i`));
+            ids.push(transport.scheduleOnce(time => player.triggerAttackRelease(note, '8n', time, vel), `${at}i`));
         });
         if (ids.length > 64) ids = ids.slice(-32);
     }
@@ -93,6 +112,7 @@ export function createAccents(Tone, output, ctx) {
         dispose() {
             this.cancel();
             bell.dispose();
+            if (glock) glock.dispose();
         }
     };
 }

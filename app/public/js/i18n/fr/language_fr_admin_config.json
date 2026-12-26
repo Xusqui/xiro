@@ -376,6 +376,8 @@
     "admin.config.music.song.abc_warn_MOTIF_OMITTED": "Aucun motif valide dans les deux premières mesures.",
     "admin.config.music.instruments.title": "Instruments",
     "admin.config.music.instruments.desc": "De vrais échantillons pour chaque pupitre. L'étoile indique l'option recommandée.",
+    "admin.config.music.christmas.title": "Musique de Noël",
+    "admin.config.music.christmas.desc": "Des chants de Noël dans la salle d'attente, le classement, le plateau et le final du podium, avec glockenspiel et grelots. Si une chanson personnalisée est enregistrée, elle est conservée et seuls les sons changent.",
     "admin.config.music.group.brass": "Cuivres",
     "admin.config.music.group.piano": "Piano",
     "admin.config.music.group.melody": "Mélodie",

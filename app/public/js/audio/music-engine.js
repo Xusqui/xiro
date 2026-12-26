@@ -12,6 +12,7 @@ import './music-prng.js?v=20260922172926';
 import './music-theory.js?v=20260922172926';
 import './music-tension.js?v=20260922172926';
 import './music-reactions.js?v=20260922172926';
+import './music-carols.js?v=20260922172926';
 import './music-arrangement.js?v=20260922172926';
 import './music-loops.js?v=20260922172926';
 import './music-melody.js?v=20260922172926';
@@ -33,6 +34,7 @@ import { createAccents } from './music-accents.js?v=20260922172926';
 import { trace } from './music-trace.js?v=20260922172926';
 import { engineStatus } from './music-engine-status.js?v=20260922172926';
 import { resolveSounds, loadInitialSounds, switchSounds } from './music-sound-sets.js?v=20260922172926';
+import { loadFestiveSounds, festiveBank } from './music-festive.js?v=20260922172926';
 
 const { prng, tension, arrangement, settings: musicSettings } = self.XiroMusic;
 
@@ -54,7 +56,10 @@ export class MusicEngine {
         this.mixer = createMixer(Tone);
         this.cues = createCues(Tone, this.mixer.cues, tension);
         this.oneShot = createOneShotPlayer(Tone, this.mixer);
-        this.options = Object.assign({}, DEFAULT_OPTIONS, options.features, { song: options.song || null });
+        this.options = Object.assign({}, DEFAULT_OPTIONS, options.features, {
+            song: options.song || null,
+            christmas: options.christmas === true
+        });
         this.seed = String(options.seed || prng.randomSeed());
         this.tension = 0;
         this.revealing = false;
@@ -62,6 +67,8 @@ export class MusicEngine {
         this.silenced = false;
         this.listeners = new Set();
         this.bank = null;
+        this.festive = null; // sonidos navideños (loadFestiveSounds), solo si se activó la Navidad
+        this.festiveLoading = null;
         this.questionContext = null; // { final } de la pregunta que entra (setQuestionContext)
         this.sounds = resolveSounds(options.sounds);
         this.director = createSceneDirector(Tone, this.mixer, {
@@ -69,7 +76,7 @@ export class MusicEngine {
             options: () => this.options,
             tension: () => this.tension,
             tempoScale: () => this.tempoScale,
-            bank: () => this.bank,
+            bank: () => this.voiceBank(),
             question: () => this.questionContext,
             emit: (type, detail) => this.emit(type, detail)
         });
@@ -81,10 +88,12 @@ export class MusicEngine {
         this.accents = createAccents(Tone, this.mixer.layers.arp, {
             key: () => arrangement.baseKey(this.seed, this.options.song),
             scene: () => this.sceneName,
-            active: () => this.options.reactions && !this.revealing
+            active: () => this.options.reactions && !this.revealing,
+            festive: () => (this.options.christmas ? this.festive : null)
         });
         // Las muestras cargan en segundo plano; sin ellas, todo sintetizado
-        this.ready = loadInitialSounds(this);
+        const sounds = loadInitialSounds(this);
+        this.ready = this.options.christmas ? Promise.all([sounds, this.loadFestive()]).then(() => this) : sounds;
         watchClock(Tone, () => this.emit('warn', 'Reloj en Worker bloqueado (¿CSP worker-src?): se usa setTimeout'));
     }
 
@@ -172,6 +181,38 @@ export class MusicEngine {
     }
 
     /**
+     * Activa o quita la música navideña: los villancicos entran en el compás siguiente y
+     * el glockenspiel y los cascabeles en cuanto se descargan (la primera vez).
+     */
+    setChristmas(on) {
+        this.options.christmas = on === true;
+        if (this.sceneName !== 'idle') this.setScene(this.sceneName, { force: true });
+        return this.options.christmas ? this.loadFestive() : Promise.resolve(this);
+    }
+
+    /** Descarga los sonidos navideños una vez; al llegar, rehace la escena con ellos. */
+    loadFestive() {
+        if (!this.festiveLoading) {
+            this.festiveLoading = loadFestiveSounds(this.Tone).then(festive => {
+                if (this.disposed) {
+                    if (festive) festive.dispose();
+                    return this;
+                }
+                this.festive = festive;
+                if (!festive) this.emit('warn', 'No se pudieron cargar los sonidos navideños');
+                else if (this.options.christmas && this.sceneName !== 'idle') this.setScene(this.sceneName, { force: true });
+                return this;
+            });
+        }
+        return this.festiveLoading;
+    }
+
+    /** Banco que reciben escenas y golpes sueltos: con los sonidos navideños colgados si toca. */
+    voiceBank() {
+        return this.options.christmas ? festiveBank(this.bank, this.festive) : this.bank;
+    }
+
+    /**
      * Tensión 0..1 de la pregunta: capas, filtro y tempo con rampas suaves al momento;
      * el estilo de batería, bajo y armonía cambia en el compás siguiente.
      */
@@ -223,7 +264,7 @@ export class MusicEngine {
         const q = this.moments.reveal({
             next,
             key: arrangement.baseKey(this.seed, this.options.song),
-            bank: this.bank,
+            bank: this.voiceBank(),
             cadence: this.options.cadence,
             tension: this.tension,
             filterHz: tension.tensionParams(this.tension).filterHz,
@@ -254,7 +295,7 @@ export class MusicEngine {
     triggerPodium() {
         if (this.sceneName === 'podiumFinale') return;
         if (this.sceneName !== 'podium') this.setScene('podium');
-        this.moments.podium({ key: arrangement.baseKey(this.seed, this.options.song), bank: this.bank });
+        this.moments.podium({ key: arrangement.baseKey(this.seed, this.options.song), bank: this.voiceBank() });
     }
 
     /** Pausa del presentador: fundido de 1 s. Al reanudar, fundido corto en el siguiente compás. */
@@ -294,11 +335,13 @@ export class MusicEngine {
     }
 
     dispose() {
+        this.disposed = true;
         this.director.dispose();
         this.transport.stop();
         this.transport.cancel(0);
         [this.oneShot, this.accents, this.cues, this.mixer].forEach(part => part.dispose());
         if (this.bank) this.bank.dispose();
+        if (this.festive) this.festive.dispose();
         this.listeners.clear();
     }
 }

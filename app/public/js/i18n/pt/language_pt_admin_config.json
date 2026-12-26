@@ -376,6 +376,8 @@
     "admin.config.music.song.abc_warn_MOTIF_OMITTED": "Não há um motivo válido nos dois primeiros compassos.",
     "admin.config.music.instruments.title": "Instrumentos",
     "admin.config.music.instruments.desc": "Amostras reais para cada naipe. A estrela marca a opção recomendada.",
+    "admin.config.music.christmas.title": "Música de Natal",
+    "admin.config.music.christmas.desc": "Canções de Natal na sala de espera, na classificação, no tabuleiro e no final do pódio, com glockenspiel e guizos. Se houver uma música própria salva, ela é mantida e só mudam os sons.",
     "admin.config.music.group.brass": "Metais",
     "admin.config.music.group.piano": "Piano",
     "admin.config.music.group.melody": "Melodia",

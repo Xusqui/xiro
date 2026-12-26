@@ -6,6 +6,8 @@
     "manual_admin.tools.musica.enable_desc": "Interruptor general. Activada, la partida suena en el presentador en el lobby, las preguntas (con tensión creciente), la revelación, el marcador y el podio; el presentador puede pausarla desde el menú ⋯. Desactivada, las partidas suenan sin música.",
     "manual_admin.tools.musica.listen": "Escucha previa",
     "manual_admin.tools.musica.listen_desc": "«Escuchar» reproduce cómo sonará en el presentador, en la escena que elijas: sala de espera, pregunta (20 s) o marcador. Los cambios se oyen al momento, aunque aún no estén guardados.",
+    "manual_admin.tools.musica.christmas": "Música navideña",
+    "manual_admin.tools.musica.christmas_desc": "Con la casilla marcada, la sala de espera, el marcador entre preguntas, el tablero del Trivial y el final del podio tocan villancicos de dominio público (Jingle Bells, Campana sobre campana, Los peces en el río, Arre borriquito), uno distinto cada vez: el glockenspiel los dobla y los cascabeles llevan el ritmo. Durante las preguntas solo cambian los sonidos. Si hay una <strong>Canción</strong> guardada, sus acordes y su motivo se mantienen y solo cambian los sonidos. Esas muestras solo se descargan si la activas.",
     "manual_admin.tools.musica.instruments": "Instrumentos",
     "manual_admin.tools.musica.instruments_desc": "Muestras reales para metales, piano, melodía, bajo, batería y sala (reverb). La estrella marca la opción recomendada de cada grupo.",
     "manual_admin.tools.musica.tempo": "Tempo y volumen",

@@ -9,12 +9,12 @@
 (function (root, factory) {
     if (typeof module !== 'undefined' && module.exports) {
         const req = module.require.bind(module);
-        module.exports = factory(req('./music-prng.js'), req('./music-theory.js'), req('./music-tension.js'));
+        module.exports = factory(req('./music-prng.js'), req('./music-theory.js'), req('./music-tension.js'), req('./music-carols.js'));
     } else {
         const m = root.XiroMusic;
-        m.arrangement = factory(m.prng, m.theory, m.tension);
+        m.arrangement = factory(m.prng, m.theory, m.tension, m.carols);
     }
-})(typeof self !== 'undefined' ? self : this, function (prng, theory, tension) {
+})(typeof self !== 'undefined' ? self : this, function (prng, theory, tension, carols) {
     'use strict';
 
     const SECTION_BARS = 8;
@@ -87,9 +87,28 @@
         });
     }
 
+    /** Navidad: secciones del lobby con villancico (la subida conserva su tensión). */
+    const CAROL_SECTIONS = ['intro', 'A', 'B', 'break'];
+
+    /** Secciones con villancico antes de `index` (turno en la rotación de villancicos). */
+    function carolsBefore(seed, index) {
+        let count = 0;
+        for (let i = 0; i < index; i++) {
+            if (CAROL_SECTIONS.includes(locate(seed, i).type)) count++;
+        }
+        return count;
+    }
+
+    /** Villancico de la sección con la música navideña; null si no toca o hay canción propia (manda la canción). */
+    function carolOf(seed, index, where, options) {
+        if (!options || !options.christmas || options.song || !CAROL_SECTIONS.includes(where.type)) return null;
+        return carols.carolFor(seed, options.sections === false ? 0 : carolsBefore(seed, index));
+    }
+
     /**
      * Plan de la sección `index` de la escena.
      * options.sections === false: siempre la misma sección A (para comparar A/B).
+     * options.christmas: toda la sala de espera menos la subida toca villancicos (solo sin options.song).
      */
     function planSection(seed, index, options) {
         const fixed = options && options.sections === false;
@@ -100,14 +119,16 @@
         const progRng = prng.createRng(seed, 'prog:' + where.type + ':' + where.cycle);
         const song = options && options.song;
         const key = baseKey(seed, song);
-        return {
+        const carol = carolOf(seed, index, where, options);
+        const plan = {
             index: fixed ? 0 : index,
             type: where.type,
             cycle: where.cycle,
             position: where.position,
             prevType: prevType,
             key: key,
-            chords: song && (where.type === 'A' || where.type === 'B') ? songChords(key, song) : progRng.pick(progressions),
+            chords: carol ? carols.carolChords(key, carol)
+                : song && (where.type === 'A' || where.type === 'B') ? songChords(key, song) : progRng.pick(progressions),
             bars: SECTION_BARS,
             // Motivo propio de la canción (sustituye al generado en el tema A y sus respuestas)
             motif: song ? song.motif : undefined,
@@ -118,6 +139,9 @@
             // Clímax: el tema B y la A de las vueltas impares; las trompetas doblan el tema
             climax: where.type === 'B' || (where.type === 'A' && where.cycle % 2 === 1)
         };
+        // Navidad: la sección toca este villancico literal (ver music-carols.js)
+        if (carol) plan.carol = carol;
+        return plan;
     }
 
     /*

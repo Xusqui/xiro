@@ -6,6 +6,8 @@
     "manual_admin.tools.musica.enable_desc": "Interrupteur général. Activée, la partie joue de la musique chez le présentateur dans le lobby, pendant les questions (avec une tension croissante), la révélation, le classement et le podium ; le présentateur peut la mettre en pause depuis le menu ⋯. Désactivée, les parties se jouent sans musique.",
     "manual_admin.tools.musica.listen": "Écoute préalable",
     "manual_admin.tools.musica.listen_desc": "« Écouter » joue le rendu chez le présentateur, dans la scène choisie : salle d'attente, question (20 s) ou classement. Les changements s'entendent tout de suite, même avant d'enregistrer.",
+    "manual_admin.tools.musica.christmas": "Musique de Noël",
+    "manual_admin.tools.musica.christmas_desc": "Case cochée, la salle d'attente, le classement entre les questions, le plateau du Trivial et le final du podium jouent des chants de Noël du domaine public (Jingle Bells, Campana sobre campana, Los peces en el río, Arre borriquito), un différent à chaque fois : le glockenspiel les double et les grelots marquent le rythme. Pendant les questions, seuls les sons changent. Si une <strong>Chanson</strong> est enregistrée, ses accords et son motif sont conservés et seuls les sons changent. Ces échantillons ne sont téléchargés que si vous l'activez.",
     "manual_admin.tools.musica.instruments": "Instruments",
     "manual_admin.tools.musica.instruments_desc": "Échantillons réels pour cuivres, piano, mélodie, basse, batterie et salle (réverbération). L'étoile indique l'option recommandée de chaque groupe.",
     "manual_admin.tools.musica.tempo": "Tempo et volume",

@@ -376,6 +376,8 @@
     "admin.config.music.song.abc_warn_MOTIF_OMITTED": "Ez dago baliozko motiborik lehen bi konpasetan.",
     "admin.config.music.instruments.title": "Instrumentuak",
     "admin.config.music.instruments.desc": "Benetako laginak atal bakoitzerako. Izarrak gomendatutako aukera adierazten du.",
+    "admin.config.music.christmas.title": "Gabonetako musika",
+    "admin.config.music.christmas.desc": "Gabon-kantak itxaron-gelan, sailkapenean, taulan eta podiumaren amaieran, glockenspiel eta kaskabilekin. Abesti propio bat gordeta badago, mantendu egiten da eta soinuak bakarrik aldatzen dira.",
     "admin.config.music.group.brass": "Metalak",
     "admin.config.music.group.piano": "Pianoa",
     "admin.config.music.group.melody": "Melodia",

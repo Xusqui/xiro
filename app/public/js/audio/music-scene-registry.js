@@ -43,7 +43,7 @@ export const SCENES = {
         swing: scores.LOBBY.swing,
         fadeInBeats: 8,
         build: (seed, index, options) =>
-            scores.buildSection(seed, loops.planLoopSection('leaderboard', seed, index, options.song), options)
+            scores.buildSection(seed, loops.planLoopSection('leaderboard', seed, index, options.song, options.christmas), options)
     },
     // Podio: espera solemne mientras salen los puestos (el redoble y los puestos los pone triggerPodium)
     podium: {
@@ -58,13 +58,13 @@ export const SCENES = {
         bpm: scores.LOBBY.bpm,
         swing: scores.LOBBY.swing,
         fadeInBeats: 0.25,
-        build: (seed, index, options) => scores.buildSection(seed, loops.planPodiumFinale(seed, index, options.song), options)
+        build: (seed, index, options) => scores.buildSection(seed, loops.planPodiumFinale(seed, index, options.song, options.christmas), options)
     },
     // Tablero del Trivial: espera tranquila entre tiradas
     board: {
         bpm: scores.LOBBY.bpm,
         swing: scores.LOBBY.swing,
         fadeInBeats: 8,
-        build: (seed, index, options) => scores.buildSection(seed, loops.planLoopSection('board', seed, index, options.song), options)
+        build: (seed, index, options) => scores.buildSection(seed, loops.planLoopSection('board', seed, index, options.song, options.christmas), options)
     }
 };

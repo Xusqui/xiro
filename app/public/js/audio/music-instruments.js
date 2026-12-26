@@ -2,7 +2,7 @@
  * @fileoverview Instrumentos melódicos de una escena. Híbrido: metales, lead y bajo
  * con muestras reales (music-sampled.js) y, sintetizados a propósito por su sabor
  * de los 80, el colchón de cuerdas (sierra desafinada con filtro que respira y
- * chorus) y las campanas FM tipo DX7. Si el banco de muestras no carga, metales,
+ * chorus) y las campanas FM tipo DX7 (glockenspiel con la música navideña). Si el banco de muestras no carga, metales,
  * lead y bajo pasan a sintetizarse. Cada escena crea los suyos para poder hacer
  * crossfade con la anterior; dispose() los libera todos.
  *
@@ -11,6 +11,7 @@
 
 import { createSampledVoices } from './music-sampled.js?v=20260922172926';
 import { createPianoVoice } from './music-piano-voice.js?v=20260922172926';
+import { createGlock } from './music-festive.js?v=20260922172926';
 
 /** Reserva sin muestras: metales, bajo y lead sintetizados. */
 function createSynthVoices(Tone, outputs, own) {
@@ -63,6 +64,23 @@ function createSynthVoices(Tone, outputs, own) {
     return { lead, trumpet: lead, brass, brassLow: brass, brassSus: brass, bass };
 }
 
+/** Campanas FM tipo DX7 (capa del arpegio). */
+function createFmBells(Tone, outputs, own) {
+    const bells = own(
+        new Tone.PolySynth(Tone.FMSynth, {
+            harmonicity: 3.5,
+            modulationIndex: 11,
+            oscillator: { type: 'sine' },
+            modulation: { type: 'sine' },
+            envelope: { attack: 0.002, decay: 1.4, sustain: 0, release: 1.2 },
+            modulationEnvelope: { attack: 0.002, decay: 0.35, sustain: 0, release: 0.3 },
+            volume: -2
+        })
+    ).connect(outputs.arp);
+    bells.maxPolyphony = 16;
+    return bells;
+}
+
 /**
  * @param {object} Tone
  * @param {Object<string, object>} outputs  Entrada por capa (pad, brass, piano, bass, arp, melody);
@@ -102,19 +120,10 @@ export function createInstruments(Tone, outputs, bank) {
     // Acordes de 4 notas con release largo; en la pregunta cambian cada compás y se solapan
     pad.maxPolyphony = 16;
 
-    // Campanas FM (piano eléctrico/campana del DX7)
-    const bells = own(
-        new Tone.PolySynth(Tone.FMSynth, {
-            harmonicity: 3.5,
-            modulationIndex: 11,
-            oscillator: { type: 'sine' },
-            modulation: { type: 'sine' },
-            envelope: { attack: 0.002, decay: 1.4, sustain: 0, release: 1.2 },
-            modulationEnvelope: { attack: 0.002, decay: 0.35, sustain: 0, release: 0.3 },
-            volume: -2
-        })
-    ).connect(outputs.arp);
-    bells.maxPolyphony = 16;
+    // Campanas FM (piano eléctrico/campana del DX7); en Navidad, glockenspiel
+    const bells = bank && bank.festive
+        ? own(createGlock(Tone, bank.festive, outputs.arp))
+        : createFmBells(Tone, outputs, own);
 
     const sampled = bank ? createSampledVoices(Tone, outputs, bank) : null;
     const voices = sampled || createSynthVoices(Tone, outputs, own);

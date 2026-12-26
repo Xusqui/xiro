@@ -137,6 +137,16 @@
     const DRUM_KITS = { rusty: DRUM_LAYERS, virtuosity: kitFiles('virtuosity'), naked: kitFiles('naked') };
 
     // Reverb: generada (Tone.Reverb) o respuesta al impulso de una sala real (CC0)
+    /*
+     * Música navideña (se descargan aparte, solo con el ajuste `christmas`): glockenspiel en
+     * notación escrita (suena una octava más agudo, como el instrumento real) y dos golpes
+     * de cascabeles de trineo para alternarlos, cada uno en "su" nota para no transponerlo.
+     */
+    const FESTIVE = {
+        glock: pitched('xmas/glock', ['G4', 'C5', 'G5', 'C6', 'G6', 'C7']),
+        sleigh: { C4: 'xmas/sleigh_rr1.flac', 'C#4': 'xmas/sleigh_rr2.flac' }
+    };
+
     const REVERBS = { generated: null, liverpool: 'ir/liverpool.flac', nordea: 'ir/nordea.flac', knights: 'ir/knights.flac' };
 
     // Por defecto (elegido de oído el 2026-10-11)
@@ -198,7 +208,7 @@
     }
 
     return {
-        BASE_URL, PITCHED, BRASS_BANKS, PIANO_BANKS, MELODY_BANKS, BASS_BANKS, DRUM_LAYERS, DRUM_KITS, REVERBS, DEFAULT_SOUNDS, TICK_SOUNDS,
+        BASE_URL, PITCHED, FESTIVE, BRASS_BANKS, PIANO_BANKS, MELODY_BANKS, BASS_BANKS, DRUM_LAYERS, DRUM_KITS, REVERBS, DEFAULT_SOUNDS, TICK_SOUNDS,
         noteToMidi, pitchedLayers, drumKit, layerFor, nearestDistance, allUrls
     };
 });
