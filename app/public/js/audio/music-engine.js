@@ -12,6 +12,7 @@ import './music-prng.js?v=20260922172926';
 import './music-theory.js?v=20260922172926';
 import './music-tension.js?v=20260922172926';
 import './music-reactions.js?v=20260922172926';
+import './music-carols-data.js?v=20260922172926';
 import './music-carols.js?v=20260922172926';
 import './music-arrangement.js?v=20260922172926';
 import './music-loops.js?v=20260922172926';
