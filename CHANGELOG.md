@@ -2,6 +2,9 @@
 
 ## 3.24.x
 
+### 3.24.11 — 2026-12-26 · `v3.24.11`
+- **Music:** Añadir posibilidad de música navideña (opcional)
+
 ### 3.24.10 — 2026-12-24 · `v3.24.10`
 - **fix(trivial):** iluminar las casillas después de que se pare el dado
   - Desde que el servidor sortea el número, el tablero mostraba las casillas antes de que el dado del jugador llegara a su cara
