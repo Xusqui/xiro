@@ -7,6 +7,8 @@
 
 // Protección del banco abierto de un JSON cifrado ({ password, releasedAt }); se manda al guardarlo
 let importedBankLaunchProtection = null;
+// Evita crear dos bancos con un doble Intro (repetición de tecla) o un doble clic mientras se guarda
+let isCreatingBankFromJson = false;
 
 function panicRestart() {
     if (!isAdmin()) {
@@ -374,12 +376,29 @@ function mostrarCargarPreguntasInner() {
 
     // Configurar drag & drop y selección de archivo
     setupFileUpload();
+    bindEnterToCreateBank();
 
     // Rellenar el prompt de IA y activar el botón de copia
     const aiPromptText = document.getElementById('aiPromptText');
     if (aiPromptText) aiPromptText.textContent = getPromptIA();
     const copyPromptBtn = document.getElementById('copyPromptBtn');
     if (copyPromptBtn) copyPromptBtn.addEventListener('click', copiarPromptIA);
+}
+
+/**
+ * Intro en el PIN de «Importar preguntas» crea el banco, como el botón «Crear banco de preguntas».
+ * Durante la composición de un IME (japonés, chino) Intro confirma el texto, no envía.
+ * @returns {void}
+ */
+function bindEnterToCreateBank() {
+    const pinInput = document.getElementById('bankPin');
+    if (!pinInput) return;
+    pinInput.addEventListener('keydown', event => {
+        const isEnterKey = event.key === 'Enter' || event.keyCode === 13;
+        if (!isEnterKey || event.isComposing) return;
+        event.preventDefault();
+        cargarBancoDesdeJSON();
+    });
 }
 
 // ===== SETUP FILE UPLOAD (DRAG & DROP) =====
@@ -479,6 +498,8 @@ function setupFileUpload() {
                 <p class="text-blue-800 font-bold">${_t('admin.tools.upload_file_loaded_prefix', null, '✓ Archivo cargado:')} ${escapeHtml(cuestionarioCargado.name || file.name)}</p>
                 <p class="text-blue-700">${_t('admin.tools.upload_questions_prefix', null, 'Preguntas:')} ${cuestionarioCargado.questions?.length || 0}</p>
             `);
+            // Con el foco en el PIN, Intro crea el banco (bindEnterToCreateBank) sin buscar el botón
+            document.getElementById('bankPin')?.focus();
         }
 
         reader.onload = e => {
@@ -556,7 +577,22 @@ function _mediaFailedHtml(failedKeys) {
     return `<p class="text-amber-700 font-bold mt-2">${escapeHtml(text)}</p>`;
 }
 
+/**
+ * Crea el banco del JSON cargado en «Importar preguntas» (botón o Intro en el PIN).
+ * Una segunda llamada mientras se guarda la primera no hace nada.
+ * @returns {Promise<void>}
+ */
 async function cargarBancoDesdeJSON() {
+    if (isCreatingBankFromJson) return;
+    isCreatingBankFromJson = true;
+    try {
+        await saveBankFromLoadedJson();
+    } finally {
+        isCreatingBankFromJson = false;
+    }
+}
+
+async function saveBankFromLoadedJson() {
     const resultado = document.getElementById('resultadoCarga');
     const pin = document.getElementById('bankPin').value.trim();
 

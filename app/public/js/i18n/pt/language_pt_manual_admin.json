@@ -86,7 +86,7 @@
     "manual_admin.export.json_imp.s1": "Na parte inferior do menu lateral clica no botão <strong>«Importar perguntas»</strong>.",
     "manual_admin.export.json_imp.s2": "Arrasta o teu ficheiro <code>.json</code> para a zona de carregamento (ou clica para o selecionar). É mostrada uma pré-visualização com o nome do banco e o número de questões detetadas.",
     "manual_admin.export.json_imp.s3": "Opcionalmente introduz um <strong>PIN</strong> para o banco. Se o deixares vazio, é gerado automaticamente um de 6 dígitos.",
-    "manual_admin.export.json_imp.s4": "Clica em <strong>«Criar banco de perguntas»</strong>. O sistema importará todas as perguntas e ficará no mesmo ecrã, vazio e pronto para importar outro ficheiro. O banco novo aparece em <strong>«Bancos de perguntas»</strong>.",
+    "manual_admin.export.json_imp.s4": "Clica em <strong>«Criar banco de perguntas»</strong>, ou prime Enter depois de carregar o ficheiro ou de escrever o PIN. O sistema importará todas as perguntas e ficará no mesmo ecrã, vazio e pronto para importar outro ficheiro. O banco novo aparece em <strong>«Bancos de perguntas»</strong>.",
     "manual_admin.export.pdf.title": "Exportar jogo para PDF",
     "manual_admin.export.pdf.p1": "Os <strong>jogos personalizados</strong> podem ser exportados como PDF imprimível. O PDF inclui todas as questões com as suas opções de resposta e a resposta correta assinalada.",
     "manual_admin.export.pdf.p2": "Para o gerar:",
