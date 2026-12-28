@@ -8,7 +8,7 @@
     "admin.nav.games": "Mezcla de preguntas",
     "admin.nav.custom": "Juegos personalizados",
     "admin.nav.trivial": "Trivial XiRo!",
-    "admin.nav.upload": "Cargar preguntas",
+    "admin.nav.upload": "Importar preguntas",
     "admin.nav.ai": "Generador IA",
     "admin.sidebar.logout": "Cerrar sesión",
     "admin.home.empty.title": "Selecciona una categoría para comenzar",

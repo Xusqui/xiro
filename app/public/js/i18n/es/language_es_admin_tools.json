@@ -37,7 +37,7 @@
     "admin.tools.pdf_please_wait": "Por favor espera mientras se genera el documento",
     "admin.tools.pdf_success": "PDF generado correctamente",
     "admin.tools.pdf_error": "Error al exportar a PDF",
-    "admin.tools.upload_title": "Cargar banco de preguntas",
+    "admin.tools.upload_title": "Importar banco de preguntas",
     "admin.tools.upload_subtitle": "Importa archivos JSON con preguntas al sistema",
     "admin.tools.upload_label": "Archivo JSON",
     "admin.tools.upload_drag": "Arrastra tu archivo JSON aquí",

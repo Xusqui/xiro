@@ -305,7 +305,7 @@ function mostrarCargarPreguntasInner() {
                                     <i class="fas fa-cloud-upload-alt text-3xl"></i>
                                 </div>
                                 <div>
-                                    <h1 class="text-2xl font-black text-plum-600">${_t('admin.tools.upload_title', null, 'Cargar Banco de Preguntas')}</h1>
+                                    <h1 class="text-2xl font-black text-plum-600">${_t('admin.tools.upload_title', null, 'Importar banco de preguntas')}</h1>
                                     <p class="text-slate-500 text-sm">${_t('admin.tools.upload_subtitle', null, 'Importa archivos JSON con preguntas al sistema')}</p>
                                 </div>
                             </div>
@@ -523,16 +523,24 @@ function setupFileUpload() {
     }
 
     function clearFile() {
-        cuestionarioCargado = null;
-        importedBankLaunchProtection = null;
-        fileInput.value = '';
-        fileInfo.classList.add('hidden');
-        dropZone.classList.remove('hidden');
+        resetUploadForm();
 
         const resultado = document.getElementById('resultadoCarga');
         resultado.classList.add('hidden');
         resultado.classList.remove('bg-blue-100', 'bg-red-100', 'bg-green-100');
     }
+}
+
+/**
+ * Quita el archivo elegido en «Importar preguntas», sin tocar el PIN ni el aviso del resultado.
+ * @returns {void}
+ */
+function resetUploadForm() {
+    cuestionarioCargado = null;
+    importedBankLaunchProtection = null;
+    document.getElementById('fileInput').value = '';
+    document.getElementById('fileInfo').classList.add('hidden');
+    document.getElementById('dropZone').classList.remove('hidden');
 }
 
 // ===== CARGAR BANCO DESDE JSON =====
@@ -604,11 +612,9 @@ async function cargarBancoDesdeJSON() {
                         <p class="text-green-700">${_t('admin.tools.upload_questions_prefix', null, 'Preguntas:')} ${cuestionarioCargado.questions.length}</p>
                         ${_mediaFailedHtml(failedMedia)}
                     `);
-
-            // Volver a la vista de bancos después de 2 segundos
-            setTimeout(() => {
-                mostrarVista('bancos');
-            }, 2000);
+            // Se queda en «Importar preguntas», listo para el siguiente archivo; el aviso sigue a la vista
+            resetUploadForm();
+            document.getElementById('bankPin').value = '';
         } else {
             // Construir mensaje de error detallado
             let mensaje = data.message || data.error || _t('admin.tools.error_unknown', null, 'Error desconocido');

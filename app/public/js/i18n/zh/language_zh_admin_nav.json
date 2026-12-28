@@ -8,7 +8,7 @@
     "admin.nav.games": "混合问题",
     "admin.nav.custom": "定制游戏",
     "admin.nav.trivial": "Trivial XiRo!",
-    "admin.nav.upload": "加载问题",
+    "admin.nav.upload": "导入问题",
     "admin.nav.ai": "人工智能生成器",
     "admin.sidebar.logout": "登出",
     "admin.home.empty.title": "选择一个类别开始",

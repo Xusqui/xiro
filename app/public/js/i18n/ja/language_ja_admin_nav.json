@@ -8,7 +8,7 @@
     "admin.nav.games": "さまざまな質問",
     "admin.nav.custom": "カスタム ゲーム",
     "admin.nav.trivial": "Trivial XiRo!",
-    "admin.nav.upload": "質問をロードする",
+    "admin.nav.upload": "質問をインポート",
     "admin.nav.ai": "AIジェネレーター",
     "admin.sidebar.logout": "サインアウト",
     "admin.home.empty.title": "開始するにはカテゴリを選択してください",

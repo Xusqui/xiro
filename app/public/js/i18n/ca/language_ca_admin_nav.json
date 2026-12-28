@@ -8,7 +8,7 @@
     "admin.nav.games": "Barreja de preguntes",
     "admin.nav.custom": "Jocs personalitzats",
     "admin.nav.trivial": "Trivial XiRo!",
-    "admin.nav.upload": "Carregar preguntes",
+    "admin.nav.upload": "Importar preguntes",
     "admin.nav.ai": "Generador IA",
     "admin.sidebar.logout": "Tancar sessió",
     "admin.home.empty.title": "Seleccioneu una categoria per començar",
