@@ -2,6 +2,13 @@
 
 ## 3.25.x
 
+### 3.25.3 — 2026-12-28 · `v3.25.3`
+- **feat(admin):** Intro crea el banco en «Importar preguntas»
+  - Intro en el PIN crea el banco igual que el botón «Crear banco de preguntas»; durante la composición de un IME (japonés, chino) no envía.
+  - Al subir el archivo JSON el foco pasa al PIN, así Intro crea el banco sin buscar el botón (también al arrastrar el archivo).
+  - Un segundo Intro o doble clic mientras se guarda no crea otro banco.
+  - Manual del administrador (10 idiomas): el paso de crear el banco menciona Intro.
+
 ### 3.25.2 — 2026-12-28 · `v3.25.2`
 - **feat(admin):** «Importar preguntas», quedarse en la vista tras crear el banco y corregir textos en alemán
 
