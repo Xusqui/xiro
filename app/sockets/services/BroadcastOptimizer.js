@@ -11,6 +11,10 @@
  */
 
 const PayloadCompressor = require('../utils/PayloadCompressor');
+// Arriba y no dentro del envío diferido: un require dentro del temporizador puede llegar con el
+// entorno ya cerrado (en Jest devolvía un módulo vacío: «liveRanking is not a function»)
+const { liveRanking } = require('../utils/LiveRanking');
+const logger = require('../../config/logger');
 
 /**
  * Configuración de debouncing por tipo de evento
@@ -40,8 +44,24 @@ class BroadcastOptimizer {
         };
     }
 
+    /**
+     * Envía un evento pendiente sin esperarlo. Sin el catch, un fallo (p. ej. Redis al leer el
+     * ránking en vivo) quedaba como promesa rechazada sin capturar.
+     * @param {Object} pending - Envío pendiente (roomId, eventType, targetRoom, data, options)
+     * @returns {void}
+     */
+    _sendPending(pending) {
+        this._executeBroadcast(pending).catch(error => {
+            logger.warn('BroadcastOptimizer: no se pudo enviar el evento diferido', {
+                roomId: pending.roomId,
+                eventType: pending.eventType,
+                error: error.message
+            });
+        });
+    }
+
     _flushPending(eventKey, pending) {
-        this._executeBroadcast(pending);
+        this._sendPending(pending);
         this.pendingBroadcasts.delete(eventKey);
         this.stats.optimizedBroadcasts++;
     }
@@ -74,7 +94,7 @@ class BroadcastOptimizer {
             const oldestKey = this.pendingBroadcasts.keys().next().value;
             const oldest = this.pendingBroadcasts.get(oldestKey);
             clearTimeout(oldest.timeout);
-            this._executeBroadcast(oldest);
+            this._sendPending(oldest);
             this.pendingBroadcasts.delete(oldestKey);
             this.stats.optimizedBroadcasts++;
         }
@@ -146,7 +166,6 @@ class BroadcastOptimizer {
     async _executeBroadcast({ eventType, targetRoom, roomId, options, data }) {
         let payload = data;
         if (eventType === 'ranking-update' && Array.isArray(payload.ranking)) {
-            const { liveRanking } = require('../utils/LiveRanking');
             const ranking = await liveRanking(roomId, payload.ranking);
             payload = await this._preparePayload({ ...payload, ...ranking }, options);
         }
@@ -184,7 +203,7 @@ class BroadcastOptimizer {
     flushPending() {
         for (const [, pending] of this.pendingBroadcasts.entries()) {
             clearTimeout(pending.timeout);
-            this._executeBroadcast(pending);
+            this._sendPending(pending);
             this.stats.optimizedBroadcasts++;
         }
         this.pendingBroadcasts.clear();
@@ -202,7 +221,7 @@ class BroadcastOptimizer {
             if (eventKey.startsWith(`${roomId}:`)) {
                 toFlush.push(eventKey);
                 clearTimeout(pending.timeout);
-                this._executeBroadcast(pending);
+                this._sendPending(pending);
                 this.stats.optimizedBroadcasts++;
             }
         }
