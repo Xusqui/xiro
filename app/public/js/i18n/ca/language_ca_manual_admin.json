@@ -87,6 +87,7 @@
     "manual_admin.export.json_imp.s2": "Arrossega el teu fitxer <code>.json</code> a la zona de càrrega (o fes clic per seleccionar-lo). Es mostra una vista prèvia amb el nom del banc i el nombre de preguntes detectades.",
     "manual_admin.export.json_imp.s3": "Opcionalment introdueix un <strong>PIN</strong> per al banc. Si el deixes buit, se'n genera un automàticament de 6 xifres.",
     "manual_admin.export.json_imp.s4": "Prem <strong>«Crear banc de preguntes»</strong>, o prem Retorn després de pujar el fitxer o d'escriure el PIN. El sistema importarà totes les preguntes i et deixarà a la mateixa pantalla, buida i a punt per importar un altre fitxer. El banc nou apareix a <strong>«Bancs de preguntes»</strong>.",
+    "manual_admin.export.json_imp.s5": "Si el fitxer té errors, <strong>no es crea el banc</strong>: s'obre una finestra amb la llista de problemes, un per línia, amb el número de pregunta, el tipus i l'enunciat, el camp, el valor que porta i el que s'espera (per exemple: «Pregunta 3 (Anagrama): la paraula «ELECTROCARDIOGRAMA» té 18 lletres. Ha de tenir entre 7 i 10 lletres.»). Si el JSON està trencat, indica la línia i la columna. Corregeix el fitxer i torna'l a pujar.",
     "manual_admin.export.pdf.title": "Exportar joc a PDF",
     "manual_admin.export.pdf.p1": "Els <strong>jocs personalitzats</strong> es poden exportar com a PDF imprimible. El PDF inclou totes les preguntes amb les seves opcions de resposta i la resposta correcta marcada.",
     "manual_admin.export.pdf.p2": "Per generar-lo:",

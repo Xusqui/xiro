@@ -60,10 +60,16 @@ function _xirogameWhereParts(where) {
     if (w.bank_question) {
         const label = _xgT('where.question', { n: w.bank_question }, 'Pregunta {n}');
         parts.push(w.question ? `${label} «${w.question}»` : label);
+        const typeName = typeof importQuestionTypeName === 'function' ? importQuestionTypeName(w.question_type) : null;
+        if (typeName) parts.push(typeName);
     }
     if (w.option) parts.push(_xgT('where.option', { n: w.option }, 'opción {n}'));
     if (w.element) {
-        parts.push(w.field === 'src' ? _xgT('where.image', { n: w.element }, 'imagen {n}') : _xgT('where.object', { n: w.element }, 'objeto {n}'));
+        parts.push(
+            w.field === 'src'
+                ? _xgT('where.image', { n: w.element }, 'imagen {n}')
+                : _xgT('where.object', { n: w.element }, 'objeto {n}')
+        );
     } else if (Object.hasOwn(_XIROGAME_FIELD_LABELS, w.field || '')) {
         const [key, fallback] = _XIROGAME_FIELD_LABELS[w.field];
         parts.push(_xgT(key, null, fallback));
@@ -92,13 +98,28 @@ function _xirogameTreeLine(error) {
 }
 
 /**
+ * Fallo de Joi con sus datos (validation/error-facts.js): explicado en el idioma del panel
+ * (import-error-text.js), con el campo si el sitio no lo nombra ya. null si no trae datos.
+ */
+function _xirogameFactsMessage(error) {
+    const params = error.params || {};
+    if (!params.type || typeof importErrorParts !== 'function') return null;
+    const { field, text } = importErrorParts(params);
+    const where = error.where || {};
+    const siteNamesField = Boolean(where.element) || Object.hasOwn(_XIROGAME_FIELD_LABELS, where.field || '');
+    return { field: siteNamesField ? null : field, text };
+}
+
+/**
  * @param {{code: string, params?: Object, where?: Object}} error - Error de GAME_PACKAGE_REJECTED
  * @returns {string} «dónde: qué» en texto plano (quien lo pinta lo escapa)
  */
 function xirogameErrorLine(error) {
     if (error && error.code === 'bad_decision_tree') return _xirogameTreeLine(error);
     const parts = _xirogameWhereParts(error && error.where);
-    const message = _xirogameErrorMessage(error || {});
+    const facts = _xirogameFactsMessage(error || {});
+    if (facts?.field) parts.push(facts.field);
+    const message = facts ? facts.text : _xirogameErrorMessage(error || {});
     return parts.length > 0 ? `${parts.join(' · ')}: ${message}` : message;
 }
 
@@ -141,7 +162,11 @@ function xirogameFailureText(status, body) {
         return _xgT('error_invalid', null, 'El archivo no es un juego de XiRo! o está dañado');
     }
     if (code === 'GAME_PACKAGE_TOO_NEW') {
-        return _xgT('error_too_new', null, 'El archivo se creó con una versión más reciente de XiRo!: actualiza esta instalación para importarlo');
+        return _xgT(
+            'error_too_new',
+            null,
+            'El archivo se creó con una versión más reciente de XiRo!: actualiza esta instalación para importarlo'
+        );
     }
     return (body && body.error) || _xgT('error_generic', null, 'No se ha podido importar el juego');
 }

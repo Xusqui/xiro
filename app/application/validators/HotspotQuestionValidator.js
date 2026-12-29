@@ -41,7 +41,8 @@ function hotspotQuestionRule(value, helpers) {
     if (!value || value.type !== 'hotspot') return value;
     if (value.tipo_contenido !== 'imagen' || !value.url_recurso) return helpers.error('hotspot.image_required');
     const code = Hotspot.areaError(value.hotspotArea);
-    if (code) return helpers.error(`hotspot.${code}`);
+    // Los límites del área viajan al panel para explicarlos en su idioma (error-facts.js)
+    if (code) return helpers.error(`hotspot.${code}`, { min: LIMITS.MIN_POINTS, max: LIMITS.MAX_POINTS });
     return { ...value, hotspotArea: Hotspot.normalizeArea(value.hotspotArea) };
 }
 

@@ -87,6 +87,7 @@
     "manual_admin.export.json_imp.s2": "<code>.json</code> ファイルをアップロードエリアにドラッグ（またはクリックして選択）します。バンク名と検出された問題数のプレビューが表示されます。",
     "manual_admin.export.json_imp.s3": "必要に応じてバンクの <strong>PIN</strong> を入力します。空のままにすると、6桁のPINが自動生成されます。",
     "manual_admin.export.json_imp.s4": "<strong>「質問バンクを作成する」</strong>をクリックします。ファイルをアップロードした後や PIN を入力した後に Enter キーを押しても作成できます。システムがすべての問題をインポートし、同じ画面のまま空になり、次のファイルをインポートできます。新しいバンクは<strong>「質問バンク」</strong>に表示されます。",
+    "manual_admin.export.json_imp.s5": "ファイルにエラーがある場合、<strong>バンクは作成されません</strong>。ウィンドウが開き、問題の一覧が1行ずつ表示され、問題番号、種類と問題文、フィールド、入っている値、期待される内容がわかります（例:「問題 3（アナグラム）: 単語「ELECTROCARDIOGRAMA」は18文字です。7～10文字にする必要があります。」）。JSONが壊れている場合は、行と列が表示されます。ファイルを修正して、もう一度アップロードしてください。",
     "manual_admin.export.pdf.title": "ゲームをPDFにエクスポートする",
     "manual_admin.export.pdf.p1": "<strong>カスタムゲーム</strong>は印刷可能なPDFとしてエクスポートできます。PDFにはすべての問題、回答選択肢、および正解のマークが含まれます。",
     "manual_admin.export.pdf.p2": "生成するには：",

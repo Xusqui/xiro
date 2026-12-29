@@ -13,6 +13,7 @@ const { LIMITS } = require('../../validation/primitives');
 const { questionSchema } = require('../../validation/questions');
 const { createCustomGameSchema, customGameQuestionSchema } = require('../../validation/banks-games');
 const { checkDecisionTree, nodeKeyOf } = require('./game-package-decisions');
+const { joiErrorFacts } = require('../../validation/error-facts');
 
 // Base64 estándar sin saltos de línea
 const BASE64_RE = /^[A-Za-z0-9+/]*={0,2}$/;
@@ -62,9 +63,12 @@ function pathWhere(path) {
 /** Ubicación de una pregunta del banco: su número, el primer elemento que la usa y su enunciado. */
 const questionWhere = (ctx, index) => GP.locate(ctx.pkg, { bank_question: index + 1 });
 
+// El mensaje de Joi (español) queda de reserva; los datos del fallo permiten explicarlo en el idioma del panel
+const joiParams = detail => ({ message: detail.message, ...joiErrorFacts(detail) });
+
 function pushJoiErrors(ctx, code, error, baseWhere) {
     error.details.forEach(detail => {
-        ctx.errors.push(fail(code, { ...baseWhere, ...pathWhere(detail.path) }, { message: detail.message }));
+        ctx.errors.push(fail(code, { ...baseWhere, ...pathWhere(detail.path) }, joiParams(detail)));
     });
 }
 
@@ -76,7 +80,9 @@ function validateGame(ctx, game) {
 
 function validateQuestion(ctx, question, index) {
     const { value, error } = questionSchema.validate(question, ALL_ERRORS);
-    if (error) pushJoiErrors(ctx, 'bad_question', error, questionWhere(ctx, index));
+    if (!error) return value;
+    const type = isObject(question) && typeof question.type === 'string' ? question.type.slice(0, 40) : undefined;
+    pushJoiErrors(ctx, 'bad_question', error, { ...questionWhere(ctx, index), question_type: type });
     return value;
 }
 
@@ -144,7 +150,7 @@ function checkEnvelope(data) {
         return { errors: [fail('too_new', {}, { version: value.formatVersion, supported: GP.FORMAT_VERSION })] };
     }
     if (!error) return { envelope: value, errors: [] };
-    return { errors: error.details.map(d => fail('bad_envelope', pathWhere(d.path), { message: d.message })) };
+    return { errors: error.details.map(d => fail('bad_envelope', pathWhere(d.path), joiParams(d))) };
 }
 
 /**
@@ -169,7 +175,18 @@ function validateGamePackage(data) {
     const { format, formatVersion, generator, exportedAt, media, decisionEndTone } = envelope;
     const bank = { questions: bankQuestions };
     return {
-        value: { format, formatVersion, generator, exportedAt, game, bank, items, decisionTree, decisionEndTone, media },
+        value: {
+            format,
+            formatVersion,
+            generator,
+            exportedAt,
+            game,
+            bank,
+            items,
+            decisionTree,
+            decisionEndTone,
+            media
+        },
         errors: []
     };
 }

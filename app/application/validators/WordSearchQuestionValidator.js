@@ -25,7 +25,11 @@ const wordSchema = Joi.string()
             return helpers.error('wordSearch.letters');
         }
         if (normalized.length < WORD_SEARCH.MIN_WORD_LENGTH || normalized.length > WORD_SEARCH.MAX_WORD_LENGTH) {
-            return helpers.error('wordSearch.length');
+            // Los límites viajan al panel para decir «entre 3 y 10» en su idioma (error-facts.js)
+            return helpers.error('wordSearch.length', {
+                min: WORD_SEARCH.MIN_WORD_LENGTH,
+                max: WORD_SEARCH.MAX_WORD_LENGTH
+            });
         }
         return value;
     }, 'word_search word')

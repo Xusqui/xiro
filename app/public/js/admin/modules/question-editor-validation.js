@@ -22,7 +22,10 @@ function _fillBlanksProblem(q, qIdx) {
 function _optionsProblem(q, qIdx) {
     const options = q.options || [];
     const empty = options.findIndex(o => _isBlank(o.optionText) && !o.option_image_url);
-    if (empty >= 0) return _problem(`opt-${qIdx}-${empty}`, 'admin.q.err_option_empty', 'La opción {n} está vacía', { n: empty + 1 });
+    if (empty >= 0)
+        return _problem(`opt-${qIdx}-${empty}`, 'admin.q.err_option_empty', 'La opción {n} está vacía', {
+            n: empty + 1
+        });
     const needsCorrect = q.type === 'quiz' || q.type === 'multiple_choice';
     if (needsCorrect && !options.some(o => o.isCorrect)) {
         return _problem(`correct-${qIdx}-0`, 'admin.q.err_no_correct', 'Marca la respuesta correcta');
@@ -34,19 +37,23 @@ function _matchingProblem(q, qIdx) {
     const idx = (q.options || []).findIndex(o => _isBlank(o.optionText) || _isBlank(o.match_value));
     if (idx < 0) return null;
     const side = _isBlank(q.options[idx].optionText) ? 'left' : 'right';
-    return _problem(`pair-${side}-${qIdx}-${idx}`, 'admin.q.err_pair_empty', 'El par {n} está incompleto', { n: idx + 1 });
+    return _problem(`pair-${side}-${qIdx}-${idx}`, 'admin.q.err_pair_empty', 'El par {n} está incompleto', {
+        n: idx + 1
+    });
 }
 
 function _numericProblem(q, qIdx) {
     if (!Number.isFinite(Number(q.correctAnswer)) || q.correctAnswer === null) {
         return _problem(`num-answer-${qIdx}`, 'admin.q.err_numeric_answer', 'Falta la respuesta correcta');
     }
-    if (!(Number(q.maxPoints) > 0)) return _problem(`num-points-${qIdx}`, 'admin.q.err_numeric_points', 'Faltan los puntos máximos');
+    if (!(Number(q.maxPoints) > 0))
+        return _problem(`num-points-${qIdx}`, 'admin.q.err_numeric_points', 'Faltan los puntos máximos');
     return null;
 }
 
 function _hotspotProblem(q, qIdx) {
-    if (q.tipo_contenido !== 'imagen' || !q.url_recurso) return _problem(`upload-btn-${qIdx}`, 'admin.q.err_hotspot_image', 'Falta la imagen');
+    if (q.tipo_contenido !== 'imagen' || !q.url_recurso)
+        return _problem(`upload-btn-${qIdx}`, 'admin.q.err_hotspot_image', 'Falta la imagen');
     if (window.XiroHotspot?.areaError(q.hotspotArea)) {
         return _problem(`hs-stage-${qIdx}`, 'admin.q.err_hotspot_area', 'Marca el área correcta (al menos 3 vértices)');
     }
@@ -69,7 +76,10 @@ function _typeProblem(q, qIdx) {
     }
     if (q.type === 'word_search') {
         const empty = (q.options || []).findIndex(o => _isBlank(o.optionText));
-        if (empty >= 0) return _problem(`ws-word-${qIdx}-${empty}`, 'admin.q.err_word_empty', 'La palabra {n} está vacía', { n: empty + 1 });
+        if (empty >= 0)
+            return _problem(`ws-word-${qIdx}-${empty}`, 'admin.q.err_word_empty', 'La palabra {n} está vacía', {
+                n: empty + 1
+            });
     }
     return null;
 }
@@ -81,14 +91,18 @@ function _typeProblem(q, qIdx) {
  * @returns {{ fieldId: string|null, message: string }|null}
  */
 function findQuestionProblem(q, qIdx) {
-    const raw = q.type === 'fill_blanks'
-        ? _fillBlanksProblem(q, qIdx)
-        : _isBlank(q.questionText)
-            ? _problem(`q-text-${qIdx}`, 'admin.q.err_statement', 'Falta el enunciado')
-            : _typeProblem(q, qIdx);
+    const raw =
+        q.type === 'fill_blanks'
+            ? _fillBlanksProblem(q, qIdx)
+            : _isBlank(q.questionText)
+              ? _problem(`q-text-${qIdx}`, 'admin.q.err_statement', 'Falta el enunciado')
+              : _typeProblem(q, qIdx);
     if (!raw) return null;
     const detail = raw.message ?? _t(raw.key, raw.params || null, raw.fallback);
-    return { fieldId: raw.fieldId, message: _t('admin.q.err_prefix', { n: qIdx + 1, message: detail }, 'Pregunta {n}: {message}') };
+    return {
+        fieldId: raw.fieldId,
+        message: _t('admin.q.err_prefix', { n: qIdx + 1, message: detail }, 'Pregunta {n}: {message}')
+    };
 }
 
 /** Primer fallo de la lista: { qIdx, fieldId, message } o null. */
@@ -110,7 +124,10 @@ function questionProblemFromServer(body) {
     const field = fields.find(f => f?.path?.[0] === 'questions' && Number.isInteger(f.path[1]));
     const qIdx = field?.path[1];
     if (!field || !globalThis.preguntasData?.[qIdx]) return null;
-    const message = _t('admin.q.err_prefix', { n: qIdx + 1, message: field.message }, 'Pregunta {n}: {message}');
+    // Con los datos del fallo (validation/error-facts.js) se explica en el idioma del panel
+    const parts = field.type && typeof importErrorParts === 'function' ? importErrorParts(field) : null;
+    const detail = parts ? [parts.field, parts.text].filter(Boolean).join(': ') : field.message;
+    const message = _t('admin.q.err_prefix', { n: qIdx + 1, message: detail }, 'Pregunta {n}: {message}');
     return { qIdx, fieldId: null, message };
 }
 

@@ -77,7 +77,7 @@ La skill `/xiro` también genera `.xirogame` (`docs/XIRO_SKILL.md`) con copias d
 Cada error es `{ code, params, where }`. `where` dice dónde está, con posiciones desde 1 como en el editor:
 
 - `{ section: 'game', field }`: ajustes del juego.
-- `{ bank_question, item, question, field, option }`: una pregunta (`item` es el primer elemento que la usa; `question`, el enunciado recortado a 60 caracteres).
+- `{ bank_question, item, question, question_type, field, option }`: una pregunta (`item` es el primer elemento que la usa; `question`, el enunciado recortado a 60 caracteres; `question_type`, su `type`).
 - `{ item, slide_type, field, element }`: una diapositiva (`element`, el elemento del lienzo).
 - `{ media }`: una entrada de la tabla `media`.
 - `{ field }`: el sobre.
@@ -97,6 +97,8 @@ Cada error es `{ code, params, where }`. `where` dice dónde está, con posicion
 | `external_media` | Una imagen o audio que no es `media:<clave>` (URL de otra web, ruta de `/uploads/`…) | `value` |
 | `bad_decision_tree` | Formato 2: el árbol no se puede jugar (`where`: `node`, `option`, `item`) | `reason` y los del mapa |
 | `decision_tree_needs_v2` | Trae `decisionTree` con `formatVersion` 1 | `version` |
+
+Los errores que vienen de Joi (`bad_envelope`, `bad_game`, `bad_question`, `bad_slide`) llevan, además de `message` (español, texto de reserva), los datos del fallo de `validation/error-facts.js`: `type` (tipo de Joi o de regla propia, p. ej. `string.max`, `hotspot.missing`), `field`, `value` (recortado a 200 caracteres), `length`, `count`, `limit`, `min`, `max`, `pos`, `dupePos` y `valids`, los que apliquen. El diálogo los explica en el idioma del panel con `public/js/admin/modules/import-error-text.js` (el mismo que «Importar preguntas»), p. ej. «Pregunta 3 «…» · Anagrama: la palabra «ELECTROCARDIOGRAMA» tiene 18 letras. Debe tener entre 7 y 10 letras.».
 
 Con un error de sobre (`not_a_game_package`, `too_new`, `bad_envelope`) no se sigue validando; en los demás casos se devuelven todos.
 

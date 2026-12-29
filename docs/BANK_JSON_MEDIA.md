@@ -30,7 +30,8 @@ Un banco exportado lleva todas sus imágenes y audios dentro del propio JSON, ca
 
 ## Reglas
 
-- Al importar, un recurso que falla (clave que falta o subida rechazada) deja `null` en todos sus sitios y se avisa; nunca llega una referencia `media:` al servidor.
+- Al importar, un recurso que falla (clave que falta o subida rechazada) deja `null` en todos sus sitios y se avisa de cuál es, dónde se usa (portada, preguntas) y por qué; nunca llega una referencia `media:` al servidor.
+- Errores de «Importar preguntas» (`bank-import-errors.js`, textos de cada fallo en `import-error-text.js`, claves `admin.import.*` en los 10 idiomas): JSON roto (línea, columna y texto cercano), archivo sin forma de banco (lista, `.xirogame`, `.xiroslide`, sin `name` o `questions`, pregunta que no es un objeto) y los rechazos de `/api/banks/save-all`, una línea por fallo y sin repetir, con número, tipo y enunciado de la pregunta, opción, campo, valor y límites. El servidor da esos datos en `fields[]` (`validation/error-facts.js`: `type`, `field`, `value`, `length`, `count`, `limit`, `min`, `max`, `pos`, `dupePos`, `valids`). Se enseñan en un modal (`admin/modules/import-problems-modal.js`, como texto, 50 como mucho y «y N más»).
 - Al exportar, un recurso que no se puede leer conserva su ruta y se avisa.
 - Una IA externa deja los recursos en `null` y `"media": {}`: los añade después el usuario en XiRo!.
 - Una pregunta `hotspot` («Toca la imagen») lleva su imagen en `url_recurso` con `tipo_contenido: "imagen"`, más `hotspot_area` y `hotspot_tolerance` (reglas del área en `docs/QUESTION_TYPES.md`). Sin `options`. Una IA externa las deja las tres en `null` (`schema.json` trae un ejemplo y el prompt lo explica en la regla 12): el banco se abre en el editor para subir la imagen y dibujar el área antes de guardarlo (`hotspot-json.js`).

@@ -146,7 +146,8 @@ async function _aiImportBank() {
             body: JSON.stringify(aiGenResult.bankPayload)
         });
         const data = await res.json();
-        if (!res.ok) throw new Error(data.error || 'Error desconocido');
+        // Una línea por fallo: pregunta, campo, valor y límite (bank-import-errors.js)
+        if (!res.ok) throw new Error(bankImportErrorLines(data, aiGenResult.bankPayload).join('\n'));
         statusEl.className = 'mt-4 p-4 bg-green-50 rounded-xl text-green-700 font-bold text-sm';
         statusEl.innerHTML =
             '<i class="fas fa-check mr-2"></i>¡Banco importado correctamente! ID: ' +
@@ -154,7 +155,8 @@ async function _aiImportBank() {
             ' <button data-ai-results-action="go-banks" class="ml-4 underline">Ver bancos</button>';
     } catch (err) {
         statusEl.className = 'mt-4 p-4 bg-red-50 rounded-xl text-red-700 font-bold text-sm';
-        statusEl.innerHTML = _tHtml('<i class="fas fa-times mr-2"></i>Error: ' + escapeHtml(err.message));
+        const lines = String(err.message).split('\n').map(escapeHtml).join('<br>');
+        statusEl.innerHTML = _tHtml('<i class="fas fa-times mr-2"></i>Error: ' + lines);
     }
 }
 

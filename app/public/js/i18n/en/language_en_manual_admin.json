@@ -87,6 +87,7 @@
     "manual_admin.export.json_imp.s2": "Drag your <code>.json</code> file to the upload area (or click to select it). A preview is shown with the bank name and the number of detected questions.",
     "manual_admin.export.json_imp.s3": "Optionally enter a <strong>PIN</strong> for the bank. If left empty, a 6-digit one is generated automatically.",
     "manual_admin.export.json_imp.s4": "Click <strong>«Create Question Bank»</strong>, or press Enter after uploading the file or typing the PIN. The system imports all questions and stays on the same screen, cleared and ready for another file. The new bank appears under <strong>«Question Banks»</strong>.",
+    "manual_admin.export.json_imp.s5": "If the file has errors, <strong>the bank is not created</strong>: a window opens with the list of problems, one per line, with the question number, its type and text, the field, the value it has and what is expected (for example: «Question 3 (Anagram): the word «ELECTROCARDIOGRAMA» has 18 letters. It must have between 7 and 10 letters.»). If the JSON is broken, it shows the line and column. Fix the file and upload it again.",
     "manual_admin.export.pdf.title": "Export game to PDF",
     "manual_admin.export.pdf.p1": "<strong>Custom games</strong> can be exported as a printable PDF. The PDF includes all questions with their answer options and the correct answer marked.",
     "manual_admin.export.pdf.p2": "To generate it:",

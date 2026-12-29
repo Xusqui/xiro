@@ -87,6 +87,7 @@
     "manual_admin.export.json_imp.s2": "将您的 <code>.json</code> 文件拖入上传区域（或点击选择）。系统显示包含题库名称和检测到的题目数量的预览。",
     "manual_admin.export.json_imp.s3": "可选择为题库输入 <strong>PIN</strong>。如果留空，系统将自动生成一个 6 位数字 PIN。",
     "manual_admin.export.json_imp.s4": "点击<strong>«创建题库»</strong>，或在上传文件或输入 PIN 后按回车键。系统将导入所有题目并停留在同一页面，清空后可继续导入下一个文件。新题库会出现在<strong>«题库»</strong>中。",
+    "manual_admin.export.json_imp.s5": "如果文件有错误，<strong>不会创建题库</strong>：会打开一个窗口，逐行列出问题，包括题号、题型和题干、字段、当前值以及应有的内容（例如：“第 3 题（字谜）：单词“ELECTROCARDIOGRAMA”有 18 个字母。必须在 7 到 10 个字母之间。”）。如果 JSON 已损坏，会指出行号和列号。请修改文件后重新上传。",
     "manual_admin.export.pdf.title": "将游戏导出为 PDF",
     "manual_admin.export.pdf.p1": "<strong>自定义游戏</strong>可导出为可打印的 PDF。PDF 包含所有题目及其答案选项，并标注了正确答案。",
     "manual_admin.export.pdf.p2": "生成方式：",

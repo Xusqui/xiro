@@ -87,6 +87,7 @@
     "manual_admin.export.json_imp.s2": "Arrastatu zure <code>.json</code> fitxategia karga-eremura (edo egin klik hautatzeko). Bankuaren izena eta detektatutako galdera kopurua dituen aurrebista erakusten da.",
     "manual_admin.export.json_imp.s3": "Aukeran sartu bankuaren <strong>PIN</strong> bat. Hutsik uzten baduzu, 6 zifrako bat automatikoki sortzen da.",
     "manual_admin.export.json_imp.s4": "Sakatu <strong>«Sortu galdera bankua»</strong>, edo sakatu Sartu tekla fitxategia igo edo PINa idatzi ondoren. Sistemak galdera guztiak inportatuko ditu eta pantaila berean utziko zaitu, hutsik eta beste fitxategi bat inportatzeko prest. Banku berria <strong>«Galdera bankuak»</strong> atalean agertzen da.",
+    "manual_admin.export.json_imp.s5": "Fitxategiak erroreak baditu, <strong>ez da bankua sortzen</strong>: leiho bat irekitzen da arazoen zerrendarekin, bat lerro bakoitzeko, galderaren zenbakiarekin, motarekin eta enuntziatuarekin, eremuarekin, dakarren balioarekin eta espero denarekin (adibidez: «3. galdera (Anagrama): «ELECTROCARDIOGRAMA» hitzak 18 letra ditu. 7 eta 10 letra artean izan behar ditu.»). JSONa hautsita badago, lerroa eta zutabea adierazten ditu. Zuzendu fitxategia eta igo berriro.",
     "manual_admin.export.pdf.title": "Jokoa PDF formatuan esportatu",
     "manual_admin.export.pdf.p1": "<strong>Joko pertsonalizatuak</strong> PDF inprimagarri gisa esportatu daitezke. PDFak galdera guztiak erantzun-aukerekin eta erantzun zuzena markatuta ditu.",
     "manual_admin.export.pdf.p2": "Sortzeko:",

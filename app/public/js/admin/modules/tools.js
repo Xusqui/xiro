@@ -490,6 +490,13 @@ function setupFileUpload() {
         // Leer el archivo
         const reader = new FileReader();
         function showLoadedFile(content) {
+            // Sin forma de banco (lista, juego, sin preguntas…): se dice por qué y no se carga
+            const problems = bankFileProblems(content);
+            if (problems.length > 0) {
+                resetUploadForm();
+                showBankImportProblems(problems);
+                return;
+            }
             cuestionarioCargado = content;
             const resultado = document.getElementById('resultadoCarga');
             resultado.classList.remove('hidden', 'bg-red-100');
@@ -522,14 +529,10 @@ function setupFileUpload() {
                 }
                 showLoadedFile(parsedFile);
             } catch (err) {
-                cuestionarioCargado = null;
-                const resultado = document.getElementById('resultadoCarga');
-                resultado.classList.remove('hidden', 'bg-blue-100');
-                resultado.classList.add('bg-red-100');
-                resultado.innerHTML = _tHtml(
-                    `<p class="text-red-800">${_t('admin.tools.upload_file_read_error_prefix', null, '❌ Error al leer el archivo:')} ${escapeHtml(err.message)}</p>`
-                );
-                clearFile();
+                // JSON roto: línea, columna y texto cercano. resetUploadForm, no clearFile, que escondía el aviso
+                resetUploadForm();
+                const detail = err instanceof SyntaxError ? jsonSyntaxErrorText(err, e.target.result) : err.message;
+                showBankImportProblems([detail]);
             }
         };
         reader.onerror = () => {
@@ -566,15 +569,13 @@ function resetUploadForm() {
 
 // ===== CARGAR BANCO DESDE JSON =====
 
-/** Aviso de las imágenes o audios del JSON que no se han podido subir (esas preguntas quedan sin ellos). */
-function _mediaFailedHtml(failedKeys) {
+/** Aviso de las imágenes o audios del JSON que no se han podido subir: cuáles, dónde y por qué. */
+function _mediaFailedHtml(bank, failedKeys) {
     if (failedKeys.length === 0) return '';
-    const text = _t(
-        'admin.tools.upload_media_failed',
-        { n: failedKeys.length },
-        'No se han podido subir {n} imagen(es) o audio(s) del archivo: esas preguntas se han guardado sin ellos.'
-    );
-    return `<p class="text-amber-700 font-bold mt-2">${escapeHtml(text)}</p>`;
+    const [summary, ...lines] = bankMediaFailedText(bank, failedKeys).split('\n');
+    const items = lines.map(line => `<li>${escapeHtml(line)}</li>`).join('');
+    return `<p class="text-amber-700 font-bold mt-2">${escapeHtml(summary)}</p>
+            <ul class="list-disc ml-6 text-amber-700 text-sm text-left">${items}</ul>`;
 }
 
 /**
@@ -604,6 +605,8 @@ async function saveBankFromLoadedJson() {
         );
         return;
     }
+    const fileProblems = bankFileProblems(cuestionarioCargado);
+    if (fileProblems.length > 0) return showBankImportProblems(fileProblems);
 
     resultado.classList.remove('hidden', 'bg-green-100', 'bg-red-100', 'bg-blue-100');
     resultado.innerHTML = _tHtml(
@@ -646,29 +649,16 @@ async function saveBankFromLoadedJson() {
                         <p class="text-green-700">${_t('admin.tools.upload_bank_id_prefix', null, 'ID del banco:')} ${data.id}</p>
                         <p class="text-green-700">${_t('admin.tools.upload_bank_name_prefix', null, 'Nombre:')} ${escapeHtml(cuestionarioCargado.name)}</p>
                         <p class="text-green-700">${_t('admin.tools.upload_questions_prefix', null, 'Preguntas:')} ${cuestionarioCargado.questions.length}</p>
-                        ${_mediaFailedHtml(failedMedia)}
+                        ${_mediaFailedHtml(cuestionarioCargado, failedMedia)}
                     `);
             // Se queda en «Importar preguntas», listo para el siguiente archivo; el aviso sigue a la vista
             resetUploadForm();
             document.getElementById('bankPin').value = '';
         } else {
-            // Construir mensaje de error detallado
-            let mensaje = data.message || data.error || _t('admin.tools.error_unknown', null, 'Error desconocido');
-
-            if (data.details && Array.isArray(data.details) && data.details.length > 0) {
-                const detalles = data.details.filter(d => d && d.trim()).join('\n  • ');
-                mensaje += '\n\n  • ' + detalles;
-            }
-
-            // Agregar información de debugging en consola
-            console.error('Error al cargar banco:', {
-                error: data.error,
-                message: data.message,
-                details: data.details,
-                bankData: bankData
-            });
-
-            mostrarModalError(_t('admin.common.error_title', null, '❌ Error'), mensaje, 'error');
+            // Una línea por fallo (pregunta, campo, valor y límite), sin repetir; el archivo sigue cargado
+            console.error('Error al cargar banco:', { status: res.status, error: data.error, fields: data.fields });
+            document.getElementById('resultadoCarga').classList.add('hidden');
+            showBankImportProblems(bankImportErrorLines(data, bankData));
         }
     } catch (err) {
         mostrarModalError(
