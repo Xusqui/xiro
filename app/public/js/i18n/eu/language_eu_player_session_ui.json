@@ -1,10 +1,9 @@
 {
   "keys": {
-    "player.session_ui.session_not_found": "Saioa Ez Da Aurkitu",
-    "player.session_ui.session_not_found_msg": "Idatzitako kodea ez dator bat aktibo dagoen saio batekin.",
-    "player.session_ui.verify_qr_msg": "Egiaztatu aurkezleak jokoa hasi duela eta erakusten ari den QR kodea eskaneatu.",
-    "player.session_ui.qr_auto_load": "QR zuzena eskaneatzen duzunean, orria automatikoki kargatuko da.",
-    "player.session_ui.retry": "BERRIRO SAIATU",
+    "player.session_ui.session_not_found": "Ez da saioa aurkitu",
+    "player.session_ui.session_not_found_msg": "Ez dago ID hau duen partida aktiborik.",
+    "player.session_ui.verify_qr_msg": "Egiaztatu aurkezleak gela ireki duela. Eskaneatu bere QR kodea edo idatzi bere pantailan agertzen den IDa.",
+    "player.session_ui.type_id": "Idatzi IDa",
     "player.session_ui.reconnecting_title": "DENA PREST, {nickname}!",
     "player.session_ui.reconnecting_status": "ZURE JOKORAKO BERKONEKTATZEN...",
     "player.session_ui.reconnecting_subtext": "Aurkezlea hurrengo galderara igaroteko zain",

@@ -8,7 +8,8 @@
     "player.session.join_error": "Error en unir-se al joc",
     "player.session.connection_error_title": "Error de connexió",
     "player.session.server_full_title": "Servidor ple",
-    "player.session.btn_enter": "ENTRAR"
+    "player.session.btn_enter": "Entra",
+    "player.session.not_found_inline": "No hi ha cap partida amb l'ID {sessionId}. Mira-ho a la pantalla del presentador."
   },
   "literals": {
     "Código del Juego": "Codi del Joc"

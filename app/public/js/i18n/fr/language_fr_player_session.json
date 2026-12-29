@@ -8,7 +8,8 @@
     "player.session.join_error": "Erreur pour rejoindre le jeu",
     "player.session.connection_error_title": "Erreur de connexion",
     "player.session.server_full_title": "Serveur plein",
-    "player.session.btn_enter": "ENTRER"
+    "player.session.btn_enter": "Rejoindre",
+    "player.session.not_found_inline": "Aucune partie ne correspond à l'ID {sessionId}. Vérifiez-le sur l'écran du présentateur."
   },
   "literals": {
     "Código del Juego": "Code du Jeu"

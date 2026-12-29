@@ -7,25 +7,24 @@ import { escapeHtml } from '../core/sanitize.js?v=20260922172926';
 import { avatarImgHtml } from './player-avatar-picker.js?v=20261031120000';
 import { reconnectScreenHtml } from './player-reconnect-view.js?v=20261207120000';
 
+/**
+ * Pantalla de ID inexistente cuando el formulario ya no está (p. ej. tras enviar el apodo).
+ * Con el formulario en pantalla se usa showSessionNotFoundInForm (player-session-not-found.js).
+ * Su botón abre jugador.html sin ID para escribirlo: recargar repetiría el mismo error.
+ */
 export function mostrarErrorSesionNoEncontrada() {
     return `
         <img src="/images/logo.svg" alt="Logo"
             style="width: 100%; max-width: 384px; margin: 0 auto 2rem auto; filter: drop-shadow(0 10px 8px rgb(0 0 0 / 0.04));">
         <div id="login-box" class="bg-white p-8 rounded-3xl shadow-2xl text-slate-800 border-b-8 border-gray-200">
             <div class="text-center">
-                <i class="fas fa-exclamation-triangle text-6xl text-red-500 mb-4"></i>
-                <h2 class="text-2xl font-black text-slate-800 mb-2">${_t('player.session_ui.session_not_found', null, 'Sesión No Encontrada')}</h2>
-                <p class="text-slate-500 mb-4">${_t('player.session_ui.session_not_found_msg', null, 'El código que ingresaste no corresponde a una sesión activa.')}</p>
-                <p class="text-slate-600 font-semibold mb-6">${_t('player.session_ui.verify_qr_msg', null, 'Por favor, verifica que el presentador haya iniciado el juego y escanea el código QR que está mostrando.')}</p>
-                <div class="bg-slate-100 p-6 rounded-lg mb-6">
-                    <p class="text-sm text-slate-500">
-                        <i class="fas fa-info-circle mr-2 text-blue-500"></i>
-                        ${_t('player.session_ui.qr_auto_load', null, 'Una vez que escanees el QR correcto, se cargará la página automáticamente.')}
-                    </p>
-                </div>
-                <button data-player-action="reload-page"
+                <i class="fas fa-exclamation-triangle text-6xl text-red-500 mb-4" aria-hidden="true"></i>
+                <h2 class="text-2xl font-black text-slate-800 mb-2">${_t('player.session_ui.session_not_found', null, 'Sesión no encontrada')}</h2>
+                <p class="text-slate-500 mb-4">${_t('player.session_ui.session_not_found_msg', null, 'No hay ninguna partida activa con este ID.')}</p>
+                <p class="text-slate-600 font-semibold mb-6">${_t('player.session_ui.verify_qr_msg', null, 'Comprueba que el presentador ha abierto la sala. Escanea su código QR o escribe el ID que aparece en su pantalla.')}</p>
+                <button data-player-action="show-session-form"
                     class="btn-glass-3d w-full bg-camaleon-600 text-white p-4 rounded-2xl font-black text-xl">
-                    <i class="fas fa-redo mr-2"></i>${_t('player.session_ui.retry', null, 'INTENTAR DE NUEVO')}
+                    <i class="fas fa-keyboard mr-2" aria-hidden="true"></i>${_t('player.session_ui.type_id', null, 'Escribir el ID')}
                 </button>
             </div>
         </div>

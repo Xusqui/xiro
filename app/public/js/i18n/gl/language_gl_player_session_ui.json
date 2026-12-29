@@ -1,10 +1,9 @@
 {
   "keys": {
-    "player.session_ui.session_not_found": "Sesión Non Atopada",
-    "player.session_ui.session_not_found_msg": "O código que introduciches non corresponde a ningunha sesión activa.",
-    "player.session_ui.verify_qr_msg": "Por favor, verifica que o presentador iniciou o xogo e escanea o código QR que está a mostrar.",
-    "player.session_ui.qr_auto_load": "Unha vez que escanees o QR correcto, a páxina cargarase automaticamente.",
-    "player.session_ui.retry": "TENTAR DE NOVO",
+    "player.session_ui.session_not_found": "Sesión non atopada",
+    "player.session_ui.session_not_found_msg": "Non hai ningunha partida activa con este ID.",
+    "player.session_ui.verify_qr_msg": "Comproba que o presentador abriu a sala. Escanea o seu código QR ou escribe o ID que aparece na súa pantalla.",
+    "player.session_ui.type_id": "Escribir o ID",
     "player.session_ui.reconnecting_title": "TODO LISTO, {nickname}!",
     "player.session_ui.reconnecting_status": "RECONECTANDO Á TÚA PARTIDA...",
     "player.session_ui.reconnecting_subtext": "Agardando a que o presentador avance á seguinte pregunta",

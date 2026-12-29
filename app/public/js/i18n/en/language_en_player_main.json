@@ -4,7 +4,7 @@
     "player.session.label": "Session ID",
     "player.session.hint": "The ID appears on the host screen",
     "player.session.placeholder": "XXXXXX-XXXX",
-    "player.session.submit": "ENTER",
+    "player.session.submit": "Join",
     "player.loading": "Searching game...",
     "player.nickname.label": "Your nickname?",
     "player.nickname.placeholder": "NICKNAME",

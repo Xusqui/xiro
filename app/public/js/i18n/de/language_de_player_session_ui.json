@@ -1,10 +1,9 @@
 {
   "keys": {
-    "player.session_ui.session_not_found": "Sitzung Nicht Gefunden",
-    "player.session_ui.session_not_found_msg": "Der eingegebene Code entspricht keiner aktiven Sitzung.",
-    "player.session_ui.verify_qr_msg": "Bitte überprüfe, ob der Moderator das Spiel gestartet hat, und scanne den angezeigten QR-Code.",
-    "player.session_ui.qr_auto_load": "Sobald du den richtigen QR scannst, wird die Seite automatisch geladen.",
-    "player.session_ui.retry": "ERNEUT VERSUCHEN",
+    "player.session_ui.session_not_found": "Sitzung nicht gefunden",
+    "player.session_ui.session_not_found_msg": "Es gibt kein laufendes Spiel mit dieser ID.",
+    "player.session_ui.verify_qr_msg": "Prüfe, ob der Moderator den Raum geöffnet hat. Scanne seinen QR-Code oder gib die ID von seinem Bildschirm ein.",
+    "player.session_ui.type_id": "ID eingeben",
     "player.session_ui.reconnecting_title": "ALLES BEREIT, {nickname}!",
     "player.session_ui.reconnecting_status": "VERBINDE DICH MIT DEINEM SPIEL...",
     "player.session_ui.reconnecting_subtext": "Warten auf den nächsten Schritt des Moderators",

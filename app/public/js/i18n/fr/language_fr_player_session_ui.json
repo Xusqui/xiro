@@ -1,10 +1,9 @@
 {
   "keys": {
-    "player.session_ui.session_not_found": "Session Introuvable",
-    "player.session_ui.session_not_found_msg": "Le code que vous avez saisi ne correspond à aucune session active.",
-    "player.session_ui.verify_qr_msg": "Veuillez vérifier que le présentateur a lancé le jeu et scannez le code QR affiché.",
-    "player.session_ui.qr_auto_load": "Une fois le bon QR scanné, la page se chargera automatiquement.",
-    "player.session_ui.retry": "RÉESSAYER",
+    "player.session_ui.session_not_found": "Session introuvable",
+    "player.session_ui.session_not_found_msg": "Aucune partie active ne correspond à cet ID.",
+    "player.session_ui.verify_qr_msg": "Vérifiez que le présentateur a ouvert la salle. Scannez son code QR ou saisissez l'ID affiché sur son écran.",
+    "player.session_ui.type_id": "Saisir l'ID",
     "player.session_ui.reconnecting_title": "TOUT EST PRÊT, {nickname} !",
     "player.session_ui.reconnecting_status": "RECONNEXION À VOTRE PARTIE...",
     "player.session_ui.reconnecting_subtext": "En attente que le présentateur passe à la question suivante",

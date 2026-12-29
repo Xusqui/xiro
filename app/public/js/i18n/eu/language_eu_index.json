@@ -1,13 +1,13 @@
 {
   "keys": {
     "index.heading": "Aukeratu zure rola",
-    "index.player.title": "Jokalari",
-    "index.player.desc": "Sartu partida batera saioaren IDarekin",
-    "index.player.cta": "Jokatu orain",
     "index.player.manual": "Jokalariaren eskuliburua",
     "index.player.join.title": "Saioaren IDa duzu?",
     "index.player.join.label": "Saioaren IDa",
     "index.player.join.submit": "Sartu",
+    "index.player.join.error_empty": "Idatzi aurkezlearen pantailan agertzen den IDa.",
+    "index.player.join.error_format": "Begiratu IDa. ABC123-4567 itxura du eta aurkezlearen pantailan agertzen da.",
+    "index.player.join.searching": "Partida bilatzen…",
     "index.presenter.title": "Aurkezlea",
     "index.presenter.desc": "Kontrolatu eta proiektatu jokoa pantailan",
     "index.presenter.cta": "Hasi aurkezpena",

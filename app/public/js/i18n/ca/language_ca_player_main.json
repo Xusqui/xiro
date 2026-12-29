@@ -4,7 +4,7 @@
     "player.session.label": "ID de sessió",
     "player.session.hint": "L'identificador apareix a la pantalla del presentador",
     "player.session.placeholder": "XXXXXX-XXXX",
-    "player.session.submit": "INGRESSAR",
+    "player.session.submit": "Entra",
     "player.loading": "Buscant joc…",
     "player.nickname.label": "El teu àlies?",
     "player.nickname.placeholder": "ÀLIES",

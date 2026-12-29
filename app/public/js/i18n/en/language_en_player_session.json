@@ -8,7 +8,8 @@
     "player.session.join_error": "Error joining the game",
     "player.session.connection_error_title": "Connection error",
     "player.session.server_full_title": "Server Full",
-    "player.session.btn_enter": "ENTER"
+    "player.session.btn_enter": "Join",
+    "player.session.not_found_inline": "There is no game with the ID {sessionId}. Check the host's screen."
   },
   "literals": {
     "Código del Juego": "Game Code"

@@ -1,10 +1,9 @@
 {
   "keys": {
-    "player.session_ui.session_not_found": "Sessió No Trobada",
-    "player.session_ui.session_not_found_msg": "El codi que has introduït no correspon a cap sessió activa.",
-    "player.session_ui.verify_qr_msg": "Si us plau, verifica que el presentador hagi iniciat el joc i escaneja el codi QR que està mostrant.",
-    "player.session_ui.qr_auto_load": "Un cop escanegis el QR correcte, la pàgina es carregarà automàticament.",
-    "player.session_ui.retry": "TORNA-HO A INTENTAR",
+    "player.session_ui.session_not_found": "Sessió no trobada",
+    "player.session_ui.session_not_found_msg": "No hi ha cap partida activa amb aquest ID.",
+    "player.session_ui.verify_qr_msg": "Comprova que el presentador ha obert la sala. Escaneja el seu codi QR o escriu l'ID que apareix a la seva pantalla.",
+    "player.session_ui.type_id": "Escriure l'ID",
     "player.session_ui.reconnecting_title": "TOT LLEST, {nickname}!",
     "player.session_ui.reconnecting_status": "RECONNECTANT A LA TEVA PARTIDA...",
     "player.session_ui.reconnecting_subtext": "Esperant que el presentador avanci a la següent pregunta",

@@ -1,10 +1,9 @@
 {
   "keys": {
     "player.session_ui.session_not_found": "セッションが見つかりません",
-    "player.session_ui.session_not_found_msg": "入力したコードはアクティブなセッションと一致しません。",
-    "player.session_ui.verify_qr_msg": "進行役がゲームを開始していることを確認し、表示されているQRコードをスキャンしてください。",
-    "player.session_ui.qr_auto_load": "正しいQRをスキャンすると、ページが自動的に読み込まれます。",
-    "player.session_ui.retry": "もう一度試す",
+    "player.session_ui.session_not_found_msg": "このIDの進行中のゲームはありません。",
+    "player.session_ui.verify_qr_msg": "発表者がルームを開いているか確認してください。QRコードを読み取るか、画面に表示されているIDを入力してください。",
+    "player.session_ui.type_id": "IDを入力",
     "player.session_ui.reconnecting_title": "準備完了、{nickname}！",
     "player.session_ui.reconnecting_status": "ゲームに再接続中...",
     "player.session_ui.reconnecting_subtext": "進行役が次の質問に進むのを待っています",

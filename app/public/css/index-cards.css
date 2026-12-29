@@ -3,12 +3,6 @@
    y un tono oscuro que pasa AA sobre blanco en el texto de la acción (--role-ink).
    El fondo blanco y la sombra de la tarjeta vienen de `.card>div` en index-style.css. */
 
-.role-card--player {
-    --role: var(--chamaleon-green);
-    --role-tint: var(--chamaleon-green-tint);
-    --role-ink: var(--camaleon-600);
-}
-
 .role-card--standalone {
     --role: var(--solo-emerald);
     --role-tint: var(--solo-emerald-tint);
@@ -39,18 +33,18 @@
     justify-content: center;
     align-items: stretch;
     gap: 1.5rem;
-    /* Cinco tarjetas al ancho máximo; el flex envuelve solo si la ventana no da más */
-    max-width: calc(5 * 17.5rem + 4 * 1.5rem);
+    /* Cuatro tarjetas al ancho máximo (el jugador entra por el panel del ID); el flex envuelve solo si la ventana no da más */
+    max-width: calc(4 * 17.5rem + 3 * 1.5rem);
 }
 
-/* main lleva max-w-6xl (72rem), que no da para cinco tarjetas: se ensancha hasta la rejilla */
+/* main lleva max-w-6xl (72rem), que no da para cuatro tarjetas: se ensancha hasta la rejilla */
 html.page-index #main-content {
-    max-width: calc(5 * 17.5rem + 4 * 1.5rem);
+    max-width: calc(4 * 17.5rem + 3 * 1.5rem);
     container: main-cards / inline-size;
 }
 
 /* rem y no px: en escritorio la raíz escala con la pantalla (index-style.css).
-   Base 14.5rem: cinco caben en una fila desde 1280x800 */
+   Base 14.5rem: cuatro caben de sobra en una fila desde 1280x800 */
 #cards-grid > .role-card {
     display: flex;
     flex: 1 1 14.5rem;
@@ -68,26 +62,25 @@ html.page-index #main-content {
 #cards-grid > .role-card:nth-child(3) { animation-delay: 0.05s; }
 #cards-grid > .role-card:nth-child(4) { animation-delay: 0.1s; }
 #cards-grid > .role-card:nth-child(5) { animation-delay: 0.15s; }
-#cards-grid > .role-card:nth-child(6) { animation-delay: 0.2s; }
 
 /* Dos filas al estrechar, la de abajo centrada (flex centra la última línea).
    Cuenta solo las visibles: la TV y el modo solitario nacen ocultas ([hidden]) y index-init.js las muestra según los ajustes.
    Cada bloque tapa la rejilla al ancho de sus columnas y se activa solo por debajo
    del ancho en que la fila única dejaría de caber. */
 
-/* Cinco tarjetas: 3 + 2 (una fila cabe desde 78.5rem; tres columnas necesitan 39rem) */
-@container main-cards (min-width: 39rem) and (max-width: 78.5rem) {
+/* Cuatro tarjetas: 2 + 2 (una fila cabe desde 62.5rem) */
+@container main-cards (min-width: 27rem) and (max-width: 62.5rem) {
     #cards-grid:not(:has(#card-tv[hidden])):not(:has(#card-standalone[hidden])) {
-        max-width: calc(3 * 17.5rem + 2 * 1.5rem + 1px);
+        max-width: calc(2 * 17.5rem + 1.5rem + 1px);
     }
 
     #cards-grid:not(:has(#card-tv[hidden])):not(:has(#card-standalone[hidden])) > .role-card {
-        flex-basis: calc((100% - 3rem) / 3);
+        flex-basis: calc((100% - 1.5rem) / 2);
     }
 }
 
-/* Cuatro tarjetas: 2 + 2 (una fila cabe desde 62.5rem) */
-@container main-cards (min-width: 27rem) and (max-width: 62.5rem) {
+/* Tres tarjetas: 2 + 1 (una fila cabe desde 46.5rem). Con dos (TV y solitario ocultas) basta el flex. */
+@container main-cards (min-width: 27rem) and (max-width: 46.5rem) {
     #cards-grid:has(#card-tv[hidden]):not(:has(#card-standalone[hidden])),
     #cards-grid:has(#card-standalone[hidden]):not(:has(#card-tv[hidden])) {
         max-width: calc(2 * 17.5rem + 1.5rem + 1px);
@@ -95,17 +88,6 @@ html.page-index #main-content {
 
     #cards-grid:has(#card-tv[hidden]):not(:has(#card-standalone[hidden])) > .role-card,
     #cards-grid:has(#card-standalone[hidden]):not(:has(#card-tv[hidden])) > .role-card {
-        flex-basis: calc((100% - 1.5rem) / 2);
-    }
-}
-
-/* Tres tarjetas: 2 + 1 (una fila cabe desde 46.5rem) */
-@container main-cards (min-width: 27rem) and (max-width: 46.5rem) {
-    #cards-grid:has(#card-tv[hidden]):has(#card-standalone[hidden]) {
-        max-width: calc(2 * 17.5rem + 1.5rem + 1px);
-    }
-
-    #cards-grid:has(#card-tv[hidden]):has(#card-standalone[hidden]) > .role-card {
         flex-basis: calc((100% - 1.5rem) / 2);
     }
 }

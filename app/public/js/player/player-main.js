@@ -90,6 +90,7 @@ const PLAYER_CLICK_ACTIONS = {
     'validar-pin': () => validarSession(),
     'join-lobby': () => unirseAlLobby(),
     'reload-page': () => window.location.reload(),
+    'show-session-form': () => window.location.assign('/jugador.html'),
     'salir-lobby': () => salirDelLobby(),
     'retry-pending': () => enviarPendiente(),
     'select-team': withNumber('teamIndex', seleccionarEquipo),

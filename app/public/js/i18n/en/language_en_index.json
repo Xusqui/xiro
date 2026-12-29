@@ -1,13 +1,13 @@
 {
   "keys": {
     "index.heading": "Choose your role",
-    "index.player.title": "Player",
-    "index.player.desc": "Join a game with the session ID",
-    "index.player.cta": "Play now",
     "index.player.manual": "Player's Manual",
     "index.player.join.title": "Got a session ID?",
     "index.player.join.label": "Session ID",
     "index.player.join.submit": "Join",
+    "index.player.join.error_empty": "Type the ID shown on the host's screen.",
+    "index.player.join.error_format": "Check the ID. It looks like ABC123-4567 and is shown on the host's screen.",
+    "index.player.join.searching": "Finding the game…",
     "index.presenter.title": "Presenter",
     "index.presenter.desc": "Control and project the game on screen",
     "index.presenter.cta": "Start presentation",

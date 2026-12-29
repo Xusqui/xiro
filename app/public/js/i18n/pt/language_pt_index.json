@@ -1,13 +1,13 @@
 {
   "keys": {
     "index.heading": "Escolha seu papel",
-    "index.player.title": "Jogador",
-    "index.player.desc": "Entre em um jogo com o ID da sessão",
-    "index.player.cta": "Jogue agora",
     "index.player.manual": "Manual do Jogador",
     "index.player.join.title": "Tem o ID da sessão?",
     "index.player.join.label": "ID da sessão",
     "index.player.join.submit": "Entrar",
+    "index.player.join.error_empty": "Digite o ID que aparece na tela do apresentador.",
+    "index.player.join.error_format": "Confira o ID. Ele é como ABC123-4567 e aparece na tela do apresentador.",
+    "index.player.join.searching": "Procurando o jogo…",
     "index.presenter.title": "Apresentador",
     "index.presenter.desc": "Controle e projete o jogo na tela",
     "index.presenter.cta": "Iniciar apresentação",

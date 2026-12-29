@@ -8,7 +8,8 @@
     "player.session.join_error": "加入游戏时出错",
     "player.session.connection_error_title": "连接错误",
     "player.session.server_full_title": "服务器已满",
-    "player.session.btn_enter": "进入"
+    "player.session.btn_enter": "加入",
+    "player.session.not_found_inline": "没有 ID 为 {sessionId} 的游戏。请查看演示者的屏幕。"
   },
   "literals": {
     "Código del Juego": "游戏代码"

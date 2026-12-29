@@ -1,13 +1,13 @@
 {
   "keys": {
     "index.heading": "选择您的角色",
-    "index.player.title": "玩家",
-    "index.player.desc": "使用会话ID加入游戏",
-    "index.player.cta": "立即播放",
     "index.player.manual": "玩家手册",
     "index.player.join.title": "有会话ID吗？",
     "index.player.join.label": "会话ID",
     "index.player.join.submit": "加入",
+    "index.player.join.error_empty": "请输入演示者屏幕上显示的 ID。",
+    "index.player.join.error_format": "请检查 ID。格式类似 ABC123-4567，显示在演示者的屏幕上。",
+    "index.player.join.searching": "正在查找游戏…",
     "index.presenter.title": "主持人",
     "index.presenter.desc": "控制并将游戏投影到屏幕上",
     "index.presenter.cta": "开始演示",

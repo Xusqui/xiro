@@ -1,13 +1,13 @@
 {
   "keys": {
     "index.heading": "役割を選んでください",
-    "index.player.title": "プレーヤー",
-    "index.player.desc": "セッションIDでゲームに参加",
-    "index.player.cta": "今すぐプレイ",
     "index.player.manual": "プレイヤーズマニュアル",
     "index.player.join.title": "セッションIDをお持ちですか？",
     "index.player.join.label": "セッションID",
     "index.player.join.submit": "参加",
+    "index.player.join.error_empty": "発表者の画面に表示されているIDを入力してください。",
+    "index.player.join.error_format": "IDを確認してください。ABC123-4567 のような形式で、発表者の画面に表示されています。",
+    "index.player.join.searching": "ゲームを検索中…",
     "index.presenter.title": "プレゼンター",
     "index.presenter.desc": "ゲームを制御して画面に投影する",
     "index.presenter.cta": "プレゼンテーションを開始する",

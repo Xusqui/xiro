@@ -1,13 +1,13 @@
 {
   "keys": {
     "index.heading": "Wählen Sie Ihre Rolle",
-    "index.player.title": "Spieler",
-    "index.player.desc": "Tritt einem Spiel mit der Sitzungs-ID bei",
-    "index.player.cta": "Jetzt spielen",
     "index.player.manual": "Spielerhandbuch",
     "index.player.join.title": "Hast du eine Sitzungs-ID?",
     "index.player.join.label": "Sitzungs-ID",
     "index.player.join.submit": "Beitreten",
+    "index.player.join.error_empty": "Gib die ID ein, die auf dem Bildschirm des Moderators steht.",
+    "index.player.join.error_format": "Prüfe die ID. Sie sieht aus wie ABC123-4567 und steht auf dem Bildschirm des Moderators.",
+    "index.player.join.searching": "Spiel wird gesucht…",
     "index.presenter.title": "Moderator",
     "index.presenter.desc": "Steuern und projizieren Sie das Spiel auf den Bildschirm",
     "index.presenter.cta": "Präsentation starten",

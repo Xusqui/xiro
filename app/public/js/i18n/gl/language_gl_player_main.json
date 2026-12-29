@@ -4,7 +4,7 @@
     "player.session.label": "ID de sesión",
     "player.session.hint": "O ID aparece na pantalla do presentador",
     "player.session.placeholder": "XXXXXX-XXXX",
-    "player.session.submit": "METE EN",
+    "player.session.submit": "Entrar",
     "player.loading": "Buscando xogo...",
     "player.nickname.label": "O teu alcume?",
     "player.nickname.placeholder": "ALCUME",

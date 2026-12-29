@@ -28,6 +28,7 @@ import {
     mostrarErrorSocketDesconectado
 } from './player-session-ui.js?v=20260922172926';
 import { mostrarModalMensaje } from '../shared/modal.js?v=20260922172926';
+import { showSessionNotFoundInForm } from './player-session-not-found.js?v=20261229120000';
 import { mountAvatarPicker, getChosenAvatar } from './player-avatar-picker.js?v=20261031120000';
 import {
     getSavedSessionData,
@@ -51,6 +52,12 @@ function getSessionFromURL() {
         return session.split('-')[0];
     }
     return null;
+}
+
+function showSessionNotFound(sessionId) {
+    if (!showSessionNotFoundInForm(sessionId)) {
+        document.getElementById('main-container').innerHTML = _tHtml(mostrarErrorSesionNoEncontrada());
+    }
 }
 
 /**
@@ -88,8 +95,8 @@ export function validarSession(sessionParam) {
                 // Limpiar localStorage
                 clearSavedSessionData();
 
-                // Mostrar error
-                document.getElementById('main-container').innerHTML = _tHtml(mostrarErrorSesionNoEncontrada());
+                // Mostrar el error junto al campo del ID; si ya no está en pantalla, la pantalla de error
+                showSessionNotFound(session);
                 resolve();
                 return;
             }
@@ -440,7 +447,7 @@ export function registerSessionEvents(mostrarSeleccionEquipo) {
             localStorage.removeItem('xiro_lastPin');
             localStorage.removeItem('xiro_lastNickname');
             localStorage.removeItem('xiro_lastSessionId');
-            document.getElementById('main-container').innerHTML = _tHtml(mostrarErrorSesionNoEncontrada());
+            showSessionNotFound(getSessionId());
             return;
         }
 

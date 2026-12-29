@@ -1,10 +1,9 @@
 {
   "keys": {
     "player.session_ui.session_not_found": "未找到会话",
-    "player.session_ui.session_not_found_msg": "您输入的代码与任何活跃会话不匹配。",
-    "player.session_ui.verify_qr_msg": "请确认主持人已开始游戏，并扫描显示的二维码。",
-    "player.session_ui.qr_auto_load": "扫描正确的二维码后，页面将自动加载。",
-    "player.session_ui.retry": "重试",
+    "player.session_ui.session_not_found_msg": "没有使用此 ID 的进行中游戏。",
+    "player.session_ui.verify_qr_msg": "请确认演示者已打开房间。扫描其二维码，或输入其屏幕上显示的 ID。",
+    "player.session_ui.type_id": "输入 ID",
     "player.session_ui.reconnecting_title": "准备好了，{nickname}！",
     "player.session_ui.reconnecting_status": "正在重新连接到您的游戏...",
     "player.session_ui.reconnecting_subtext": "等待主持人进入下一题",

@@ -1,18 +1,18 @@
 /* Portada (index.html): entrada directa a una partida por ID de sesión.
-   GET a jugador.html?session=… (sin JS). Es el primer hijo de #cards-grid:
-   en el móvil, donde casi siempre llega un jugador, va antes de las tarjetas;
-   en escritorio ocupa su propia fila debajo de ellas. Color del rol Jugador. */
+   GET a jugador.html?session=… (index-join.js revisa antes el formato). Es el primer
+   hijo de #cards-grid y va antes de las tarjetas en todos los anchos: es lo que más
+   se usa. En escritorio ocupa su propia fila. Es la entrada del jugador (no hay
+   tarjeta «Jugador») y lleva su manual. Color del rol Jugador. */
 
 .join-panel {
     --join-max: 46rem;
-    order: 1;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 1rem 1.25rem;
     /* Base 100 %: nunca comparte fila con una tarjeta; los márgenes lo centran a --join-max */
     flex: 0 1 100%;
-    margin: 0.5rem max(0px, calc((100% - var(--join-max)) / 2)) 0;
+    margin: 0 max(0px, calc((100% - var(--join-max)) / 2)) 0.5rem;
     padding: 1rem 1rem 1rem 1.25rem;
     border-radius: 1.5rem;
     border-bottom: 8px solid var(--chamaleon-green);
@@ -20,7 +20,7 @@
     box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
     color: var(--console-slate);
     text-align: left;
-    animation: roleCardIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
+    animation: roleCardIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .join-panel__icon {
@@ -126,6 +126,65 @@
     box-shadow: 0 2px 4px -1px rgb(0 0 0 / 0.15);
 }
 
+/* Buscando partida: el botón no admite otro envío ni sube al pasar el ratón */
+.join-panel__btn:disabled,
+.join-panel__btn:disabled:hover {
+    background: var(--camaleon-600);
+    transform: none;
+    cursor: progress;
+}
+
+.join-panel__btn:disabled i {
+    transform: none;
+}
+
+/* Aviso de ID vacío o mal escrito y «Buscando partida…»: en su propia línea, bajo el campo,
+   centrados en el panel como el enlace al manual */
+.join-panel__error,
+.join-panel__status {
+    flex: 0 0 100%;
+    margin: 0;
+    text-align: center;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+/* Rojo y gris oscuro, los dos AA sobre blanco */
+.join-panel__error {
+    color: #b91c1c;
+}
+
+.join-panel__status {
+    color: #475569;
+}
+
+/* La línea ocupa el ancho; solo el texto es enlace (el hueco no abre el manual) */
+.join-panel__manual {
+    flex: 0 0 100%;
+    margin: 0;
+    text-align: center;
+    font-size: 0.75rem;
+    line-height: 1rem;
+}
+
+.join-panel__manual a {
+    color: #64748b;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    transition: color 0.2s ease-out;
+}
+
+.join-panel__manual a:hover {
+    color: #334155;
+}
+
+.join-panel__manual a:focus-visible {
+    border-radius: 4px;
+    outline: 2px solid var(--camaleon-600);
+    outline-offset: 2px;
+}
+
 .join-panel__btn:focus-visible {
     outline: 3px solid var(--camaleon-600);
     outline-offset: 2px;
@@ -133,10 +192,8 @@
 
 @media (max-width: 700px) {
     .join-panel {
-        order: 0;
         margin: 0;
         padding: 1.25rem;
-        animation-delay: 0s;
     }
 
     .join-panel__title {
@@ -151,7 +208,8 @@
 @media (prefers-reduced-motion: reduce) {
     .join-panel,
     .join-panel__btn,
-    .join-panel__btn i {
+    .join-panel__btn i,
+    .join-panel__manual a {
         animation: none;
         transition: none;
     }

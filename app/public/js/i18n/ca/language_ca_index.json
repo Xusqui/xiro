@@ -1,13 +1,13 @@
 {
   "keys": {
     "index.heading": "Tria el teu rol",
-    "index.player.title": "Jugador",
-    "index.player.desc": "Uneix-te a una partida amb l'ID de sessió",
-    "index.player.cta": "Jugar ara",
     "index.player.manual": "Manual del jugador",
     "index.player.join.title": "Tens l'ID de sessió?",
     "index.player.join.label": "ID de sessió",
     "index.player.join.submit": "Entra",
+    "index.player.join.error_empty": "Escriu l'ID que apareix a la pantalla del presentador.",
+    "index.player.join.error_format": "Revisa l'ID. És com ABC123-4567 i apareix a la pantalla del presentador.",
+    "index.player.join.searching": "Cercant la partida…",
     "index.presenter.title": "Presentador",
     "index.presenter.desc": "Controla i projecta el joc a la pantalla",
     "index.presenter.cta": "Iniciar presentació",

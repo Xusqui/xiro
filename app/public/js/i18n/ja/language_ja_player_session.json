@@ -8,7 +8,8 @@
     "player.session.join_error": "ゲームへの参加エラー",
     "player.session.connection_error_title": "接続エラー",
     "player.session.server_full_title": "サーバーが満員",
-    "player.session.btn_enter": "入室"
+    "player.session.btn_enter": "参加",
+    "player.session.not_found_inline": "ID {sessionId} のゲームはありません。発表者の画面を確認してください。"
   },
   "literals": {
     "Código del Juego": "ゲームコード"
