@@ -2,6 +2,13 @@
 
 ## 3.25.x
 
+### 3.25.4 — 2026-12-29 · `v3.25.4`
+- **feat(admin):** errores de importación precisos y traducidos
+  - El servidor manda los datos de cada fallo en fields[] (validation/error-facts.js): tipo, campo, valor, longitud, límites; también en los errores de .xirogame.
+  - «Importar preguntas»: un modal con una línea por fallo, sin repetir (pregunta, tipo, enunciado, opción, campo, valor y lo esperado); JSON roto con línea y columna; archivo que no es un banco detectado antes de subirlo; recursos que no se suben, con dónde y por qué.
+  - Mismos textos en .xirogame, en el editor de bancos y en «Importar banco» del generador IA.
+  - 100 textos admin.import.* en los 10 idiomas; manual del admin, paso 5.
+
 ### 3.25.3 — 2026-12-28 · `v3.25.3`
 - **feat(admin):** Intro crea el banco en «Importar preguntas»
   - Intro en el PIN crea el banco igual que el botón «Crear banco de preguntas»; durante la composición de un IME (japonés, chino) no envía.
