@@ -1,5 +1,21 @@
 # Historial de versiones de XiRo!
 
+## 3.26.x
+
+### 3.26.0 — 2026-12-29 · `v3.26.0`
+- **feat(equipos):** equipos «Oyente» que contestan sin competir
+  - Casilla «Oyente» por equipo en la pantalla de nombres y colores (presentador, con la casilla animada del panel admin, y TV). Se valida en el servidor: booleano estricto y al menos un equipo que compita. La marca sale de teamConfigs, nunca del mensaje del cliente.
+  - Reglas comunes en core/listener-teams.js (UMD ES5, también en tv.html).
+  - Los oyentes no entran en el ránking, el podio, el marcador en vivo, la media global ni la λ (competingScoreInputs); sus móviles lo indican y al final ven su pantalla de oyente, sin posición.
+  - Trivial: no tiran el dado (fuera de turnOrder) pero ganan insignias; si un oyente las completa se avisa (trivial-listener-completed, core/listener-notice.js) y la partida sigue. Clasificación con un apartado «Oyentes» en presentador y TV.
+  - Resultados guardados: los oyentes van al final de final_ranking con isListener y position null (ListenerStandings, TrivialTeamStandings); el CSV y el visor los muestran aparte. Nuevo hash CSP del visor.
+  - Textos en 10 idiomas; manuales del presentador y del jugador; AGENTS.md.
+  - Presentador: «Asigna un nombre y color…» y «PIN:» más legibles.
+- **fix(sockets):** registrar los fallos de los envíos diferidos de BroadcastOptimizer
+  - Los envíos con debounce no se esperaban: si fallaba el ránking en vivo (p. ej. Redis), quedaba una promesa rechazada sin capturar. En Jest tumbaba el test que estuviera corriendo (package-cipher). LiveRanking se carga al inicio del módulo, no dentro del temporizador.
+
+---
+
 ## 3.25.x
 
 ### 3.25.6 — 2026-12-29 · `v3.25.6`
