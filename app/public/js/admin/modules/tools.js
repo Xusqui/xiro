@@ -412,10 +412,10 @@ function setupFileUpload() {
     const fileSize = document.getElementById('fileSize');
     const removeFile = document.getElementById('removeFile');
 
-    // Prevenir comportamiento por defecto del drag & drop
+    // Solo en la zona: en body cortaba la propagación y dejaba muertas las zonas delegadas en document
+    // (imagen del enunciado, portada, opciones…) el resto de la sesión, y se sumaba en cada visita
     ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
         dropZone.addEventListener(eventName, preventDefaults, false);
-        document.body.addEventListener(eventName, preventDefaults, false);
     });
 
     function preventDefaults(e) {

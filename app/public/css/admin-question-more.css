@@ -63,6 +63,8 @@
 .xq-media-row__url { flex: 1; min-width: 0; color: #475569; font-family: var(--font-mono, monospace); font-size: 12px; overflow-wrap: anywhere; }
 .xq-media-preview { max-width: 100%; max-height: 12rem; margin: 8px auto 0; border-radius: 8px; }
 .xq-dropzone { display: grid; justify-items: center; gap: 8px; padding: 16px; border: 2px dashed #cbd5e1; border-radius: 12px; text-align: center; }
+/* .xq-btn--dashed se alinea a la izquierda en el resto del editor; dentro de la zona va centrado */
+.xq-dropzone .xq-btn { justify-self: center; }
 
 @media (prefers-reduced-motion: reduce) {
     .xq-more__summary, .xq-more__summary::after { transition: none; }
