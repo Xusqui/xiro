@@ -2,6 +2,9 @@
 
 ## 3.25.x
 
+### 3.25.5 — 2026-12-29 · `v3.25.5`
+- **feat(portada):** el panel del ID sustituye a la tarjeta Jugador
+
 ### 3.25.4 — 2026-12-29 · `v3.25.4`
 - **feat(admin):** errores de importación precisos y traducidos
   - El servidor manda los datos de cada fallo en fields[] (validation/error-facts.js): tipo, campo, valor, longitud, límites; también en los errores de .xirogame.
