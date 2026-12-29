@@ -20,6 +20,7 @@
     <script src="/js/core/word-cloud-render.js"></script>
     <script src="/js/results-viewer/word-cloud-section.js"></script>
     <script src="/js/results-viewer/decision-path-section.js"></script>
+    <script src="/js/results-viewer/listener-teams-section.js"></script>
 </head>
 
 <body>
@@ -102,7 +103,10 @@
                 return min + _t('xiro_results_viewer.duration.minutes_symbol', null, 'm') + ' ' + sec + _t('xiro_results_viewer.duration.seconds_symbol', null, 's');
             }
 
-            var ranking = (session.final_ranking || []).map(function (p, i) {
+            // Equipos «Oyente»: guardados al final, sin posición; van en su propia sección
+            var savedRanking = XiroListenerTeamsSection.splitSavedRanking(session.final_ranking);
+            var listeners = savedRanking.listeners.map(XiroListenerTeamsSection.fromSavedRow);
+            var ranking = savedRanking.ranked.map(function (p, i) {
                 return {
                     pos: String(i + 1),
                     name: p.name || '',
@@ -113,7 +117,7 @@
                 };
             });
             var isTeamGame = ranking.some(function (p) { return p.isTeam; });
-            var teamMemberCount = ranking.reduce(function (n, p) { return n + (p.members ? p.members.length : 0); }, 0);
+            var teamMemberCount = ranking.concat(savedRanking.listeners).reduce(function (n, p) { return n + (p.members ? p.members.length : 0); }, 0);
 
             var trivialMeta = (session.questions_snapshot && session.questions_snapshot.isTrivialMeta)
                 ? session.questions_snapshot : null;
@@ -186,9 +190,11 @@
 
             var wedges = [];
             if (trivialMeta && trivialMeta.playerWedges) {
-                for (var ri = 0; ri < ranking.length; ri++) {
-                    var cats = trivialMeta.playerWedges[ranking[ri].name] || [];
-                    wedges.push({ name: ranking[ri].name, cats: cats, total: String(cats.length) });
+                // Los oyentes también ganan insignias: salen después de los que compiten
+                var wedgeRows = ranking.concat(listeners);
+                for (var ri = 0; ri < wedgeRows.length; ri++) {
+                    var cats = trivialMeta.playerWedges[wedgeRows[ri].name] || [];
+                    wedges.push({ name: wedgeRows[ri].name, cats: cats, total: String(cats.length) });
                 }
             }
 
@@ -209,6 +215,7 @@
                     'Resultado': session.reason === 'completed' ? 'Completada' : 'Abandonada'
                 },
                 ranking: ranking,
+                listeners: listeners,
                 questions: questions,
                 playerAnswers: playerAnswers,
                 wordClouds: wordClouds,
@@ -228,7 +235,7 @@
             // Normalise line endings
             const lines = text.replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n');
             const data = {
-                meta: {}, ranking: [], questions: [], playerAnswers: [], wedges: [],
+                meta: {}, ranking: [], listeners: [], questions: [], playerAnswers: [], wedges: [],
                 isTrivial: false, categories: []
             };
 
@@ -259,6 +266,7 @@
 
                 // Section headers
                 if (line === 'RANKING FINAL') { mode = 'ranking'; continue; }
+                if (line === XiroListenerTeamsSection.CSV_TITLE) { mode = 'listeners'; continue; }
                 if (line === 'PREGUNTAS') { mode = 'questions'; continue; }
                 if (line === 'DETALLE POR PREGUNTA') { mode = 'detail'; continue; }
                 if (line === 'CATEGORÍAS OBTENIDAS') { mode = 'wedges'; data.isTrivial = true; continue; }
@@ -278,6 +286,8 @@
 
                 if (mode === 'ranking') {
                     data.ranking.push({ pos: cols[0], name: cols[1], score: cols[2] });
+                } else if (mode === 'listeners') {
+                    data.listeners.push(XiroListenerTeamsSection.fromCsvRow(cols));
                 } else if (mode === 'questions') {
                     data.questions.push({ n: cols[0], type: cols[1], text: cols[2], correct: cols[3] });
                 } else if (mode === 'path') {
@@ -357,6 +367,9 @@
                 sections.push(XiroDecisionPathSection.renderSection(data.decisionPath));
             } else {
                 sections.push(renderPodium(data));
+            }
+            if (data.listeners && data.listeners.length) {
+                sections.push(XiroListenerTeamsSection.renderSection(data.listeners));
             }
 
             // 3) Categorías Trivial

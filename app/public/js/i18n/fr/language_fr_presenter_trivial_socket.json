@@ -9,7 +9,9 @@
     "presenter.trivial.end_confirm_msg": "Si vous confirmez, le jeu se terminera et le podium s'affichera avec le classement actuel.",
     "presenter.trivial.end_confirm_yes": "Oui, terminer le jeu",
     "presenter.trivial.cancel": "Annuler",
-    "presenter.trivial.turn_label": "Tour : {turn}"
+    "presenter.trivial.turn_label": "Tour : {turn}",
+    "presenter.trivial.listeners_title": "Auditeurs",
+    "presenter.trivial.listener_completed": "{team} complète les 6 insignes (équipe auditrice) : la partie continue"
   },
   "literals": {
     "Bancos": "Banques"

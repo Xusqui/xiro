@@ -1000,6 +1000,38 @@ body {
     border-color: #0891b2
 }
 
+/* Equipos «Oyente»: casilla al nombrar los equipos y etiqueta en la sala de espera */
+.team-listener-option {
+    display: table-cell;
+    padding-left: 12px;
+    vertical-align: middle;
+    white-space: nowrap;
+    color: #fff;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer
+}
+
+.team-listener-checkbox {
+    width: 22px;
+    height: 22px;
+    margin: 0 6px 0 0;
+    vertical-align: middle;
+    cursor: pointer
+}
+
+.team-box-listener {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, .9);
+    color: #1e1b2e;
+    font-size: 12px;
+    text-transform: uppercase;
+    vertical-align: middle
+}
+
 .teams-lobby-grid {
     font-size: 0;
     margin: -7.5px

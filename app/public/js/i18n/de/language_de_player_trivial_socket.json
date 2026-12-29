@@ -11,6 +11,7 @@
     "player.trivial.moving_preparing": "Bewegen... Frage wird vorbereitet.",
     "player.trivial.moved_waiting": "bewegt. Warte auf Frage...",
     "player.trivial.turn_label": "Zug von",
-    "player.trivial.roll_again": "Nochmal würfeln…"
+    "player.trivial.roll_again": "Nochmal würfeln…",
+    "player.trivial.listener_completed": "{team} hat alle 6 Abzeichen (Zuhörerteam): Das Spiel geht weiter"
   }
 }

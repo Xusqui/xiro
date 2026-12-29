@@ -1,6 +1,8 @@
 {
   "keys": {
     "player.team.no_players": "Sense jugadors encara",
-    "player.team.waiting_start": "Esperant que el presentador iniciï el joc..."
+    "player.team.waiting_start": "Esperant que el presentador iniciï el joc...",
+    "player.team.listener_tag": "Oient · fora del rànquing",
+    "player.team.listener_notice": "El teu equip és oient: respons les preguntes, però no participes en el rànquing."
   }
 }

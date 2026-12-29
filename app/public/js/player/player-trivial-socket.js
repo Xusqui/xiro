@@ -194,6 +194,12 @@ export function registerTrivialPlayerSocketHandlers() {
         showTrivialWinnerScreen();
     });
 
+    // Equipo «Oyente» con las 6 insignias: no gana, solo se avisa
+    socket.on('trivial-listener-completed', ({ teamName }) => {
+        const message = _t('player.trivial.listener_completed', { team: teamName }, '{team} completa las 6 insignias (equipo oyente): la partida sigue');
+        window.XiroListenerNotice?.show(message);
+    });
+
     // trivial-token-update: wedge earned — nothing visible for the player beyond the waiting screen
     socket.on('trivial-token-update', data => {
         syncTrivialBadgesFromPayload(data);

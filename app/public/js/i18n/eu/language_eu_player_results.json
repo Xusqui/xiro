@@ -7,6 +7,8 @@
     "player.results.final_score": "Azken puntuazioa",
     "player.results.of_players": "{totalPlayers} jokalari artetik",
     "player.results.of_teams": "{totalTeams} talde artetik",
+    "player.results.listener_team": "Zure taldea entzulea zen",
+    "player.results.listener_no_ranking": "Erantzun duzue, baina ez zaudete sailkapenean.",
     "player.results.champion": "TXAPELDUNA!",
     "player.results.excellent": "Emaitza bikaina!",
     "player.results.great_job": "Lan ona!",

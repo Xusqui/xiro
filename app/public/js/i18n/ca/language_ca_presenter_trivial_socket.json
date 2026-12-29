@@ -9,7 +9,9 @@
     "presenter.trivial.end_confirm_msg": "Si confirmes, el joc finalitzarà i es mostrarà el podi amb la classificació actual.",
     "presenter.trivial.end_confirm_yes": "Sí, finalitzar el joc",
     "presenter.trivial.cancel": "Cancel·la",
-    "presenter.trivial.turn_label": "Torn: {turn}"
+    "presenter.trivial.turn_label": "Torn: {turn}",
+    "presenter.trivial.listeners_title": "Oients",
+    "presenter.trivial.listener_completed": "{team} completa les 6 insígnies (equip oient): la partida continua"
   },
   "literals": {
     "Bancos": "Bancs"

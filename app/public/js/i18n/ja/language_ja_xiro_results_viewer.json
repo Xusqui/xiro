@@ -98,6 +98,10 @@
     "xiro_results_viewer.decisions.how_no_votes": "投票なし・同じ行き先",
     "xiro_results_viewer.decisions.how_runoff": "同票：決選投票",
     "xiro_results_viewer.decisions.how_repeat": "投票なし：やり直し",
-    "xiro_results_viewer.decisions.how_presenter": "プレゼンター"
+    "xiro_results_viewer.decisions.how_presenter": "プレゼンター",
+    "xiro_results_viewer.listeners.title": "リスナー",
+    "xiro_results_viewer.listeners.note": "回答しましたが競争には参加しません：ランキング対象外",
+    "xiro_results_viewer.listeners.team": "チーム",
+    "xiro_results_viewer.listeners.score": "スコア"
   }
 }

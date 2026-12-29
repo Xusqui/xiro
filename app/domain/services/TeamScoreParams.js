@@ -9,6 +9,8 @@
  * podio daba λ = Infinity si había un equipo vacío.
  */
 
+const { competingTeams, listenerTeams } = require('../../public/js/core/listener-teams');
+
 /**
  * @param {Array<{players?: string[]}>} teams - Equipos de la partida
  * @param {Object<string, number>} scores - Puntuación individual por nickname
@@ -35,4 +37,20 @@ function teamScoreParams(teams = [], scores = {}, baseLambda = 0) {
     return { globalMean, lambda };
 }
 
-module.exports = { teamScoreParams };
+/**
+ * Equipos y puntuaciones que cuentan para el marcador: sin los equipos «Oyente» ni los puntos
+ * de sus jugadores, para que un oyente no cambie la media global ni la λ de los que compiten.
+ * Los jugadores sin equipo siguen contando, como hasta ahora.
+ * @param {Array<{players?: string[], isListener?: boolean}>} teams - Equipos de la partida
+ * @param {Object<string, number>} scores - Puntuación individual por nickname
+ * @returns {{teams: Array<Object>, scores: Object<string, number>}}
+ */
+function competingScoreInputs(teams = [], scores = {}) {
+    const listenerNicknames = new Set(listenerTeams(teams).flatMap(team => team.players || []));
+    const competingScores = Object.fromEntries(
+        Object.entries(scores || {}).filter(([nickname]) => !listenerNicknames.has(nickname))
+    );
+    return { teams: competingTeams(teams), scores: competingScores };
+}
+
+module.exports = { teamScoreParams, competingScoreInputs };

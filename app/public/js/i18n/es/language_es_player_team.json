@@ -1,6 +1,8 @@
 {
   "keys": {
     "player.team.no_players": "Sin jugadores aún",
-    "player.team.waiting_start": "Esperando a que el presentador inicie el juego..."
+    "player.team.waiting_start": "Esperando a que el presentador inicie el juego...",
+    "player.team.listener_tag": "Oyente · fuera del ránking",
+    "player.team.listener_notice": "Tu equipo es oyente: contestas las preguntas, pero no participas en el ránking."
   }
 }

@@ -5,7 +5,7 @@
 
 const GameModeStrategy = require('./GameModeStrategy');
 const { roundScore, calculateTeamScore } = require('../services/GameUtils');
-const { teamScoreParams } = require('../services/TeamScoreParams');
+const { teamScoreParams, competingScoreInputs } = require('../services/TeamScoreParams');
 const runtimeConfig = require('../../config/runtime-config');
 const { getJustification, getCorrectAnswerText } = require('../services/ScoringService');
 const logger = require('../../config/logger');
@@ -175,16 +175,18 @@ class TeamGameMode extends GameModeStrategy {
         // Misma fórmula que el marcador en vivo y el podio final (media ajustada
         // por tamaño de equipo), no la suma: con equipos desiguales la suma
         // favorece al equipo más grande y daría otra clasificación.
+        // Los equipos «Oyente» no compiten: fuera del ránking y de la media global
+        const { teams, scores: competingScores } = competingScoreInputs(teamConfig.teams, scores);
         const { globalMean, lambda } = teamScoreParams(
-            teamConfig.teams,
-            scores,
+            teams,
+            competingScores,
             runtimeConfig.get('TEAM_SCORE_LAMBDA')
         );
 
-        return teamConfig.teams
+        return teams
             .map(team => ({
                 team: team.name,
-                score: calculateTeamScore(team, scores, globalMean, lambda)
+                score: calculateTeamScore(team, competingScores, globalMean, lambda)
             }))
             .sort((a, b) => b.score - a.score);
     }

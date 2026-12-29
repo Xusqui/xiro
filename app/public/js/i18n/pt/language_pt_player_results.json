@@ -7,6 +7,8 @@
     "player.results.final_score": "Pontuação final",
     "player.results.of_players": "de {totalPlayers} jogadores",
     "player.results.of_teams": "de {totalTeams} equipas",
+    "player.results.listener_team": "Sua equipe era ouvinte",
+    "player.results.listener_no_ranking": "Vocês responderam, mas não participam do ranking.",
     "player.results.champion": "CAMPEÃO!",
     "player.results.excellent": "Resultado excelente!",
     "player.results.great_job": "Ótimo trabalho!",

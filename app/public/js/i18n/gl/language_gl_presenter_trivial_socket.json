@@ -9,7 +9,9 @@
     "presenter.trivial.end_confirm_msg": "Se confirmas, o xogo finalizará e mostrarase o podio coa clasificación actual.",
     "presenter.trivial.end_confirm_yes": "Si, finalizar o xogo",
     "presenter.trivial.cancel": "Cancelar",
-    "presenter.trivial.turn_label": "Quenda: {turn}"
+    "presenter.trivial.turn_label": "Quenda: {turn}",
+    "presenter.trivial.listeners_title": "Ouvintes",
+    "presenter.trivial.listener_completed": "{team} completa as 6 insignias (equipo ouvinte): a partida continúa"
   },
   "literals": {
     "Bancos": "Bancos"

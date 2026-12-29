@@ -1,6 +1,8 @@
 {
   "keys": {
     "player.team.no_players": "まだプレイヤーがいません",
-    "player.team.waiting_start": "プレゼンターがゲームを開始するのを待っています..."
+    "player.team.waiting_start": "プレゼンターがゲームを開始するのを待っています...",
+    "player.team.listener_tag": "リスナー・ランキング対象外",
+    "player.team.listener_notice": "あなたのチームはリスナーです。質問には回答しますが、ランキングには入りません。"
   }
 }

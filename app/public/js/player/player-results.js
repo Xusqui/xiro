@@ -8,6 +8,7 @@ import './player-results-message-logic.js?v=20260922172926';
 import { resetSessionState } from './player-state.js?v=20260922172926';
 import { escapeHtml } from '../core/sanitize.js?v=20260922172926';
 import { showsPathSummary } from './player-decision.js?v=20261217120000';
+import { listenerFinalScreenHtml } from './player-listener-final.js?v=20261229120000';
 
 function getPlayerResultsMessageLogic() {
     const fallback = {
@@ -120,6 +121,11 @@ export function registerResultsEvents() {
         console.log('🏆 Posición final recibida:', data);
         // Juego con decisiones: sin puntos ni posición, se queda el resumen del camino
         if (showsPathSummary()) return;
+        // Equipo «Oyente»: fuera del ránking, sin posición ni medalla
+        if (data.isListener) {
+            document.body.innerHTML = _tHtml(listenerFinalScreenHtml({ teamName: data.teamName, translate: _t, escapeHtml }));
+            return;
+        }
 
         // Determinar medalla y color según posición
         let medal = '';

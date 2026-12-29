@@ -10,8 +10,9 @@ const { getRedisClient } = require('../../config/redis');
 const SessionStore = require('../../services/SessionStore');
 const { saveGameSession } = require('../../services/db/game-session.service');
 const trivialGameState = require('../services/TrivialGameState');
-const { buildTrivialRanking, buildTrivialQuestionsSnapshot } = require('../services/TrivialEndGameService');
+const { buildTrivialSavedRanking, buildTrivialQuestionsSnapshot } = require('../services/TrivialEndGameService');
 const { calculateFinalRanking } = require('./RankingCalculator');
+const { appendListenerStandings } = require('../../domain/services/ListenerStandings');
 const { buildQuestionsSnapshot, mergeRedisPlayerAnswers, mergeCanonicalScores } = require('./SessionSnapshot');
 const logger = require('../../config/logger');
 
@@ -35,17 +36,18 @@ async function loadSharedState(roomId) {
     }
 }
 
-/** Ranking y resumen de preguntas: Trivial ordena por cuñas y resume categorías en vez de preguntas. */
+/** Ranking para guardar y resumen de preguntas: Trivial ordena por cuñas y resume categorías en vez de preguntas. */
 async function buildRankingAndQuestions(roomId, game, scores, teamConfig) {
     if (!game.isTrivial) {
         return {
-            ranking: calculateFinalRanking({ ...game, scores }, teamConfig),
+            // Los equipos «Oyente» se guardan aparte, después del ránking y sin posición
+            ranking: appendListenerStandings(calculateFinalRanking({ ...game, scores }, teamConfig), teamConfig, scores),
             questionsSnapshot: buildQuestionsSnapshot(game)
         };
     }
     const state = await trivialGameState.getTrivialState(roomId);
     if (!state) return { ranking: [], questionsSnapshot: [] };
-    return { ranking: buildTrivialRanking(state, scores), questionsSnapshot: buildTrivialQuestionsSnapshot(state) };
+    return { ranking: buildTrivialSavedRanking(state, scores), questionsSnapshot: buildTrivialQuestionsSnapshot(state) };
 }
 
 function countPlayers(game, scores) {

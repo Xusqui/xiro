@@ -9,7 +9,9 @@
     "presenter.trivial.end_confirm_msg": "Bermatzen baduzu, jokoa amaituko da eta podioa erakutsiko da uneko sailkapenarekin.",
     "presenter.trivial.end_confirm_yes": "Bai, jokoa amaitu",
     "presenter.trivial.cancel": "Utzi",
-    "presenter.trivial.turn_label": "Txanda: {turn}"
+    "presenter.trivial.turn_label": "Txanda: {turn}",
+    "presenter.trivial.listeners_title": "Entzuleak",
+    "presenter.trivial.listener_completed": "{team} taldeak 6 intsigniak osatu ditu (talde entzulea): partidak jarraitzen du"
   },
   "literals": {
     "Bancos": "Bankuak"

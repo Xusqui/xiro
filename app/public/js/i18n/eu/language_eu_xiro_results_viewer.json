@@ -98,6 +98,10 @@
     "xiro_results_viewer.decisions.how_no_votes": "Botorik ez, helmuga bera",
     "xiro_results_viewer.decisions.how_runoff": "Berdinketa: bigarren bozketa",
     "xiro_results_viewer.decisions.how_repeat": "Botorik ez: errepikatu zen",
-    "xiro_results_viewer.decisions.how_presenter": "Aurkezlea"
+    "xiro_results_viewer.decisions.how_presenter": "Aurkezlea",
+    "xiro_results_viewer.listeners.title": "Entzuleak",
+    "xiro_results_viewer.listeners.note": "Erantzun dute, baina ez dute lehiatzen: sailkapenetik kanpo",
+    "xiro_results_viewer.listeners.team": "Taldea",
+    "xiro_results_viewer.listeners.score": "Puntuazioa"
   }
 }

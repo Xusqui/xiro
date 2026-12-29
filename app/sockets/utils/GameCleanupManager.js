@@ -7,6 +7,7 @@
 const { decrementGames } = require('../../state/metrics');
 const { removeAdapter } = require('../../domain/state/GameStateAdapter');
 const { roomPresenterMap } = require('../../state/globalState');
+const { listenerTeams } = require('../../public/js/core/listener-teams');
 const logger = require('../../config/logger');
 
 async function sendTeamFinalPositions({ io, roomId, ranking, teamConfig }) {
@@ -38,6 +39,29 @@ async function sendTeamFinalPositions({ io, roomId, ranking, teamConfig }) {
         } else {
             logger.warn(`No se encontró configuración para equipo: ${team.name}`);
         }
+    });
+
+    sendListenerFinalNotices({ io, socketByNickname, teamConfig });
+}
+
+/**
+ * Los equipos «Oyente» no están en el ránking: sus jugadores reciben la misma señal de fin,
+ * marcada como oyente y sin posición, para que el móvil no se quede esperando.
+ * @param {{ io: Object, socketByNickname: Map, teamConfig: Object }} params
+ */
+function sendListenerFinalNotices({ io, socketByNickname, teamConfig }) {
+    listenerTeams(teamConfig.teams).forEach(team => {
+        (team.players || []).forEach(playerNick => {
+            const playerSocket = socketByNickname.get(playerNick);
+            if (!playerSocket) return;
+            io.to(playerSocket.id).emit('player-final-position', {
+                isTeam: true,
+                isListener: true,
+                teamName: team.name,
+                nickname: team.name,
+                position: null
+            });
+        });
     });
 }
 

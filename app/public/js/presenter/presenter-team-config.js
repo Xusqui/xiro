@@ -7,6 +7,7 @@ import { mostrarLobbyMain } from './presenter-utils.js?v=20260922172926';
 import { setPin, setIsTeamMode, setTeamConfig } from './presenter-state.js?v=20260922172926';
 import { mostrarModalMensaje } from '../shared/modal.js?v=20260922172926';
 import { iniciarLobby } from './presenter-lobby-init.js?v=20260922172926';
+import { listenerCheckboxHtml, readListenerFlag, noCompetingTeamWarning } from './presenter-team-listener.js?v=20261229120000';
 
 let uiSettingsRefreshPromise = null;
 
@@ -142,7 +143,7 @@ export function mostrarConfiguracionEquipos(selectedPin) {
                 <img src="/images/logo.svg" alt="XiRo!" style="width: clamp(180px, 35vw, 400px);">
             </div>
             <h1 class="text-5xl font-black italic text-white mb-3 uppercase">Configurar Equipos</h1>
-            <p class="text-slate-400 text-xl mb-8">PIN: <span class="font-mono bg-plum-600 text-white px-4 py-2 rounded-lg">${selectedPin}</span></p>
+            <p class="text-slate-100 text-xl mb-8">PIN: <span class="font-mono bg-plum-600 text-white px-4 py-2 rounded-lg">${selectedPin}</span></p>
             
             <div class="bg-slate-800 p-8 rounded-3xl shadow-2xl max-w-4xl w-full mb-6">
                 <label class="text-white font-bold text-xl mb-4 block">¿Cuántos equipos?</label>
@@ -181,7 +182,7 @@ export async function seleccionarNumEquipos(numTeams, selectedPin) {
                 <img src="/images/logo.svg" alt="XiRo!" style="width: clamp(180px, 35vw, 400px);">
             </div>
             <h1 class="text-5xl font-black italic text-white mb-3 uppercase">Nombra los ${numTeams} Equipos</h1>
-            <p class="text-slate-400 text-xl mb-8">Asigna un nombre y color a cada equipo</p>
+            <p class="text-slate-100 text-xl mb-8">Asigna un nombre y color a cada equipo</p>
             
             <div class="bg-slate-800 p-8 rounded-3xl shadow-2xl max-w-4xl w-full mb-6">
                 <div id="teams-form" class="space-y-6">
@@ -206,6 +207,7 @@ export async function seleccionarNumEquipos(numTeams, selectedPin) {
                 )
                 .join('')}
                             </select>
+                            ${listenerCheckboxHtml(i)}
                         </div>
                     `
     ).join('')}
@@ -261,9 +263,16 @@ export function confirmarEquipos(numTeams, selectedPin) {
             colorName: colorObj.name,
             bg: colorObj.bg,
             hover: colorObj.hover,
+            isListener: readListenerFlag(i),
             players: [],
             score: 0
         });
+    }
+
+    const listenerWarning = noCompetingTeamWarning(teams);
+    if (listenerWarning) {
+        mostrarModalMensaje(listenerWarning.title, listenerWarning.message, 'warning');
+        return;
     }
 
     console.log('✅ Equipos configurados:', teams);

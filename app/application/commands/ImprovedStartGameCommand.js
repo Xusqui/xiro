@@ -20,6 +20,7 @@ const { claimGameStart, releaseGameStart } = require('../../sockets/utils/GameSt
 const { decisionLaunchProblem } = require('../helpers/DecisionLaunchCheck');
 const { startDecisionGame } = require('../../domain/services/DecisionPathEngine');
 const sessionStore = require('../../services/SessionStore');
+const { competingTeams } = require('../../public/js/core/listener-teams');
 const logger = require('../../config/logger');
 const { buildGameState, persistStartTimestamps, initializeExpectedCounters, startStateMachine, emitGameStarted } = require('./GameStartSetup');
 
@@ -84,7 +85,11 @@ class ImprovedStartGameCommand extends Command {
             return null;
         }
 
-        return teamConfig.teams.find(team => !Array.isArray(team.players) || team.players.length === 0) || null;
+        // Un equipo «Oyente» puede empezar vacío: no compite, así que no hace falta que tenga jugadores
+        return (
+            competingTeams(teamConfig.teams).find(team => !Array.isArray(team.players) || team.players.length === 0) ||
+            null
+        );
     }
 
     _emptyTeamFailure(emptyTeam) {

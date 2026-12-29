@@ -131,7 +131,7 @@ window.TVApp.Teams = (function () {
                 html +=
                     '<option value="' + TEAM_COLORS[j].value + '"' + selected + '>' + TEAM_COLORS[j].name + '</option>';
             }
-            html += '</select></div>';
+            html += '</select>' + listenerCheckboxHtml(i) + '</div>';
         }
         html +=
             '</div><button data-tv-action="teams-confirm" data-num-teams="' +
@@ -145,6 +145,24 @@ window.TVApp.Teams = (function () {
             '" class="btn btn-secondary" style="margin-left:10px">Volver</button></div>';
         getEl('main-container').innerHTML = _tHtml(html);
         clearCache();
+    }
+
+    /** Casilla «Oyente» (desmarcada): el equipo contesta, pero no entra en el ránking. */
+    function listenerCheckboxHtml(i) {
+        return (
+            '<label for="team-listener-' +
+            i +
+            '" class="team-listener-option"><input type="checkbox" id="team-listener-' +
+            i +
+            '" class="team-listener-checkbox"><span>' +
+            _t('presenter.team.listener', null, 'Oyente') +
+            '</span></label>'
+        );
+    }
+
+    function isListenerChecked(i) {
+        var checkbox = getEl('team-listener-' + i);
+        return !!checkbox && checkbox.checked === true;
     }
 
     function isValidTeamName(name, pattern, minLen, maxLen) {
@@ -194,9 +212,24 @@ window.TVApp.Teams = (function () {
                 colorName: colorObj.name,
                 bg: colorObj.bg,
                 border: colorObj.border,
+                isListener: isListenerChecked(i),
                 players: [],
                 score: 0
             });
+        }
+        // Sin core/listener-teams.js la TV no bloquea: el servidor ya rechaza que todos sean oyentes
+        var listenerRules = window.XiroListenerTeams;
+        if (listenerRules && !listenerRules.hasCompetingTeam(teams)) {
+            showTvModal(
+                _t('presenter.team.no_competing_title', null, 'Ningún equipo compite'),
+                _t(
+                    'presenter.team.no_competing_message',
+                    null,
+                    'Al menos un equipo debe competir: desmarca «Oyente» en alguno.'
+                ),
+                'warning'
+            );
+            return;
         }
         state.isTeamMode = true;
         state.teamConfig = { teams: teams };
@@ -205,6 +238,15 @@ window.TVApp.Teams = (function () {
             selectedPin.toUpperCase() +
             '&mode=teams&teams=' +
             encodeURIComponent(JSON.stringify(teams));
+    }
+
+    function listenerBadgeHtml(team) {
+        if (team.isListener !== true) return '';
+        return (
+            '<span data-team-listener class="team-box-listener">' +
+            _t('presenter.team.listener', null, 'Oyente') +
+            '</span>'
+        );
     }
 
     function renderTeamLobby() {
@@ -218,7 +260,8 @@ window.TVApp.Teams = (function () {
             var team = state.teamConfig.teams[i];
             html +=
                 '<div class="team-box" style="background-color:' + team.bg + ';border:3px solid ' + team.border + '">';
-            html += '<div class="team-box-header">' + escapeHtml(team.name) + '</div><div class="team-box-players">';
+            html += '<div class="team-box-header">' + escapeHtml(team.name) + listenerBadgeHtml(team) + '</div>';
+            html += '<div class="team-box-players">';
             if (team.players && team.players.length > 0) {
                 for (var j = 0; j < team.players.length; j++) {
                     html += '<div class="team-player-item">' + escapeHtml(team.players[j]) + '</div>';

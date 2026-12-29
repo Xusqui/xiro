@@ -98,6 +98,10 @@
     "xiro_results_viewer.decisions.how_no_votes": "Aucun vote, même destination",
     "xiro_results_viewer.decisions.how_runoff": "Égalité : second vote",
     "xiro_results_viewer.decisions.how_repeat": "Aucun vote : répété",
-    "xiro_results_viewer.decisions.how_presenter": "Présentateur"
+    "xiro_results_viewer.decisions.how_presenter": "Présentateur",
+    "xiro_results_viewer.listeners.title": "Auditeurs",
+    "xiro_results_viewer.listeners.note": "Ils ont répondu mais ne sont pas en compétition : hors classement",
+    "xiro_results_viewer.listeners.team": "Équipe",
+    "xiro_results_viewer.listeners.score": "Score"
   }
 }

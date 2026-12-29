@@ -11,6 +11,7 @@
     "player.trivial.moving_preparing": "Movent... Preparant pregunta.",
     "player.trivial.moved_waiting": "mogut. Esperant pregunta...",
     "player.trivial.turn_label": "Torn de",
-    "player.trivial.roll_again": "Torna a tirar…"
+    "player.trivial.roll_again": "Torna a tirar…",
+    "player.trivial.listener_completed": "{team} completa les 6 insígnies (equip oient): la partida continua"
   }
 }

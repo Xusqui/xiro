@@ -313,6 +313,8 @@ window.TrivialShared = window.TrivialShared || {};
 
         for (var i = 0; i < teams.length; i++) {
             var team = teams[i];
+            // Equipo «Oyente»: no tira el dado, no tiene ficha (removeStale quita la que hubiera)
+            if (team.isListener === true) continue;
             var teamName = team.name;
             var color = team.color || '#888';
             var safeId = 'token-' + teamName.replace(/[^a-zA-Z0-9]/g, '_');

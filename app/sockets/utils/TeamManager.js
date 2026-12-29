@@ -3,7 +3,7 @@
  */
 
 const { calculateTeamScore } = require('../../services/game.logic');
-const { teamScoreParams } = require('../../domain/services/TeamScoreParams');
+const { teamScoreParams, competingScoreInputs } = require('../../domain/services/TeamScoreParams');
 const runtimeConfig = require('../../config/runtime-config');
 const { resolveTeamRevealCorrectness, resolveTeamRevealCorrectAnswer } = require('./NumericTeamRevealHelper');
 const { hasAnsweredCurrentRound, claimTeamReveal } = require('./TeamRevealHelper');
@@ -414,18 +414,19 @@ async function notifyTeamWaitingFallback(team, game, io, sPin) {
 function addTeamScoresToPayload(payload, teamConfig, scores = {}) {
     if (!teamConfig) return;
 
-    const teams = teamConfig.teams || [];
+    // Los equipos «Oyente» no compiten: fuera del marcador y de la media global
+    const { teams, scores: competingScores } = competingScoreInputs(teamConfig.teams || [], scores);
     // Misma λ (la configurable del admin) que el podio final, para que el marcador
     // en vivo y el ranking final coincidan
     const { globalMean, lambda: effectiveLambda } = teamScoreParams(
         teams,
-        scores,
+        competingScores,
         runtimeConfig.get('TEAM_SCORE_LAMBDA')
     );
 
     payload.teamScores = teams.map(team => ({
         name: team.name,
-        score: calculateTeamScore(team, scores, globalMean, effectiveLambda),
+        score: calculateTeamScore(team, competingScores, globalMean, effectiveLambda),
         color: team.color
     }));
     logger.debug('Enviando puntajes de equipos al presentador:', payload.teamScores);

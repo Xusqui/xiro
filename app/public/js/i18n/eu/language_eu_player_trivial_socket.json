@@ -11,6 +11,7 @@
     "player.trivial.moving_preparing": "Mugitzen... Galdera prestatzen.",
     "player.trivial.moved_waiting": "mugitu da. Galderaren zain...",
     "player.trivial.turn_label": "Txanda:",
-    "player.trivial.roll_again": "Berriz bota…"
+    "player.trivial.roll_again": "Berriz bota…",
+    "player.trivial.listener_completed": "{team} taldeak 6 intsigniak osatu ditu (talde entzulea): partidak jarraitzen du"
   }
 }

@@ -6,6 +6,7 @@
 import { socket } from './player-socket-config.js?v=20260922172926';
 import { getPin, getSessionId, getNickname, getTeamMode } from './player-state.js?v=20260922172926';
 import { escapeHtml } from '../core/sanitize.js?v=20260922172926';
+import { listenerTagHtml, listenerNoticeHtml } from './player-team-listener-view.js?v=20261229120000';
 
 // ===== COLORES DE EQUIPOS =====
 
@@ -51,6 +52,7 @@ export function mostrarSeleccionEquipo() {
         : _t('player.team.no_players', null, 'Sin jugadores aún')
 }
             </div>
+            ${listenerTagHtml(team, _t)}
         </button>
     `
         )
@@ -102,6 +104,7 @@ export function seleccionarEquipo(teamIndex) {
                 <p class="team-info-label">Ahora eres parte de</p>
                 <h3 class="team-info-name">${escapeHtml(team.name.toUpperCase())}</h3>
             </div>
+            ${listenerNoticeHtml(team, _t)}
             <p class="waiting-text">${_t('player.team.waiting_start', null, 'Esperando a que el presentador inicie el juego...')}</p>
             <button data-player-action="salir-lobby" class="btn-danger">
                 🚪 SALIR DEL JUEGO

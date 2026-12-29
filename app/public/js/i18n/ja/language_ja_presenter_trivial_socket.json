@@ -9,7 +9,9 @@
     "presenter.trivial.end_confirm_msg": "確認すると、ゲームが終了し現在の順位でポディウムが表示されます。",
     "presenter.trivial.end_confirm_yes": "はい、ゲームを終了",
     "presenter.trivial.cancel": "キャンセル",
-    "presenter.trivial.turn_label": "ターン: {turn}"
+    "presenter.trivial.turn_label": "ターン: {turn}",
+    "presenter.trivial.listeners_title": "リスナー",
+    "presenter.trivial.listener_completed": "{team} が6つのバッジをそろえました（リスナーチーム）。ゲームは続きます"
   },
   "literals": {
     "Bancos": "バンク"

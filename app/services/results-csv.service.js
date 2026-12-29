@@ -17,7 +17,30 @@ function appendMetadataLines(lines, session) {
     lines.push('');
 }
 
-function appendRankingLines(lines, ranking) {
+/** Título de la sección de oyentes; el visor (listener-teams-section.js) lee el mismo. */
+const LISTENERS_SECTION_TITLE = 'OYENTES (FUERA DEL RANKING)';
+
+function isListenerRow(row) {
+    return row?.isListener === true;
+}
+
+function rowScore(row) {
+    return row.scoreLabel || `${row.pts ?? row.score ?? 0}`;
+}
+
+/** Equipos «Oyente»: aparte, sin posición; sin oyentes no hay sección. */
+function appendListenerLines(lines, ranking) {
+    const listeners = ranking.filter(isListenerRow);
+    if (listeners.length === 0) return;
+    lines.push(LISTENERS_SECTION_TITLE);
+    lines.push('Equipo;Puntuación');
+    listeners.forEach(row => lines.push(`${escapeCsv(row.name)};${escapeCsv(rowScore(row))}`));
+    lines.push('');
+}
+
+function appendRankingLines(lines, savedRanking) {
+    const ranking = savedRanking.filter(row => !isListenerRow(row));
+
     lines.push('RANKING FINAL');
     if (ranking[0]?.isTeam) {
         lines.push('Posición;Equipo;Puntuación');
@@ -26,10 +49,10 @@ function appendRankingLines(lines, ranking) {
     }
 
     ranking.forEach((player, i) => {
-        const score = player.scoreLabel || `${player.pts ?? player.score ?? 0}`;
-        lines.push(`${i + 1};${escapeCsv(player.name)};${escapeCsv(score)}`);
+        lines.push(`${i + 1};${escapeCsv(player.name)};${escapeCsv(rowScore(player))}`);
     });
     lines.push('');
+    appendListenerLines(lines, savedRanking);
 }
 
 function resolveQuestionsContext(session) {

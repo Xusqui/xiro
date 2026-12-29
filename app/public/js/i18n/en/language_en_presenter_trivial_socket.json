@@ -9,7 +9,9 @@
     "presenter.trivial.end_confirm_msg": "If you confirm, the game will end and the podium will be shown with the current standings.",
     "presenter.trivial.end_confirm_yes": "Yes, end game",
     "presenter.trivial.cancel": "Cancel",
-    "presenter.trivial.turn_label": "Turn: {turn}"
+    "presenter.trivial.turn_label": "Turn: {turn}",
+    "presenter.trivial.listeners_title": "Listeners",
+    "presenter.trivial.listener_completed": "{team} completes the 6 wedges (listener team): the game goes on"
   },
   "literals": {
     "Bancos": "Banks"

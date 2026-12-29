@@ -1,6 +1,8 @@
 {
   "keys": {
     "player.team.no_players": "Noch keine Spieler",
-    "player.team.waiting_start": "Warte darauf, dass der Presenter das Spiel startet..."
+    "player.team.waiting_start": "Warte darauf, dass der Presenter das Spiel startet...",
+    "player.team.listener_tag": "Zuhörer · nicht in der Rangliste",
+    "player.team.listener_notice": "Dein Team ist Zuhörerteam: Du beantwortest die Fragen, kommst aber nicht in die Rangliste."
   }
 }

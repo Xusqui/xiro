@@ -7,6 +7,8 @@
     "player.results.final_score": "Final score",
     "player.results.of_players": "out of {totalPlayers} players",
     "player.results.of_teams": "out of {totalTeams} teams",
+    "player.results.listener_team": "Your team was a listener team",
+    "player.results.listener_no_ranking": "You answered, but you are not in the ranking.",
     "player.results.champion": "CHAMPION!",
     "player.results.excellent": "Excellent result!",
     "player.results.great_job": "Great job!",

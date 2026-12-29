@@ -7,6 +7,8 @@
     "player.results.final_score": "Endpunktzahl",
     "player.results.of_players": "von {totalPlayers} Spielern",
     "player.results.of_teams": "von {totalTeams} Teams",
+    "player.results.listener_team": "Dein Team war Zuhörerteam",
+    "player.results.listener_no_ranking": "Ihr habt mitgeantwortet, seid aber nicht in der Rangliste.",
     "player.results.champion": "CHAMPION!",
     "player.results.excellent": "Hervorragendes Ergebnis!",
     "player.results.great_job": "Großartige Arbeit!",

@@ -127,6 +127,14 @@ window.TVApp.TrvSocket = (function () {
             Highlights.showTrivialWinnerOverlay(data.ranking);
         });
 
+        // Equipo «Oyente» con las 6 insignias: no gana, solo se avisa
+        socket.on('trivial-listener-completed', function (data) {
+            if (!window.XiroListenerNotice) return;
+            window.XiroListenerNotice.show(
+                _t('presenter.trivial.listener_completed', { team: data.teamName }, '{team} completa las 6 insignias (equipo oyente): la partida sigue')
+            );
+        });
+
         socket.on('trivial-token-update', function (data) {
             if (data.players) State.updateTrivialPlayers(data.players);
             if (data.teamTokens || data.players) State.updateTrivialTokens(data.teamTokens, data.players);

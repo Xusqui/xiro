@@ -78,8 +78,14 @@ function playerChipHtml(nickname) {
     return `<div class="avatar-card team-chip" data-nickname="${safeNick}"><div data-avatar-of="${safeNick}">${safeNick}</div></div>`;
 }
 
+// Equipo «Oyente»: contesta, pero no entra en el ránking
+function listenerBadgeHtml(team) {
+    if (!team || team.isListener !== true) return '';
+    return `<span class="team-card-listener">${escapeHtml(_t('presenter.team.listener', null, 'Oyente'))}</span>`;
+}
+
 /**
- * HTML de la tarjeta de un equipo: nombre, número de jugadores y un chip por jugador.
+ * HTML de la tarjeta de un equipo: nombre, etiqueta «Oyente» si lo es, número de jugadores y un chip por jugador.
  * @param {{name: string, color: string, players: string[]}} team - Equipo del teamConfig
  * @returns {string} HTML con todo el texto escapado
  */
@@ -91,6 +97,7 @@ export function teamCardHtml(team) {
     return `<article class="team-card ${colorClass}">
         <header class="team-card-head">
             <h3 class="team-card-name">${escapeHtml(String(team.name || '').toUpperCase())}</h3>
+            ${listenerBadgeHtml(team)}
             <span class="team-card-count">${playersLabel(players.length)}</span>
         </header>
         <div class="team-card-players">${chips}</div>

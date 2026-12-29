@@ -9,7 +9,9 @@
     "presenter.trivial.end_confirm_msg": "Wenn du bestätigst, endet das Spiel und das Podium wird mit dem aktuellen Spielstand angezeigt.",
     "presenter.trivial.end_confirm_yes": "Ja, Spiel beenden",
     "presenter.trivial.cancel": "Abbrechen",
-    "presenter.trivial.turn_label": "Zug: {turn}"
+    "presenter.trivial.turn_label": "Zug: {turn}",
+    "presenter.trivial.listeners_title": "Zuhörer",
+    "presenter.trivial.listener_completed": "{team} hat alle 6 Abzeichen (Zuhörerteam): Das Spiel geht weiter"
   },
   "literals": {
     "Bancos": "Banken"

@@ -7,6 +7,8 @@
     "player.results.final_score": "最终得分",
     "player.results.of_players": "共{totalPlayers}名玩家",
     "player.results.of_teams": "共{totalTeams}支队伍",
+    "player.results.listener_team": "你的队伍是旁听队",
+    "player.results.listener_no_ranking": "你们参与了答题，但不计入排名。",
     "player.results.champion": "冠军！",
     "player.results.excellent": "优秀成绩！",
     "player.results.great_job": "干得好！",

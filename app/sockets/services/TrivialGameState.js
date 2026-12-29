@@ -10,6 +10,7 @@
 const { getRedisClient } = require('../../config/redis');
 const logger = require('../../config/logger');
 const { buildBoardGraph } = require('./TrivialBoardGraph');
+const { competingTeamNames } = require('../../public/js/core/listener-teams');
 
 const REDIS_PREFIX = 'trivial:state:';
 const REDIS_TTL = 60 * 60 * 4; // 4 hours
@@ -57,17 +58,16 @@ function _newPlayer(teamName, categoryCount) {
     return { position: 'center', token: new Array(categoryCount).fill(false), teamName };
 }
 
-// Team mode: turn order is team names
+// Team mode: turn order is team names. Los equipos «Oyente» no tiran el dado (fuera del orden
+// de turnos), pero sus jugadores siguen en la partida para contestar y ganar insignias.
 function _buildTeamRoster(teams, categoryCount) {
     const players = {};
-    const turnOrder = [];
     teams.forEach(team => {
         team.players.forEach(nick => {
             players[nick] = _newPlayer(team.name, categoryCount);
         });
-        turnOrder.push(team.name);
     });
-    return { players, turnOrder };
+    return { players, turnOrder: competingTeamNames(teams) };
 }
 
 // Individual mode: turn order is player nicknames (lobbyPlayersMap is an Array of nickname strings)

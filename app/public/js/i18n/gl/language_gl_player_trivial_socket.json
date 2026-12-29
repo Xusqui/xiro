@@ -11,6 +11,7 @@
     "player.trivial.moving_preparing": "Movendo... Preparando pregunta.",
     "player.trivial.moved_waiting": "moveuse. Esperando pregunta...",
     "player.trivial.turn_label": "Quenda de",
-    "player.trivial.roll_again": "Volve a tirar…"
+    "player.trivial.roll_again": "Volve a tirar…",
+    "player.trivial.listener_completed": "{team} completa as 6 insignias (equipo ouvinte): a partida continúa"
   }
 }

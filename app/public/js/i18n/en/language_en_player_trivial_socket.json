@@ -11,6 +11,7 @@
     "player.trivial.moving_preparing": "Moving... Preparing question.",
     "player.trivial.moved_waiting": "moved. Waiting for question...",
     "player.trivial.turn_label": "Turn of",
-    "player.trivial.roll_again": "Roll again…"
+    "player.trivial.roll_again": "Roll again…",
+    "player.trivial.listener_completed": "{team} completes the 6 wedges (listener team): the game goes on"
   }
 }

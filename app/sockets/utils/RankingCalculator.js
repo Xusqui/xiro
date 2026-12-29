@@ -7,27 +7,29 @@
 
 const { roundScore } = require('../../domain/services/ScoringService');
 const { calculateTeamScore } = require('../../services/game.logic');
-const { teamScoreParams } = require('../../domain/services/TeamScoreParams');
+const { teamScoreParams, competingScoreInputs } = require('../../domain/services/TeamScoreParams');
 const runtimeConfig = require('../../config/runtime-config');
 const logger = require('../../config/logger');
 
 function rankTeams(game, teamConfig, debugEnabled) {
-    // Team ranking with adaptive formula (same parameters as the live scoreboard)
+    // Team ranking with adaptive formula (same parameters as the live scoreboard).
+    // Los equipos «Oyente» no compiten: fuera del ránking y de la media global.
+    const { teams, scores } = competingScoreInputs(teamConfig.teams, game.scores);
     const scoreLambda = runtimeConfig.get('TEAM_SCORE_LAMBDA');
-    const { globalMean, lambda: effectiveLambda } = teamScoreParams(teamConfig.teams, game.scores, scoreLambda);
+    const { globalMean, lambda: effectiveLambda } = teamScoreParams(teams, scores, scoreLambda);
 
     if (debugEnabled) {
         logger.debug('[DEBUG] Team scoring parameters:', {
-            teamSizes: teamConfig.teams.map(t => t.players?.length || 0),
+            teamSizes: teams.map(t => t.players?.length || 0),
             TEAM_SCORE_LAMBDA: scoreLambda,
             globalMean,
             effectiveLambda
         });
     }
 
-    return teamConfig.teams
+    return teams
         .map(team => {
-            const teamScore = calculateTeamScore(team, game.scores, globalMean, effectiveLambda);
+            const teamScore = calculateTeamScore(team, scores, globalMean, effectiveLambda);
             if (debugEnabled) {
                 logger.debug('[DEBUG] Team score calculated:', {
                     teamName: team.name,

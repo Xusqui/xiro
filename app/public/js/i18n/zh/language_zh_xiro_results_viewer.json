@@ -98,6 +98,10 @@
     "xiro_results_viewer.decisions.how_no_votes": "无人投票，目的地相同",
     "xiro_results_viewer.decisions.how_runoff": "平票：第二次投票",
     "xiro_results_viewer.decisions.how_repeat": "无人投票：重新投票",
-    "xiro_results_viewer.decisions.how_presenter": "主持人"
+    "xiro_results_viewer.decisions.how_presenter": "主持人",
+    "xiro_results_viewer.listeners.title": "旁听",
+    "xiro_results_viewer.listeners.note": "已作答，但不参与比赛：不计入排名",
+    "xiro_results_viewer.listeners.team": "队伍",
+    "xiro_results_viewer.listeners.score": "得分"
   }
 }

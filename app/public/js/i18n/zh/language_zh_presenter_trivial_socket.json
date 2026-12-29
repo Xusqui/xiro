@@ -9,7 +9,9 @@
     "presenter.trivial.end_confirm_msg": "确认后，游戏将结束，并显示当前排名的领奖台。",
     "presenter.trivial.end_confirm_yes": "是，结束游戏",
     "presenter.trivial.cancel": "取消",
-    "presenter.trivial.turn_label": "轮到: {turn}"
+    "presenter.trivial.turn_label": "轮到: {turn}",
+    "presenter.trivial.listeners_title": "旁听队",
+    "presenter.trivial.listener_completed": "{team} 集齐了 6 枚徽章（旁听队）：游戏继续"
   },
   "literals": {
     "Bancos": "题库"

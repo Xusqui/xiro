@@ -98,6 +98,10 @@
     "xiro_results_viewer.decisions.how_no_votes": "Keine Stimmen, gleiches Ziel",
     "xiro_results_viewer.decisions.how_runoff": "Gleichstand: Stichwahl",
     "xiro_results_viewer.decisions.how_repeat": "Keine Stimmen: wiederholt",
-    "xiro_results_viewer.decisions.how_presenter": "Moderator"
+    "xiro_results_viewer.decisions.how_presenter": "Moderator",
+    "xiro_results_viewer.listeners.title": "Zuhörer",
+    "xiro_results_viewer.listeners.note": "Sie haben geantwortet, nehmen aber nicht am Wettbewerb teil: nicht in der Rangliste",
+    "xiro_results_viewer.listeners.team": "Team",
+    "xiro_results_viewer.listeners.score": "Punktzahl"
   }
 }

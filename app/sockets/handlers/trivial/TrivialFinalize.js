@@ -31,6 +31,7 @@ const { sendFinalPositions } = require('../../utils/GameCleanupManager');
 const { clearGameTimer, activeGames } = require('../../../state/globalState');
 const { saveGameSession } = require('../../../services/db/game-session.service');
 const { countSessionPlayers } = require('../../utils/SessionPlayerCount');
+const { trivialListenerRows } = require('../../services/TrivialTeamStandings');
 const { getRedisClient } = require('../../../config/redis');
 const { bestEffort } = require('../../../services/best-effort');
 const logger = require('../../../config/logger');
@@ -132,7 +133,7 @@ async function mergeAnswersAndStartTime(roomId, game) {
     return { mergedAnswers, redisStartTime };
 }
 
-async function persistTrivialSession({ io, roomId, pin, ranking, mergedAnswers, startedAt, state }) {
+async function persistTrivialSession({ io, roomId, pin, ranking, mergedAnswers, startedAt, state, scores }) {
     const sessionId = await saveGameSession({
         pin,
         sessionId: roomId,
@@ -145,7 +146,8 @@ async function persistTrivialSession({ io, roomId, pin, ranking, mergedAnswers, 
         }),
         questionCount: Object.keys(mergedAnswers).length,
         reason: 'completed',
-        finalRanking: ranking,
+        // Los equipos «Oyente» se guardan aparte, después del ránking y sin posición
+        finalRanking: [...ranking, ...trivialListenerRows(state, scores)],
         questionsSnapshot: buildQuestionsSnapshot(state),
         playerAnswers: mergedAnswers,
         // El ID de sesión (TRIVIA-NNNN) no dice qué tablero era: el ránking «Más jugados» lo necesita
@@ -185,7 +187,8 @@ async function finalizeTrivialGame({ io, roomId, ranking, teamConfig = null }) {
             ranking,
             mergedAnswers,
             startedAt: trivialStart,
-            state
+            state,
+            scores: game?.scores || {}
         });
     } catch (err) {
         logger.error('TrivialFinalize: no se pudo persistir sesión', { error: err.message });

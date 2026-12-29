@@ -927,3 +927,22 @@ body:has(#btn-empezar) .stage-player-score {
     color: #94a3b8;
     font-size: 0.7em;
 }
+
+/* Equipos «Oyente»: aparte, bajo la clasificación, sin número de posición */
+.trv-listeners {
+    margin-top: 0.4em;
+    padding-top: 0.5em;
+    border-top: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.trv-listeners-title {
+    margin: 0 0 0.4em;
+    color: #cbd5e1;
+    font-size: clamp(0.8rem, 1vw, 1.3rem);
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.trv-listeners .trv-standing-pos:empty {
+    display: none;
+}

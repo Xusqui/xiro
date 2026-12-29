@@ -22,6 +22,8 @@ const { saveGameSession } = require('../../services/db/game-session.service');
 const { countSessionPlayers } = require('../utils/SessionPlayerCount');
 const { getRedisClient } = require('../../config/redis');
 const { bestEffort } = require('../../services/best-effort');
+const { competingTeams } = require('../../public/js/core/listener-teams');
+const { countWedges, wedgesLabel, trivialTeamEntry, trivialListenerRows } = require('./TrivialTeamStandings');
 const logger = require('../../config/logger');
 
 function clearRoomTimer(roomId) {
@@ -125,7 +127,7 @@ function buildTeamConfigAdapter(state) {
     return null;
 }
 
-async function persistTrivialSession({ io, roomId, pin, ranking, state, mergedAnswers, startedAt }) {
+async function persistTrivialSession({ io, roomId, pin, ranking, savedRanking, state, mergedAnswers, startedAt }) {
     const sessionId = await saveGameSession({
         pin,
         sessionId: roomId,
@@ -138,7 +140,7 @@ async function persistTrivialSession({ io, roomId, pin, ranking, state, mergedAn
         }),
         questionCount: Object.keys(mergedAnswers).length,
         reason: 'manual',
-        finalRanking: ranking,
+        finalRanking: savedRanking,
         questionsSnapshot: buildTrivialQuestionsSnapshot(state),
         playerAnswers: mergedAnswers,
         // El ID de sesión (TRIVIA-NNNN) no dice qué tablero era: el ránking «Más jugados» lo necesita
@@ -148,15 +150,6 @@ async function persistTrivialSession({ io, roomId, pin, ranking, state, mergedAn
     if (sessionId) {
         io.to(roomId + ':presenter').emit('results-ready', { sessionId });
     }
-}
-
-/**
- * Returns how many wedges (filled tokens) a player has.
- * @param {Array<boolean>} token
- */
-function countWedges(token) {
-    if (!Array.isArray(token)) return 0;
-    return token.filter(Boolean).length;
 }
 
 /**
@@ -177,18 +170,20 @@ function buildTrivialRanking(state, scores) {
     return _buildIndividualRanking(state, scores);
 }
 
+/**
+ * Ránking para guardar en los resultados: el final y, aparte, los equipos «Oyente»
+ * (sin posición, con sus puntos e insignias).
+ * @param {Object} state - TrivialGameState
+ * @param {Object} scores - { [nickname]: number }
+ * @returns {Array<Object>}
+ */
+function buildTrivialSavedRanking(state, scores) {
+    return [...buildTrivialRanking(state, scores), ...trivialListenerRows(state, scores)];
+}
+
 function _buildTeamRanking(state, scores) {
-    const entries = state.teamConfig.teams.map(team => {
-        const token = state.teamTokens?.[team.name] || [];
-        const memberPts = (team.players || []).map(nick => scores[nick] || 0);
-        const avgPts =
-            memberPts.length > 0 ? Math.round((memberPts.reduce((a, b) => a + b, 0) / memberPts.length) * 10) / 10 : 0;
-        // Miembros con sus puntos: el visor de resultados los usa para el desglose del equipo.
-        const members = (team.players || [])
-            .map(nick => ({ name: nick, pts: scores[nick] || 0 }))
-            .sort((a, b) => b.pts - a.pts);
-        return { name: team.name, wedges: countWedges(token), pts: avgPts, isTeam: true, color: team.color, members };
-    });
+    // Los equipos «Oyente» no compiten: fuera del ránking aunque tengan insignias
+    const entries = competingTeams(state.teamConfig.teams).map(team => trivialTeamEntry(state, team, scores));
     entries.sort((a, b) => b.wedges - a.wedges || b.pts - a.pts);
 
     const wedgeFreq = {};
@@ -197,8 +192,7 @@ function _buildTeamRanking(state, scores) {
     });
     return entries.map((p, i) => {
         const tied = wedgeFreq[p.wedges] > 1;
-        const noun = p.wedges !== 1 ? 'Categorías' : 'Categoría';
-        const scoreLabel = tied ? `${p.wedges} ${noun} · ${p.pts} pts` : `${p.wedges} ${noun}`;
+        const scoreLabel = tied ? `${wedgesLabel(p.wedges)} · ${p.pts} pts` : wedgesLabel(p.wedges);
         return {
             name: p.name,
             pts: p.pts,
@@ -226,8 +220,7 @@ function _buildIndividualRanking(state, scores) {
     });
     return entries.map((p, i) => {
         const tied = wedgeFreq[p.wedges] > 1;
-        const noun = p.wedges !== 1 ? 'Categorías' : 'Categoría';
-        const scoreLabel = tied ? `${p.wedges} ${noun} · ${p.pts} pts` : `${p.wedges} ${noun}`;
+        const scoreLabel = tied ? `${wedgesLabel(p.wedges)} · ${p.pts} pts` : wedgesLabel(p.wedges);
         return { name: p.name, pts: p.pts, position: i + 1, isTeam: false, scoreLabel };
     });
 }
@@ -272,6 +265,7 @@ async function endTrivialGame({ roomId, io }) {
             roomId,
             pin,
             ranking,
+            savedRanking: [...ranking, ...trivialListenerRows(state, scores)],
             state,
             mergedAnswers,
             startedAt: trivialStart
@@ -295,4 +289,4 @@ async function endTrivialGame({ roomId, io }) {
     logger.info('TrivialEndGameService: cleanup done', { roomId });
 }
 
-module.exports = { buildTrivialRanking, buildTrivialQuestionsSnapshot, endTrivialGame };
+module.exports = { buildTrivialRanking, buildTrivialSavedRanking, buildTrivialQuestionsSnapshot, endTrivialGame };

@@ -98,6 +98,10 @@
     "xiro_results_viewer.decisions.how_no_votes": "No votes, same destination",
     "xiro_results_viewer.decisions.how_runoff": "Tie: second vote",
     "xiro_results_viewer.decisions.how_repeat": "No votes: repeated",
-    "xiro_results_viewer.decisions.how_presenter": "Presenter"
+    "xiro_results_viewer.decisions.how_presenter": "Presenter",
+    "xiro_results_viewer.listeners.title": "Listeners",
+    "xiro_results_viewer.listeners.note": "They answered but do not compete: not in the ranking",
+    "xiro_results_viewer.listeners.team": "Team",
+    "xiro_results_viewer.listeners.score": "Score"
   }
 }

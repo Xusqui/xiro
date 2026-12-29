@@ -11,6 +11,7 @@
     "player.trivial.moving_preparing": "移动中... 正在准备问题。",
     "player.trivial.moved_waiting": "已移动。等待问题...",
     "player.trivial.turn_label": "轮到",
-    "player.trivial.roll_again": "再次投掷…"
+    "player.trivial.roll_again": "再次投掷…",
+    "player.trivial.listener_completed": "{team} 集齐了 6 枚徽章（旁听队）：游戏继续"
   }
 }

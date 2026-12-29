@@ -9,7 +9,9 @@
     "presenter.trivial.end_confirm_msg": "Se confirmar, o jogo terminará e o pódio será mostrado com a classificação atual.",
     "presenter.trivial.end_confirm_yes": "Sim, terminar o jogo",
     "presenter.trivial.cancel": "Cancelar",
-    "presenter.trivial.turn_label": "Vez: {turn}"
+    "presenter.trivial.turn_label": "Vez: {turn}",
+    "presenter.trivial.listeners_title": "Ouvintes",
+    "presenter.trivial.listener_completed": "{team} completa as 6 insígnias (equipe ouvinte): a partida continua"
   },
   "literals": {
     "Bancos": "Bancos"

@@ -20,7 +20,8 @@ const { runGameIntro } = require('../utils/GameIntroManager');
 const dbService = require('../../services/db');
 const trivialState = require('../services/TrivialGameState');
 const { buildBoardGraph, getReachablePositions, getCategoryForPosition } = require('../services/TrivialBoardGraph');
-const { activeGames } = require('../../state/globalState');
+const { activeGames, teamConfigs } = require('../../state/globalState');
+const { competingTeams, isListenerTeam } = require('../../public/js/core/listener-teams');
 const { SCORING } = require('../../config/game-constants');
 const { getRedisClient } = require('../../config/redis');
 
@@ -167,13 +168,35 @@ function findEmptyTeam(isTeamMode, teamConfig) {
         return null;
     }
 
-    return teamConfig.teams.find(team => !Array.isArray(team.players) || team.players.length === 0) || null;
+    // Un equipo «Oyente» puede empezar vacío: no compite ni tira el dado
+    return (
+        competingTeams(teamConfig.teams).find(team => !Array.isArray(team.players) || team.players.length === 0) ||
+        null
+    );
+}
+
+/**
+ * Copia la marca «Oyente» de la configuración que guardó el servidor al abrir la sala
+ * (join-presenter-lobby, ya validada): el mensaje trivial-start no puede marcar ni desmarcar oyentes.
+ * @param {string} roomId - ID de sesión
+ * @param {Object|null} teamConfig - Configuración de equipos del mensaje (con los jugadores de cada equipo)
+ * @returns {Object|null} Copia con isListener en cada equipo, o la recibida si no hay equipos
+ */
+function withServerListenerFlags(roomId, teamConfig) {
+    if (!teamConfig || !Array.isArray(teamConfig.teams)) return teamConfig;
+    const serverTeams = teamConfigs?.get(roomId)?.teams || [];
+    const listenerNames = new Set(serverTeams.filter(isListenerTeam).map(team => team.name));
+    return {
+        ...teamConfig,
+        teams: teamConfig.teams.map(team => ({ ...team, isListener: listenerNames.has(team.name) }))
+    };
 }
 
 function createStartHandler({ io, lobbyPlayers }) {
     return async function handleStart(socket, data) {
         try {
-            const { roomId, isTeamMode, teamConfig } = data || {};
+            const { roomId, isTeamMode } = data || {};
+            const teamConfig = withServerListenerFlags(String(roomId), data?.teamConfig);
 
             // Solo el presentador de la sala (también TV y mando remoto) puede arrancar:
             // si no, cualquier jugador podría reiniciar una partida en curso.

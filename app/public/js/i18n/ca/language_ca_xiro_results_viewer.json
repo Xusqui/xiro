@@ -98,6 +98,10 @@
     "xiro_results_viewer.decisions.how_no_votes": "Sense vots, mateix destí",
     "xiro_results_viewer.decisions.how_runoff": "Empat: segona votació",
     "xiro_results_viewer.decisions.how_repeat": "Sense vots: es va repetir",
-    "xiro_results_viewer.decisions.how_presenter": "Presentador"
+    "xiro_results_viewer.decisions.how_presenter": "Presentador",
+    "xiro_results_viewer.listeners.title": "Oients",
+    "xiro_results_viewer.listeners.note": "Van respondre, però no competeixen: fora del rànquing",
+    "xiro_results_viewer.listeners.team": "Equip",
+    "xiro_results_viewer.listeners.score": "Puntuació"
   }
 }

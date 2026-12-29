@@ -123,20 +123,25 @@ window.TVApp.TrvLayout = (function () {
         var bg = card.active ? 'rgba(234,179,8,0.18)' : 'rgba(51,65,85,0.5)';
         var border = card.active ? 'rgba(234,179,8,0.5)' : 'transparent';
         var html =
-            '<div style="border-radius:10px;padding:10px 12px;background:' +
+            '<div data-trv-card="' +
+            escapeHtml(card.name) +
+            '" style="border-radius:10px;padding:10px 12px;background:' +
             bg +
             ';border:2px solid ' +
             border +
             ';margin-bottom:10px">';
         html += '<div style="display:flex;align-items:center;margin-bottom:8px">';
-        html +=
-            '<span style="width:28px;height:28px;border-radius:50%;background:' +
-            card.badgeBg +
-            ';color:' +
-            card.badgeColor +
-            ';font-size:15px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;margin-right:8px">' +
-            card.position +
-            '</span>';
+        // Equipo oyente: fuera del ránking, sin número de posición
+        if (card.position !== null) {
+            html +=
+                '<span data-trv-position style="width:28px;height:28px;border-radius:50%;background:' +
+                card.badgeBg +
+                ';color:' +
+                card.badgeColor +
+                ';font-size:15px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;margin-right:8px">' +
+                card.position +
+                '</span>';
+        }
         html +=
             '<span style="color:#fff;font-size:20px;font-weight:700;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0">' +
             escapeHtml(card.name) +
@@ -186,28 +191,56 @@ window.TVApp.TrvLayout = (function () {
         return tokens;
     }
 
+    function teamCardHtml(state, players, categories, team, position) {
+        return scoreCardHtml({
+            active: team.name === state.currentTurn,
+            badgeBg: team.color || '#888',
+            badgeColor: '#fff',
+            position: position,
+            name: team.name,
+            wedges: wedgesHtml(teamTokens(state, team, players), categories),
+            members: (team.players || [])
+                .map(function (member) {
+                    return escapeHtml(member);
+                })
+                .join(', ')
+        });
+    }
+
+    /** Apartado «Oyentes»: equipos que contestan, con sus insignias, pero fuera del ránking. */
+    function listenerCardsHtml(state, players, categories, teams) {
+        if (teams.length === 0) return '';
+        var html =
+            '<div data-trv-listeners style="margin-top:6px;padding-top:8px;border-top:2px solid rgba(255,255,255,0.2)">';
+        html +=
+            '<div style="color:#cbd5e1;font-size:16px;font-weight:800;text-transform:uppercase;margin-bottom:8px">' +
+            _t('presenter.trivial.listeners_title', null, 'Oyentes') +
+            '</div>';
+        for (var i = 0; i < teams.length; i++) {
+            html += teamCardHtml(state, players, categories, teams[i], null);
+        }
+        return html + '</div>';
+    }
+
+    /** Equipos oyentes (wantListeners) o los que compiten; sin depender de core/listener-teams.js. */
+    function teamsByListener(teams, wantListeners) {
+        var picked = [];
+        for (var i = 0; i < teams.length; i++) {
+            if ((teams[i].isListener === true) === wantListeners) picked.push(teams[i]);
+        }
+        return picked;
+    }
+
     function teamCardsHtml(state, players, categories, turnOrder) {
         var teams = resolveTeams(state, players);
+        var competing = teamsByListener(teams, false);
         var html = '';
-        for (var i = 0; i < teams.length; i++) {
-            var team = teams[i];
-            var position = turnOrder.indexOf(team.name) + 1;
+        for (var i = 0; i < competing.length; i++) {
+            var position = turnOrder.indexOf(competing[i].name) + 1;
             if (position <= 0) position = i + 1;
-            html += scoreCardHtml({
-                active: team.name === state.currentTurn,
-                badgeBg: team.color || '#888',
-                badgeColor: '#fff',
-                position: position,
-                name: team.name,
-                wedges: wedgesHtml(teamTokens(state, team, players), categories),
-                members: (team.players || [])
-                    .map(function (member) {
-                        return escapeHtml(member);
-                    })
-                    .join(', ')
-            });
+            html += teamCardHtml(state, players, categories, competing[i], position);
         }
-        return html;
+        return html + listenerCardsHtml(state, players, categories, teamsByListener(teams, true));
     }
 
     function playerCardsHtml(state, players, categories, turnOrder) {

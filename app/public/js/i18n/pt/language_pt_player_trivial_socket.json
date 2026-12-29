@@ -11,6 +11,7 @@
     "player.trivial.moving_preparing": "Movendo... Preparando pergunta.",
     "player.trivial.moved_waiting": "moveu. Aguardando pergunta...",
     "player.trivial.turn_label": "Vez de",
-    "player.trivial.roll_again": "Role novamente…"
+    "player.trivial.roll_again": "Role novamente…",
+    "player.trivial.listener_completed": "{team} completa as 6 insígnias (equipe ouvinte): a partida continua"
   }
 }

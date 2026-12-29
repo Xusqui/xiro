@@ -5,6 +5,23 @@
 
 const Joi = require('joi');
 const { LIMITS, pinSchema, sessionIdSchema, nicknameSchema, uuidSchema, teamNameSchema } = require('./primitives');
+const { hasCompetingTeam } = require('../public/js/core/listener-teams');
+
+// Configuración de equipos que envía el HOST. isListener marca un equipo «Oyente» (contesta,
+// pero no cuenta para el ránking): debe competir al menos uno o no habría ránking ni ganador.
+const teamConfigSchema = Joi.object({
+    teams: Joi.array()
+        .items(
+            Joi.object({
+                name: teamNameSchema.required(),
+                color: Joi.string().required(),
+                isListener: Joi.boolean().strict().default(false)
+            })
+        )
+        .required()
+        .custom((teams, helpers) => (hasCompetingTeam(teams) ? teams : helpers.error('teams.noCompetingTeam')))
+        .messages({ 'teams.noCompetingTeam': 'Al menos un equipo debe competir (no puede ser oyente)' })
+});
 
 // Join lobby
 const joinLobbySchema = Joi.object({
@@ -22,16 +39,7 @@ const joinLobbySchema = Joi.object({
     // server-side against the stored presenter secret.
     sessionSecret: Joi.string().allow('').optional(),
     isTeamMode: Joi.boolean().optional(), // Modo equipos (solo para HOST)
-    teamConfig: Joi.object({
-        teams: Joi.array()
-            .items(
-                Joi.object({
-                    name: teamNameSchema.required(),
-                    color: Joi.string().required()
-                })
-            )
-            .required()
-    }).optional() // Configuración de equipos (solo para HOST)
+    teamConfig: teamConfigSchema.optional() // Configuración de equipos (solo para HOST)
 })
     .or('pin', 'sessionId') // Al menos uno debe estar presente
     .messages({
@@ -50,16 +58,7 @@ const joinPresenterLobbySchema = Joi.object({
     isTeamMode: Joi.boolean().optional(),
     // Modo solitario (standalone.html): solo etiqueta la partida en «Juegos en curso» del admin
     isStandalone: Joi.boolean().optional(),
-    teamConfig: Joi.object({
-        teams: Joi.array()
-            .items(
-                Joi.object({
-                    name: teamNameSchema.required(),
-                    color: Joi.string().required()
-                })
-            )
-            .required()
-    }).optional()
+    teamConfig: teamConfigSchema.optional()
 })
     .or('pin', 'sessionId')
     .messages({

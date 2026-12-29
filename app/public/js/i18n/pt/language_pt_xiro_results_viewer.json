@@ -98,6 +98,10 @@
     "xiro_results_viewer.decisions.how_no_votes": "Sem votos, mesmo destino",
     "xiro_results_viewer.decisions.how_runoff": "Empate: segunda votação",
     "xiro_results_viewer.decisions.how_repeat": "Sem votos: repetida",
-    "xiro_results_viewer.decisions.how_presenter": "Apresentador"
+    "xiro_results_viewer.decisions.how_presenter": "Apresentador",
+    "xiro_results_viewer.listeners.title": "Ouvintes",
+    "xiro_results_viewer.listeners.note": "Responderam, mas não competem: fora do ranking",
+    "xiro_results_viewer.listeners.team": "Equipe",
+    "xiro_results_viewer.listeners.score": "Pontuação"
   }
 }

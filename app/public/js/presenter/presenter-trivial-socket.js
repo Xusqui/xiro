@@ -132,26 +132,30 @@ function refreshPlayerScores(state) {
         }
         if (!teamCfg?.teams?.length) return; // nothing to show yet
 
-        panel.innerHTML = teamCfg.teams
-            .map((team, idx) => {
-                const teamName = team.name;
-                const color = team.color || '#888';
-                // Use state.teamTokens if available; otherwise fall back to the
-                // union of individual player tokens (for legacy state shape)
-                const rawTokens =
-                    state.teamTokens?.[teamName] || (team.players?.[0] && players?.[team.players[0]]?.token) || [];
-                const members = (team.players || []).map(member => escapeHtml(member)).join(', ');
-                const pos = turnOrder.indexOf(teamName) + 1 || idx + 1;
-                return standingRowHtml({
-                    pos,
-                    posColor: color,
-                    name: teamName,
-                    isTurn: teamName === currentTurn,
-                    wedges: wedgesHtml(rawTokens, categories),
-                    members
-                });
-            })
-            .join('');
+        const teamRow = (team, idx, isListener) => {
+            const teamName = team.name;
+            const color = team.color || '#888';
+            // Use state.teamTokens if available; otherwise fall back to the
+            // union of individual player tokens (for legacy state shape)
+            const rawTokens =
+                state.teamTokens?.[teamName] || (team.players?.[0] && players?.[team.players[0]]?.token) || [];
+            const members = (team.players || []).map(member => escapeHtml(member)).join(', ');
+            // Oyente: fuera del ránking, sin número de posición
+            const pos = isListener ? '' : turnOrder.indexOf(teamName) + 1 || idx + 1;
+            return standingRowHtml({
+                pos,
+                posColor: color,
+                name: teamName,
+                isTurn: teamName === currentTurn,
+                wedges: wedgesHtml(rawTokens, categories),
+                members
+            });
+        };
+        const { competingTeams, listenerTeams } = window.XiroListenerTeams;
+        const listenerRows = listenerTeams(teamCfg.teams).map((team, idx) => teamRow(team, idx, true));
+        panel.innerHTML =
+            competingTeams(teamCfg.teams).map((team, idx) => teamRow(team, idx, false)).join('') +
+            listenerStandingsHtml(listenerRows);
         return;
     }
 
@@ -181,6 +185,19 @@ function wedgesHtml(tokens, categories) {
             return `<span class="trv-wedge${filled ? ' is-filled' : ''}" style="background:${col};color:${col}"></span>`;
         })
         .join('');
+}
+
+/** Equipo «Oyente» con las 6 insignias: no gana, la partida sigue; solo se avisa. */
+function announceListenerCompleted({ teamName }) {
+    const fallback = '{team} completa las 6 insignias (equipo oyente): la partida sigue';
+    window.XiroListenerNotice?.show(_t('presenter.trivial.listener_completed', { team: teamName }, fallback));
+}
+
+/** Apartado «Oyentes» bajo la clasificación: equipos que contestan pero no compiten. */
+function listenerStandingsHtml(rows) {
+    if (!rows.length) return '';
+    const title = escapeHtml(_t('presenter.trivial.listeners_title', null, 'Oyentes'));
+    return `<section class="trv-listeners"><h3 class="trv-listeners-title">${title}</h3>${rows.join('')}</section>`;
 }
 
 /** Fila de la clasificación (jugador o equipo) en la columna del escenario. */
@@ -301,6 +318,8 @@ export function registerTrivialSocketHandlers() {
         updateBoardHighlights([], null);
         showTrivialWinnerOverlay(ranking);
     });
+
+    socket.on('trivial-listener-completed', announceListenerCompleted);
 
     // trivial-token-update: wedges earned mid-game — refresh the scores panel
     socket.on('trivial-token-update', data => {

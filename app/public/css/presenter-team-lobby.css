@@ -173,3 +173,36 @@
         grid-template-rows: repeat(var(--team-rows, 1), minmax(0, 1fr));
     }
 }
+
+/* Equipos «Oyente»: etiqueta en la tarjeta del lobby y casilla en «Nombra los equipos» */
+.team-card-listener {
+    flex: none;
+    padding: 0.15em 0.55em;
+    border-radius: 9999px;
+    background: rgb(255 255 255 / 0.9);
+    color: #1e1b2e;
+    font-size: clamp(0.65rem, 5cqi, 0.95rem);
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.team-listener-option {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Casilla del panel admin (checkbox.css): su verde apenas se ve sobre el formulario oscuro */
+.team-listener-option .xiro-checkbox {
+    --checkbox-color: #e2e8f0;
+    --checkbox-color-on: #a3e635;
+    --checkbox-size: 2rem;
+}
+
+.team-listener-label {
+    color: #fff;
+    font-size: 1.125rem;
+    font-weight: 700;
+    cursor: pointer;
+}

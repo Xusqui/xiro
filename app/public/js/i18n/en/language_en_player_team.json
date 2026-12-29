@@ -1,6 +1,8 @@
 {
   "keys": {
     "player.team.no_players": "No players yet",
-    "player.team.waiting_start": "Waiting for the presenter to start the game..."
+    "player.team.waiting_start": "Waiting for the presenter to start the game...",
+    "player.team.listener_tag": "Listener · not in the ranking",
+    "player.team.listener_notice": "Your team is a listener team: you answer the questions, but you are not in the ranking."
   }
 }

@@ -22,6 +22,7 @@ const {
     mergeCanonicalScores
 } = require('../../sockets/utils/SessionSnapshot');
 const { calculateMaxPossibleScore } = require('../../domain/services/MaxScoreCalculator');
+const { appendListenerStandings } = require('../../domain/services/ListenerStandings');
 const { buildPathSummary, buildPathEnding, snapshotPlayedPath } = require('../../domain/services/DecisionPathSummary');
 const { reserveGameEnd, markGameEndDone } = require('../../sockets/utils/EndGameClaim');
 const { sendFinalPositions, cleanupGame } = require('../../sockets/utils/GameCleanupManager');
@@ -117,6 +118,7 @@ class EndGameUseCase {
         roomId,
         game,
         ranking,
+        savedRanking,
         reason,
         questionsSnapshot,
         mergedPlayerAnswers,
@@ -137,7 +139,7 @@ class EndGameUseCase {
             playerCount: this._countPlayers(game, ranking),
             questionCount: questionsSnapshot.length,
             reason,
-            finalRanking: ranking,
+            finalRanking: savedRanking,
             questionsSnapshot,
             playerAnswers: mergedPlayerAnswers
         })
@@ -315,7 +317,7 @@ class EndGameUseCase {
         return { ranking, maxPossibleScore };
     }
 
-    async _persistEndedSession({ roomId, game, playedPath, ranking, reason, io }) {
+    async _persistEndedSession({ roomId, game, playedPath, ranking, teamConfig, reason, io }) {
         const questionsSnapshot = buildQuestionsSnapshot(playedPath);
         const { mergedPlayerAnswers, redisStartTime, redisDbSessionId } = await this._loadRedisEndGameSnapshot(
             roomId,
@@ -325,6 +327,8 @@ class EndGameUseCase {
             roomId,
             game,
             ranking,
+            // Los equipos «Oyente» se guardan aparte, después del ránking y sin posición
+            savedRanking: appendListenerStandings(ranking, teamConfig, game.scores),
             reason,
             questionsSnapshot,
             mergedPlayerAnswers,
@@ -390,7 +394,7 @@ class EndGameUseCase {
 
             const teamConfig = runtime.teamConfigs?.get(roomId);
             const { ranking, maxPossibleScore } = this._computeFinalRanking(game, teamConfig);
-            await this._persistEndedSession({ roomId, game, playedPath, ranking, reason, io });
+            await this._persistEndedSession({ roomId, game, playedPath, ranking, teamConfig, reason, io });
 
             logger.info(`EndGameUseCase: Limpiando timer de partida: ${roomId}`);
             clearGameTimer(roomId);
