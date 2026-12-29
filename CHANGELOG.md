@@ -2,6 +2,9 @@
 
 ## 3.25.x
 
+### 3.25.6 — 2026-12-29 · `v3.25.6`
+- **admin(fix):** Corregir error de arrastrar y soltar en el formulario de añadir un banco de preguntas nuevo
+
 ### 3.25.5 — 2026-12-29 · `v3.25.5`
 - **feat(portada):** el panel del ID sustituye a la tarjeta Jugador
 
