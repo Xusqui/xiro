@@ -43,7 +43,18 @@
 /* Pregunta en el móvil: la imagen es lo que se toca */
 #hs-question {
     cursor: crosshair;
-    touch-action: manipulation;
+}
+
+/* Los gestos los gestiona player-zoom-gestures.js, no el zoom del navegador */
+#hs-gesture-area {
+    touch-action: none;
+}
+
+/* Capa con la imagen y la chincheta: se amplía dentro del escenario, que la recorta */
+.hs-zoom-layer {
+    position: relative;
+    -webkit-transform-origin: 0 0;
+    transform-origin: 0 0;
 }
 
 #hs-question .hs-stage__img {

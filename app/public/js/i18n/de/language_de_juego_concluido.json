@@ -2,6 +2,6 @@
   "keys": {
     "game_concluded.page.title": "XiRo! - Spiel abgeschlossen",
     "game_concluded.hero.heading": "Spiel vorbei",
-    "game_concluded.hero.message": "Sie können dieses Fenster schließen."
+    "game_concluded.hero.message": "Dieses Fenster schließt sich in wenigen Sekunden von selbst. Bleibt es geöffnet, können Sie es schließen."
   }
 }

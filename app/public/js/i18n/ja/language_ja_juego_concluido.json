@@ -2,6 +2,6 @@
   "keys": {
     "game_concluded.page.title": "シロ！ - ゲームが完了しました",
     "game_concluded.hero.heading": "ゲームオーバー",
-    "game_concluded.hero.message": "このウィンドウは閉じても構いません。"
+    "game_concluded.hero.message": "このウィンドウは数秒後に自動で閉じます。開いたままの場合は、閉じても構いません。"
   }
 }

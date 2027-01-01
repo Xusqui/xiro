@@ -2,6 +2,6 @@
   "keys": {
     "presenter_finished.page.title": "XIRÔ ! - Jeu terminé",
     "presenter_finished.hero.heading": "Jeu terminé par le présentateur",
-    "presenter_finished.hero.message": "Vous pouvez fermer cette fenêtre."
+    "presenter_finished.hero.message": "Cette fenêtre se fermera toute seule dans quelques secondes. Si elle reste ouverte, vous pouvez la fermer."
   }
 }

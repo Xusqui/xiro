@@ -6,6 +6,7 @@ const runtimeConfig = require('../../config/runtime-config');
 const EventBus = require('../../domain/events/EventBus');
 const { PlayerDisconnectedEvent } = require('../../domain/events/GameEvents');
 const { applyTeamMembership, emitLocalTeamUpdate } = require('../utils/TeamMembershipSync');
+const { scheduleAbsenceRecheck } = require('../utils/AbsenceRecheck');
 
 function serializeAnsweredQuestions(answeredQuestions) {
     if (answeredQuestions instanceof Set) {
@@ -258,9 +259,15 @@ async function removePlayerAndNotifyRoom({ lobbyPlayers, activeGames, teamConfig
     }
 }
 
+/** Marca la desconexión y, si es un jugador, programa dejar de esperarle en la pregunta en curso. */
+function registerAbsence({ player, players, activeGames, io }, isPresenter) {
+    markPlayerAsDisconnected(player, isPresenter);
+    if (isPresenter) return;
+    scheduleAbsenceRecheck({ roomId: player.roomId, nickname: player.nickname, activeGames, players, io });
+}
+
 async function handleKnownPlayerDisconnect(context) {
     const { socket, playerId, player, metrics, io, logger } = context;
-
     const { nickname, roomId } = player;
     const isPresenter = player.role === 'presenter' || nickname === 'HOST';
 
@@ -284,7 +291,7 @@ async function handleKnownPlayerDisconnect(context) {
         return;
     }
 
-    markPlayerAsDisconnected(player, isPresenter);
+    registerAbsence(context, isPresenter);
 
     logger.debug('Jugador marcado como desconectado:', {
         playerId,
@@ -376,6 +383,7 @@ module.exports = function createDisconnectHandler(dependencies) {
             reason,
             playerId,
             player,
+            players,
             socketToPlayer,
             lobbyPlayers,
             activeGames,

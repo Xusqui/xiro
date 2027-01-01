@@ -32,10 +32,11 @@ import { showSessionNotFoundInForm } from './player-session-not-found.js?v=20261
 import { mountAvatarPicker, getChosenAvatar } from './player-avatar-picker.js?v=20261031120000';
 import {
     getSavedSessionData,
+    saveSessionData,
     clearSavedSessionData,
     isSameSession,
     getWindowSessionMarkers
-} from './player-session-storage.js?v=20260922172926';
+} from './player-session-storage.js?v=20270101120000';
 
 // ===== FUNCIONES DE SESIÓN =====
 
@@ -111,11 +112,7 @@ export function validarSession(sessionParam) {
                 console.log('   PIN anterior:', currentPin, '→ PIN nuevo:', pin);
 
                 // Clear all session data when switching to a different game PIN
-                localStorage.removeItem('xiro_lastPin');
-                localStorage.removeItem('xiro_lastNickname');
-                localStorage.removeItem('xiro_lastSessionId');
-                localStorage.removeItem('xiro_lastTeamIndex');
-                localStorage.removeItem('xiro_lastTeamName');
+                clearSavedSessionData();
 
                 // Clear module-level game state
                 resetGameState();
@@ -278,6 +275,18 @@ function emitJoinLobby(nickname) {
 }
 
 /**
+ * Recupera el apodo tras un corte cuando esta pestaña no tiene el secreto de sesión (entró reclamándolo):
+ * sin esto se quedaba conectada pero fuera de la partida, sin aviso ni botón.
+ * @param {string} nickname - Apodo de la partida de esta pestaña
+ */
+export function reclaimNickname(nickname) {
+    // Las pantallas de juego sustituyen el body entero: la respuesta necesita #main-container
+    document.body.innerHTML = '<div id="main-container" role="main" class="w-full max-w-sm text-center"></div>';
+    document.getElementById('main-container').innerHTML = _tHtml(mostrarPantallaReconectando(nickname));
+    emitJoinLobby(nickname.toUpperCase());
+}
+
+/**
  * Unirse al lobby (formulario manual de nombre)
  */
 export async function unirseAlLobby() {
@@ -347,12 +356,7 @@ export function registerSessionEvents(mostrarSeleccionEquipo) {
             }
         }
 
-        // Guardar en localStorage
-        localStorage.setItem('xiro_lastPin', getPin());
-        localStorage.setItem('xiro_lastNickname', getNickname());
-        if (getSessionId()) {
-            localStorage.setItem('xiro_lastSessionId', getSessionId());
-        }
+        saveSessionData({ pin: getPin(), nickname: getNickname(), sessionId: getSessionId() });
         if (data.sessionSecret) {
             sessionStorage.setItem('xiro_sessionSecret', data.sessionSecret);
         }
@@ -398,9 +402,9 @@ export function registerSessionEvents(mostrarSeleccionEquipo) {
         // Detener reconexión automática
         setIsReconnecting(false);
 
-        // Limpiar nickname y localStorage para evitar reconexiones automáticas
+        // Limpiar nickname y sesión guardada para evitar reconexiones automáticas
         setNickname('');
-        localStorage.removeItem('xiro_lastNickname');
+        clearSavedSessionData();
 
         // Casos especiales de error que requieren reload
         if (data.reason === 'invalid-player-id') {
@@ -425,9 +429,6 @@ export function registerSessionEvents(mostrarSeleccionEquipo) {
 
         if (data.reason === 'name-mismatch') {
             console.error('⚠️ Intento de cambiar nombre durante sesión activa');
-            localStorage.removeItem('xiro_lastPin');
-            localStorage.removeItem('xiro_lastNickname');
-            localStorage.removeItem('xiro_lastSessionId');
             mostrarModalMensaje(
                 _t('common.error_title', null, 'Error'),
                 errorMessage,
@@ -444,9 +445,6 @@ export function registerSessionEvents(mostrarSeleccionEquipo) {
             data.reason === 'session-not-exist'
         ) {
             console.error('⚠️ Sesión no encontrada o expirada');
-            localStorage.removeItem('xiro_lastPin');
-            localStorage.removeItem('xiro_lastNickname');
-            localStorage.removeItem('xiro_lastSessionId');
             showSessionNotFound(getSessionId());
             return;
         }

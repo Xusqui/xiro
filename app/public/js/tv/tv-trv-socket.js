@@ -144,6 +144,14 @@ window.TVApp.TrvSocket = (function () {
             Layout.refreshPlayerScores(st);
         });
 
+        socket.on('trivial-player-added', function (data) {
+            var state = State.getTrivialGameState();
+            if (!state) return;
+            State.addTrivialPlayer(data);
+            callUpdateBoardTokens(state);
+            Layout.refreshPlayerScores(state);
+        });
+
         socket.on('trivial-turn-changed', function (data) {
             if (Highlights.isWinnerOverlayActive()) return;
 

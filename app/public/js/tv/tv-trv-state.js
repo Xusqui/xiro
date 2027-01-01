@@ -33,12 +33,20 @@ window.TVApp.TrvState = (function () {
         if (players) state.players = players;
     }
 
+    // Jugador que entra con la partida empezada: va al final del orden de turnos
+    function addTrivialPlayer(data) {
+        if (!state) return;
+        if (!state.players[data.nickname]) state.players[data.nickname] = data.player;
+        state.turnOrder = data.turnOrder;
+    }
+
     return {
         setTrivialGameState: setTrivialGameState,
         getTrivialGameState: getTrivialGameState,
         clearTrivialGameState: clearTrivialGameState,
         updateTrivialPlayers: updateTrivialPlayers,
         updateTrivialTurn: updateTrivialTurn,
-        updateTrivialTokens: updateTrivialTokens
+        updateTrivialTokens: updateTrivialTokens,
+        addTrivialPlayer: addTrivialPlayer
     };
 })();

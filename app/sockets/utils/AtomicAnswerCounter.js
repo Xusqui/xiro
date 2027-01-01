@@ -200,6 +200,28 @@ async function removeExpectedPlayer({ roomId, nickname, ttlSeconds = DEFAULT_TTL
 }
 
 /**
+ * Jugadores esperados que aún no han respondido a la pregunta.
+ * @param {Object} options
+ * @param {string} options.roomId - ID de sesión
+ * @param {string|number} options.slot - Pregunta por la que se pregunta (ver QuestionSlot)
+ * @returns {Promise<string[]|null>} null si Redis ya está en otra pregunta o no hay lista de esperados
+ * @throws {Error} Si falla Redis
+ */
+async function getPendingPlayers({ roomId, slot }) {
+    const redis = await getRedisClient();
+    const { expectedKey, answeredKey } = buildKeys(roomId);
+    const [currentSlot, expectedNicknames, answeredNicknames] = await Promise.all([
+        redis.get(slotKeyOf(roomId)),
+        redis.sMembers(expectedKey),
+        redis.sMembers(answeredKey)
+    ]);
+    if (expectedNicknames.length === 0 || (currentSlot && currentSlot !== String(slot))) return null;
+
+    const answered = new Set(answeredNicknames);
+    return expectedNicknames.filter(nickname => !answered.has(nickname));
+}
+
+/**
  * Intenta tomar el cerrojo de revelado para que solo un worker revele la pregunta.
  * @param {Object} options
  * @param {string} options.roomId - ID de sesión
@@ -242,6 +264,7 @@ module.exports = {
     initializeExpectedPlayers,
     registerAnswerAndGetProgress,
     removeExpectedPlayer,
+    getPendingPlayers,
     acquireRevealLock,
     releaseRevealLock
 };

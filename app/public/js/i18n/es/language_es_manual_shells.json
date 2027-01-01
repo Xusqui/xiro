@@ -75,7 +75,7 @@
     "manual_presenter.trivial.board.title": "El tablero",
     "manual_presenter.trivial.board.text": "<strong>Anillo exterior:</strong> casillas de colores por categoría. Las casillas HQ <strong>✦</strong> son las únicas donde se obtiene el token.<br><strong>Radios:</strong> 5 casillas que conectan el anillo con el centro.<br><strong>Centro:</strong> punto de inicio.",
     "manual_presenter.trivial.turn.title": "Turno del jugador",
-    "manual_presenter.trivial.turn.text": "El jugador activo lanza el dado 3D desde su móvil. Las casillas a las que puede moverse se iluminan en el tablero. El jugador elige casilla, recibe la pregunta de esa categoría y responde.",
+    "manual_presenter.trivial.turn.text": "El jugador activo lanza el dado 3D desde su móvil. Las casillas a las que puede moverse se iluminan en el tablero. El jugador elige casilla, recibe la pregunta de esa categoría y responde.<br>Quien entra con la partida empezada (modo individual) se incorpora al final del orden de turnos y contesta desde la siguiente pregunta.",
     "manual_presenter.trivial.tokens.title": "Tokens y victoria",
     "manual_presenter.trivial.tokens.text": "<strong>Acierto en HQ ✦:</strong> obtiene el token de esa categoría y tira de nuevo.<br><strong>Acierto normal:</strong> se queda en la casilla y tira de nuevo.<br><strong>Fallo:</strong> pasa el turno. Gana el primero en completar <strong>todos los tokens</strong>.<br><strong>Equipos oyentes:</strong> no tiran el dado, pero contestan y pueden ganar tokens. Si completan todos, se avisa y la partida sigue: solo termina cuando lo consigue un equipo que compite o cuando la terminas tú.",
     "manual_presenter.trivial.setup.title": "Configurar desde Admin",

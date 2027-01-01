@@ -10,6 +10,7 @@
 const { getRedisClient } = require('../../config/redis');
 const logger = require('../../config/logger');
 const { buildBoardGraph } = require('./TrivialBoardGraph');
+const { readLateJoiners, forgetLateJoiners, addLateJoiners } = require('./TrivialLateJoiners');
 const { competingTeamNames } = require('../../public/js/core/listener-teams');
 
 const REDIS_PREFIX = 'trivial:state:';
@@ -145,17 +146,23 @@ function createTrivialState(trivialData, lobbyPlayersMap, isTeamMode, teamConfig
 }
 
 /**
- * Lee el estado Trivial de Redis y le añade el temporizador de respuesta local del worker. Si Redis falla o el JSON
- * guardado está corrupto lo registra y devuelve null.
+ * Lee el estado Trivial de Redis, incorpora a quien haya entrado tarde (TrivialLateJoiners) y le añade el
+ * temporizador de respuesta local del worker. Si Redis falla o el JSON guardado está corrupto lo registra y
+ * devuelve null.
  * @param {string} roomId - ID de sesión
  * @returns {Promise<Object|null>} Estado, o null si no hay o falla Redis
  */
 async function getTrivialState(roomId) {
     try {
         const client = await getRedisClient();
-        const json = await client.get(_redisKey(roomId));
-        const state = _deserialize(json);
-        if (state) state.answerTimer = _answerTimers.get(roomId) || null;
+        const state = _deserialize(await client.get(_redisKey(roomId)));
+        if (!state) return null;
+        state.answerTimer = _answerTimers.get(roomId) || null;
+        // En equipos no hay incorporaciones: ni siquiera se consulta la lista
+        if (!state.teamMode) {
+            const lateJoiners = await readLateJoiners(client, roomId);
+            addLateJoiners(state, lateJoiners, () => _newPlayer(null, state.categories.length));
+        }
         return state;
     } catch (err) {
         logger.error('TrivialGameState: no se pudo leer el estado', { roomId, error: err.message });
@@ -236,6 +243,7 @@ async function deleteTrivialState(roomId) {
         }
         const client = await getRedisClient();
         await client.del(_redisKey(roomId));
+        await forgetLateJoiners(client, roomId);
     } catch (err) {
         logger.warn('TrivialGameState: no se pudo borrar el estado', { roomId, error: err.message });
     }

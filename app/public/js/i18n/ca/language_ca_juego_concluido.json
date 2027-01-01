@@ -2,6 +2,6 @@
   "keys": {
     "game_concluded.page.title": "XIR! - Joc Conclòs",
     "game_concluded.hero.heading": "Joc Conclòs",
-    "game_concluded.hero.message": "Podeu tancar aquesta finestra."
+    "game_concluded.hero.message": "Aquesta finestra es tancarà sola d'aquí a uns segons. Si continua oberta, ja la podeu tancar."
   }
 }

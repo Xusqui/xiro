@@ -12,6 +12,9 @@ import {
     setNickname,
     setPin,
     setSessionId,
+    getPin,
+    getNickname,
+    getSessionId,
     setHaRespondido,
     setCanAnswer,
     setTeamMode,
@@ -30,7 +33,9 @@ import { escapeHtml } from '../core/sanitize.js?v=20260922172926';
 import { correctAnswerBlockHtml } from './player-reveal-correct.js?v=20261119180000';
 import { resultHtml } from './player-review-view.js?v=20261024180000';
 import { requestReviewState } from './player-review.js?v=20261024180000';
+import { saveSessionData, clearSavedSessionData } from './player-session-storage.js?v=20270101120000';
 import { applyDecisionState } from './player-decision.js?v=20261217120000';
+import { goToConcludedPage } from './player-game-concluded.js?v=20260922172926';
 
 /**
  * Restore player UI based on the snapshot sent by the server
@@ -68,6 +73,7 @@ function handleReconnectedSuccess(snapshot) {
             setPin(snapshot.roomId);
         }
     }
+    saveSessionData({ pin: getPin(), nickname: getNickname(), sessionId: getSessionId() });
 
     // Las pantallas colaborativas se suscriben al equipo al renderizar la pregunta.
     if (!snapshot.gameState?.isTrivialBoardPhase) {
@@ -156,6 +162,18 @@ function handleReconnectedSuccess(snapshot) {
 }
 
 /**
+ * La pestaña pudo perderse el aviso de fin (móvil bloqueado, sin cobertura). Si la sala ya no existe, pasa a la página
+ * final en vez de quedarse ofreciendo «Reintentar».
+ */
+function leaveIfGameIsOver(sessionId) {
+    if (!sessionId || !sessionId.includes('-')) return;
+    socket.once('session-validation-result', result => {
+        if (!result.valid && result.code === 'SESSION_NOT_FOUND') goToConcludedPage();
+    });
+    socket.emit('validate-session', { sessionId });
+}
+
+/**
  * Handle failed reconnection from the server.
  */
 function handleReconnectFailed(data) {
@@ -174,11 +192,7 @@ function handleReconnectFailed(data) {
 
     // Session expired or not found → clean up and show error
     if (reason === 'not-found' || reason === 'invalid-state' || reason === 'expired') {
-        localStorage.removeItem('xiro_lastPin');
-        localStorage.removeItem('xiro_lastNickname');
-        localStorage.removeItem('xiro_lastSessionId');
-        localStorage.removeItem('xiro_lastTeamIndex');
-        localStorage.removeItem('xiro_lastTeamName');
+        clearSavedSessionData();
     }
 
     const mainContainer = document.getElementById('main-container') || document.body;
@@ -193,6 +207,8 @@ function handleReconnectFailed(data) {
             </button>
         </div>
     `);
+
+    if (reason === 'not-found') leaveIfGameIsOver(getSessionId());
 }
 
 /**

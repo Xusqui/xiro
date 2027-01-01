@@ -3,22 +3,12 @@
  * tocar la diapositiva la abre; dos dedos amplían (pellizco), uno mueve la vista ampliada y el
  * doble toque alterna el zoom. Con el móvil en vertical la diapositiva se ve girada (apaisada).
  * Sigue abierto al pasar a otra diapositiva libre y se cierra solo cuando el jugador pasa a otra
- * pantalla (pregunta, podio…). La matemática está en player-canvas-zoom-math.js.
+ * pantalla (pregunta, podio…). Los gestos están en player-zoom-gestures.js
+ * y la matemática en player-canvas-zoom-math.js.
  */
 
-import {
-    clampView,
-    pinchView,
-    panView,
-    toggleZoomAt,
-    viewTransform,
-    toContentPoint,
-    contentSize
-} from './player-canvas-zoom-math.js?v=20261114100000';
-
-const DOUBLE_TAP_MS = 300;
-const TAP_SLOP_PX = 10;
-const IDENTITY = { scale: 1, x: 0, y: 0 };
+import { viewTransform, toContentPoint, contentSize } from './player-canvas-zoom-math.js?v=20261114100000';
+import { attachZoomGestures } from './player-zoom-gestures.js?v=20270101120000';
 
 let openViewer = null;
 // Diapositiva libre que se está mostrando; si desaparece de la pantalla, el visor se cierra
@@ -56,66 +46,6 @@ function layout(overlay, rotor) {
 }
 
 /**
- * Gestos sobre el contenido. Cada vez que se apoya o levanta un dedo empieza un gesto nuevo
- * desde la vista actual; un gesto con dos dedos o que se ha movido no cuenta como toque.
- * @param {HTMLElement} pan - Capa que se amplía y desplaza.
- * @param {Function} frame - () => { overlay, screen, rotated }: el visor y si el contenido va girado.
- */
-function attachGestures(pan, frame) {
-    const pointers = new Map();
-    let view = IDENTITY;
-    let start = { view, points: [], moved: false };
-    let lastTap = 0;
-
-    const apply = next => {
-        view = next;
-        pan.style.transform = viewTransform(view);
-    };
-    const restart = moved => {
-        start = { view, points: Array.from(pointers.values()), moved };
-    };
-    const size = () => contentSize(frame().screen, frame().rotated);
-
-    function track(event) {
-        const f = frame();
-        const rect = f.overlay.getBoundingClientRect();
-        pointers.set(event.pointerId, toContentPoint({ x: event.clientX - rect.left, y: event.clientY - rect.top }, f.screen, f.rotated));
-    }
-
-    function onMove(event) {
-        if (!pointers.has(event.pointerId)) return;
-        track(event);
-        const now = Array.from(pointers.values());
-        if (now.length >= 2 && start.points.length >= 2) apply(pinchView(start.view, start.points.slice(0, 2), now.slice(0, 2), size()));
-        else if (now.length === 1 && start.points.length === 1) apply(panView(start.view, start.points[0], now[0], size()));
-        const first = start.points[0];
-        if (first && Math.hypot(now[0].x - first.x, now[0].y - first.y) > TAP_SLOP_PX) start.moved = true;
-    }
-
-    function onUp(event) {
-        const point = pointers.get(event.pointerId);
-        pointers.delete(event.pointerId);
-        const tap = point && !pointers.size && !start.moved;
-        restart(start.moved && pointers.size > 0);
-        if (!tap) return;
-        // Doble toque: dos toques seguidos en menos de DOUBLE_TAP_MS
-        if (Date.now() - lastTap < DOUBLE_TAP_MS) {
-            apply(toggleZoomAt(view, point, size()));
-            lastTap = 0;
-        } else lastTap = Date.now();
-    }
-
-    pan.addEventListener('pointerdown', event => {
-        track(event);
-        restart(pointers.size > 1 || start.moved);
-    });
-    pan.addEventListener('pointermove', onMove);
-    pan.addEventListener('pointerup', onUp);
-    pan.addEventListener('pointercancel', onUp);
-    return { reset: () => apply(clampView(IDENTITY, size())) };
-}
-
-/**
  * Abre la diapositiva a pantalla completa (solo un visor a la vez). Va fuera de <body>: las
  * pantallas del jugador sustituyen body.innerHTML, y el visor se cierra solo cuando con ese
  * cambio desaparece la diapositiva libre (activeHost).
@@ -134,7 +64,19 @@ export function openCanvasZoom(canvas, labels) {
     const host = overlay.querySelector('.xsc-zoom-host');
     let rotated = layout(overlay, rotor);
     let mounted = null;
-    const gestures = attachGestures(overlay.querySelector('.xsc-zoom-pan'), () => ({ overlay, screen: sizeOf(overlay), rotated }));
+    const pan = overlay.querySelector('.xsc-zoom-pan');
+    const gestures = attachZoomGestures({
+        surface: pan,
+        size: () => contentSize(sizeOf(overlay), rotated),
+        toPoint: event => {
+            const rect = overlay.getBoundingClientRect();
+            return toContentPoint({ x: event.clientX - rect.left, y: event.clientY - rect.top }, sizeOf(overlay), rotated);
+        },
+        onView: view => {
+            pan.style.transform = viewTransform(view);
+        },
+        hasDoubleTapZoom: true
+    });
     const observer = new MutationObserver(() => {
         if (!activeHost || !activeHost.isConnected) viewer.close();
     });

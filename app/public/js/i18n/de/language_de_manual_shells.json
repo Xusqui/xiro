@@ -75,7 +75,7 @@
     "manual_presenter.trivial.board.title": "Das Spielbrett",
     "manual_presenter.trivial.board.text": "<strong>Außenring:</strong> farbige Felder nach Kategorie. Die HQ-Felder <strong>✦</strong> sind die einzigen, auf denen ein Token gewonnen werden kann.<br><strong>Speichen:</strong> 5 Felder, die den Ring mit der Mitte verbinden.<br><strong>Mitte:</strong> Startpunkt.",
     "manual_presenter.trivial.turn.title": "Spielerzug",
-    "manual_presenter.trivial.turn.text": "Der aktive Spieler würfelt den 3D-Würfel von seinem Handy. Die erreichbaren Felder leuchten auf dem Brett auf. Der Spieler wählt ein Feld, erhält die Frage dieser Kategorie und antwortet.",
+    "manual_presenter.trivial.turn.text": "Der aktive Spieler würfelt den 3D-Würfel von seinem Handy. Die erreichbaren Felder leuchten auf dem Brett auf. Der Spieler wählt ein Feld, erhält die Frage dieser Kategorie und antwortet.<br>Wer nach Spielbeginn beitritt (Einzelmodus), kommt ans Ende der Zugreihenfolge und antwortet ab der nächsten Frage mit.",
     "manual_presenter.trivial.tokens.title": "Tokens und Sieg",
     "manual_presenter.trivial.tokens.text": "<strong>Richtig auf HQ ✦:</strong> erhält den Token und würfelt erneut.<br><strong>Normal richtig:</strong> bleibt auf dem Feld und würfelt erneut.<br><strong>Falsch:</strong> Zug geht weiter. Gewinner ist der Erste, der <strong>alle Tokens</strong> sammelt.<br><strong>Zuhörer-Teams:</strong> Sie würfeln nicht, antworten aber und können Tokens gewinnen. Haben sie alle, erscheint ein Hinweis und das Spiel geht weiter: Es endet erst, wenn ein mitspielendes Team alle hat oder wenn du es beendest.",
     "manual_presenter.trivial.setup.title": "Über Admin konfigurieren",

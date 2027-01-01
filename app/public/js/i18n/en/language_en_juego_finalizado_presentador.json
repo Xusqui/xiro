@@ -2,6 +2,6 @@
   "keys": {
     "presenter_finished.page.title": "XiRo! - Game Over",
     "presenter_finished.hero.heading": "Game Ended by Presenter",
-    "presenter_finished.hero.message": "You can close this window."
+    "presenter_finished.hero.message": "This window will close by itself in a few seconds. If it stays open, you can close it."
   }
 }

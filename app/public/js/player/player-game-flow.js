@@ -20,7 +20,8 @@ import {
 import { renderQuestionScreen } from './player-question-renderers.js?v=20261119180000';
 import { removeDisconnectOverlay } from './player-connection.js?v=20260922172926';
 import { mostrarModalConfirmacion, mostrarModalMensaje } from '../shared/modal.js?v=20260922172926';
-import { markGameConcluded } from './player-game-concluded.js?v=20260922172926';
+import { clearSavedSessionData } from './player-session-storage.js?v=20270101120000';
+import { goToConcludedPage, goToPresenterFinishedPage, markGameConcluded } from './player-game-concluded.js?v=20260922172926';
 import { injectStreakBadge, cancelStreakAnimation } from './player-streak-ui.js?v=20260922172926';
 import { getStreakInfo } from './player-state.js?v=20260922172926';
 import { preloadGameImages } from './player-image-preloader.js?v=20260922172926';
@@ -47,12 +48,7 @@ export function salirDelLobby() {
                 playerId: playerId
             });
 
-            // Limpiar localStorage
-            localStorage.removeItem('xiro_lastPin');
-            localStorage.removeItem('xiro_lastNickname');
-            localStorage.removeItem('xiro_lastSessionId');
-            localStorage.removeItem('xiro_lastTeamIndex');
-            localStorage.removeItem('xiro_lastTeamName');
+            clearSavedSessionData();
 
             // Liberar Wake Lock si está activo
             const wakeLock = getWakeLock();
@@ -163,17 +159,13 @@ function onServerRestarting(data) {
 function onGameAbandoned(data) {
     console.log('🚪 Sesion abandonada por el presentador:', data);
 
-    localStorage.removeItem('xiro_lastPin');
-    localStorage.removeItem('xiro_lastNickname');
-    localStorage.removeItem('xiro_lastSessionId');
-    localStorage.removeItem('xiro_lastTeamIndex');
-    localStorage.removeItem('xiro_lastTeamName');
+    clearSavedSessionData();
 
     resetSessionState();
 
     if (data?.reason === 'concluded') {
         markGameConcluded();
-        window.location.href = '/juego-concluido.html';
+        goToConcludedPage();
         return;
     }
 
@@ -181,7 +173,7 @@ function onGameAbandoned(data) {
     const _doRedirect = () => {
         if (!_redirected) {
             _redirected = true;
-            window.location.href = '/juego-finalizado-presentador.html';
+            goToPresenterFinishedPage();
         }
     };
 

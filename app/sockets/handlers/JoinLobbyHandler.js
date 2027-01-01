@@ -7,6 +7,7 @@ const { validateSocket, schemas } = require('../../validation');
 const { buildJoinGameUseCase } = require('../utils/JoinGameUseCaseFactory');
 const { pushSessionLog } = require('../../services/game-logs.service');
 const ReconnectionService = require('../services/ReconnectionService');
+const { addLateTrivialPlayer } = require('./trivial/TrivialLateJoin');
 const logger = require('../../config/logger');
 
 function emitJoinError(socket, result) {
@@ -143,6 +144,7 @@ module.exports = function createJoinLobbyHandler(dependencies) {
 
             const avatar = avatars ? await avatars.remember(result.roomId, nickname, requestedAvatar) : null;
             await emitJoinSuccess({ socket, nickname, result, avatar });
+            await addLateTrivialPlayer({ io, roomId: result.roomId, nickname });
         } catch (error) {
             logger.error('Error in join-lobby handler', {
                 error: error.message,

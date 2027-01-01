@@ -7,14 +7,15 @@ const { checkAllPlayersAnswered } = require('./IndividualModeHelper');
 const { clearTimer } = require('./TimerManager');
 const { revealAnswer, endGameIfLastQuestion } = require('./GameEndManager');
 const { removeExpectedPlayer, acquireRevealLock } = require('./AtomicAnswerCounter');
+const { isOnlyWaitingForAbsent } = require('./PendingAnswers');
 const { checkAllTrivialPlayersAnswered } = require('../handlers/trivial/TrivialAnswerGuard');
 
 /**
  * Trivial: si al irse el jugador ya han respondido todos los que quedan, revelar
  * (mismo criterio que handleTrivialAutoReveal al recibir una respuesta).
  */
-async function revealTrivialIfAllAnswered({ roomId, game, io }) {
-    const allAnswered = await checkAllTrivialPlayersAnswered(game, io);
+async function revealTrivialIfAllAnswered({ roomId, game, players, io }) {
+    const allAnswered = await checkAllTrivialPlayersAnswered(game, io, players);
     if (!allAnswered) return;
 
     logger.info('Trivial: todos los jugadores restantes respondieron - revelando', {
@@ -66,6 +67,26 @@ async function revealAfterRemoval({ roomId, game, io }) {
 }
 
 /**
+ * Revela la pregunta en curso si solo faltan por responder jugadores ausentes. El ausente sigue en la partida:
+ * si vuelve, se le espera otra vez.
+ * @param {Object} params
+ * @param {string} params.roomId - ID de la sala
+ * @param {Object} params.game - Partida en memoria
+ * @param {Map} params.players - Map global de players
+ * @param {Object} params.io - Socket.IO server instance
+ * @returns {Promise<void>}
+ */
+async function revealIfOnlyAbsentPending({ roomId, game, players, io }) {
+    if (game.isTrivial) {
+        await revealTrivialIfAllAnswered({ roomId, game, players, io });
+        return;
+    }
+    if (await isOnlyWaitingForAbsent({ roomId, game, players })) {
+        await revealAfterRemoval({ roomId, game, io });
+    }
+}
+
+/**
  * Remueve un jugador del juego activo y verifica si corresponde revelar
  * @param {Object} params
  * @param {string} params.roomId - ID de la sala
@@ -94,7 +115,7 @@ async function removePlayerFromActiveGame({ roomId, nickname, activeGames, playe
     // Si el juego está en progreso (canAnswer = true), verificar si los demás ya respondieron.
     // Trivial usa su propio registro de respuestas por epoch (TrivialAnswerGuard).
     if (game.canAnswer && game.isTrivial) {
-        await revealTrivialIfAllAnswered({ roomId, game, io });
+        await revealTrivialIfAllAnswered({ roomId, game, players, io });
         return true;
     }
 
@@ -109,5 +130,6 @@ async function removePlayerFromActiveGame({ roomId, nickname, activeGames, playe
 }
 
 module.exports = {
-    removePlayerFromActiveGame
+    removePlayerFromActiveGame,
+    revealIfOnlyAbsentPending
 };

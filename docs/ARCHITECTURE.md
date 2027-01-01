@@ -37,6 +37,10 @@ Socket.IO es el canal principal de eventos, con Redis adapter para sincronizar r
 - **Use cases** (`application/use-cases/`): StartGame, JoinGame, SubmitAnswer, AdvanceQuestion, EndGame, ReconnectPlayer.
 - **Commands / Queries** (CQRS): escritura (ImprovedStartGame, ImprovedSubmitAnswer, JoinGame) y lectura (GetGameState, GetRanking, GetPlayerStats, GetActiveSessions).
 - **Servicios de dominio**: scoring, estado de respuestas, ranking.
+- **Jugadores ausentes** (`sockets/utils/AbsentPlayers.js`): quien lleva más de 15 s desconectado no retrasa el revelado (Trivial e individual); `AbsenceRecheck.js` lo comprueba al acabar ese margen. Si vuelve, se le espera otra vez.
+- **Sesión del jugador** (`public/js/player/player-session-storage.js`): cada pestaña guarda la suya en `sessionStorage`; `localStorage` es común a todas y solo sirve para reclamar el apodo desde una pestaña nueva. Reconectar nunca depende de `localStorage`.
+- **Entrada tardía en Trivial individual** (`sockets/services/TrivialLateJoiners.js`, `sockets/handlers/trivial/TrivialLateJoin.js`): quien entra con la partida empezada va al final del orden de turnos y se le espera desde la siguiente pregunta. Se apunta en una lista de Redis propia y `getTrivialState` lo incorpora al leer, para que una jugada simultánea no lo pierda. El presentador y la TV lo reciben con `trivial-player-added`. En equipos no se aplica.
+- **Páginas finales del jugador** (`public/js/player/player-game-concluded.js`): `juego-concluido.html` y `juego-finalizado-presentador.html` borran la sesión e intentan cerrar la pestaña a los 6 s. Se llega con `location.replace`: la partida no queda en el historial, condición habitual del navegador para dejar cerrar. Si una reconexión falla porque la sala ya no existe, la pestaña también pasa a la página final.
 - **State machine**: fuente de verdad para `canAnswer` y `currentIndex`.
 
 ## Persistencia y cache

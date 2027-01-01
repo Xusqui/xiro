@@ -11,6 +11,8 @@
  */
 'use strict';
 
+const { areAllAbsent } = require('../../utils/AbsentPlayers');
+
 /**
  * Borra respuestas de la ronda anterior si el epoch ha avanzado.
  * Llamar ANTES del bloque de detección de duplicados en submit-answer.
@@ -75,9 +77,10 @@ function markAnsweredCurrentEpoch(socket, game) {
  *
  * @param {Object} game - Entrada activa del juego (activeGames)
  * @param {Object} io   - Socket.IO instance (mantenido por compatibilidad, fallback)
+ * @param {Map} [players] - Map global de jugadores: con él no se espera a los ausentes (AbsentPlayers)
  * @returns {Promise<boolean>}
  */
-async function checkAllTrivialPlayersAnswered(game, io) {
+async function checkAllTrivialPlayersAnswered(game, io, players = null) {
     if (!game?.isTrivial) return false;
 
     const roomId = game.roomId || game.sessionId || game.pin;
@@ -106,6 +109,9 @@ async function checkAllTrivialPlayersAnswered(game, io) {
 
     const answeredNicks = [...answeredSet];
     const notAnswered = activePlayers.filter(n => !answeredSet.has(n));
+    const isOnlyWaitingForAbsent =
+        notAnswered.length > 0 && Boolean(players) && areAllAbsent(notAnswered, players, roomId);
+    const allAnswered = notAnswered.length === 0 || isOnlyWaitingForAbsent;
 
     logger.debug('checkAllTrivialPlayersAnswered', {
         roomId,
@@ -113,10 +119,11 @@ async function checkAllTrivialPlayersAnswered(game, io) {
         activePlayers,
         answeredNicks,
         notAnswered,
-        allAnswered: notAnswered.length === 0
+        isOnlyWaitingForAbsent,
+        allAnswered
     });
 
-    return notAnswered.length === 0;
+    return allAnswered;
 }
 
 module.exports = { clearStaleAnswers, markAnsweredCurrentEpoch, checkAllTrivialPlayersAnswered };

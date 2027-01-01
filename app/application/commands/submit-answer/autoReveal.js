@@ -12,10 +12,11 @@ const logger = require('../../../config/logger');
 const { revealAnswer, endGameIfLastQuestion } = require('../../../sockets/utils/GameEndManager');
 const { checkAllPlayersAnswered } = require('../../../sockets/utils/IndividualModeHelper');
 const { acquireRevealLock } = require('../../../sockets/utils/AtomicAnswerCounter');
+const { isOnlyWaitingForAbsent } = require('../../../sockets/utils/PendingAnswers');
 const { checkAllTrivialPlayersAnswered } = require('../../../sockets/handlers/trivial/TrivialAnswerGuard');
 
-async function handleTrivialAutoReveal({ sPin, game, io, clearGameTimer, isTeamMode }) {
-    const allAnswered = await checkAllTrivialPlayersAnswered(game, io);
+async function handleTrivialAutoReveal({ sPin, game, io, players, clearGameTimer, isTeamMode }) {
+    const allAnswered = await checkAllTrivialPlayersAnswered(game, io, players);
 
     logger.debug('🔍 Trivial: checkAllTrivialPlayersAnswered result', {
         roomId: sPin,
@@ -65,9 +66,9 @@ async function handleTeamAutoReveal({ sPin, game, io, clearGameTimer, modeResult
     return { shouldReturn: false };
 }
 
-function resolveAllAnswered({ atomicProgress, game, players, io }) {
+function resolveAllAnswered({ sPin, atomicProgress, game, players, io }) {
     if (atomicProgress) {
-        return atomicProgress.allAnswered;
+        return atomicProgress.allAnswered || isOnlyWaitingForAbsent({ roomId: sPin, game, players, atomicProgress });
     }
 
     return checkAllPlayersAnswered(game, players, io, game.currentIndex);
@@ -84,7 +85,7 @@ async function handleIndividualAutoReveal({
 }) {
     logger.debug('✅ Conditions met - checking if all players answered', { roomId: sPin });
 
-    const allAnswered = await resolveAllAnswered({ atomicProgress, game, players, io });
+    const allAnswered = await resolveAllAnswered({ sPin, atomicProgress, game, players, io });
 
     logger.debug('🔍 checkAllPlayersAnswered result', {
         roomId: sPin,
@@ -141,7 +142,7 @@ function handleAutoRevealAfterAnswer(ctx) {
     });
 
     if (game.isTrivial && clearGameTimer) {
-        return handleTrivialAutoReveal({ sPin, game, io, clearGameTimer, isTeamMode });
+        return handleTrivialAutoReveal({ sPin, game, io, players, clearGameTimer, isTeamMode });
     }
 
     if (isTeamMode && clearGameTimer) {

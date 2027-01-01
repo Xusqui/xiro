@@ -29,6 +29,16 @@ export function updateTrivialTokens(teamTokens, players) {
     if (players) _trivialState.players = players;
 }
 
+/**
+ * Jugador que entra con la partida empezada: va al final del orden de turnos.
+ * @param {{nickname: string, player: Object, turnOrder: string[]}} data - Evento `trivial-player-added`
+ */
+export function addTrivialPlayer({ nickname, player, turnOrder }) {
+    if (!_trivialState) return;
+    if (!_trivialState.players[nickname]) _trivialState.players[nickname] = player;
+    _trivialState.turnOrder = turnOrder;
+}
+
 export function clearTrivialGameState() {
     _trivialState = null;
 }

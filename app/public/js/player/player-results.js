@@ -6,6 +6,7 @@
 import { socket } from './player-socket-config.js?v=20260922172926';
 import './player-results-message-logic.js?v=20260922172926';
 import { resetSessionState } from './player-state.js?v=20260922172926';
+import { clearSavedSessionData } from './player-session-storage.js?v=20270101120000';
 import { escapeHtml } from '../core/sanitize.js?v=20260922172926';
 import { showsPathSummary } from './player-decision.js?v=20261217120000';
 import { listenerFinalScreenHtml } from './player-listener-final.js?v=20261229120000';
@@ -102,12 +103,7 @@ export function registerResultsEvents() {
     socket.on('game-ended', (ranking, ack) => {
         console.log('🏁 Juego terminado, limpiando datos de sesión');
 
-        // Limpiar localStorage completamente
-        localStorage.removeItem('xiro_lastPin');
-        localStorage.removeItem('xiro_lastSessionId');
-        localStorage.removeItem('xiro_lastNickname');
-        localStorage.removeItem('xiro_lastTeamIndex');
-        localStorage.removeItem('xiro_lastTeamName');
+        clearSavedSessionData();
 
         // Resetear estado
         resetSessionState();

@@ -2,6 +2,6 @@
   "keys": {
     "presenter_finished.page.title": "シロ！ - ゲームオーバー",
     "presenter_finished.hero.heading": "プレゼンターによってゲームが終了しました",
-    "presenter_finished.hero.message": "このウィンドウは閉じても構いません。"
+    "presenter_finished.hero.message": "このウィンドウは数秒後に自動で閉じます。開いたままの場合は、閉じても構いません。"
   }
 }

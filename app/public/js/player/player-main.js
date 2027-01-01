@@ -9,7 +9,8 @@ import {
     registerSessionEvents,
     initSessionDetection,
     validarSession,
-    unirseAlLobby
+    unirseAlLobby,
+    reclaimNickname
 } from './player-session.js?v=20260922172926';
 import { registerTeamEvents, seleccionarEquipo, mostrarSeleccionEquipo } from './player-team.js?v=20260922172926';
 import { registerAnswerEvents } from './player-answer-events.js?v=20261121150000';
@@ -158,7 +159,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Antes de connection events: la bandeja también escucha reconnected-success
     registerReactionEvents();
     console.log('[RECONNECT DEBUG] 2. Registrando connection events');
-    registerConnectionEvents();
+    registerConnectionEvents({ reclaimNickname });
     registerSessionEvents(mostrarSeleccionEquipo);
     registerTeamEvents();
     registerAnswerEvents();

@@ -8,6 +8,7 @@ import {
     updateTrivialPlayers,
     updateTrivialTurn,
     updateTrivialTokens,
+    addTrivialPlayer,
     clearTrivialGameState
 } from './presenter-trivial-state.js?v=20260922172926';
 import {
@@ -230,6 +231,15 @@ function restoreBoard(data) {
     buildCategoryLegend(state);
 }
 
+/** Jugador que entra con la partida empezada: su ficha en la salida y su fila, la última. */
+function showLatePlayer(data) {
+    const state = getTrivialGameState();
+    if (!state) return;
+    addTrivialPlayer(data);
+    callUpdateBoardTokens(state);
+    refreshPlayerScores(state);
+}
+
 export function registerTrivialSocketHandlers() {
     const socket = getSocket();
 
@@ -329,6 +339,8 @@ export function registerTrivialSocketHandlers() {
         callUpdateBoardTokens(state);
         refreshPlayerScores(state);
     });
+
+    socket.on('trivial-player-added', showLatePlayer);
 
     socket.on('trivial-turn-changed', data => {
         // Ignore turn events once the winner overlay is active

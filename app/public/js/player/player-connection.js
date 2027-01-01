@@ -7,6 +7,8 @@ import { socket, playerId } from './player-socket-config.js?v=20260922172926';
 import { mostrarModalMensaje } from '../shared/modal.js?v=20260922172926';
 import { reconnectScreenHtml } from './player-reconnect-view.js?v=20261207120000';
 import { watchRetryCountdown } from './player-retry-countdown.js?v=20261212120000';
+import { escapeHtml } from '../core/sanitize.js?v=20260922172926';
+import { getTabSessionData, getWindowSessionMarkers } from './player-session-storage.js?v=20270101120000';
 import {
     activarWakeLock,
     setupWakeLockVisibilityHandlers,
@@ -14,14 +16,10 @@ import {
 } from './player-wake-lock.js?v=20260922172926';
 import {
     getPin,
-    setPin,
     getNickname,
-    setNickname,
     setSessionId,
     getIsReconnecting,
-    setIsReconnecting,
-    getPendingAnswer,
-    getSendingAnswer
+    setIsReconnecting
 } from './player-state.js?v=20260922172926';
 
 export { activarWakeLock };
@@ -36,11 +34,50 @@ export function removeDisconnectOverlay() {
     }
 }
 
+function showReconnectingScreen(nickname) {
+    const mainContainer = document.getElementById('main-container');
+    if (!mainContainer) return;
+    mainContainer.innerHTML = _tHtml(`
+        <div class="text-center">
+            <div class="w-20 h-20 border-8 border-white border-t-transparent rounded-full animate-spin mb-6 mx-auto"></div>
+            <h2 class="text-3xl font-black italic mb-4">RECONECTANDO...</h2>
+            <p class="text-xl font-semibold text-white/90 mb-2">${escapeHtml(nickname.toUpperCase())}</p>
+            <p class="text-base text-white/70">Restaurando tu sesión</p>
+        </div>
+    `);
+}
+
+/**
+ * Vuelve a la partida de esta pestaña al recuperar la conexión. Solo mira datos de la propia pestaña: los de
+ * localStorage los cambian y borran las demás.
+ * @param {(nickname: string) => void} reclaimNickname - Alternativa si la pestaña no tiene el secreto de sesión
+ * @param {boolean} hasLostConnection - Si es una reconexión; en la carga inicial decide initSessionDetection
+ */
+function restoreSession(reclaimNickname, hasLostConnection) {
+    const nickname = getNickname();
+    const tabSession = getTabSessionData();
+    // Sin PIN y apodo en memoria está en la pantalla de entrada; sin sesión de pestaña, la partida ya terminó
+    if (!getPin() || !nickname || !tabSession || getIsReconnecting()) return;
+
+    const { windowOwnsSession, tabSessionSecret } = getWindowSessionMarkers();
+    if (windowOwnsSession && tabSessionSecret) {
+        setIsReconnecting(true);
+        setSessionId(tabSession.sessionId || getPin());
+        showReconnectingScreen(nickname);
+        // Respuesta (reconnected-success / reconnect-failed) en player-reconnection.js
+        socket.emit('reconnect-player', { playerId, sessionSecret: tabSessionSecret });
+        return;
+    }
+    if (hasLostConnection) reclaimNickname(nickname);
+}
+
 /**
  * Registrar eventos de conexión
- * @param {Function} enviarPendiente - Función para reenviar respuestas pendientes
+ * @param {{reclaimNickname: (nickname: string) => void}} actions - Ver restoreSession
  */
-export function registerConnectionEvents(enviarPendiente) {
+export function registerConnectionEvents({ reclaimNickname }) {
+    let hasLostConnection = false;
+
     // Barra de «Sin conexión» / «Servidor reiniciando»: cuánto falta para el siguiente intento real
     if (!watchRetryCountdown(socket.io)) {
         console.warn('[player-connection] socket.io sin backoff: la cuenta atrás de reconexión queda vacía');
@@ -55,64 +92,7 @@ export function registerConnectionEvents(enviarPendiente) {
             await activarWakeLock('socket-connect');
         }
 
-        // Si tenemos datos de sesión guardados, intentar reconexión
-        // CRITICAL: Only attempt reconnection if we're NOT on the login screen
-        // (getPin() will be set if we're in an active game context)
-        const currentPin = getPin();
-        const currentNickname = getNickname();
-        const lastPin = localStorage.getItem('xiro_lastPin');
-        const lastNickname = localStorage.getItem('xiro_lastNickname');
-        const lastSessionId = localStorage.getItem('xiro_lastSessionId');
-        // window.name es per-ventana incluso en Chrome incognito (a diferencia
-        // de sessionStorage/localStorage, que se comparten entre ventanas del
-        // mismo perfil incognito). Lo usamos como marcador fiable de que esta
-        // ventana es la dueña de la sesión y puede reconectar.
-        let windowOwnsSession = false;
-        try {
-            windowOwnsSession = window.name && window.name.startsWith('xiro:');
-        } catch (_) {}
-        const tabSessionSecret = sessionStorage.getItem('xiro_sessionSecret');
-
-        // Only reconnect if we have CURRENT session data (not just old localStorage)
-        if (
-            windowOwnsSession &&
-            tabSessionSecret &&
-            currentPin &&
-            currentNickname &&
-            lastPin &&
-            lastNickname &&
-            !getIsReconnecting()
-        ) {
-            console.log('🔄 Sesión activa detectada en connect - Intentando reconexión...');
-
-            setIsReconnecting(true);
-            setPin(currentPin);
-            setSessionId(lastSessionId || currentPin);
-            setNickname(currentNickname);
-
-            // Mostrar UI de reconexión
-            const displayName = currentNickname || _t('player.connection.player_tag', 'JUGADOR');
-            const mainContainer = document.getElementById('main-container');
-            if (mainContainer) {
-                mainContainer.innerHTML = _tHtml(`
-                    <div class="text-center">
-                        <div class="w-20 h-20 border-8 border-white border-t-transparent rounded-full animate-spin mb-6 mx-auto"></div>
-                        <h2 class="text-3xl font-black italic mb-4">RECONECTANDO...</h2>
-                        <p class="text-xl font-semibold text-white/90 mb-2">${displayName.toUpperCase()}</p>
-                        <p class="text-base text-white/70">Restaurando tu sesión</p>
-                    </div>
-                `);
-            }
-
-            // Emitir reconexión (reconnected-success/reconnect-failed handlers in player-reconnection.js)
-            socket.emit('reconnect-player', { playerId, sessionSecret: tabSessionSecret });
-        }
-
-        // Reenviar respuesta pendiente si existe
-        if (typeof enviarPendiente === 'function' && getPendingAnswer() && !getSendingAnswer()) {
-            console.log('🔁 Reenviando respuesta pendiente tras reconexión');
-            enviarPendiente();
-        }
+        restoreSession(reclaimNickname, hasLostConnection);
     };
 
     socket.on('connect', handleConnect);
@@ -127,6 +107,9 @@ export function registerConnectionEvents(enviarPendiente) {
 
     socket.on('disconnect', reason => {
         console.log('🔌 Desconectado:', reason);
+        hasLostConnection = true;
+        // Si el corte llegó a mitad de una reconexión, su respuesta ya no vendrá: la siguiente debe intentarlo
+        setIsReconnecting(false);
 
         // Si fue desconexión del servidor (no manual), mostrar UI
         if (reason !== 'io client disconnect' && getNickname()) {

@@ -75,7 +75,7 @@
     "manual_presenter.trivial.board.title": "O tabuleiro",
     "manual_presenter.trivial.board.text": "<strong>Anel externo:</strong> casas coloridas por categoria. As casas QG <strong>✦</strong> são as únicas onde se obtém o token.<br><strong>Raios:</strong> 5 casas conectando o anel ao centro.<br><strong>Centro:</strong> ponto de partida.",
     "manual_presenter.trivial.turn.title": "Turno do jogador",
-    "manual_presenter.trivial.turn.text": "O jogador ativo lança o dado 3D do seu celular. As casas para as quais pode se mover ficam iluminadas no tabuleiro. O jogador escolhe uma casa, recebe a pergunta dessa categoria e responde.",
+    "manual_presenter.trivial.turn.text": "O jogador ativo lança o dado 3D do seu celular. As casas para as quais pode se mover ficam iluminadas no tabuleiro. O jogador escolhe uma casa, recebe a pergunta dessa categoria e responde.<br>Quem entra com a partida já iniciada (modo individual) vai para o fim da ordem de turnos e responde a partir da próxima pergunta.",
     "manual_presenter.trivial.tokens.title": "Tokens e vitória",
     "manual_presenter.trivial.tokens.text": "<strong>Acerto em QG ✦:</strong> obtém o token dessa categoria e joga novamente.<br><strong>Acerto normal:</strong> fica na casa e joga novamente.<br><strong>Erro:</strong> passa a vez. Vence o primeiro a completar <strong>todos os tokens</strong>.<br><strong>Equipes ouvintes:</strong> não jogam o dado, mas respondem e podem ganhar tokens. Se completarem todos, aparece um aviso e a partida continua: ela só termina quando uma equipe que compete consegue ou quando você a encerra.",
     "manual_presenter.trivial.setup.title": "Configurar pelo Admin",
