@@ -2,6 +2,17 @@
 
 ## 3.26.x
 
+### 3.26.1 — 2027-01-01 · `v3.26.1`
+- **fix(jugador):** reconexión, revelado, zoom en Android y entrada tardía en Trivial
+  - Sesión por pestaña: una pestaña vieja de otra partida ya no borra la de la que está jugando; sin secreto de sesión se reclama el apodo.
+  - Quien lleva más de 15 s desconectado no retrasa el revelado (Trivial e individual).
+  - Trivial individual: quien entra con la partida empezada va al final del orden de turnos y se le espera desde la siguiente pregunta.
+  - «Toca la imagen»: zoom propio con dos dedos, porque Chrome en Android desactiva el nativo en pantalla completa.
+  - Páginas finales: salen del historial e intentan cerrar la pestaña a los 6 s. Si la sala ya no existe al reconectar, se pasa a la página final.
+  - Manuales del jugador y del presentador en los 10 idiomas.
+- **fix(jugador):** las páginas finales cargan su script con versión
+  - Sin ?v=, los móviles que ya las habían visto seguían usando la copia antigua (caché de un año) y no intentaban cerrar la pestaña.
+
 ### 3.26.0 — 2026-12-29 · `v3.26.0`
 - **feat(equipos):** equipos «Oyente» que contestan sin competir
   - Casilla «Oyente» por equipo en la pantalla de nombres y colores (presentador, con la casilla animada del panel admin, y TV). Se valida en el servidor: booleano estricto y al menos un equipo que compita. La marca sale de teamConfigs, nunca del mensaje del cliente.
