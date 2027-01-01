@@ -6,7 +6,7 @@
  *
  * Three SVG layers managed by the shared code:
  *   #board-bg     – static background (circles, spokes, center). Rebuilt only on game start.
- *   #board-hilight – pulsing rings for available positions (clickable).
+ *   #board-hilight – dark shade that leaves only the available positions uncovered (clickable).
  *   #board-tokens  – player pieces that animate via CSS transition on transform.
  */
 

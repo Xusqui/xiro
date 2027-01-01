@@ -87,7 +87,7 @@ window.TVApp.TrvSocket = (function () {
 
             Layout.setStatus(nickname, 'Sacó ' + diceValue + ' — ¿Dónde caerá?');
 
-            // TV es espectador, solo muestra parpadeos de highlight pero sin interactividad de onClick callback (que recibe null)
+            // TV es espectador, muestra las casillas disponibles pero no se pueden elegir aquí (sin callback)
             Highlights.updateBoardHighlights(avail, posLabels);
         });
 
@@ -107,6 +107,7 @@ window.TVApp.TrvSocket = (function () {
                 state.players[data.nickname].position = data.position;
             }
 
+            Highlights.updateBoardHighlights([], null);
             callUpdateBoardTokens(state);
             Layout.setStatus(
                 state.currentTurn,

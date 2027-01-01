@@ -75,7 +75,7 @@
     "manual_presenter.trivial.board.title": "ボード",
     "manual_presenter.trivial.board.text": "<strong>外リング：</strong>カテゴリ別の色付きマス。HQ マス <strong>✦</strong> がトークンを獲得できる唯一の場所です。<br><strong>スポーク：</strong>リングと中央を結ぶ 5 つのマス。<br><strong>中央：</strong>スタート地点。",
     "manual_presenter.trivial.turn.title": "プレイヤーのターン",
-    "manual_presenter.trivial.turn.text": "アクティブプレイヤーがスマートフォンから 3D サイコロを振ります。移動可能なマスがボード上で光ります。プレイヤーはマスを選び、そのカテゴリの質問を受け取って回答します。<br>ゲーム開始後に参加した人（個人モード）は、順番の最後に加わり、次の問題から回答します。",
+    "manual_presenter.trivial.turn.text": "アクティブプレイヤーがスマートフォンから 3D サイコロを振ります。ボードが暗くなり、移動可能なマスだけが明るく残ります。プレイヤーはマスを選び、そのカテゴリの質問を受け取って回答します。<br>ゲーム開始後に参加した人（個人モード）は、順番の最後に加わり、次の問題から回答します。",
     "manual_presenter.trivial.tokens.title": "トークンと勝利",
     "manual_presenter.trivial.tokens.text": "<strong>HQ ✦ で正解：</strong>そのカテゴリのトークンを獲得してもう一度振ります。<br><strong>通常の正解：</strong>マスに留まってもう一度振ります。<br><strong>不正解：</strong>ターンが移ります。<strong>全トークン</strong>を最初に集めた人の勝ちです。<br><strong>リスナーチーム：</strong>サイコロは振りませんが、回答してトークンを獲得できます。全トークンを集めても通知が出るだけでゲームは続きます。競争に参加しているチームが集めたとき、またはあなたが終了したときだけ終わります。",
     "manual_presenter.trivial.setup.title": "Admin から設定",

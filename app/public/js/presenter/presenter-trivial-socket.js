@@ -240,6 +240,14 @@ function showLatePlayer(data) {
     refreshPlayerScores(state);
 }
 
+/** Nueva casilla de quien mueve; en equipos, `movedPlayers` trae a todos sus miembros. */
+function applyMovedPosition(state, { nickname, position, movedPlayers }) {
+    const movedNicknames = Array.isArray(movedPlayers) ? movedPlayers : [nickname];
+    movedNicknames.forEach(nick => {
+        if (state?.players?.[nick]) state.players[nick].position = position;
+    });
+}
+
 export function registerTrivialSocketHandlers() {
     const socket = getSocket();
 
@@ -289,15 +297,8 @@ export function registerTrivialSocketHandlers() {
 
     socket.on('trivial-player-moved', ({ nickname, position, movedPlayers }) => {
         const state = getTrivialGameState();
-        // Update all players that moved (in team mode, movedPlayers contains all team members)
-        if (movedPlayers && Array.isArray(movedPlayers)) {
-            movedPlayers.forEach(nick => {
-                if (state?.players?.[nick]) state.players[nick].position = position;
-            });
-        } else if (state?.players?.[nickname]) {
-            // Fallback for backward compatibility
-            state.players[nickname].position = position;
-        }
+        applyMovedPosition(state, { nickname, position, movedPlayers });
+        updateBoardHighlights([], null); // también cuando la casilla se elige desde el móvil
         callUpdateBoardTokens(state);
         setStatus(
             state?.currentTurn,

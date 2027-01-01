@@ -1,6 +1,6 @@
 /**
  * trivial-highlights-renderer.js
- * Renderiza los anillos de casillas disponibles y el overlay de orden de turno.
+ * Oscurece el tablero salvo las casillas disponibles y renderiza el overlay de orden de turno.
  * Requiere: trivial-board-geometry.js cargado antes.
  * Sin sintaxis de módulos. Compatible Chrome 40+.
  * Namespace: window.TrivialShared
@@ -10,109 +10,94 @@ window.TrivialShared = window.TrivialShared || {};
 (function (ns) {
     'use strict';
 
-    var CASILLA_R = 13;
+    // Cubre el tablero entero, incluido el latido de las casillas de insignia del borde
+    var SHADE_R = 200;
+    // Con 42 casillas las vecinas están a 27,4: un margen mayor solaparía los agujeros
+    var HOLE_MARGIN = 0.5;
+
+    function holeRadius(pos) {
+        return (pos === 'center' ? ns.INNER_R : ns.CASILLA_R) + HOLE_MARGIN;
+    }
+
+    /** Subtrazado de un círculo completo (dos semicírculos). */
+    function circlePath(center, radius) {
+        var arc = 'a' + radius + ' ' + radius + ' 0 1 0 ';
+        return (
+            'M' + (center.x - radius).toFixed(1) + ' ' + center.y.toFixed(1) +
+            arc + radius * 2 + ' 0' +
+            arc + -radius * 2 + ' 0z'
+        );
+    }
 
     /**
-     * Actualiza los highlights de casillas disponibles.
+     * Sombra sobre todo el tablero con un agujero en cada casilla disponible. Un trazado
+     * evenodd y no un <mask>: la TV antigua lo repinta con cada latido de las insignias.
+     * Etiquetas con cierre explícito: i18n-core reinterpreta el HTML y una autocerrada anidaría el resto.
+     */
+    function shadeSvg(positions, N, M) {
+        var path = circlePath({ x: ns.CX, y: ns.CY }, SHADE_R);
+        for (var i = 0; i < positions.length; i++) {
+            path += circlePath(ns.posToXY(positions[i], N, M), holeRadius(positions[i]));
+        }
+        return (
+            '<path id="board-shade" d="' + path + '" fill="#020617" fill-opacity="0.8"' +
+            ' fill-rule="evenodd" pointer-events="none"></path>'
+        );
+    }
+
+    /** Borde blanco fijo de la casilla destapada; recibe el toque en toda su superficie. */
+    function openCellSvg(pos, N, M) {
+        var center = ns.posToXY(pos, N, M);
+        return (
+            '<circle cx="' + center.x.toFixed(1) + '" cy="' + center.y.toFixed(1) + '" r="' + holeRadius(pos) + '"' +
+            ' fill="none" stroke="#fff" stroke-width="2.5" pointer-events="all"' +
+            ' cursor="pointer" data-avail-pos="' + pos + '"></circle>'
+        );
+    }
+
+    /** Letra con contorno negro bajo el relleno: legible también fuera del tablero. */
+    function cellLabelSvg(pos, label, N, M) {
+        if (!label) return '';
+        var point = ns.labelXY(pos, N, M);
+        return (
+            '<text x="' + point.x.toFixed(1) + '" y="' + (point.y + 4).toFixed(1) + '"' +
+            ' text-anchor="middle" font-size="11" font-weight="bold" fill="#fbbf24"' +
+            ' stroke="#000" stroke-width="3" stroke-linejoin="round" paint-order="stroke"' +
+            ' pointer-events="none">' + label + '</text>'
+        );
+    }
+
+    /** Número de categorías y de casillas exteriores del tablero pintado, o null. */
+    function boardSize() {
+        var container = document.getElementById('trivial-board-svg');
+        if (!container || !container._boardN || !container._boardM) return null;
+        return { N: container._boardN, M: container._boardM };
+    }
+
+    /**
+     * Oscurece el tablero y deja destapadas solo las casillas disponibles.
      * Firma unificada:
      *   - Presenter: updateBoardHighlights(positions, onSelectFn, labelsArray)
      *   - TV:        updateBoardHighlights(positions, labelsArray)
      *   - Limpiar:   updateBoardHighlights([], null)
      */
     ns.updateBoardHighlights = function (positions, onSelectOrLabels, labelsArr) {
-        var onSelect = null;
-        var labels = [];
-        if (typeof onSelectOrLabels === 'function') {
-            onSelect = onSelectOrLabels;
-            labels = labelsArr || [];
-        } else {
-            labels = onSelectOrLabels || [];
-        }
-
-        var container = document.getElementById('trivial-board-svg');
-        if (!container) return;
-
-        // Leer N y M del contenedor o del SVG interno
-        var N = container._boardN;
-        var M = container._boardM;
-        if (!N || !M) {
-            var svg = container.querySelector('svg');
-            if (svg) {
-                N = svg._boardN;
-                M = svg._boardM;
-            }
-        }
-        if (!N || !M) return;
-
+        var hasCallback = typeof onSelectOrLabels === 'function';
+        var labels = (hasCallback ? labelsArr : onSelectOrLabels) || [];
+        var board = boardSize();
         var layer = document.getElementById('board-hilight');
-        if (!layer) return;
+        if (!board || !layer) return;
 
         layer.innerHTML = '';
-        window._trivialOnSelectPos = onSelect;
+        window._trivialOnSelectPos = hasCallback ? onSelectOrLabels : null;
         if (!positions || positions.length === 0) return;
 
-        var html = '';
-        for (var j = 0; j < positions.length; j++) {
-            var pos = positions[j];
-            var pC = ns.posToXY(pos, N, M);
-            var label = labels[j] || '';
-            var pL = ns.labelXY(pos, N, M);
-            var cx = pC.x.toFixed(1);
-            var cy = pC.y.toFixed(1);
-
-            // Halo exterior pulsante
-            html +=
-                '<circle cx="' +
-                cx +
-                '" cy="' +
-                cy +
-                '" r="' +
-                (CASILLA_R + 9) +
-                '"' +
-                ' fill="rgba(251,191,36,0.30)" stroke="none" pointer-events="none">' +
-                '<animate attributeName="r" values="' +
-                (CASILLA_R + 7) +
-                ';' +
-                (CASILLA_R + 14) +
-                ';' +
-                (CASILLA_R + 7) +
-                '" dur="0.9s" repeatCount="indefinite"/>' +
-                '<animate attributeName="fill-opacity" values="0.30;0.06;0.30" dur="0.9s" repeatCount="indefinite"/>' +
-                '</circle>';
-
-            // Anillo dorado clicable
-            html +=
-                '<circle cx="' +
-                cx +
-                '" cy="' +
-                cy +
-                '" r="' +
-                (CASILLA_R + 4) +
-                '"' +
-                ' fill="rgba(251,191,36,0.45)" stroke="#fbbf24" stroke-width="3"' +
-                ' cursor="pointer" data-avail-pos="' +
-                pos +
-                '">' +
-                '<animate attributeName="stroke-opacity" values="1;0.2;1" dur="0.9s" repeatCount="indefinite"/>' +
-                '</circle>';
-
-            // Letra con contorno negro bajo el relleno: legible también fuera del tablero
-            if (label !== '') {
-                html +=
-                    '<text x="' +
-                    pL.x.toFixed(1) +
-                    '" y="' +
-                    (pL.y + 4).toFixed(1) +
-                    '"' +
-                    ' text-anchor="middle" font-size="11" font-weight="bold" fill="#fbbf24"' +
-                    ' stroke="#000" stroke-width="3" stroke-linejoin="round" paint-order="stroke"' +
-                    ' pointer-events="none">' +
-                    label +
-                    '</text>';
-            }
+        var cells = '';
+        for (var i = 0; i < positions.length; i++) {
+            cells += openCellSvg(positions[i], board.N, board.M);
+            cells += cellLabelSvg(positions[i], labels[i], board.N, board.M);
         }
-
-        layer.innerHTML = html;
+        layer.innerHTML = shadeSvg(positions, board.N, board.M) + cells;
     };
 
     ns.showTurnOrderOverlay = function (boardContainer, turnOrder) {

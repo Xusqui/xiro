@@ -75,7 +75,7 @@
     "manual_presenter.trivial.board.title": "棋盘",
     "manual_presenter.trivial.board.text": "<strong>外圈：</strong>按类别的彩色格子。HQ 格子 <strong>✦</strong> 是唯一可以赢得代币的格子。<br><strong>辐条：</strong>连接外圈和中心的 5 个格子。<br><strong>中心：</strong>起点。",
     "manual_presenter.trivial.turn.title": "玩家回合",
-    "manual_presenter.trivial.turn.text": "活跃玩家从手机掷 3D 骰子。可以移动到的格子在棋盘上亮起。玩家选择格子，收到该类别的问题并回答。<br>游戏开始后加入的玩家（个人模式）排在回合顺序的最后，并从下一题开始作答。",
+    "manual_presenter.trivial.turn.text": "活跃玩家从手机掷 3D 骰子。棋盘会变暗，只有可以移动到的格子保持明亮。玩家选择格子，收到该类别的问题并回答。<br>游戏开始后加入的玩家（个人模式）排在回合顺序的最后，并从下一题开始作答。",
     "manual_presenter.trivial.tokens.title": "代币与获胜",
     "manual_presenter.trivial.tokens.text": "<strong>在 HQ ✦ 正确：</strong>获得该类别代币并再次掷骰。<br><strong>普通正确：</strong>留在格子上并再次掷骰。<br><strong>错误：</strong>轮到下一人。第一个完成<strong>所有代币</strong>的人获胜。<br><strong>旁听队伍：</strong>不掷骰子，但会作答并可获得代币。即使集齐所有代币，也只会显示提示，游戏继续：只有参赛队伍集齐或由你结束时，游戏才结束。",
     "manual_presenter.trivial.setup.title": "从管理员设置",
