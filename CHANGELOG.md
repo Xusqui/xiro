@@ -2,6 +2,13 @@
 
 ## 3.26.x
 
+### 3.26.3 — 2027-01-01 · `v3.26.3`
+- **feat(trivial):** oscurece el tablero salvo las casillas disponibles
+  - El halo de las casillas de insignia se confundía con el resaltado de las casillas a las que se puede mover. Ahora, al tirar el dado, una sombra cubre el tablero y solo quedan destapadas las casillas disponibles, con bordeblanco fijo y su letra.
+  - La sombra se quita al mover la ficha, también si se elige desde el móvil.
+  - Sin animaciones por casilla disponible: menos trabajo para la TV.
+  - Manual del presentador actualizado en los 10 idiomas.
+
 ### 3.26.2 — 2027-01-01 · `v3.26.2`
 - **fix(jugador):** reconexión, revelado, zoom en Android y entrada tardía en Trivial
   - Sesión por pestaña: una pestaña vieja de otra partida ya no borra la de la que está jugando; sin secreto de sesión se reclama el apodo.
