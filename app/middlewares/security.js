@@ -55,7 +55,6 @@ const BASE_SCRIPT_SRC = [
     "'sha256-OfhqrFMR6qqwC7YY1k29dFBtDCJRjDn4uO4X58+3kzw='", // presentador.html L182: fireworks sound + ui-settings
     // index.html: inline script moved to /js/core/index-init.js (served from 'self')
     "'sha256-crohukbLplnIHj8edMMOcYjlkk4PvtIugzYuH+gMzSQ='", // tv.html: playerId
-    "'sha256-cxxpClMEX/wv6RWwz6Y1F0amAkNF0A1RcbfTz0sbqg0='", // juego-concluido.html / juego-finalizado-presentador.html
     "'sha256-ul/v0CisU7Zqw8SY+9SvXyoYEdITat4Z8gaRKnu25ak='", // fireworks-preview.html
     "'sha256-2lpL1LTiMxIBlE9qvcAouSAY2w8dVbae5ONyqR0ADWg='", // xiro-results-viewer.html
 ];

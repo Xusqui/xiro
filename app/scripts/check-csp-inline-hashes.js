@@ -6,8 +6,6 @@ const files = [
     'public/index.html',
     'public/tv.html',
     'public/contact.html',
-    'public/juego-concluido.html',
-    'public/juego-finalizado-presentador.html',
     'public/health.html',
     'public/fireworks-preview.html',
     'public/xiro-results-viewer.html',

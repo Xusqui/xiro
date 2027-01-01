@@ -12,7 +12,7 @@
  * IMPORTANTE: en los HTML solo se versionan referencias a assets EXTERNOS
  * (src="...js", href="...css"/"...svg"). El contenido de bloques <script
  * type="module"> INLINE nunca se toca, porque algunas páginas (p. ej.
- * juego-concluido.html) fijan esos scripts inline en el CSP mediante un hash
+ * xiro-results-viewer.html) fijan esos scripts inline en el CSP mediante un hash
  * sha256 calculado sobre el fichero fuente sin modificar. Si se reescribiera
  * el "import ... from" dentro de ese bloque (añadiendo ?v=hash), el contenido
  * servido dejaría de coincidir con el hash del CSP y el navegador bloquearía
